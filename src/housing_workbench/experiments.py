@@ -1,6 +1,7 @@
 """고정 설정의 첫 회고 holdout 비교. 자동 튜닝·실시간 미래 예측을 수행하지 않는다."""
 
 import hashlib
+import re
 
 import pandas as pd
 
@@ -19,6 +20,8 @@ def run_holdout(
     feature_ablation: bool = False,
     news_articles: pd.DataFrame | None = None,
     topic_tokenizer: str = "regex",
+    origin_start: str | None = None,
+    youtube_features: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     # Optional analysis packages are loaded only by the offline command.
     try:
@@ -35,6 +38,17 @@ def run_holdout(
         ) from error
 
     frame = price_labels(panel, horizon, reporting_lag)
+    normalized_origin_start = None
+    if origin_start is not None:
+        if (
+            not isinstance(origin_start, str)
+            or re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", origin_start) is None
+        ):
+            raise ValueError("학습 기준 시작 월은 YYYY-MM 형식이어야 합니다.")
+        normalized_origin_start = str(pd.Period(origin_start, freq="M"))
+        # Label and lag features are intentionally calculated from the full panel
+        # before origins are restricted, so early origins retain prior history.
+        frame = frame.loc[frame.month.ge(normalized_origin_start)].copy()
     as_of = str(pd.Period(as_of_month or frame.month.max(), freq="M"))
     train_mask, test_mask = holdout_masks(frame, test_start, test_end, as_of_month=as_of)
     train, test = frame.loc[train_mask].copy(), frame.loc[test_mask].copy()
@@ -61,6 +75,47 @@ def run_holdout(
     }
     if min(news_coverage.values()) >= 0.8:
         groups["B1"] = [*base, "news_tone", "news_count"]
+    youtube_measurement = (
+        "unvalidated_crosslingual_sentiment_proxy: multilingual general sentiment model "
+        "applied cross-lingually to Korean comments; not validated housing optimism"
+    )
+    youtube_coverage = {
+        "status": "not_requested",
+        "reason": "youtube_features=False",
+        "training_available_months": 0,
+        "training_total_months": int(train.month.nunique()),
+        "evaluation_available_months": 0,
+        "evaluation_total_months": int(test.month.nunique()),
+        "minimum_training_available_months": 24,
+        "minimum_evaluation_available_months": 6,
+        "measurement": youtube_measurement,
+    }
+    if youtube_features:
+        required_youtube = ["yt_tone", "yt_comment_count", "yt_available"]
+        missing_youtube = [column for column in required_youtube if column not in frame]
+        if missing_youtube:
+            raise ValueError("YouTube 보조 실험 열이 없습니다: " + ", ".join(missing_youtube))
+        if "B1" not in groups:
+            raise ValueError("YouTube 보조 실험에는 80% 행 커버리지를 충족한 뉴스 B1이 필요합니다.")
+        training_available_months = int(train.loc[train.yt_available.eq(1), "month"].nunique())
+        evaluation_available_months = int(test.loc[test.yt_available.eq(1), "month"].nunique())
+        enough_training = training_available_months >= 24
+        enough_evaluation = evaluation_available_months >= 6
+        included = enough_training and enough_evaluation
+        youtube_coverage.update(
+            {
+                "status": "included" if included else "insufficient",
+                "reason": (
+                    "Y1 included; sparse months are handled by the train-only imputer"
+                    if included
+                    else "Y1 omitted: available YouTube months are below the 24 training / 6 evaluation minimum"
+                ),
+                "training_available_months": training_available_months,
+                "evaluation_available_months": evaluation_available_months,
+            }
+        )
+        if included:
+            groups["Y1"] = [*groups["B1"], *required_youtube]
     topic_fit = {}
     if "B1" in groups and news_articles is not None:
         from housing_workbench.news import fit_news_topics
@@ -157,6 +212,7 @@ def run_holdout(
     context = {
         "horizon_months": horizon,
         "as_of_month": as_of,
+        "origin_start": normalized_origin_start,
         "reporting_lag_months_assumed": reporting_lag,
         "train_months": train.month.nunique(),
         "test_months": test.month.nunique(),
@@ -231,6 +287,8 @@ def run_holdout(
             },
             "note": "80% 기준은 학습·평가 구·월 행에서 뉴스량과 방향 지수가 비결측인 비율입니다. 기사 점수 확인 비율이나 측정 정확도 기준이 아닙니다. 방향 지수는 점수가 매겨진 일부 제목만의 미검증 대리 지표이며, scored_share 분포를 별도로 기록합니다.",
         },
+        "youtube_measurement": youtube_measurement,
+        "youtube_coverage": youtube_coverage,
         "train_digest": hashlib.sha256(
             train[[*base, "gu_code", "target"]].to_csv(index=False).encode()
         ).hexdigest(),

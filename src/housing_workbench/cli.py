@@ -266,9 +266,17 @@ def _train(args: argparse.Namespace) -> None:
         feature_ablation=args.feature_ablation,
         news_articles=news_articles,
         topic_tokenizer=args.topic_tokenizer,
+        origin_start=args.origin_start,
+        youtube_features=args.youtube_features,
     )
     if "news" in bundle.manifest:
         context["news_measurement"] = bundle.manifest["news"]
+    if "Y1" in context["features"]:
+        from housing_workbench.youtube_sentiment import y1_vs_b1_differences
+
+        context["youtube_comparison"] = y1_vs_b1_differences(
+            predictions, block_months=args.horizon, seed=context["seed"]
+        )
     args.output.mkdir(parents=True)
     bundle.panel.to_csv(args.output / "district_month.csv", index=False)
     metrics.to_csv(args.output / "metrics.csv", index=False)
@@ -483,6 +491,169 @@ def _import_news(args: argparse.Namespace) -> None:
     print("기존 모델 결과는 복사하지 않았습니다. train 명령으로 같은 표본을 다시 비교하세요.")
 
 
+def _score_youtube(args: argparse.Namespace) -> None:
+    from housing_workbench import youtube_sentiment as sentiment
+
+    if args.output.exists():
+        raise ValueError("산출물 폴더가 이미 있습니다. 새로운 경로를 지정하세요.")
+    months = pd.period_range(args.start, args.end, freq="M").astype(str).tolist()
+    if not months:
+        raise ValueError("점수 집계 기간이 비어 있습니다.")
+    manifest_path = args.corpus / "manifest.json"
+    comments = sentiment.load_corpus_comments(args.corpus)
+    corpus_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    scorer = sentiment.load_pinned_scorer()
+    scored = sentiment.assign_months(
+        sentiment.score_comments(comments, scorer=scorer, batch_size=args.batch_size)
+    )
+    index = sentiment.monthly_index(scored, months, min_comments=sentiment.MIN_COMMENTS)
+    # The validation draft is drawn from the same months that feed the index.
+    sample = sentiment.labeling_sample(scored.loc[scored.month.isin(months)])
+    args.output.mkdir(parents=True)
+    private_columns = [
+        "comment_id",
+        "video_id",
+        "month",
+        "edited_after_month",
+        "p_positive",
+        "p_neutral",
+        "p_negative",
+        "polarity",
+        "model_label",
+    ]
+    scored[private_columns].to_csv(args.output / "comment_scores.csv", index=False)
+    sample.to_csv(args.output / "labeling_sample.csv", index=False)
+    index.to_csv(args.output / "monthly_index.csv", index=False)
+    summary = {
+        "measurement": sentiment.MEASUREMENT,
+        "notice": sentiment.NOTICE,
+        "validated_housing_optimism": False,
+        "model": {
+            "id": sentiment.MODEL_ID,
+            "revision": sentiment.MODEL_REVISION,
+            "safetensors_sha256": sentiment.SAFETENSORS_SHA256,
+            "license": sentiment.LICENSE_NOTE,
+            "label_map": {str(key): value for key, value in sorted(scorer.id2label.items())},
+            "korean_in_training_languages": False,
+            "inference_only": True,
+        },
+        "runtime": {"batch_size": args.batch_size, **getattr(scorer, "metadata", {})},
+        "corpus": {
+            "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+            "collected_at": corpus_manifest.get("collected_at"),
+            "delete_or_refresh_by": corpus_manifest.get("delete_or_refresh_by"),
+            "source_period": corpus_manifest.get("source_period"),
+            **comments.attrs.get("load_summary", {}),
+        },
+        "coverage": {"start": months[0], "end": months[-1], **index.attrs["summary"]},
+        "month_rule": "Asia/Seoul calendar month of published_at; edited in a later month excluded",
+        "tone_definition": "monthly mean of P(positive) - P(negative); NaN below min_comments",
+        "labeling_sample_rows": len(sample),
+        "files": {
+            "monthly_index.csv": {
+                "public": True,
+                "sha256": hashlib.sha256(
+                    (args.output / "monthly_index.csv").read_bytes()
+                ).hexdigest(),
+            },
+            "comment_scores.csv": {"public": False},
+            "labeling_sample.csv": {"public": False, "contains_original_text": True},
+        },
+        "created_at": datetime.now(UTC).isoformat(),
+    }
+    _save_new_json(args.output / "summary.json", summary)
+    print(
+        f"댓글 {len(scored)}건 점수, 사용 가능 {summary['coverage']['months_available']}/"
+        f"{len(months)}개월: {args.output}"
+    )
+    print("comment_scores.csv·labeling_sample.csv는 비공개 로컬 파일입니다. 공개 연결은 월 집계만.")
+    print(sentiment.NOTICE)
+
+
+def _import_youtube(args: argparse.Namespace) -> None:
+    from housing_workbench.artifacts import load_bundle
+    from housing_workbench.youtube_sentiment import MEASUREMENT, MIN_COMMENTS, NOTICE
+
+    if args.output.exists():
+        raise ValueError("산출물 폴더가 이미 있습니다. 새로운 경로를 지정하세요.")
+    bundle = load_bundle(args.bundle)
+    if bundle.manifest["is_demo"]:
+        raise ValueError("실제 패널에만 YouTube 보조 자료를 연결할 수 있습니다.")
+    try:
+        summary = json.loads(args.summary.read_text(encoding="utf-8"))
+        expected = summary["files"]["monthly_index.csv"]["sha256"]
+    except (OSError, json.JSONDecodeError, KeyError, TypeError) as error:
+        raise ValueError("YouTube 점수 summary.json 형식이 유효하지 않습니다.") from error
+    if hashlib.sha256(args.index.read_bytes()).hexdigest() != expected:
+        raise ValueError("월 지수 파일 checksum이 summary와 다릅니다.")
+    if summary.get("measurement") != MEASUREMENT:
+        raise ValueError("YouTube 측정 이름이 사전 설정과 다릅니다.")
+    columns = ["month", "yt_tone", "yt_comment_count", "yt_available"]
+    index = pd.read_csv(args.index, dtype={"month": str})
+    if list(index.columns) != columns or index.empty:
+        raise ValueError("월 지수 열은 " + ", ".join(columns) + "이어야 합니다.")
+    if (
+        not index.month.str.fullmatch(r"\d{4}-(0[1-9]|1[0-2])").all()
+        or index.month.duplicated().any()
+    ):
+        raise ValueError("월 지수의 월은 중복 없는 YYYY-MM이어야 합니다.")
+    if not index.yt_available.isin([0, 1]).all() or not index.yt_tone.dropna().between(-1, 1).all():
+        raise ValueError("월 지수 값의 범위를 확인하세요.")
+    counts = index.yt_comment_count
+    if counts.isna().any() or (counts < 0).any() or (counts % 1 != 0).any():
+        raise ValueError("yt_comment_count는 0 이상의 정수여야 합니다.")
+    if not index.yt_tone.notna().eq(index.yt_available.eq(1)).all():
+        raise ValueError("관측 표시와 지수 결측이 일치하지 않습니다.")
+    panel = bundle.panel.drop(columns=[c for c in columns[1:] if c in bundle.panel])
+    panel = panel.merge(index, on="month", how="left", validate="many_to_one")
+    panel["yt_available"] = panel.yt_available.fillna(0).astype(int)
+    panel["yt_comment_count"] = panel.yt_comment_count.fillna(0).astype(int)
+    panel = validate_panel(panel)
+    args.output.mkdir(parents=True)
+    panel.to_csv(args.output / "district_month.csv", index=False)
+    source_name = "YouTube Data API 공개 상위 댓글 (월 집계만)"
+    manifest = {
+        key: value
+        for key, value in bundle.manifest.items()
+        if key not in {"experiment", "files_sha256", "analysis_runtime"}
+    }
+    manifest.update(
+        {
+            "run_id": args.run_id,
+            "parent_run_id": bundle.manifest["run_id"],
+            "label": "실거래·금리·뉴스·YouTube 보조 집계 패널 (재학습 필요)",
+            "created_at": datetime.now(UTC).isoformat(),
+            "panel_sha256": hashlib.sha256(
+                (args.output / "district_month.csv").read_bytes()
+            ).hexdigest(),
+            "youtube_aux": {
+                "measurement": MEASUREMENT,
+                "model": summary.get("model", {}).get("id"),
+                "revision": summary.get("model", {}).get("revision"),
+                "device": summary.get("runtime", {}).get("device"),
+                "coverage_months": index.month.tolist(),
+                "available_months": index.loc[index.yt_available.eq(1), "month"].tolist(),
+                "min_comments": summary.get("coverage", {}).get("min_comments", MIN_COMMENTS),
+                "monthly_index_sha256": expected,
+                "summary_sha256": hashlib.sha256(args.summary.read_bytes()).hexdigest(),
+                "broadcast": "같은 월 값을 25개 구 행에 동일하게 연결; 구별 측정 아님",
+                "original_text_public": False,
+                "notice": NOTICE,
+            },
+            "source_names": [*bundle.manifest.get("source_names", []), source_name]
+            if source_name not in bundle.manifest.get("source_names", [])
+            else bundle.manifest["source_names"],
+        }
+    )
+    _save_new_json(args.output / "manifest.json", manifest)
+    load_bundle(args.output)
+    print(
+        f"YouTube 월 지수 {len(index)}개월(사용 가능 {int(index.yt_available.sum())}개월) 연결: "
+        f"{args.output}"
+    )
+    print("기존 모델 결과는 복사하지 않았습니다. train --youtube-features로 다시 비교하세요.")
+
+
 def _youtube(args: argparse.Namespace) -> None:
     from housing_workbench.youtube import fetch_comments
 
@@ -524,6 +695,9 @@ def _youtube_corpus(args: argparse.Namespace) -> None:
         max_channels=args.max_channels,
         videos_per_query=args.videos_per_query,
         comment_pages=args.comment_pages,
+        channel_selection=args.channel_selection,
+        cohort_cutoff=args.cohort_cutoff,
+        exclude_news_publishers=args.exclude_news_publishers,
     )
     fields = (
         "start",
@@ -696,6 +870,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="원 변수 S0와 파생 변수 B0를 같은 표본에서 비교",
     )
+    train.add_argument(
+        "--origin-start", help="학습·평가 예측 기준 월의 시작 YYYY-MM; 시차는 전체 패널로 계산"
+    )
+    train.add_argument(
+        "--youtube-features",
+        action="store_true",
+        help="B1에 YouTube 댓글 미검증 감성 대리 지표를 더한 Y1 보조 비교 (rolling 제외)",
+    )
     analyze = commands.add_parser("analyze", help="저장된 실험의 EDA·회귀 진단·블록 CI·구 군집")
     analyze.add_argument("--bundle", type=Path, required=True)
     analyze.add_argument("--run-id", required=True)
@@ -723,6 +905,22 @@ def main(argv: list[str] | None = None) -> int:
     )
     news.add_argument("--run-id", required=True)
     news.add_argument("--output", type=Path, required=True)
+    score = commands.add_parser(
+        "score-youtube", help="수집 댓글에 고정 다국어 감성 모델 추론 후 월 집계 (sentiment 환경)"
+    )
+    score.add_argument("--corpus", type=Path, default=Path("data/raw/youtube-study-v2"))
+    score.add_argument("--output", type=Path, default=Path("data/processed/youtube-sentiment-v1"))
+    score.add_argument("--start", default="2020-01", help="집계 시작 월 YYYY-MM")
+    score.add_argument("--end", default="2026-10", help="집계 종료 월 YYYY-MM")
+    score.add_argument("--batch-size", type=int, default=64)
+    import_youtube = commands.add_parser(
+        "import-youtube", help="YouTube 월 감성 지수를 패널의 모든 구 행에 연결"
+    )
+    import_youtube.add_argument("--bundle", type=Path, required=True)
+    import_youtube.add_argument("--index", type=Path, required=True, help="monthly_index.csv")
+    import_youtube.add_argument("--summary", type=Path, required=True, help="summary.json")
+    import_youtube.add_argument("--run-id", required=True)
+    import_youtube.add_argument("--output", type=Path, required=True)
     youtube = commands.add_parser(
         "fetch-youtube", help="선택 영상의 상위 댓글을 제한된 페이지로 수집"
     )
@@ -738,6 +936,11 @@ def main(argv: list[str] | None = None) -> int:
     corpus.add_argument("--max-channels", type=int, default=20)
     corpus.add_argument("--videos-per-query", type=int, default=5)
     corpus.add_argument("--comment-pages", type=int, default=2)
+    corpus.add_argument(
+        "--channel-selection", choices=["first_seen", "training_coverage"], default="first_seen"
+    )
+    corpus.add_argument("--cohort-cutoff", default="2022-05")
+    corpus.add_argument("--exclude-news-publishers", action="store_true")
     corpus.add_argument("--output", type=Path, default=Path("data/raw/youtube-study"))
     purge = commands.add_parser("purge-youtube", help="수집한 YouTube 원문의 만료 파일 확인·삭제")
     purge.add_argument("--output", type=Path, default=Path("data/raw/youtube-study"))
@@ -785,6 +988,10 @@ def main(argv: list[str] | None = None) -> int:
             _analyze(args)
         elif args.command == "import-news":
             _import_news(args)
+        elif args.command == "score-youtube":
+            _score_youtube(args)
+        elif args.command == "import-youtube":
+            _import_youtube(args)
         elif args.command == "fetch-youtube":
             _youtube(args)
         elif args.command == "collect-youtube":

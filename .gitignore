@@ -31,3 +31,6 @@ outputs/
 *.pth
 node_modules/
 dist/
+
+# Local agent tooling state
+.omc/

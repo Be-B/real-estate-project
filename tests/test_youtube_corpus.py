@@ -6,7 +6,7 @@ from test_ingestion import FakeResponse, FakeSession
 
 from housing_workbench.ingestion import SourceError
 from housing_workbench.youtube import YouTubeError
-from housing_workbench.youtube_corpus import collect_corpus, purge_expired
+from housing_workbench.youtube_corpus import _select_channels, collect_corpus, purge_expired
 
 
 def search_item(video_id, channel_id, published="2020-01-15T00:00:00Z"):
@@ -42,6 +42,91 @@ def api_error(reason, message="remote detail", *, status=403):
         status_code=status,
         payload={"error": {"message": message, "errors": [{"reason": reason}]}},
     )
+
+
+def channel_row(channel_id, published_at, channel_title=None):
+    return {
+        "channel_id": channel_id,
+        "channel_title": channel_title or channel_id,
+        "published_at": f"{published_at}T00:00:00+00:00",
+    }
+
+
+def test_training_coverage_uses_only_distinct_pre_cutoff_quarters():
+    rows = [
+        channel_row("future", "2024-01-01"),
+        channel_row("future", "2024-04-01"),
+        channel_row("future", "2024-07-01"),
+        channel_row("two-quarters", "2020-01-01"),
+        channel_row("two-quarters", "2020-02-01"),
+        channel_row("two-quarters", "2020-04-01"),
+        channel_row("three-quarters", "2020-01-01"),
+        channel_row("three-quarters", "2020-04-01"),
+        channel_row("three-quarters", "2020-07-01"),
+    ]
+    assert _select_channels(
+        rows,
+        max_channels=2,
+        protocol="training_coverage",
+        cohort_cutoff="2022-05",
+        exclude_news_publishers=False,
+    ) == ["three-quarters", "two-quarters"]
+
+
+def test_news_exclusion_keeps_creator_tv_and_first_seen_protocol_is_unchanged():
+    rows = [
+        channel_row("news", "2020-01-01", "YTN 뉴스"),
+        channel_row("creator", "2020-01-02", "CreatorTV 부동산"),
+        channel_row("future", "2024-01-01", "Future Creator"),
+    ]
+    assert _select_channels(
+        rows,
+        max_channels=2,
+        protocol="training_coverage",
+        cohort_cutoff="2022-05",
+        exclude_news_publishers=True,
+    ) == ["creator"]
+    assert _select_channels(
+        rows,
+        max_channels=2,
+        protocol="first_seen",
+        cohort_cutoff="2022-05",
+        exclude_news_publishers=True,
+    ) == ["news", "creator"]
+
+
+def test_training_protocol_is_persisted_and_used_by_collection(tmp_path):
+    news_video, creator_video = "Nbcdefgh123", "Cbcdefgh123"
+    news = search_item(news_video, "news")
+    news["snippet"]["channelTitle"] = "YTN 뉴스"
+    creator = search_item(creator_video, "creator")
+    creator["snippet"]["channelTitle"] = "CreatorTV 부동산"
+    session = FakeSession(
+        [
+            FakeResponse(payload={"items": [news, creator]}),
+            FakeResponse(payload={"items": []}),
+        ]
+    )
+    result = collect_corpus(
+        "test-key",
+        output=tmp_path,
+        start="2020-01",
+        end="2020-01",
+        queries=("query",),
+        max_channels=1,
+        channel_selection="training_coverage",
+        cohort_cutoff="2022-05",
+        exclude_news_publishers=True,
+        session=session,
+    )
+    assert result["selected_channel_ids"] == ["creator"]
+    assert result["channel_selection"] == "training_coverage"
+    assert result["cohort_cutoff"] == "2022-05"
+    assert result["exclude_news_publishers"] is True
+    config = json.loads((tmp_path / "config.json").read_text())
+    assert config["channel_selection"] == "training_coverage"
+    assert config["cohort_cutoff"] == "2022-05"
+    assert config["exclude_news_publishers"] is True
 
 
 def test_period_bounds_fields_and_local_right_boundary_filter(tmp_path):
@@ -140,6 +225,10 @@ def test_fresh_cache_resumes_without_api_calls_and_rejects_config_change(tmp_pat
     )
     assert result["search_requests_this_run"] == 0
     assert result["comment_requests_this_run"] == 0 and empty.calls == []
+    config = json.loads((tmp_path / "config.json").read_text())
+    assert "channel_selection" not in config
+    assert "cohort_cutoff" not in config
+    assert "exclude_news_publishers" not in config
     with pytest.raises(SourceError, match="configuration does not match"):
         collect_corpus(
             "test-key",

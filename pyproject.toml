@@ -25,6 +25,10 @@ analysis = [
 text = [
     "kiwipiepy>=0.20,<1",
 ]
+sentiment = [
+    "torch==2.15.0",
+    "transformers==5.24.1",
+]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]

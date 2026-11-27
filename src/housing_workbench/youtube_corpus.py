@@ -30,6 +30,21 @@ _FATAL_REASONS = {
 }
 _UNAVAILABLE_REASONS = {"commentsDisabled", "videoNotFound"}
 _PURGEABLE_SOURCES = {_SOURCE, "youtube-commentThreads"}
+_NEWS_PUBLISHER_MARKERS = (
+    "연합뉴스",
+    "ytn",
+    "sbs",
+    "kbs",
+    "mbc",
+    "뉴스",
+    "cbs",
+    "tv조선",
+    "mbn",
+    "jtbc",
+    "채널a",
+    "한국경제tv",
+    "서울경제tv",
+)
 
 
 def _utc_now() -> datetime:
@@ -184,6 +199,9 @@ def _manifest(
     comment_requests: int,
     sample_complete: bool,
     complete: bool,
+    channel_selection: str,
+    cohort_cutoff: str,
+    exclude_news_publishers: bool,
     error_reason: str | None = None,
 ) -> dict:
     collected = [row for row in comments if row["status"] == "collected"]
@@ -199,6 +217,9 @@ def _manifest(
         "unavailable_videos": sum(row["status"] == "unavailable" for row in comments),
         "failed_videos": sum(row["status"] == "failed" for row in comments),
         "selected_channel_ids": channels,
+        "channel_selection": channel_selection,
+        "cohort_cutoff": cohort_cutoff,
+        "exclude_news_publishers": exclude_news_publishers,
         "source_period": {"start": start, "end": end},
         "search_requests_this_run": search_requests,
         "comment_requests_this_run": comment_requests,
@@ -218,6 +239,45 @@ def _manifest(
     return inventory
 
 
+def _select_channels(
+    search_rows: list[dict],
+    *,
+    max_channels: int,
+    protocol: str,
+    cohort_cutoff: str,
+    exclude_news_publishers: bool,
+) -> list[str]:
+    if protocol == "first_seen":
+        channels = []
+        for row in search_rows:
+            if row["channel_id"] not in channels:
+                channels.append(row["channel_id"])
+                if len(channels) == max_channels:
+                    break
+        return channels
+
+    eligible = [row for row in search_rows if row["published_at"][:7] <= cohort_cutoff]
+    excluded = set()
+    if exclude_news_publishers:
+        excluded = {
+            row["channel_id"]
+            for row in eligible
+            if any(marker in row["channel_title"].casefold() for marker in _NEWS_PUBLISHER_MARKERS)
+        }
+    first_seen = {}
+    quarters = {}
+    for index, row in enumerate(eligible):
+        channel_id = row["channel_id"]
+        if channel_id in excluded:
+            continue
+        first_seen.setdefault(channel_id, index)
+        published = datetime.fromisoformat(row["published_at"])
+        quarter = (published.year, (published.month - 1) // 3 + 1)
+        quarters.setdefault(channel_id, set()).add(quarter)
+    ranked = sorted(quarters, key=lambda value: (-len(quarters[value]), first_seen[value]))
+    return ranked[:max_channels]
+
+
 def collect_corpus(
     api_key: str,
     *,
@@ -228,9 +288,16 @@ def collect_corpus(
     max_channels: int = 20,
     videos_per_query: int = 5,
     comment_pages: int = 2,
+    channel_selection: str = "first_seen",
+    cohort_cutoff: str = "2022-05",
+    exclude_news_publishers: bool = False,
     session=None,
 ) -> dict:
-    """Collect a deterministic channel-cohort snapshot with resumable caches."""
+    """Collect a deterministic channel cohort with resumable caches.
+
+    The default 2022-05 cutoff freezes a common cohort before the shared holdout.
+    Training coverage uses publication quarters only, never outcomes or sentiment.
+    """
     key = _required_secret(api_key, "YouTube Data API")
     if isinstance(max_channels, bool) or not isinstance(max_channels, int) or max_channels < 1:
         raise ValueError("max_channels must be a positive integer.")
@@ -246,6 +313,11 @@ def collect_corpus(
         or not 1 <= comment_pages <= 100
     ):
         raise ValueError("comment_pages must be in 1..100.")
+    if channel_selection not in {"first_seen", "training_coverage"}:
+        raise ValueError("channel_selection must be first_seen or training_coverage.")
+    _parse_month(cohort_cutoff)
+    if not isinstance(exclude_news_publishers, bool):
+        raise ValueError("exclude_news_publishers must be boolean.")
     query_texts = tuple(queries)
     if not query_texts or not all(
         isinstance(value, str) and value.strip() for value in query_texts
@@ -263,6 +335,11 @@ def collect_corpus(
         "videos_per_query": videos_per_query,
         "comment_pages": comment_pages,
     }
+    if channel_selection != "first_seen":
+        config["channel_selection"] = channel_selection
+        config["cohort_cutoff"] = cohort_cutoff
+    if exclude_news_publishers:
+        config["exclude_news_publishers"] = True
     config_path = output / "config.json"
     if config_path.exists():
         try:
@@ -317,18 +394,22 @@ def collect_corpus(
             comment_requests=0,
             sample_complete=False,
             complete=False,
+            channel_selection=channel_selection,
+            cohort_cutoff=cohort_cutoff,
+            exclude_news_publishers=exclude_news_publishers,
             error_reason=error.reason,
         )
         inventory["error_http_status"] = error.status_code
         _atomic_json(output / "manifest.json", inventory)
         raise
 
-    channels = []
-    for row in search_rows:
-        if row["channel_id"] not in channels:
-            channels.append(row["channel_id"])
-            if len(channels) == max_channels:
-                break
+    channels = _select_channels(
+        search_rows,
+        max_channels=max_channels,
+        protocol=channel_selection,
+        cohort_cutoff=cohort_cutoff,
+        exclude_news_publishers=exclude_news_publishers,
+    )
     selected = set(channels)
     videos, seen_videos = [], set()
     for row in search_rows:
@@ -414,6 +495,9 @@ def collect_corpus(
             comment_requests=comment_requests,
             sample_complete=sample_complete,
             complete=False,
+            channel_selection=channel_selection,
+            cohort_cutoff=cohort_cutoff,
+            exclude_news_publishers=exclude_news_publishers,
             error_reason=error.reason,
         )
         inventory["error_http_status"] = error.status_code
@@ -432,6 +516,9 @@ def collect_corpus(
         comment_requests=comment_requests,
         sample_complete=sample_complete,
         complete=not any(row["status"] == "failed" for row in comments),
+        channel_selection=channel_selection,
+        cohort_cutoff=cohort_cutoff,
+        exclude_news_publishers=exclude_news_publishers,
     )
     _atomic_json(output / "manifest.json", inventory)
     return inventory

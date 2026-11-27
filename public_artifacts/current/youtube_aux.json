@@ -1,0 +1,1079 @@
+{
+ "schema": "youtube_aux.v1",
+ "protocol": "docs/youtube-aux-protocol.md",
+ "measurement": "unvalidated_crosslingual_sentiment_proxy",
+ "validated_housing_optimism": false,
+ "notice": "한국어가 학습 언어에 없는 다국어 일반 감성 모델을 교차 언어로 적용한 미검증 대리 지표입니다. 주택가격 낙관·비관이나 검증된 감정 측정이 아닙니다.",
+ "month_rule": "Asia/Seoul calendar month of published_at; edited in a later month excluded",
+ "tone_definition": "monthly mean of P(positive) - P(negative); NaN below min_comments",
+ "model": {
+  "id": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+  "revision": "2e33845d25b3ed0c8994ed53adb72566a1d39d79",
+  "license": "Apache-2.0 (모델 카드 표기; 저장소에 별도 LICENSE 파일 없음)",
+  "korean_in_training_languages": false
+ },
+ "corpus": {
+  "source_period": {
+   "start": "2020-01",
+   "end": "2026-10"
+  },
+  "files_by_status": {
+   "collected": 277,
+   "unavailable": 17,
+   "failed": 0
+  },
+  "unique_comments": 10003,
+  "collected_at": "2026-11-27T14:47:32.610960+00:00"
+ },
+ "coverage": {
+  "start": "2020-01",
+  "end": "2026-10",
+  "scored_comments": 10003,
+  "outside_requested_months": 285,
+  "excluded_edited_after_month": 58,
+  "usable_comments": 9660,
+  "min_comments": 5,
+  "months_total": 82,
+  "months_available": 81
+ },
+ "human_validation": {
+  "sample_rows": 300,
+  "labeled": false
+ },
+ "monthly_index": [
+  {
+   "month": "2020-01",
+   "yt_tone": 0.18355029225645084,
+   "yt_comment_count": 126,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-02",
+   "yt_tone": 0.3021675666194346,
+   "yt_comment_count": 59,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-03",
+   "yt_tone": 0.23065136076140225,
+   "yt_comment_count": 133,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-04",
+   "yt_tone": 0.1844976907595992,
+   "yt_comment_count": 92,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-05",
+   "yt_tone": 0.21423001392659816,
+   "yt_comment_count": 132,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-06",
+   "yt_tone": 0.23846843285938124,
+   "yt_comment_count": 239,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-07",
+   "yt_tone": 0.17220064146805028,
+   "yt_comment_count": 191,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-08",
+   "yt_tone": 0.2471378014525237,
+   "yt_comment_count": 173,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-09",
+   "yt_tone": 0.21437787217592155,
+   "yt_comment_count": 218,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-10",
+   "yt_tone": 0.1795081179589033,
+   "yt_comment_count": 220,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-11",
+   "yt_tone": 0.19418706147541512,
+   "yt_comment_count": 437,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-12",
+   "yt_tone": 0.2661252369495049,
+   "yt_comment_count": 529,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-01",
+   "yt_tone": 0.18901552954573453,
+   "yt_comment_count": 388,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-02",
+   "yt_tone": 0.18757040205722053,
+   "yt_comment_count": 120,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-03",
+   "yt_tone": 0.17347562062740327,
+   "yt_comment_count": 125,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-04",
+   "yt_tone": 0.1461611707997435,
+   "yt_comment_count": 317,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-05",
+   "yt_tone": 0.21292452405336812,
+   "yt_comment_count": 172,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-06",
+   "yt_tone": 0.234051595892637,
+   "yt_comment_count": 93,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-07",
+   "yt_tone": 0.1471547411664375,
+   "yt_comment_count": 268,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-08",
+   "yt_tone": 0.200439092342381,
+   "yt_comment_count": 222,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-09",
+   "yt_tone": 0.3069732041255085,
+   "yt_comment_count": 184,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-10",
+   "yt_tone": 0.25657419486549393,
+   "yt_comment_count": 145,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-11",
+   "yt_tone": 0.3118918863704422,
+   "yt_comment_count": 291,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-12",
+   "yt_tone": 0.33635390325464676,
+   "yt_comment_count": 122,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-01",
+   "yt_tone": 0.25661693838162297,
+   "yt_comment_count": 117,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-02",
+   "yt_tone": 0.35285414289683104,
+   "yt_comment_count": 40,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-03",
+   "yt_tone": 0.1620137316270791,
+   "yt_comment_count": 359,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-04",
+   "yt_tone": 0.23701706101807454,
+   "yt_comment_count": 72,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-05",
+   "yt_tone": 0.21933893881888197,
+   "yt_comment_count": 149,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-06",
+   "yt_tone": 0.21072780690443368,
+   "yt_comment_count": 81,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-07",
+   "yt_tone": 0.310293712168932,
+   "yt_comment_count": 25,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-08",
+   "yt_tone": 0.29819312233907674,
+   "yt_comment_count": 65,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-09",
+   "yt_tone": 0.14636492844493615,
+   "yt_comment_count": 168,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-10",
+   "yt_tone": 0.18530199760519092,
+   "yt_comment_count": 179,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-11",
+   "yt_tone": 0.10010166014685776,
+   "yt_comment_count": 33,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-12",
+   "yt_tone": 0.09724767257769902,
+   "yt_comment_count": 12,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-01",
+   "yt_tone": 0.09864204227924347,
+   "yt_comment_count": 10,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-02",
+   "yt_tone": 0.12548882815809476,
+   "yt_comment_count": 21,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-03",
+   "yt_tone": 0.07542102225124836,
+   "yt_comment_count": 8,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-04",
+   "yt_tone": 0.17182756043397462,
+   "yt_comment_count": 13,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-05",
+   "yt_tone": 0.08880576677620411,
+   "yt_comment_count": 40,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-06",
+   "yt_tone": 0.12642825208604336,
+   "yt_comment_count": 24,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-07",
+   "yt_tone": -0.01965124487876892,
+   "yt_comment_count": 25,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-08",
+   "yt_tone": -0.011629492044448853,
+   "yt_comment_count": 15,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-09",
+   "yt_tone": 0.09775522835552693,
+   "yt_comment_count": 20,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-10",
+   "yt_tone": 0.11506768801648702,
+   "yt_comment_count": 56,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-11",
+   "yt_tone": 0.008862821101132085,
+   "yt_comment_count": 59,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-12",
+   "yt_tone": 0.0670015373256769,
+   "yt_comment_count": 89,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-01",
+   "yt_tone": -0.052264757454395294,
+   "yt_comment_count": 46,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-02",
+   "yt_tone": 0.057943716204615046,
+   "yt_comment_count": 186,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-03",
+   "yt_tone": 0.108784564781463,
+   "yt_comment_count": 87,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-04",
+   "yt_tone": 0.04482468646019697,
+   "yt_comment_count": 20,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-05",
+   "yt_tone": 0.11361216334626079,
+   "yt_comment_count": 16,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-06",
+   "yt_tone": 0.2529173940420151,
+   "yt_comment_count": 6,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-07",
+   "yt_tone": 0.2025998651540728,
+   "yt_comment_count": 93,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-08",
+   "yt_tone": 0.1900379415601492,
+   "yt_comment_count": 8,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-09",
+   "yt_tone": 0.035251008953606146,
+   "yt_comment_count": 178,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-10",
+   "yt_tone": 0.045016121484485326,
+   "yt_comment_count": 51,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-11",
+   "yt_tone": 0.05369929291307926,
+   "yt_comment_count": 25,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-12",
+   "yt_tone": -0.01749849071105321,
+   "yt_comment_count": 15,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-01",
+   "yt_tone": 0.19002210668155126,
+   "yt_comment_count": 14,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-02",
+   "yt_tone": null,
+   "yt_comment_count": 4,
+   "yt_available": 0
+  },
+  {
+   "month": "2025-03",
+   "yt_tone": 0.053753029679258664,
+   "yt_comment_count": 15,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-04",
+   "yt_tone": 0.226767959818244,
+   "yt_comment_count": 10,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-05",
+   "yt_tone": 0.29015425344308216,
+   "yt_comment_count": 6,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-06",
+   "yt_tone": 0.0038311243057250976,
+   "yt_comment_count": 10,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-07",
+   "yt_tone": 0.04171856320821322,
+   "yt_comment_count": 13,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-08",
+   "yt_tone": 0.07686831951141357,
+   "yt_comment_count": 10,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-09",
+   "yt_tone": 0.11163762876310863,
+   "yt_comment_count": 37,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-10",
+   "yt_tone": 0.11120052345924908,
+   "yt_comment_count": 36,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-11",
+   "yt_tone": 0.07994275668571735,
+   "yt_comment_count": 29,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-12",
+   "yt_tone": 0.10641253577931872,
+   "yt_comment_count": 106,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-01",
+   "yt_tone": 0.11916988385984531,
+   "yt_comment_count": 52,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-02",
+   "yt_tone": 0.07528072281887657,
+   "yt_comment_count": 133,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-03",
+   "yt_tone": 0.17086373053748033,
+   "yt_comment_count": 145,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-04",
+   "yt_tone": 0.16583253758943686,
+   "yt_comment_count": 59,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-05",
+   "yt_tone": 0.12085413590681796,
+   "yt_comment_count": 98,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-06",
+   "yt_tone": 0.10443708190056382,
+   "yt_comment_count": 289,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-07",
+   "yt_tone": 0.16122878469454432,
+   "yt_comment_count": 103,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-08",
+   "yt_tone": 0.14983249012203442,
+   "yt_comment_count": 147,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-09",
+   "yt_tone": 0.06603293131904404,
+   "yt_comment_count": 253,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-10",
+   "yt_tone": 0.07609432013650909,
+   "yt_comment_count": 684,
+   "yt_available": 1
+  }
+ ],
+ "experiments": [
+  {
+   "run_id": "seoul-youtube-aux-v1-h6",
+   "horizon_months": 6,
+   "origin_start": "2020-01",
+   "reporting_lag_months_assumed": 1,
+   "train_months": 35,
+   "test_months": 34,
+   "youtube_coverage": {
+    "status": "included",
+    "reason": "Y1 included; sparse months are handled by the train-only imputer",
+    "training_available_months": 35,
+    "training_total_months": 35,
+    "evaluation_available_months": 33,
+    "evaluation_total_months": 34,
+    "minimum_training_available_months": 24,
+    "minimum_evaluation_available_months": 6,
+    "measurement": "unvalidated_crosslingual_sentiment_proxy: multilingual general sentiment model applied cross-lingually to Korean comments; not validated housing optimism"
+   },
+   "metrics": [
+    {
+     "model": "과거 평균",
+     "feature_group": "baseline",
+     "mae_pp": 9.799899272052448,
+     "rmse_pp": 12.73550352978977,
+     "r2": -0.057888588201947755,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "직전 변동률 지속",
+     "feature_group": "baseline",
+     "mae_pp": 16.103432661445233,
+     "rmse_pp": 21.584648167957813,
+     "r2": -2.0387686633244666,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "S0",
+     "mae_pp": 11.91848416880628,
+     "rmse_pp": 15.538212242543551,
+     "r2": -0.5747433747969883,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "S0",
+     "mae_pp": 10.020027050921035,
+     "rmse_pp": 13.159098500822031,
+     "r2": -0.12943168375943315,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "S0",
+     "mae_pp": 9.5670329457532,
+     "rmse_pp": 12.615098503301127,
+     "r2": -0.037979994373619874,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B0",
+     "mae_pp": 8.811769992778137,
+     "rmse_pp": 11.176080811591975,
+     "r2": 0.185320556666684,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B0",
+     "mae_pp": 12.730784840146702,
+     "rmse_pp": 15.575578454799818,
+     "r2": -0.5823263510075336,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B0",
+     "mae_pp": 10.500947847848032,
+     "rmse_pp": 13.159886811258467,
+     "r2": -0.12956700753590322,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mae_pp": 8.830433254947122,
+     "rmse_pp": 11.395631262935371,
+     "r2": 0.1529979388471372,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mae_pp": 12.819432663144916,
+     "rmse_pp": 15.661840759517826,
+     "r2": -0.5999016974450335,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mae_pp": 10.668552675618544,
+     "rmse_pp": 13.257154475557991,
+     "r2": -0.1463264803503761,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "Y1",
+     "mae_pp": 8.933385252766419,
+     "rmse_pp": 11.410233890520516,
+     "r2": 0.15082581165364906,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "Y1",
+     "mae_pp": 12.793340036563203,
+     "rmse_pp": 15.60259809786385,
+     "r2": -0.5878209754122121,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "Y1",
+     "mae_pp": 10.66561797005926,
+     "rmse_pp": 13.30663102655363,
+     "r2": -0.15489877466380086,
+     "n_train": 776,
+     "n_test": 844,
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04"
+    }
+   ],
+   "comparison": {
+    "loss": "absolute error percentage points",
+    "difference": "Y1 absolute error minus B1 absolute error for the same model",
+    "month_cluster_rule": "average all districts within month before resampling",
+    "measurement": "unvalidated_crosslingual_sentiment_proxy",
+    "notice": "한국어가 학습 언어에 없는 다국어 일반 감성 모델을 교차 언어로 적용한 미검증 대리 지표입니다. 주택가격 낙관·비관이나 검증된 감정 측정이 아닙니다.",
+    "models": [
+     {
+      "model": "선형회귀",
+      "paired_rows": 844,
+      "mae_pp": {
+       "B1": 8.830433254947122,
+       "Y1": 8.933385252766419
+      },
+      "rmse_pp": {
+       "B1": 11.395631262935371,
+       "Y1": 11.410233890520516
+      },
+      "mean_error_difference_pp": 0.10223662972122859,
+      "interpretation": "positive_favors_B1",
+      "months": 34,
+      "block_months": 6,
+      "effective_nonoverlap_blocks": 5,
+      "repetitions": 2000,
+      "ci_95": [
+       -0.3085209367021461,
+       0.7016394455979873
+      ],
+      "missing_calendar_months": 0,
+      "status": "computed",
+      "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+     },
+     {
+      "model": "랜덤포레스트",
+      "paired_rows": 844,
+      "mae_pp": {
+       "B1": 12.819432663144916,
+       "Y1": 12.793340036563203
+      },
+      "rmse_pp": {
+       "B1": 15.661840759517826,
+       "Y1": 15.60259809786385
+      },
+      "mean_error_difference_pp": -0.026462838680066204,
+      "interpretation": "negative_favors_Y1",
+      "months": 34,
+      "block_months": 6,
+      "effective_nonoverlap_blocks": 5,
+      "repetitions": 2000,
+      "ci_95": [
+       -0.11654990054255852,
+       0.13834871831311135
+      ],
+      "missing_calendar_months": 0,
+      "status": "computed",
+      "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+     },
+     {
+      "model": "XGBoost",
+      "paired_rows": 844,
+      "mae_pp": {
+       "B1": 10.668552675618544,
+       "Y1": 10.66561797005926
+      },
+      "rmse_pp": {
+       "B1": 13.257154475557991,
+       "Y1": 13.30663102655363
+      },
+      "mean_error_difference_pp": -0.0015074916303049486,
+      "interpretation": "negative_favors_Y1",
+      "months": 34,
+      "block_months": 6,
+      "effective_nonoverlap_blocks": 5,
+      "repetitions": 2000,
+      "ci_95": [
+       -0.15612271543672024,
+       0.10130917177595329
+      ],
+      "missing_calendar_months": 0,
+      "status": "computed",
+      "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+     }
+    ]
+   },
+   "metrics_sha256": "1c498e05c1aafcf9ba8ba5bb2d98d29e22932ea406c2218eb7b46c173a2037d2"
+  },
+  {
+   "run_id": "seoul-youtube-aux-v1-h12",
+   "horizon_months": 12,
+   "origin_start": "2020-01",
+   "reporting_lag_months_assumed": 1,
+   "train_months": 29,
+   "test_months": 28,
+   "youtube_coverage": {
+    "status": "included",
+    "reason": "Y1 included; sparse months are handled by the train-only imputer",
+    "training_available_months": 29,
+    "training_total_months": 29,
+    "evaluation_available_months": 27,
+    "evaluation_total_months": 28,
+    "minimum_training_available_months": 24,
+    "minimum_evaluation_available_months": 6,
+    "measurement": "unvalidated_crosslingual_sentiment_proxy: multilingual general sentiment model applied cross-lingually to Korean comments; not validated housing optimism"
+   },
+   "metrics": [
+    {
+     "model": "과거 평균",
+     "feature_group": "baseline",
+     "mae_pp": 9.82708032810784,
+     "rmse_pp": 12.847373840061891,
+     "r2": -0.09808466068957555,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "직전 변동률 지속",
+     "feature_group": "baseline",
+     "mae_pp": 14.895574068097503,
+     "rmse_pp": 20.033480174226774,
+     "r2": -1.6700531266981846,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "S0",
+     "mae_pp": 22.76754336347982,
+     "rmse_pp": 26.891480160311954,
+     "r2": -3.8110128422065026,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "S0",
+     "mae_pp": 13.406052774841186,
+     "rmse_pp": 16.940644522843087,
+     "r2": -0.9092682935771541,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "S0",
+     "mae_pp": 13.086245236158705,
+     "rmse_pp": 16.53883999726902,
+     "r2": -0.8197728988025741,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B0",
+     "mae_pp": 20.66863786059865,
+     "rmse_pp": 23.888361533646016,
+     "r2": -2.7964687369304233,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B0",
+     "mae_pp": 16.233614620787698,
+     "rmse_pp": 20.16241722927206,
+     "r2": -1.7045330727156287,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B0",
+     "mae_pp": 15.661361973357586,
+     "rmse_pp": 19.40088263958937,
+     "r2": -1.5040908345177364,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mae_pp": 23.15069482599962,
+     "rmse_pp": 26.26381551676175,
+     "r2": -3.5890494745889034,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mae_pp": 16.22366762854942,
+     "rmse_pp": 20.168339945152006,
+     "r2": -1.7061222208289815,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mae_pp": 15.598488194557197,
+     "rmse_pp": 19.389605937975258,
+     "r2": -1.5011806907795129,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "Y1",
+     "mae_pp": 32.058511754546835,
+     "rmse_pp": 34.80877112265161,
+     "r2": -7.060917647291776,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "Y1",
+     "mae_pp": 16.240480292837578,
+     "rmse_pp": 20.154969422475368,
+     "r2": -1.7025353837198804,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "Y1",
+     "mae_pp": 15.569505549110074,
+     "rmse_pp": 19.37049217867341,
+     "r2": -1.4962519261179308,
+     "n_train": 656,
+     "n_test": 653,
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10"
+    }
+   ],
+   "comparison": {
+    "loss": "absolute error percentage points",
+    "difference": "Y1 absolute error minus B1 absolute error for the same model",
+    "month_cluster_rule": "average all districts within month before resampling",
+    "measurement": "unvalidated_crosslingual_sentiment_proxy",
+    "notice": "한국어가 학습 언어에 없는 다국어 일반 감성 모델을 교차 언어로 적용한 미검증 대리 지표입니다. 주택가격 낙관·비관이나 검증된 감정 측정이 아닙니다.",
+    "models": [
+     {
+      "model": "선형회귀",
+      "paired_rows": 653,
+      "mae_pp": {
+       "B1": 23.15069482599962,
+       "Y1": 32.058511754546835
+      },
+      "rmse_pp": {
+       "B1": 26.26381551676175,
+       "Y1": 34.80877112265161
+      },
+      "mean_error_difference_pp": 9.029646531277416,
+      "interpretation": "positive_favors_B1",
+      "months": 28,
+      "block_months": 12,
+      "effective_nonoverlap_blocks": 2,
+      "repetitions": 2000,
+      "ci_95": null,
+      "missing_calendar_months": 0,
+      "status": "insufficient_blocks",
+      "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+     },
+     {
+      "model": "랜덤포레스트",
+      "paired_rows": 653,
+      "mae_pp": {
+       "B1": 16.22366762854942,
+       "Y1": 16.240480292837578
+      },
+      "rmse_pp": {
+       "B1": 20.168339945152006,
+       "Y1": 20.154969422475368
+      },
+      "mean_error_difference_pp": 0.011269508187037282,
+      "interpretation": "positive_favors_B1",
+      "months": 28,
+      "block_months": 12,
+      "effective_nonoverlap_blocks": 2,
+      "repetitions": 2000,
+      "ci_95": null,
+      "missing_calendar_months": 0,
+      "status": "insufficient_blocks",
+      "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+     },
+     {
+      "model": "XGBoost",
+      "paired_rows": 653,
+      "mae_pp": {
+       "B1": 15.598488194557197,
+       "Y1": 15.569505549110074
+      },
+      "rmse_pp": {
+       "B1": 19.389605937975258,
+       "Y1": 19.37049217867341
+      },
+      "mean_error_difference_pp": -0.034686987212281216,
+      "interpretation": "negative_favors_Y1",
+      "months": 28,
+      "block_months": 12,
+      "effective_nonoverlap_blocks": 2,
+      "repetitions": 2000,
+      "ci_95": null,
+      "missing_calendar_months": 0,
+      "status": "insufficient_blocks",
+      "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+     }
+    ]
+   },
+   "metrics_sha256": "ed980c2e489108ba167cb83ca04599ff22dabd481f3a2825e37b1c4489580fe1"
+  }
+ ],
+ "original_text_public": false
+}

@@ -28,7 +28,7 @@ def news_direction_test(panel, *, horizon=24, reporting_lag=1, as_of_month, seed
         "available_months": int(valid.sum()),
         "eligible_calendar_months": len(grid),
         "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
-        "measurement": "declared news direction measure; lexicon proxy is unvalidated",
+        "measurement": "declared news direction measure (lexicon or classifier per bundle manifest news block); unvalidated proxy",
         "causal": False,
     }
     if len(grid) == 0 or valid.mean() < 0.8:

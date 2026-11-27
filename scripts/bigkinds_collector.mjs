@@ -1,19 +1,22 @@
-// Codex functions.exec orchestration; authenticated official UI only. Adaptive 12,000-row client batches.
+// Codex functions.exec orchestration; authenticated official UI only. Never accept a clipped 20,000-row export.
 async function collectBatch(limit, pageId = 3, queueKey = "bigkinds_queue") {
  const parse=r=>{const t=(r.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n");const m=t.match(/```json\n([\s\S]*?)\n```/);if(!m)throw Error(t.slice(0,300));return JSON.parse(m[1]);};
  const iso=s=>s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6,8);
  let queue=load(queueKey)||[], done=[];
  for(let task=0;task<limit&&queue.length;task++){
   const {start,end}=queue[0], began=Date.now();
+  const pending=parse(await tools.mcp__chrome_devtools__evaluate_script({pageId,function:"() => ({start:document.getElementById('search-begin-date')?.value,end:document.getElementById('search-end-date')?.value,count:document.querySelector('.total-news-cnt')?.textContent.trim(),status:window.__housingExport?.status,name:window.__housingExport?.source_filename||window.__housingExport?.filename})",waitForStableDom:false}));
+  const resuming=pending.start===iso(start)&&pending.end===iso(end)&&(pending.status==='running'||(pending.status==='complete'&&pending.name==='NewsResult_'+start+'-'+end+'.xlsx'));
+  let count=resuming?Number(pending.count.replaceAll(',','')):0;
+  if(!resuming){
   const values={"total-search-key":"서울 AND (아파트 OR 주택) AND (집값 OR 가격 OR 매매 OR 전세)","search-begin-date":iso(start),"search-end-date":iso(end)};
   parse(await tools.mcp__chrome_devtools__evaluate_script({pageId,function:"() => {for(const[id,value]of Object.entries("+JSON.stringify(values)+")){const e=document.getElementById(id);e.value=value;e.dispatchEvent(new Event('change',{bubbles:true}));}document.querySelector('.news-search-btn').click();return{submitted:true};}"}));
-  let count=0;
   for(let i=0;i<60;i++){
    await new Promise(r=>setTimeout(r,1000));
    const state=parse(await tools.mcp__chrome_devtools__evaluate_script({pageId,function:"() => ({active:$.active,count:document.querySelector('.total-news-cnt')?.textContent.trim(),range:[...document.querySelectorAll('.start-date-key')].some(e=>e.textContent.trim()==='"+iso(start)+"')&&[...document.querySelectorAll('.end-date-key')].some(e=>e.textContent.trim()==='"+iso(end)+"')})"}));
    if(state.active===0&&state.range){count=Number(state.count.replaceAll(",",""));break;}
   }
-  if(count>12000){
+  if(count>=20000){
    const first=new Date(iso(start)+"T00:00:00Z"),last=new Date(iso(end)+"T00:00:00Z");
    const stamp=d=>d.toISOString().slice(0,10).replaceAll("-","");
    let pieces=[];
@@ -42,6 +45,7 @@ async function collectBatch(limit, pageId = 3, queueKey = "bigkinds_queue") {
   const uid=textSnapshot.match(/uid=(\S+) button "엑셀 다운로드"/)?.[1];
   if(!uid)throw Error("download button unavailable");
   await tools.mcp__chrome_devtools__click({pageId,uid});
+  }
   let meta;
   for(let i=0;i<900;i++){
    await new Promise(r=>setTimeout(r,1000));

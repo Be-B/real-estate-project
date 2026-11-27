@@ -361,6 +361,11 @@ def _analyze(args: argparse.Namespace) -> None:
         "parent_run_id": bundle.manifest["run_id"],
         "created_at": datetime.now(UTC).isoformat(),
         "analysis_runtime": _runtime_info(),
+        "not_implemented": [
+            "rolling CV" if item == "rolling CV·블록 CI" else item
+            for item in bundle.manifest.get("not_implemented", [])
+            if item != "블록 CI"
+        ],
         "files_sha256": {
             name: hashlib.sha256((args.output / name).read_bytes()).hexdigest()
             for name in ("district_month.csv", "metrics.csv", "predictions.csv", "research.json")

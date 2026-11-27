@@ -2,7 +2,7 @@
  * Every number a takeaway shows is computed here from the exported JSON, so the
  * slides cannot drift from public_artifacts/current. Covered by derived.test.ts.
  */
-import type { ClassifierHorizon, Comparison, HorizonRun, MetricRow, PanelData, WorkbenchBundle, YoutubeAux } from "./data";
+import type { ClassifierHorizon, Comparison, HistoryExtension, HorizonRun, MetricRow, PanelData, WorkbenchBundle, YoutubeAux } from "./data";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -286,4 +286,61 @@ export function classifierVsLexicon(bundle: WorkbenchBundle, panel: PanelData) {
     r = sxy / Math.sqrt(sxx * syy);
   }
   return { rows, seoulMonthlyR: r };
+}
+
+/* ---------------- history extension (2011-, exploratory) ---------------- */
+
+/** Rows of a vs-mean table that are models (not the persistence baseline). */
+const modelRows = (rows: Comparison[]) => rows.filter((c) => c.feature_group !== "baseline");
+
+/** Summary of the 2011-start rerun for steps 1, 6 and 9. */
+export function historyExtensionSummary(ext: HistoryExtension) {
+  const prim = ext.primary.vs_mean_baseline;
+  const hold = ext.holdout.h6_vs_mean;
+  const cols = Object.values(ext.data.crosscheck_2014.columns);
+  const exact = ["trade_cnt", "price_per_m2", "jeonse_cnt", "jeonse_per_m2", "jeonse_ratio", "base_rate"].map((k) => ext.data.crosscheck_2014.columns[k]);
+  const trees = (rows: Comparison[], group: string) => rows.filter((c) => TREE_MODELS.includes(c.model) && c.feature_group === group);
+  const baseDiffs = ext.holdout.h6_extended_minus_base2014;
+  return {
+    folds: ext.primary.folds.length,
+    blocks: prim[0]?.effective_nonoverlap_blocks ?? null,
+    originFirst: ext.primary.folds[0]?.start ?? null,
+    originLast: ext.primary.folds[ext.primary.folds.length - 1]?.end ?? null,
+    primaryS0Rf: pick(prim, "랜덤포레스트", "S0"),
+    primaryS0Xgb: pick(prim, "XGBoost", "S0"),
+    primaryB0Rf: pick(prim, "랜덤포레스트", "B0"),
+    primaryB0Xgb: pick(prim, "XGBoost", "B0"),
+    primaryS0Linear: pick(prim, "선형회귀", "S0"),
+    primaryB0TreesBeatMean: trees(prim, "B0").length > 0 && trees(prim, "B0").every((c) => ciBelowZero(c.ci_95)),
+    primaryS0TreesIncludeZero: trees(prim, "S0").length > 0 && trees(prim, "S0").every((c) => ciIncludesZero(c.ci_95)),
+    holdoutS0Rf: pick(hold, "랜덤포레스트", "S0"),
+    holdoutS0Xgb: pick(hold, "XGBoost", "S0"),
+    holdoutB0Rf: pick(hold, "랜덤포레스트", "B0"),
+    holdoutB0Xgb: pick(hold, "XGBoost", "B0"),
+    holdoutBlocks: hold[0]?.effective_nonoverlap_blocks ?? null,
+    /** true when no S0/B0 model has an interval entirely below or above zero in the 2022+ holdout */
+    holdoutNoModelExcludesZero: modelRows(hold).length > 0 && modelRows(hold).every((c) => ciIncludesZero(c.ci_95)),
+    holdoutMeanShift: baseDiffs.find((c) => c.model === MEAN_BASELINE),
+    holdoutS0RfShift: pick(baseDiffs, "랜덤포레스트", "S0"),
+    holdoutB0RfShift: pick(baseDiffs, "랜덤포레스트", "B0"),
+    holdoutB0XgbShift: pick(baseDiffs, "XGBoost", "B0"),
+    trainingMeanShift: ext.training_history_effect.extended_minus_base2014.find((c) => c.model === MEAN_BASELINE),
+    trainingFolds: ext.training_history_effect.folds.length,
+    h12Pending: ext.holdout.h12_vs_mean.every((c) => !c.ci_95),
+    h12Blocks: ext.holdout.h12_vs_mean[0]?.effective_nonoverlap_blocks ?? null,
+    crosscheck: {
+      period: ext.data.crosscheck_2014.period,
+      districtMonths: ext.data.crosscheck_2014.district_months,
+      exactColumns: exact.filter((c) => c.missing_mismatch === 0 && c.exact_cells === ext.data.crosscheck_2014.district_months && c.max_abs_diff === 0).length,
+      checkedColumns: exact.length,
+      ageMean: ext.data.crosscheck_2014.columns.bldg_age?.mean_abs_diff ?? null,
+      ageMax: ext.data.crosscheck_2014.columns.bldg_age?.max_abs_diff ?? null,
+      totalColumns: cols.length,
+    },
+    csvRows: ext.data.files.reduce((a, f) => a + f.rows, 0),
+    csvFiles: ext.data.files.length,
+    firstContract: ext.data.files.map((f) => f.contract_period[0]).sort()[0] ?? null,
+    panelStart: ext.panel.start,
+    panelRows: ext.panel.rows,
+  };
 }

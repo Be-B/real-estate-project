@@ -10,8 +10,8 @@ import { Select } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useChartTheme, type ChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
-import { GROUP_LABELS, type Comparison, type HorizonRun, type YoutubeAuxExperiment } from "@/lib/data";
-import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, findClassifierHorizon, findHorizon, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
+import { GROUP_LABELS, type Comparison, type HistoryExtension, type HorizonRun, type YoutubeAuxExperiment } from "@/lib/data";
+import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, findClassifierHorizon, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 import { useFilters, useParam } from "@/lib/state";
 
@@ -73,13 +73,16 @@ export function Step6Models() {
       )}
       {run ? <HorizonView run={run} /> : <MainHorizon />}
 
+      {bundle.history_extension && <HistoryExtensionPanel ext={bundle.history_extension} />}
+
       <ClassifierModelPanel months={Number(horizon)} />
 
       <YoutubeExperimentPanel />
 
       <Caveat className="mt-6" title="RQ2를 읽는 법">
         뉴스(사전 지수와 한국어 분류 모델 지수 모두)·토픽·댓글 변수의 이득은 어느 예측 기간에서도 신뢰구간으로 확인되지 않았습니다. 6개월 S0 트리 모델이 과거 평균보다 나았다는 결과는 사후에 추가한 변수군과 보정 없는 다중
-        비교에서 나온 탐색적 신호로, 다음 독립 검증에서 확인할 가설입니다. 모든 결과는 회고 분석이며 매수 권고가 아닙니다.
+        비교에서 나온 탐색적 신호였고,{" "}
+        {bundle.history_extension ? "학습 이력을 2011년부터로 늘리자 2022년 이후 시험에서 사라져 견고하지 않았습니다. " : "다음 독립 검증에서 확인할 가설입니다. "}모든 결과는 회고 분석이며 매수 권고가 아닙니다.
       </Caveat>
     </>
   );
@@ -286,6 +289,7 @@ function HorizonView({ run }: { run: HorizonRun }) {
   const t = useChartTheme();
   const notice = bundle.horizons?.notice;
   const s = horizonSummary(run);
+  const hx = run.horizon_months === 6 && bundle.history_extension ? historyExtensionSummary(bundle.history_extension) : null;
   const best = [...s.better].sort((a, b) => a.mean_error_difference_pp - b.mean_error_difference_pp);
   const order = (g: string) => (g === "baseline" ? -1 : GROUPS.indexOf(g));
   const vsRows = [...run.vs_mean_baseline].sort((a, b) => order(a.feature_group) - order(b.feature_group) || MODELS.indexOf(a.model) - MODELS.indexOf(b.model));
@@ -315,7 +319,7 @@ function HorizonView({ run }: { run: HorizonRun }) {
     : [
         {
           figure: `${fmt.pp3(s.s0Rf?.mean_error_difference_pp)} ${fmt.ci(s.s0Rf?.ci_95, 3)}`,
-          text: `S0 랜덤포레스트의 과거 평균 대비 오차 차이. S0 XGBoost도 ${fmt.pp3(s.s0Xgb?.mean_error_difference_pp)} ${fmt.ci(s.s0Xgb?.ci_95, 3)}로 구간 전체가 0보다 작았습니다.`,
+          text: `S0 랜덤포레스트의 과거 평균 대비 오차 차이. S0 XGBoost도 ${fmt.pp3(s.s0Xgb?.mean_error_difference_pp)} ${fmt.ci(s.s0Xgb?.ci_95, 3)}로 구간 전체가 0보다 작았습니다.${hx?.holdoutNoModelExcludesZero ? ` 다만 학습 이력을 2011년부터로 늘리면 같은 시험 기간에서 랜덤포레스트 ${fmt.pp2(hx.holdoutS0Rf?.mean_error_difference_pp)} ${fmt.ci(hx.holdoutS0Rf?.ci_95)}로 구간이 0을 포함해 이 신호는 견고하지 않았습니다.` : ""}`,
           source: "연구 결과 문서 · 예측 기간 재분석",
         },
         {
@@ -344,6 +348,7 @@ function HorizonView({ run }: { run: HorizonRun }) {
       <Takeaways items={takeaways} />
       <Caveat className="mt-6" title={`${run.horizon_months}개월 재분석은 탐색적 결과입니다 · 다중 비교 보정 없음`}>
         {notice}
+        {hx?.holdoutNoModelExcludesZero && " 이 6개월 S0 결과는 학습 이력을 2011년부터로 늘린 재계산에서는 구간이 0을 포함해 유지되지 않았습니다(아래 ‘학습 이력 확장’)."}
       </Caveat>
 
       <Panel className="mt-6" title="시간 분할" description={`같은 패널과 고정 모델로 예측 기간만 ${run.horizon_months}개월로 바꿨습니다.`}>
@@ -740,5 +745,92 @@ function ClassifierModelPanel({ months }: { months: number }) {
       </div>
       <p className="mt-3 text-xs text-muted">{bundle.news_classifier?.notice}</p>
     </section>
+  );
+}
+
+function HistoryExtensionPanel({ ext }: { ext: HistoryExtension }) {
+  const h = historyExtensionSummary(ext);
+  const order = (c: Comparison) => GROUPS.indexOf(c.feature_group) * 10 + MODELS.indexOf(c.model);
+  const models = (rows: Comparison[]) => rows.filter((c) => c.feature_group !== "baseline").sort((a, b) => order(a) - order(b));
+  const tone = (c: Comparison) => (ciBelowZero(c.ci_95) ? ("emphasis" as const) : ciAboveZero(c.ci_95) ? ("worse" as const) : ("muted" as const));
+  const diffRows = [...ext.holdout.h6_extended_minus_base2014]
+    .filter((c) => c.model !== "직전 변동률 지속")
+    .sort((a, b) => (a.feature_group === "baseline" ? -1 : b.feature_group === "baseline" ? 1 : order(a) - order(b)));
+  const row = (c: Comparison, label = comparisonLabel(c)) => ({
+    label,
+    sub: `${fmt.int(c.paired_rows)}행 · 블록 ${c.effective_nonoverlap_blocks}개`,
+    value: c.mean_error_difference_pp,
+    ci: c.ci_95 ?? null,
+    pending: ciPendingText(c),
+    tone: tone(c),
+  });
+  return (
+    <Panel
+      className="mt-6"
+      title="학습 이력 확장 (2011~, 탐색적)"
+      description={`국토부 CSV로 학습 패널을 ${monthLabel(h.panelStart)}부터 늘려 6개월 예측을 다시 계산했습니다. 같은 모델·같은 과거 평균 기준선이며, 뉴스 자료가 없는 기간이라 기준선·S0·B0만 평가했습니다.`}
+    >
+      <Takeaways
+        items={[
+          {
+            figure: `B0 트리 ${fmt.pp2(h.primaryB0Rf?.mean_error_difference_pp)} / ${fmt.pp2(h.primaryB0Xgb?.mean_error_difference_pp)}`,
+            text: `기준월 ${monthLabel(h.originFirst ?? "")}~${monthLabel(h.originLast ?? "")}의 시험(반복 검증 ${h.folds}회, 블록 ${h.blocks}개)에서 B0 랜덤포레스트 ${fmt.ci(h.primaryB0Rf?.ci_95)}, XGBoost ${fmt.ci(h.primaryB0Xgb?.ci_95)}로 과거 평균보다 유의하게 나았습니다. 이 기간은 모델 선택에 쓰지 않았습니다.`,
+            source: "학습 이력 확장 · 반복 검증",
+          },
+          {
+            figure: `S0 트리 ${fmt.pp2(h.primaryS0Rf?.mean_error_difference_pp)} / ${fmt.pp2(h.primaryS0Xgb?.mean_error_difference_pp)}`,
+            text: `같은 반복 검증에서 S0 트리 모델은 구간이 0을 ${h.primaryS0TreesIncludeZero ? "포함해 차이가 확인되지 않았고" : "벗어났고"}, S0 선형회귀는 ${fmt.pp2(h.primaryS0Linear?.mean_error_difference_pp)} ${fmt.ci(h.primaryS0Linear?.ci_95)}로 더 나빴습니다.`,
+            source: "학습 이력 확장 · 반복 검증",
+          },
+          {
+            figure: h.holdoutNoModelExcludesZero ? "2022+ 시험: 구간이 0 포함" : "2022+ 시험",
+            text: `2022년 이후 시험에서는 S0 랜덤포레스트 ${fmt.pp2(h.holdoutS0Rf?.mean_error_difference_pp)} ${fmt.ci(h.holdoutS0Rf?.ci_95)}, S0 XGBoost ${fmt.pp2(h.holdoutS0Xgb?.mean_error_difference_pp)} ${fmt.ci(h.holdoutS0Xgb?.ci_95)}로 ${h.holdoutNoModelExcludesZero ? "어느 모델도 과거 평균과 구분되지 않았습니다. 2014년부터 학습한 6개월 S0 결과는 견고하지 않았습니다" : "결과를 다시 확인해야 합니다"}.`,
+            source: "학습 이력 확장 · 2022+ 시험 (탐색적)",
+          },
+          {
+            figure: `과거 평균 자체가 ${fmt.pp2(h.holdoutMeanShift?.mean_error_difference_pp)}`,
+            text: `학습 이력이 길어지면 기준선도 달라집니다. 2022+에서 과거 평균은 ${fmt.ci(h.holdoutMeanShift?.ci_95)}로 좋아졌지만, 반복 검증의 같은 ${h.trainingFolds}회 비교에서는 ${fmt.pp2(h.trainingMeanShift?.mean_error_difference_pp)} ${fmt.ci(h.trainingMeanShift?.ci_95)}로 나빠졌습니다.`,
+            source: "학습 이력 확장 · 2014 시작 대비",
+          },
+        ]}
+      />
+
+      <h3 className="mt-6 text-sm font-semibold text-ink">반복 검증: 모델 − 과거 평균 (기준월 {monthLabel(h.originFirst ?? "")}~{monthLabel(h.originLast ?? "")}, 6개월 예측)</h3>
+      <p className="mt-1 text-xs text-muted">음수면 과거 평균보다 오차가 작습니다. 강조한 행 중 구간 전체가 0 미만이면 모델이 나은 것이고, 0 초과이면 과거 평균이 나은 것입니다. 회색은 구간이 0을 포함합니다.</p>
+      <div className="mt-3">
+        <IntervalPlot
+          ariaLabel="학습 이력 2011년 시작, 반복 검증의 모델별 과거 평균 대비 오차 차이"
+          negativeLabel="모델이 나음"
+          positiveLabel="과거 평균이 나음"
+          rows={models(ext.primary.vs_mean_baseline).map((c) => row(c))}
+        />
+      </div>
+
+      <h3 className="mt-6 text-sm font-semibold text-ink">2022+ 시험: 모델 − 과거 평균 (2011년부터 학습)</h3>
+      <p className="mt-1 text-xs text-muted">이미 확인한 기간이라 탐색적입니다. 12개월 예측은 블록이 {h.h12Blocks}개라 구간을 만들지 않았습니다.</p>
+      <div className="mt-3">
+        <IntervalPlot
+          ariaLabel="학습 이력 2011년 시작, 2022년 이후 시험의 모델별 과거 평균 대비 오차 차이"
+          negativeLabel="모델이 나음"
+          positiveLabel="과거 평균이 나음"
+          rows={models(ext.holdout.h6_vs_mean).map((c) => row(c))}
+        />
+      </div>
+
+      <h3 className="mt-6 text-sm font-semibold text-ink">같은 모델, 2011년 시작 − 2014년 시작 (2022+ 시험)</h3>
+      <p className="mt-1 text-xs text-muted">음수면 학습 이력을 늘린 쪽의 오차가 작습니다. 기준선과 모델이 모두 학습 창에 따라 달라집니다.</p>
+      <div className="mt-3">
+        <IntervalPlot
+          ariaLabel="같은 모델의 2011년 시작과 2014년 시작 학습의 오차 차이"
+          negativeLabel="2011 시작이 나음"
+          positiveLabel="2014 시작이 나음"
+          rows={diffRows.map((c) => row(c, c.feature_group === "baseline" ? c.model : comparisonLabel(c)))}
+        />
+      </div>
+
+      <Caveat className="mt-6" title="읽는 법">
+        {ext.notice} 2022년 이후에는 금리 급등으로 시장 국면이 바뀌어, 2022년 이전 반복 검증의 B0 트리 이득이 그대로 이어지지 않았습니다. 이 단계는 뉴스 변수를 평가하지 않았으므로 뉴스 결론은 바뀌지 않습니다.
+      </Caveat>
+    </Panel>
   );
 }

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { PanelData, WorkbenchBundle } from "./data";
-import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary } from "./derived";
+import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary } from "./derived";
 
 // Checks the derived figures against the numbers published in docs/research-results.md.
 const dataDir = fileURLToPath(new URL("../../public/data/", import.meta.url));
@@ -157,5 +157,61 @@ describe("Korean news classifier matches research-results.md", () => {
     const { rows, seoulMonthlyR } = classifierVsLexicon(bundle, panel);
     expect(rows).toHaveLength(154);
     expect(seoulMonthlyR?.toFixed(2)).toBe("0.54");
+  });
+});
+
+describe("history extension (2011-) matches docs/improvement-protocol.md appendix", () => {
+  const ext = bundle.history_extension!;
+  const h = historyExtensionSummary(ext);
+  const f3 = (v?: number | null) => v?.toFixed(3);
+  const ci2 = (ci?: [number, number] | null) => ci?.map((v) => v.toFixed(2));
+  it("is exploratory, evaluated baseline/S0/B0 only", () => {
+    expect(ext.schema).toBe("history_extension.v1");
+    expect(ext.status).toBe("exploratory");
+    expect(ext.news_groups_evaluated).toBe(false);
+    expect(h.panelStart).toBe("2011-01");
+    expect(h.panelRows).toBe(4750);
+  });
+  it("CSV 2014 cross-check is exact on 6 columns x 300 district-months, building age nearly exact", () => {
+    expect(h.crosscheck.districtMonths).toBe(300);
+    expect(h.crosscheck.exactColumns).toBe(6);
+    expect(h.crosscheck.checkedColumns).toBe(6);
+    expect(h.crosscheck.ageMean?.toFixed(3)).toBe("0.017");
+    expect(h.crosscheck.ageMax?.toFixed(2)).toBe("0.55");
+    expect(h.firstContract).toBe("2011-01-01");
+  });
+  it("12 folds / 12 blocks: B0 trees beat the mean, S0 trees do not", () => {
+    expect(h.folds).toBe(12);
+    expect(h.blocks).toBe(12);
+    expect(f3(h.primaryB0Rf?.mean_error_difference_pp)).toBe("-1.280");
+    expect(ci2(h.primaryB0Rf?.ci_95)).toEqual(["-2.06", "-0.61"]);
+    expect(f3(h.primaryB0Xgb?.mean_error_difference_pp)).toBe("-1.143");
+    expect(ci2(h.primaryB0Xgb?.ci_95)).toEqual(["-1.94", "-0.41"]);
+    expect(f3(h.primaryS0Rf?.mean_error_difference_pp)).toBe("-0.119");
+    expect(f3(h.primaryS0Xgb?.mean_error_difference_pp)).toBe("-0.158");
+    expect(f3(h.primaryS0Linear?.mean_error_difference_pp)).toBe("1.600");
+    expect(ci2(h.primaryS0Linear?.ci_95)).toEqual(["0.80", "2.74"]);
+    expect(h.primaryB0TreesBeatMean).toBe(true);
+    expect(h.primaryS0TreesIncludeZero).toBe(true);
+  });
+  it("2022+ holdout: no model excludes zero; the S0 trees no longer beat the mean", () => {
+    expect(h.holdoutNoModelExcludesZero).toBe(true);
+    expect(f3(h.holdoutS0Rf?.mean_error_difference_pp)).toBe("0.051");
+    expect(f3(h.holdoutS0Xgb?.mean_error_difference_pp)).toBe("-0.212");
+    expect(f3(h.holdoutB0Rf?.mean_error_difference_pp)).toBe("0.116");
+    expect(f3(h.holdoutB0Xgb?.mean_error_difference_pp)).toBe("-0.475");
+    expect(h.holdoutBlocks).toBe(8);
+    expect(h.h12Pending).toBe(true);
+    expect(h.h12Blocks).toBe(3);
+  });
+  it("the historical-mean baseline itself depends on the training window", () => {
+    expect(f3(h.trainingMeanShift?.mean_error_difference_pp)).toBe("0.812");
+    expect(ci2(h.trainingMeanShift?.ci_95)).toEqual(["0.33", "1.23"]);
+    expect(h.trainingFolds).toBe(9);
+    expect(f3(h.holdoutMeanShift?.mean_error_difference_pp)).toBe("-0.646");
+    expect(ci2(h.holdoutMeanShift?.ci_95)).toEqual(["-1.01", "-0.34"]);
+    expect(f3(h.holdoutS0RfShift?.mean_error_difference_pp)).toBe("0.750");
+    expect(f3(h.holdoutB0RfShift?.mean_error_difference_pp)).toBe("-5.179");
+    expect(f3(h.holdoutB0XgbShift?.mean_error_difference_pp)).toBe("-6.258");
   });
 });

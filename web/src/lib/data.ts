@@ -227,6 +227,66 @@ export interface Horizons {
   horizons: HorizonRun[];
 }
 
+/** Optional exploratory history extension to 2011 (history_extension.v1, scripts/package_history_extension.py). */
+export interface HistoryCrosscheckColumn {
+  missing_mismatch: number;
+  exact_cells: number;
+  max_abs_diff: number | null;
+  mean_abs_diff: number | null;
+}
+
+export interface HistoryExtensionFile {
+  file: string;
+  kind: string;
+  sha256: string;
+  rows: number;
+  dropped_nonpositive_area: number;
+  contract_period: [string, string];
+}
+
+export interface HistoryFold {
+  fold: number;
+  start: string;
+  end: string;
+  train_months: number;
+  n_test: number;
+}
+
+export interface HistoryExtension {
+  schema: string;
+  protocol?: string;
+  status: string;
+  notice: string;
+  data: {
+    source: string;
+    files: HistoryExtensionFile[];
+    crosscheck_2014: { period: string; district_months: number; columns: Record<string, HistoryCrosscheckColumn> };
+    rent_available_from: string;
+  };
+  panel: { start: string; end: string; rows: number; price_missing_rows: number };
+  primary: {
+    design: string;
+    folds: HistoryFold[];
+    pooled_mae: MetricRow[];
+    vs_mean_baseline: Comparison[];
+  };
+  training_history_effect: {
+    design: string;
+    folds: HistoryFold[];
+    extended_vs_mean: Comparison[];
+    base2014_vs_mean: Comparison[];
+    extended_minus_base2014: Comparison[];
+  };
+  holdout: {
+    note: string;
+    h6_vs_mean: Comparison[];
+    h6_extended_minus_base2014: Comparison[];
+    h12_vs_mean: Comparison[];
+  };
+  news_groups_evaluated: boolean;
+  [key: string]: unknown;
+}
+
 /** Optional exploratory Korean news classifier index (news_classifier.v1). */
 export interface ClassifierHorizon {
   horizon_months: number;
@@ -408,6 +468,7 @@ export interface WorkbenchBundle {
   youtube_aux?: YoutubeAux;
   horizons?: Horizons;
   news_classifier?: NewsClassifier;
+  history_extension?: HistoryExtension;
 }
 
 export type SeoulGeo = FeatureCollection<Polygon | MultiPolygon, { gu_code: string; gu: string }>;

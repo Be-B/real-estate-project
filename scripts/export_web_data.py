@@ -355,6 +355,7 @@ OPTIONAL_BLOCKS = {
     "youtube_aux": "youtube_aux.json",
     "horizons": "horizons.json",
     "news_classifier": "news_classifier.json",
+    "history_extension": "history_extension.json",
 }
 
 

@@ -3,7 +3,7 @@ import { Caveat, ChartBlock, DataTable, Panel, Takeaways } from "@/components/co
 import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { useWorkbench } from "@/lib/context";
-import { panelQuality, youtubeSummary } from "@/lib/derived";
+import { historyExtensionSummary, panelQuality, youtubeSummary } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 
 const ymd = (s: string) => (s.length === 8 ? `${s.slice(0, 4)}.${s.slice(4, 6)}` : s);
@@ -15,6 +15,7 @@ export function Step1Collection() {
   const yt = youtubeSummary(bundle.youtube_aux);
   const aux = bundle.youtube_aux;
   const channels = bundle.youtube_collection?.status === "ok" ? bundle.youtube_collection.channels : undefined;
+  const hx = bundle.history_extension ? historyExtensionSummary(bundle.history_extension) : null;
   const exports = news.acquisition.exports.map((e) => ({ period: e.start, rows: e.rows }));
 
   const sourceRows = [
@@ -145,6 +146,39 @@ export function Step1Collection() {
           </ul>
         </Panel>
       </div>
+
+      {hx && bundle.history_extension && (
+        <Panel
+          className="mt-6"
+          title="2011~2013 이력 확장 (탐색적)"
+          description="국토부 API 점검으로, 같은 국토부 자료를 실거래가 공개시스템 CSV로 받아 학습 이력을 늘렸습니다."
+        >
+          <div className="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <p className="text-sm text-ink-2">
+              매매·전월세 CSV {hx.csvFiles}개({fmt.int(hx.csvRows)}행)로 패널 시작을 {monthLabel(hx.panelStart)}까지 앞당겼습니다(전체 {fmt.int(hx.panelRows)}행). 전월세는
+              {" "}{monthLabel(bundle.history_extension.data.rent_available_from)}부터 받을 수 있습니다. 같은 CSV 방식으로 {hx.crosscheck.period.split("~").map(monthLabel).join("–")}(2014년)을 다시 만들어 기존 API 패널과 비교했습니다.
+            </p>
+            <ul className="space-y-2 text-sm text-ink-2">
+              <li className="flex gap-2">
+                <Badge tone="accent">일치</Badge>
+                <span>
+                  {hx.crosscheck.districtMonths}개 구·월의 거래 수·㎡당 가격·전세 거래 수·전세가·전세가율·금리 {hx.crosscheck.exactColumns}개 열이 모두 정확히 같았습니다.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <Badge tone="caution">근사</Badge>
+                <span>
+                  건물 연식은 평균 절대 차이 {fmt.d3(hx.crosscheck.ageMean)}년, 최대 {fmt.d2(hx.crosscheck.ageMax)}년이었습니다.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <Badge tone="caution">한계</Badge>
+                <span>2011~2013년 빅카인즈 기사가 없어 이 구간에는 뉴스 변수가 없습니다.</span>
+              </li>
+            </ul>
+          </div>
+        </Panel>
+      )}
 
       <div className="mt-6 grid gap-3 md:grid-cols-2">
         <Caveat title="현재 snapshot의 한계">

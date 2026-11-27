@@ -3,7 +3,7 @@ import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useWorkbench } from "@/lib/context";
-import { ciIncludesZero, findClassifierHorizon, findHorizon, horizonSummary, pick, youtubeSummary } from "@/lib/derived";
+import { ciIncludesZero, findClassifierHorizon, findHorizon, historyExtensionSummary, horizonSummary, pick, youtubeSummary } from "@/lib/derived";
 import { fmt } from "@/lib/format";
 
 export function Step9Conclusion() {
@@ -17,6 +17,8 @@ export function Step9Conclusion() {
   const s12 = h12run ? horizonSummary(h12run) : null;
   const rq1Horizons = [h6run, h12run].filter((r) => r !== undefined);
   const rq1AllZero = rq1Horizons.every((r) => ciIncludesZero(r.rq1.block_ci_95));
+  const hx = bundle.history_extension ? historyExtensionSummary(bundle.history_extension) : null;
+  const s0Fragile = !!hx?.holdoutNoModelExcludesZero;
   const nc = bundle.news_classifier;
   const c6 = findClassifierHorizon(bundle, 6);
   const cRuns = [...(nc?.horizons ?? [])].sort((a, b) => a.horizon_months - b.horizon_months);
@@ -71,8 +73,8 @@ export function Step9Conclusion() {
           {
             RQ: "6개월 탐색 (S0)",
             기준: "모델 − 과거 평균 95% 구간 < 0",
-            결과: `S0 랜덤포레스트 ${fmt.pp3(s6.s0Rf?.mean_error_difference_pp)} ${fmt.ci(s6.s0Rf?.ci_95, 3)}, S0 XGBoost ${fmt.pp3(s6.s0Xgb?.mean_error_difference_pp)} ${fmt.ci(s6.s0Xgb?.ci_95, 3)} · 보정 없는 ${s6.comparisons}개 비교 중${s12 ? ` · 12개월은 블록 ${s12.blocks}개로 보류` : ""}`,
-            판정: "탐색적 신호 · 재검증 필요",
+            결과: `S0 랜덤포레스트 ${fmt.pp3(s6.s0Rf?.mean_error_difference_pp)} ${fmt.ci(s6.s0Rf?.ci_95, 3)}, S0 XGBoost ${fmt.pp3(s6.s0Xgb?.mean_error_difference_pp)} ${fmt.ci(s6.s0Xgb?.ci_95, 3)} · 보정 없는 ${s6.comparisons}개 비교 중${s12 ? ` · 12개월은 블록 ${s12.blocks}개로 보류` : ""}${hx ? ` · 2011년부터 학습하면 2022+ 시험에서 S0 랜덤포레스트 ${fmt.pp3(hx.holdoutS0Rf?.mean_error_difference_pp)} ${fmt.ci(hx.holdoutS0Rf?.ci_95, 3)}, XGBoost ${fmt.pp3(hx.holdoutS0Xgb?.mean_error_difference_pp)} ${fmt.ci(hx.holdoutS0Xgb?.ci_95, 3)}로 구간이 0 포함 · 2022년 이전 반복 검증(${hx.folds}회)에서는 B0 랜덤포레스트 ${fmt.pp2(hx.primaryB0Rf?.mean_error_difference_pp)} ${fmt.ci(hx.primaryB0Rf?.ci_95)}, XGBoost ${fmt.pp2(hx.primaryB0Xgb?.mean_error_difference_pp)} ${fmt.ci(hx.primaryB0Xgb?.ci_95)}로 과거 평균보다 나았지만 2022+ 시험에서는 어느 모델도 아님` : ""}`,
+            판정: s0Fragile ? "견고하지 않음 · 학습 이력에 따라 사라짐" : "탐색적 신호 · 재검증 필요",
             tone: "info" as const,
           },
         ]
@@ -116,8 +118,10 @@ export function Step9Conclusion() {
           ...(s6
             ? [
                 {
-                  figure: `6개월 S0 · ${fmt.pp3(s6.s0Rf?.mean_error_difference_pp)}`,
-                  text: `가격·전세가율·금리만 쓴 S0 트리 모델이 6개월 예측에서 과거 평균보다 나았고 구간이 0 미만이었습니다(랜덤포레스트 ${fmt.ci(s6.s0Rf?.ci_95, 3)}). 사후 추가 변수군·보정 없는 ${s6.comparisons}개 비교 중 하나라 다음 독립 검증의 가설로 둡니다.`,
+                  figure: s0Fragile ? "6개월 S0 · 견고하지 않음" : `6개월 S0 · ${fmt.pp3(s6.s0Rf?.mean_error_difference_pp)}`,
+                  text: s0Fragile && hx
+                    ? `가격·전세가율·금리만 쓴 S0 트리 모델이 6개월 예측에서 과거 평균보다 나아 보였지만(랜덤포레스트 ${fmt.ci(s6.s0Rf?.ci_95, 3)}), 학습 이력을 2011년부터로 늘리자 2022+ 시험에서 사라졌습니다(${fmt.pp2(hx.holdoutS0Rf?.mean_error_difference_pp)} ${fmt.ci(hx.holdoutS0Rf?.ci_95)}). 과거 평균 기준선 자체가 학습 창에 따라 달라졌습니다. 2022년 이전 반복 검증에서는 B0 트리가 과거 평균을 이겼지만 2022년 이후에는 어느 모델도 이기지 못했습니다.`
+                    : `가격·전세가율·금리만 쓴 S0 트리 모델이 6개월 예측에서 과거 평균보다 나았고 구간이 0 미만이었습니다(랜덤포레스트 ${fmt.ci(s6.s0Rf?.ci_95, 3)}). 사후 추가 변수군·보정 없는 ${s6.comparisons}개 비교 중 하나라 다음 독립 검증의 가설로 둡니다.`,
                   source: "연구 결과 문서 · 예측 기간 재분석",
                 },
               ]
@@ -157,6 +161,11 @@ export function Step9Conclusion() {
                 유의하게 나빴고(+{fmt.d1(s6.derivedTreeRange?.[0])}~{fmt.d1(s6.derivedTreeRange?.[1])}%p), 12개월은 블록 {s12?.blocks ?? "?"}개라 구간을 보류했습니다.
               </li>
             )}
+            {hx && (
+              <li>
+                학습 이력을 2011년부터로 늘린 재계산은 탐색적이며 뉴스 자료가 없어 기준선·S0·B0만 평가했습니다. 과거 평균 기준선이 학습 창에 따라 달라졌고({fmt.pp2(hx.holdoutMeanShift?.mean_error_difference_pp)} {fmt.ci(hx.holdoutMeanShift?.ci_95)}, 2022+ 시험), 2022년 금리 충격 이후 국면이 달라 이전 기간의 B0 트리 이득이 이어지지 않았습니다.
+              </li>
+            )}
             <li>학습 표본과 시험 표본의 목표 분포가 크게 달랐습니다(평균 변동률 {fmt.pct1(bundle.experiment.target_distribution?.train.mean_return_pct)} → {fmt.pct1(bundle.experiment.target_distribution?.evaluation.mean_return_pct)}).</li>
           </ul>
           <h3 className="mt-5 flex items-center gap-2 text-sm font-semibold text-ink">
@@ -174,7 +183,9 @@ export function Step9Conclusion() {
             {[
               ["측정 검증", "준비한 뉴스 제목·댓글 각 300건 블라인드 표본에 사람 라벨을 붙여 사전·분류 모델·댓글 지수의 정확도를 확인하고, 그 전까지는 ‘감정’이라 부르지 않는다."],
               ...(c6Reverse ? [["역방향 신호 재검증", "분류 모델 지수 6개월의 역방향 연관을 새 기간과 사전 등록한 기준으로 다시 검정한다."]] : []),
-              ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 6개월 S0 트리 모델이 과거 평균보다 낫다는 탐색적 신호를 사전 등록한 기준으로 다시 확인한다."],
+              s0Fragile
+                ? ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 2022년 이후에도 어떤 모델이 과거 평균을 이기는지(예: B0 트리)를 학습 시작 시점과 기준선 정의를 사전 등록해 확인한다. 6개월 S0 신호는 학습 이력에 따라 사라졌으므로 가설로도 약하다."]
+                : ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 6개월 S0 트리 모델이 과거 평균보다 낫다는 탐색적 신호를 사전 등록한 기준으로 다시 확인한다."],
               ["블록 수 확보", "예측 기간을 줄이거나 시험 기간을 늘려 비중첩 블록 5개 이상을 확보한 뒤 신뢰구간을 계산한다."],
               ["RQ3 검정", "구 유형 × 뉴스 상호작용을 사전 정의 실험으로 넣어 기획안의 RQ3를 검정한다."],
               ["의사결정 연결", "예측 구간이 검증되면 비용 계산기의 손익분기율과 비교하는 판정을 추가하되, 확률과 범위로 제시한다."],

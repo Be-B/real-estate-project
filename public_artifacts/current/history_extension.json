@@ -1,0 +1,1093 @@
+{
+ "schema": "history_extension.v1",
+ "protocol": "docs/improvement-protocol.md#부록-a-이력-확장-실행-설정-2026-11-28-결과-계산-전-고정",
+ "status": "exploratory",
+ "notice": "국토부 API 점검으로 같은 국토부 자료를 실거래가 공개시스템 CSV로 받아 2011-01부터 패널을 늘렸습니다. 빅카인즈 2011~2013 기사가 없어 뉴스 없는 변수군(기준선·S0·B0)만 평가한 사전 설정 편차입니다. 음수는 비교 대상보다 오차가 작음을 뜻합니다.",
+ "data": {
+  "source": "rt.molit.go.kr 조건별 자료제공 CSV (서울 아파트 매매 2006~2014, 전월세 2011~2014)",
+  "files": [
+   {
+    "file": "apt_rent_seoul_2011.csv",
+    "kind": "rent",
+    "sha256": "09d9117bc40098c091ea7848e79195b6675a3045ca9a3dc2dccdcfa0cd47475c",
+    "rows": 149255,
+    "dropped_nonpositive_area": 2,
+    "contract_period": [
+     "2011-01-01",
+     "2011-12-31"
+    ]
+   },
+   {
+    "file": "apt_rent_seoul_2012.csv",
+    "kind": "rent",
+    "sha256": "003877086479d90916f09c567bb0d417c3ea0d635b09a777aa1830b81fecd2fd",
+    "rows": 153914,
+    "dropped_nonpositive_area": 0,
+    "contract_period": [
+     "2012-01-01",
+     "2012-12-31"
+    ]
+   },
+   {
+    "file": "apt_rent_seoul_2013.csv",
+    "kind": "rent",
+    "sha256": "11021457566c769507afa51ab360a071f75739d68b5ff975288ccb6d75db805f",
+    "rows": 148883,
+    "dropped_nonpositive_area": 3,
+    "contract_period": [
+     "2013-01-01",
+     "2013-12-31"
+    ]
+   },
+   {
+    "file": "apt_trade_seoul_2011.csv",
+    "kind": "trade",
+    "sha256": "22f2d985e31108aec8b7c06610ae8e5dd3104e721c175e5486ab60035e1edc5c",
+    "rows": 54395,
+    "dropped_nonpositive_area": 0,
+    "contract_period": [
+     "2011-01-01",
+     "2011-12-31"
+    ]
+   },
+   {
+    "file": "apt_trade_seoul_2012.csv",
+    "kind": "trade",
+    "sha256": "83d43118413a22b38ae70fc3e6f6b24b573debb821e4c60f278cabc474a49e48",
+    "rows": 41012,
+    "dropped_nonpositive_area": 0,
+    "contract_period": [
+     "2012-01-01",
+     "2012-12-31"
+    ]
+   },
+   {
+    "file": "apt_trade_seoul_2013.csv",
+    "kind": "trade",
+    "sha256": "440b22139a3b1cd222171e2a61b77c1e80a7e7fca3ef083359d78779b4f7b0ba",
+    "rows": 68139,
+    "dropped_nonpositive_area": 0,
+    "contract_period": [
+     "2013-01-01",
+     "2013-12-31"
+    ]
+   }
+  ],
+  "crosscheck_2014": {
+   "period": "2014-01~2014-12",
+   "district_months": 300,
+   "columns": {
+    "trade_cnt": {
+     "missing_mismatch": 0,
+     "exact_cells": 300,
+     "max_abs_diff": 0.0,
+     "mean_abs_diff": 0.0
+    },
+    "price_per_m2": {
+     "missing_mismatch": 0,
+     "exact_cells": 300,
+     "max_abs_diff": 0.0,
+     "mean_abs_diff": 0.0
+    },
+    "jeonse_cnt": {
+     "missing_mismatch": 0,
+     "exact_cells": 300,
+     "max_abs_diff": 0.0,
+     "mean_abs_diff": 0.0
+    },
+    "jeonse_per_m2": {
+     "missing_mismatch": 0,
+     "exact_cells": 300,
+     "max_abs_diff": 0.0,
+     "mean_abs_diff": 0.0
+    },
+    "jeonse_ratio": {
+     "missing_mismatch": 0,
+     "exact_cells": 300,
+     "max_abs_diff": 0.0,
+     "mean_abs_diff": 0.0
+    },
+    "base_rate": {
+     "missing_mismatch": 0,
+     "exact_cells": 300,
+     "max_abs_diff": 0.0,
+     "mean_abs_diff": 0.0
+    },
+    "bldg_age": {
+     "missing_mismatch": 0,
+     "exact_cells": 170,
+     "max_abs_diff": 0.5526315789473681,
+     "mean_abs_diff": 0.01736323328163236
+    }
+   }
+  },
+  "rent_available_from": "2011-01"
+ },
+ "panel": {
+  "run_id": "seoul-ext2011-v1-panel",
+  "start": "2011-01",
+  "end": "2026-10",
+  "rows": 4750,
+  "panel_sha256": "3e9d79d571c8e513e2335b78fc3afd058c7fb48abc16793b46ec17fa33eb222a",
+  "price_missing_rows": 70
+ },
+ "primary": {
+  "design": "expanding-window 12회, 6개월 예측, 공표 지연 1개월, 기준 월 2015-06~2021-05",
+  "folds": [
+   {
+    "fold": 1,
+    "start": "2015-06",
+    "end": "2015-11",
+    "train_months": 46,
+    "n_test": 150
+   },
+   {
+    "fold": 2,
+    "start": "2015-12",
+    "end": "2016-05",
+    "train_months": 52,
+    "n_test": 150
+   },
+   {
+    "fold": 3,
+    "start": "2016-06",
+    "end": "2016-11",
+    "train_months": 58,
+    "n_test": 150
+   },
+   {
+    "fold": 4,
+    "start": "2016-12",
+    "end": "2017-05",
+    "train_months": 64,
+    "n_test": 150
+   },
+   {
+    "fold": 5,
+    "start": "2017-06",
+    "end": "2017-11",
+    "train_months": 70,
+    "n_test": 150
+   },
+   {
+    "fold": 6,
+    "start": "2017-12",
+    "end": "2018-05",
+    "train_months": 76,
+    "n_test": 149
+   },
+   {
+    "fold": 7,
+    "start": "2018-06",
+    "end": "2018-11",
+    "train_months": 82,
+    "n_test": 144
+   },
+   {
+    "fold": 8,
+    "start": "2018-12",
+    "end": "2019-05",
+    "train_months": 88,
+    "n_test": 144
+   },
+   {
+    "fold": 9,
+    "start": "2019-06",
+    "end": "2019-11",
+    "train_months": 94,
+    "n_test": 145
+   },
+   {
+    "fold": 10,
+    "start": "2019-12",
+    "end": "2020-05",
+    "train_months": 100,
+    "n_test": 150
+   },
+   {
+    "fold": 11,
+    "start": "2020-06",
+    "end": "2020-11",
+    "train_months": 106,
+    "n_test": 150
+   },
+   {
+    "fold": 12,
+    "start": "2020-12",
+    "end": "2021-05",
+    "train_months": 112,
+    "n_test": 148
+   }
+  ],
+  "pooled_mae": [
+   {
+    "model": "XGBoost",
+    "feature_group": "B0",
+    "mae_pp": 8.6271
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "S0",
+    "mae_pp": 9.6205
+   },
+   {
+    "model": "과거 평균",
+    "feature_group": "baseline",
+    "mae_pp": 9.7699
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "B0",
+    "mae_pp": 8.4906
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "S0",
+    "mae_pp": 9.6589
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "B0",
+    "mae_pp": 9.8484
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "S0",
+    "mae_pp": 11.3713
+   },
+   {
+    "model": "직전 변동률 지속",
+    "feature_group": "baseline",
+    "mae_pp": 14.8391
+   }
+  ],
+  "vs_mean_baseline": [
+   {
+    "model": "직전 변동률 지속",
+    "feature_group": "baseline",
+    "paired_rows": 1780,
+    "mean_error_difference_pp": 5.064795206274864,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 72,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 12,
+    "ci_95": [
+     3.5377486736632013,
+     7.2409125470125195
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "S0",
+    "paired_rows": 1780,
+    "mean_error_difference_pp": 1.6004094506918287,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 72,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 12,
+    "ci_95": [
+     0.796021479113643,
+     2.736559884509008
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "S0",
+    "paired_rows": 1780,
+    "mean_error_difference_pp": -0.11916624921710979,
+    "interpretation": "negative_favors_model",
+    "months": 72,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 12,
+    "ci_95": [
+     -0.9421014128721763,
+     0.6582852591150583
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "S0",
+    "paired_rows": 1780,
+    "mean_error_difference_pp": -0.1577155607805202,
+    "interpretation": "negative_favors_model",
+    "months": 72,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 12,
+    "ci_95": [
+     -0.9589388164284929,
+     0.6933173380865203
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "B0",
+    "paired_rows": 1780,
+    "mean_error_difference_pp": 0.07637894830988023,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 72,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 12,
+    "ci_95": [
+     -1.0105642094122214,
+     1.3256327299502795
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "B0",
+    "paired_rows": 1780,
+    "mean_error_difference_pp": -1.2801753226550185,
+    "interpretation": "negative_favors_model",
+    "months": 72,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 12,
+    "ci_95": [
+     -2.0623891643366115,
+     -0.6080805021427548
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "B0",
+    "paired_rows": 1780,
+    "mean_error_difference_pp": -1.1429584449927046,
+    "interpretation": "negative_favors_model",
+    "months": 72,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 12,
+    "ci_95": [
+     -1.9391982042697904,
+     -0.40587442672341617
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   }
+  ]
+ },
+ "training_history_effect": {
+  "design": "2014년 시작 패널은 최소 학습 24개월 때문에 12회 중 9회(4~12회)만 가능; 같은 9회에서 비교",
+  "folds": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "extended_vs_mean": [
+   {
+    "model": "직전 변동률 지속",
+    "feature_group": "baseline",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 5.850570746392761,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     3.9824791914407838,
+     8.192028808766773
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "S0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 1.8652563605442323,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     0.9180463026423359,
+     3.283615206821945
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "S0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -0.17651355744817845,
+    "interpretation": "negative_favors_model",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -1.0231628646812974,
+     0.8716806284473104
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "S0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -0.08239873005799482,
+    "interpretation": "negative_favors_model",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -1.0241621404594865,
+     1.0889860530536966
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "B0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 0.04229032873833855,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -1.2581342102859023,
+     1.7215514735453425
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "B0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -1.4006917823874871,
+    "interpretation": "negative_favors_model",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -2.358859807062358,
+     -0.43141919719737337
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "B0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -1.194573896825402,
+    "interpretation": "negative_favors_model",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -2.1862054627625507,
+     -0.14639967741825244
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   }
+  ],
+  "base2014_vs_mean": [
+   {
+    "model": "직전 변동률 지속",
+    "feature_group": "baseline",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 6.662513895669183,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     4.981676473209113,
+     8.8553982543193
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "S0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 2.1032564149059976,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     0.8741602434628285,
+     3.8541953391522212
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "S0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 0.7047738169406939,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -0.22024087456338232,
+     1.7183870211378767
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "S0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 0.724574022741782,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -0.40990583198102093,
+     1.9300454300855396
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "B0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 2.6620340228353285,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -0.6139123718661083,
+     7.484279259905213
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "B0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -0.4937161568902522,
+    "interpretation": "negative_favors_model",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -1.2401532517314673,
+     0.4172220711800839
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "B0",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -0.3934249397963829,
+    "interpretation": "negative_favors_model",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -1.2289587738717898,
+     0.5584143032517608
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   }
+  ],
+  "extended_minus_base2014": [
+   {
+    "model": "과거 평균",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 0.8119431492764212,
+    "interpretation": "positive_favors_a",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     0.33173942367197506,
+     1.2269988329905723
+    ],
+    "status": "computed",
+    "feature_group": "baseline",
+    "reference_group": "baseline 2014 시작"
+   },
+   {
+    "model": "직전 변동률 지속",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 0.0,
+    "interpretation": "tie",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     0.0,
+     0.0
+    ],
+    "status": "computed",
+    "feature_group": "baseline",
+    "reference_group": "baseline 2014 시작"
+   },
+   {
+    "model": "XGBoost",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 0.0049703964766444194,
+    "interpretation": "positive_favors_a",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -0.1469534071857694,
+     0.13569227406811218
+    ],
+    "status": "computed",
+    "feature_group": "S0",
+    "reference_group": "S0 2014 시작"
+   },
+   {
+    "model": "랜덤포레스트",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -0.06934422511245106,
+    "interpretation": "negative_favors_b",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -0.23402968574731878,
+     0.045890458049819165
+    ],
+    "status": "computed",
+    "feature_group": "S0",
+    "reference_group": "S0 2014 시작"
+   },
+   {
+    "model": "선형회귀",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 0.5739430949146562,
+    "interpretation": "positive_favors_a",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     0.04877661497959947,
+     1.0278264887011472
+    ],
+    "status": "computed",
+    "feature_group": "S0",
+    "reference_group": "S0 2014 시작"
+   },
+   {
+    "model": "XGBoost",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": 0.010794192247402079,
+    "interpretation": "positive_favors_a",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -0.3271495120577796,
+     0.2768687978670032
+    ],
+    "status": "computed",
+    "feature_group": "B0",
+    "reference_group": "B0 2014 시작"
+   },
+   {
+    "model": "랜덤포레스트",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -0.09503247622081391,
+    "interpretation": "negative_favors_b",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -0.413259509248262,
+     0.14104130904392123
+    ],
+    "status": "computed",
+    "feature_group": "B0",
+    "reference_group": "B0 2014 시작"
+   },
+   {
+    "model": "선형회귀",
+    "paired_rows": 1330,
+    "mean_error_difference_pp": -1.807800544820569,
+    "interpretation": "negative_favors_b",
+    "months": 54,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 9,
+    "ci_95": [
+     -5.750520602115884,
+     1.123003729851764
+    ],
+    "status": "computed",
+    "feature_group": "B0",
+    "reference_group": "B0 2014 시작"
+   }
+  ]
+ },
+ "holdout": {
+  "note": "2022-01 이후 시험 기간은 이미 확인한 기간이므로 탐색적입니다.",
+  "h6_vs_mean": [
+   {
+    "model": "직전 변동률 지속",
+    "feature_group": "baseline",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": 7.0377032681696505,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     6.021440113676613,
+     8.242575566835315
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "S0",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": 1.1342682831235724,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -0.4140187282741275,
+     2.626486035127269
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "S0",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": 0.050836498873590104,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -1.0300888893916376,
+     0.8220634671542564
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "S0",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": -0.2123395852026762,
+    "interpretation": "negative_favors_model",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -1.2110723086587771,
+     0.5876916735931312
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "B0",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": -0.27196680308109455,
+    "interpretation": "negative_favors_model",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -1.4435428104657295,
+     0.8615632427426683
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "B0",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": 0.11574883821078898,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -1.362867294932629,
+     1.0929126900224115
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "B0",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": -0.4753988759283588,
+    "interpretation": "negative_favors_model",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -1.501309447529258,
+     0.3556601109821296
+    ],
+    "status": "computed",
+    "reference_group": "과거 평균"
+   }
+  ],
+  "h6_extended_minus_base2014": [
+   {
+    "model": "과거 평균",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": -0.6459156565087001,
+    "interpretation": "negative_favors_b",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -1.0117077044339993,
+     -0.34275230484801317
+    ],
+    "status": "computed",
+    "feature_group": "baseline",
+    "reference_group": "baseline 2014 시작"
+   },
+   {
+    "model": "직전 변동률 지속",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": 0.0,
+    "interpretation": "tie",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     0.0,
+     0.0
+    ],
+    "status": "computed",
+    "feature_group": "baseline",
+    "reference_group": "baseline 2014 시작"
+   },
+   {
+    "model": "XGBoost",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": 0.3270725816513006,
+    "interpretation": "positive_favors_a",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -0.1385452953165522,
+     0.7187902747799981
+    ],
+    "status": "computed",
+    "feature_group": "S0",
+    "reference_group": "S0 2014 시작"
+   },
+   {
+    "model": "랜덤포레스트",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": 0.7497764188735202,
+    "interpretation": "positive_favors_a",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     0.022902478234296947,
+     1.2925000781074625
+    ],
+    "status": "computed",
+    "feature_group": "S0",
+    "reference_group": "S0 2014 시작"
+   },
+   {
+    "model": "선형회귀",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": -3.260916580077722,
+    "interpretation": "negative_favors_b",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -4.769495873936138,
+     -1.9146890626957214
+    ],
+    "status": "computed",
+    "feature_group": "S0",
+    "reference_group": "S0 2014 시작"
+   },
+   {
+    "model": "XGBoost",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": -6.258498005561346,
+    "interpretation": "negative_favors_b",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -11.360476207266748,
+     -3.0892804363428428
+    ],
+    "status": "computed",
+    "feature_group": "B0",
+    "reference_group": "B0 2014 시작"
+   },
+   {
+    "model": "랜덤포레스트",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": -5.179472087802371,
+    "interpretation": "negative_favors_b",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -10.686751894063232,
+     -1.955515706662057
+    ],
+    "status": "computed",
+    "feature_group": "B0",
+    "reference_group": "B0 2014 시작"
+   },
+   {
+    "model": "선형회귀",
+    "paired_rows": 1164,
+    "mean_error_difference_pp": -0.28274253522460524,
+    "interpretation": "negative_favors_b",
+    "months": 52,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 8,
+    "ci_95": [
+     -0.751395534839036,
+     0.20136918758215566
+    ],
+    "status": "computed",
+    "feature_group": "B0",
+    "reference_group": "B0 2014 시작"
+   }
+  ],
+  "h12_vs_mean": [
+   {
+    "model": "직전 변동률 지속",
+    "feature_group": "baseline",
+    "paired_rows": 1035,
+    "mean_error_difference_pp": 6.113677960257826,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 46,
+    "block_months": 12,
+    "effective_nonoverlap_blocks": 3,
+    "ci_95": null,
+    "status": "insufficient_blocks",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "S0",
+    "paired_rows": 1035,
+    "mean_error_difference_pp": 1.918081137388757,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 46,
+    "block_months": 12,
+    "effective_nonoverlap_blocks": 3,
+    "ci_95": null,
+    "status": "insufficient_blocks",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "S0",
+    "paired_rows": 1035,
+    "mean_error_difference_pp": 1.3753866901108018,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 46,
+    "block_months": 12,
+    "effective_nonoverlap_blocks": 3,
+    "ci_95": null,
+    "status": "insufficient_blocks",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "S0",
+    "paired_rows": 1035,
+    "mean_error_difference_pp": 1.2917139226743304,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 46,
+    "block_months": 12,
+    "effective_nonoverlap_blocks": 3,
+    "ci_95": null,
+    "status": "insufficient_blocks",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "B0",
+    "paired_rows": 1035,
+    "mean_error_difference_pp": 2.1798432784557114,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 46,
+    "block_months": 12,
+    "effective_nonoverlap_blocks": 3,
+    "ci_95": null,
+    "status": "insufficient_blocks",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "B0",
+    "paired_rows": 1035,
+    "mean_error_difference_pp": 1.5627869374146435,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 46,
+    "block_months": 12,
+    "effective_nonoverlap_blocks": 3,
+    "ci_95": null,
+    "status": "insufficient_blocks",
+    "reference_group": "과거 평균"
+   },
+   {
+    "model": "XGBoost",
+    "feature_group": "B0",
+    "paired_rows": 1035,
+    "mean_error_difference_pp": 0.4408635302742502,
+    "interpretation": "positive_favors_mean_baseline",
+    "months": 46,
+    "block_months": 12,
+    "effective_nonoverlap_blocks": 3,
+    "ci_95": null,
+    "status": "insufficient_blocks",
+    "reference_group": "과거 평균"
+   }
+  ]
+ },
+ "news_groups_evaluated": false,
+ "metrics_sha256": "f735cf04d8805b899cd2e7a9e797ec1e5c9908efe2409e29f43dc265f868ea3f"
+}

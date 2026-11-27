@@ -402,6 +402,15 @@ def _render_news(bundle: Bundle, selected: pd.DataFrame, gu: str, _start: str, _
         return
 
     news_metadata = bundle.manifest.get("news", {})
+    if acquisition := news_metadata.get("acquisition"):
+        st.caption(
+            "서울·주거 키워드를 전체 필드에서 검색한 뒤 제목만 분석했습니다. 모든 제목이 서울 아파트만을 다루는 것은 아닙니다."
+        )
+        with st.expander("뉴스 조회 조건과 기간 검증"):
+            st.write(acquisition["query"])
+            st.caption(
+                f"{acquisition['start']}~{acquisition['end']} · 기간 공백·겹침 없는 검증 파일 {acquisition['verified_files']:,}개 · 정제 전 원본 {acquisition['raw_rows']:,}행"
+            )
     if news_metadata and not news_metadata.get("validated_direction_measure"):
         st.warning(
             "이 지수는 미검증 가격 방향 사전 또는 검증 전 수동 입력의 탐색 점수입니다. 검증된 감성·정서 측정이나 RQ1의 확정 결론으로 해석하지 않습니다."

@@ -20,7 +20,7 @@ def verified_exports(root: Path, start: str, end: str) -> tuple[list[Path], dict
     first, last = (datetime.strptime(value, "%Y%m%d").date() for value in (start, end))
     if first > last:
         raise ValueError("조회 시작일이 종료일보다 늦습니다.")
-    entries = []
+    entries, audits = [], []
     for sidecar in root.glob("NewsResult_*.json"):
         metadata = json.loads(sidecar.read_text())
         left, right = (
@@ -44,6 +44,23 @@ def verified_exports(root: Path, start: str, end: str) -> tuple[list[Path], dict
         if hashlib.sha256(source.read_bytes()).hexdigest() != metadata["sha256"]:
             raise ValueError("검증 후 뉴스 파일이 변경됐습니다.")
         entries.append((left, right, source, metadata["rows"]))
+        audits.append(
+            {
+                key: metadata[key]
+                for key in (
+                    "start",
+                    "end",
+                    "file",
+                    "rows",
+                    "sha256",
+                    "original_xlsx_sha256",
+                    "original_xlsx_bytes",
+                    "downloaded_at",
+                    "search_scope",
+                )
+                if key in metadata
+            }
+        )
     entries.sort()
     cursor = first
     for left, right, _, _ in entries:
@@ -58,6 +75,9 @@ def verified_exports(root: Path, start: str, end: str) -> tuple[list[Path], dict
         "verified_files": len(entries),
         "raw_rows": sum(item[3] for item in entries),
         "coverage_complete": True,
+        "query": QUERY,
+        "search_scope": "provider default all-field search; title-only features",
+        "exports": sorted(audits, key=lambda item: item["start"]),
     }
 
 
@@ -71,7 +91,9 @@ def main():
     if Path(args.prefix).name != args.prefix or not args.prefix:
         raise ValueError("단순한 실행 이름을 지정하세요.")
     files, inventory = verified_exports(args.exports, "20140101", "20261031")
-    print(json.dumps(inventory), flush=True)
+    print(
+        json.dumps({key: value for key, value in inventory.items() if key != "exports"}), flush=True
+    )
     if args.verify_only:
         return
     panel, models, report = (
@@ -127,6 +149,11 @@ def main():
         subprocess.run(
             [sys.executable, "-m", "housing_workbench.cli", *map(str, arguments)], check=True
         )
+        if arguments[0] == "import-news":
+            manifest_path = panel / "manifest.json"
+            manifest = json.loads(manifest_path.read_text())
+            manifest["news"]["acquisition"] = inventory
+            manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print("Full-news research saved:", report)
 
 

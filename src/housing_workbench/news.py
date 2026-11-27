@@ -193,16 +193,11 @@ def read_news(path: str | Path) -> pd.DataFrame:
     frame = pd.DataFrame(rows)
     if frame.empty:
         raise ValueError("뉴스 파일에 기사 행이 없습니다.")
-    for _, group in frame.groupby("article_id", sort=False):
-        if (
-            len(
-                group.drop_duplicates(
-                    subset=["published_at", "publisher", "title", "gu_mentions", "manual_tone"]
-                )
-            )
-            > 1
-        ):
-            raise ValueError("같은 뉴스 식별자에 서로 다른 기사 정보가 있습니다.")
+    distinct = frame.drop_duplicates(
+        subset=["article_id", "published_at", "publisher", "title", "gu_mentions", "manual_tone"]
+    )
+    if distinct.article_id.duplicated().any():
+        raise ValueError("같은 뉴스 식별자에 서로 다른 기사 정보가 있습니다.")
     frame = frame.drop_duplicates("article_id", keep="first")
     frame = frame.drop_duplicates(["published_at", "title"], keep="first")
     frame = frame.sort_values(["published_at", "article_id"]).reset_index(drop=True)

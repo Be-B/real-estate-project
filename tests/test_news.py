@@ -58,6 +58,82 @@ def test_duplicate_title_date_is_removed_and_only_allowed_fields_remain(tmp_path
     assert frame.iloc[0].gu_mentions == ("강남구",)
 
 
+@pytest.mark.parametrize("change", [{"tone": "-0.5"}, {"gu": "종로구"}, {"date": "20200102"}])
+def test_same_id_conflicts_in_annotation_or_date_are_rejected(tmp_path, change):
+    path = tmp_path / "news.csv"
+    write_news(path, [row(), row(**change)])
+    with pytest.raises(ValueError, match="같은 뉴스 식별자"):
+        read_news(path)
+    write_news(path, [row(), row()])
+    assert len(read_news(path)) == 1
+
+
+@pytest.mark.parametrize("change", [{"date": "20140201"}, {"gu": "종로구"}, {"tone": "-0.5"}])
+def test_import_checks_conflicting_ids_across_files_before_creating_output(tmp_path, change):
+    from test_validation import historical_panel
+
+    from housing_workbench.cli import main
+
+    panel_csv, bundle = tmp_path / "panel.csv", tmp_path / "panel"
+    historical_panel(end="2014-02").to_csv(panel_csv, index=False)
+    assert (
+        main(
+            [
+                "import-panel",
+                "--csv",
+                str(panel_csv),
+                "--source",
+                "fixture",
+                "--run-id",
+                "fixture",
+                "--output",
+                str(bundle),
+            ]
+        )
+        == 0
+    )
+    first, second, output = tmp_path / "first.csv", tmp_path / "second.csv", tmp_path / "news"
+    write_news(first, [row(date="20140101")])
+    write_news(second, [row(**({"date": "20140101"} | change))])
+    arguments = [
+        "import-news",
+        "--bundle",
+        str(bundle),
+        "--files",
+        str(first),
+        str(second),
+        "--coverage-start",
+        "2014-01",
+        "--coverage-end",
+        "2014-02",
+        "--run-id",
+        "news",
+        "--output",
+        str(output),
+    ]
+    assert main(arguments) == 1
+    assert not output.exists()
+    write_news(second, [row(date="20140101")])
+    assert main(arguments) == 0
+    assert json.loads((output / "manifest.json").read_text())["news"]["articles"] == 1
+    write_news(second, [row("different-id", date="20140101")])
+    other = tmp_path / "title-dedup"
+    assert main(arguments[:-1] + [str(other)]) == 0
+    assert json.loads((other / "manifest.json").read_text())["news"]["articles"] == 1
+    first.with_suffix(".json").write_text(
+        json.dumps(
+            {
+                "source": "BigKinds authenticated official UI export",
+                "start": "20150101",
+                "end": "20150131",
+            }
+        )
+    )
+    wrong_period = tmp_path / "wrong-period"
+    assert main(arguments[:-1] + [str(wrong_period)]) == 1
+    assert not wrong_period.exists()
+
+
 def test_cp949_and_first_relationship_xlsx_are_supported(tmp_path):
     csv_path = tmp_path / "news-cp949.csv"
     with csv_path.open("w", encoding="cp949", newline="") as file:

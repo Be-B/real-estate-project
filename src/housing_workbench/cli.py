@@ -384,11 +384,25 @@ def _import_news(args: argparse.Namespace) -> None:
         raise ValueError("실제 패널에만 뉴스 자료를 연결할 수 있습니다.")
     months = pd.period_range(args.coverage_start, args.coverage_end, freq="M").astype(str).tolist()
     frames = [read_news(path) for path in args.files]
+    for path, frame in zip(args.files, frames, strict=True):
+        sidecar = path.with_suffix(".json")
+        if not sidecar.exists():
+            continue
+        source = json.loads(sidecar.read_text())
+        if source.get("source") == "BigKinds authenticated official UI export":
+            first, last = (
+                datetime.strptime(source[key], "%Y%m%d").date().isoformat()
+                for key in ("start", "end")
+            )
+            if not frame.published_at.between(first, last).all():
+                raise ValueError("뉴스 기사 날짜가 검증된 파일의 조회 기간을 벗어납니다.")
     quality = [frame.attrs.get("quality", {}) for frame in frames]
     articles = pd.concat(frames, ignore_index=True)
-    for _, rows in articles.groupby("article_id"):
-        if rows[["published_at", "publisher", "title"]].drop_duplicates().shape[0] > 1:
-            raise ValueError("뉴스 파일 간 같은 식별자에 서로 다른 기사가 있습니다.")
+    distinct = articles.drop_duplicates(
+        subset=["article_id", "published_at", "publisher", "title", "gu_mentions", "manual_tone"]
+    )
+    if distinct.article_id.duplicated().any():
+        raise ValueError("뉴스 파일 간 같은 식별자에 서로 다른 기사가 있습니다.")
     articles = articles.drop_duplicates("article_id").drop_duplicates(["published_at", "title"])
     aggregation = aggregate_news(
         articles, months, accept_unvalidated=args.allow_unvalidated_direction

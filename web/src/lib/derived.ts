@@ -1,0 +1,289 @@
+/**
+ * Every number a takeaway shows is computed here from the exported JSON, so the
+ * slides cannot drift from public_artifacts/current. Covered by derived.test.ts.
+ */
+import type { ClassifierHorizon, Comparison, HorizonRun, MetricRow, PanelData, WorkbenchBundle, YoutubeAux } from "./data";
+
+const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+
+/* ---------------- panel / quality ---------------- */
+
+export interface PanelQuality {
+  districts: number;
+  months: number;
+  rows: number;
+  first: string;
+  last: string;
+  saleQueries: number;
+  rentQueries: number;
+  missingPrice: number;
+  lowTrade: number;
+  missingPriceWithLowTrade: number;
+  seoulFallback: number;
+  newsMissing: number;
+  seoulArticles: number;
+}
+
+export function panelQuality(panel: PanelData): PanelQuality {
+  const v = panel.values;
+  const sourceCodes = panel.codes.tone_source ?? [];
+  let saleQueries = 0;
+  let rentQueries = 0;
+  let missingPrice = 0;
+  let lowTrade = 0;
+  let both = 0;
+  let seoulFallback = 0;
+  let newsMissing = 0;
+  panel.districts.forEach((_, gi) => {
+    panel.months.forEach((_, mi) => {
+      if (v.sale_collected?.[gi][mi] === true) saleQueries += 1;
+      if (v.rent_collected?.[gi][mi] === true) rentQueries += 1;
+      const missing = v.missing_price?.[gi][mi] === true;
+      const trade = v.trade_cnt?.[gi][mi];
+      const low = isNum(trade) && trade < 5;
+      if (missing) missingPrice += 1;
+      if (low) lowTrade += 1;
+      if (missing && low) both += 1;
+      const code = v.tone_source?.[gi][mi];
+      const source = isNum(code) ? sourceCodes[code] : null;
+      if (source?.startsWith("seoul")) seoulFallback += 1;
+      if (source === "missing") newsMissing += 1;
+    });
+  });
+  const seoulArticles = panel.months.reduce((sum, _, mi) => {
+    const c = v.seoul_count?.[0]?.[mi];
+    return sum + (isNum(c) ? c : 0);
+  }, 0);
+  return {
+    districts: panel.districts.length,
+    months: panel.months.length,
+    rows: panel.districts.length * panel.months.length,
+    first: panel.months[0],
+    last: panel.months[panel.months.length - 1],
+    saleQueries,
+    rentQueries,
+    missingPrice,
+    lowTrade,
+    missingPriceWithLowTrade: both,
+    seoulFallback,
+    newsMissing,
+    seoulArticles,
+  };
+}
+
+/** Seoul-level monthly series: article count and the (shared) Seoul fallback direction index. */
+export function seoulNewsSeries(panel: PanelData) {
+  const v = panel.values;
+  const codes = panel.codes.tone_source ?? [];
+  return panel.months.map((month, mi) => {
+    let tone: number | null = null;
+    for (let gi = 0; gi < panel.districts.length; gi += 1) {
+      const code = v.tone_source?.[gi][mi];
+      if (isNum(code) && codes[code]?.startsWith("seoul")) {
+        const t = v.news_tone?.[gi][mi];
+        if (isNum(t)) {
+          tone = t;
+          break;
+        }
+      }
+    }
+    const count = v.seoul_count?.[0]?.[mi];
+    return { month, seoul_count: isNum(count) ? count : null, seoul_tone: tone };
+  });
+}
+
+/** Rows per month that fall in each district status (for the quality stacked bars). */
+export function monthlyStatus(panel: PanelData) {
+  return panel.months.map((month, mi) => {
+    let missing = 0;
+    for (let gi = 0; gi < panel.districts.length; gi += 1) if (panel.values.missing_price?.[gi][mi] === true) missing += 1;
+    return { month, missing, available: panel.districts.length - missing };
+  });
+}
+
+/* ---------------- YouTube auxiliary ---------------- */
+
+export interface YoutubeSummary {
+  monthsTotal: number;
+  monthsAvailable: number;
+  missingMonths: { month: string; comments: number | null }[];
+  mean: number | null;
+  min: number | null;
+  max: number | null;
+  minMonth: string | null;
+  maxMonth: string | null;
+  usableComments: number | null;
+  videos: number | null;
+  collectedVideos: number | null;
+  unavailableVideos: number | null;
+  failedVideos: number | null;
+  uniqueComments: number | null;
+  labeled: boolean;
+  sampleRows: number | null;
+}
+
+export function youtubeSummary(aux: YoutubeAux | undefined): YoutubeSummary | null {
+  if (!aux?.monthly_index?.length) return null;
+  const rows = aux.monthly_index;
+  const valued = rows.filter((r) => isNum(r.yt_tone)) as { month: string; yt_tone: number }[];
+  const tones = valued.map((r) => r.yt_tone);
+  const mean = tones.length ? tones.reduce((a, b) => a + b, 0) / tones.length : null;
+  let minRow = valued[0];
+  let maxRow = valued[0];
+  for (const r of valued) {
+    if (r.yt_tone < minRow.yt_tone) minRow = r;
+    if (r.yt_tone > maxRow.yt_tone) maxRow = r;
+  }
+  const files = aux.corpus?.files_by_status ?? {};
+  const collected = files.collected ?? null;
+  const unavailable = files.unavailable ?? null;
+  const failed = files.failed ?? null;
+  const videos = [collected, unavailable, failed].every(isNum) ? (collected as number) + (unavailable as number) + (failed as number) : null;
+  return {
+    monthsTotal: rows.length,
+    monthsAvailable: valued.length,
+    missingMonths: rows.filter((r) => !isNum(r.yt_tone)).map((r) => ({ month: r.month, comments: r.yt_comment_count ?? null })),
+    mean,
+    min: minRow?.yt_tone ?? null,
+    max: maxRow?.yt_tone ?? null,
+    minMonth: minRow?.month ?? null,
+    maxMonth: maxRow?.month ?? null,
+    usableComments: aux.coverage?.usable_comments ?? null,
+    videos,
+    collectedVideos: collected,
+    unavailableVideos: unavailable,
+    failedVideos: failed,
+    uniqueComments: aux.corpus?.unique_comments ?? null,
+    labeled: aux.human_validation?.labeled === true,
+    sampleRows: aux.human_validation?.sample_rows ?? null,
+  };
+}
+
+/* ---------------- models ---------------- */
+
+export function findMetric(rows: MetricRow[], model: string, group: string) {
+  return rows.find((r) => r.model === model && r.feature_group === group);
+}
+
+export function bestMetric(rows: MetricRow[], exclude: (r: MetricRow) => boolean = () => false) {
+  return [...rows].filter((r) => !exclude(r)).sort((a, b) => a.mae_pp - b.mae_pp)[0];
+}
+
+export const MEAN_BASELINE = "과거 평균";
+
+/** Holdout + rolling MAE side by side for the six rows the results doc reports. */
+export function headlineModels(bundle: WorkbenchBundle) {
+  const rolling = bundle.experiment.rolling_validation?.summary ?? [];
+  const pick: [string, string][] = [
+    [MEAN_BASELINE, "baseline"],
+    ["랜덤포레스트", "S0"],
+    ["XGBoost", "S0"],
+    ["XGBoost", "B0"],
+    ["XGBoost", "B1"],
+    ["XGBoost", "B2"],
+  ];
+  return pick.map(([model, group]) => ({
+    model,
+    feature_group: group,
+    holdout: findMetric(bundle.metrics, model, group)?.mae_pp ?? null,
+    rolling: rolling.find((r) => r.model === model && r.feature_group === group)?.mae_pp ?? null,
+  }));
+}
+
+/** Rolling difference of group vs reference for one model (pooled MAE, not paired). */
+export function rollingDelta(bundle: WorkbenchBundle, model: string, group: string, reference: string) {
+  const s = bundle.experiment.rolling_validation?.summary ?? [];
+  const a = s.find((r) => r.model === model && r.feature_group === group)?.mae_pp;
+  const b = s.find((r) => r.model === model && r.feature_group === reference)?.mae_pp;
+  return isNum(a) && isNum(b) ? a - b : null;
+}
+
+/** "CI 보류" text from a comparison row, or null when an interval exists. */
+export function ciPendingText(row: { ci_95?: [number, number] | null; effective_nonoverlap_blocks?: number }) {
+  if (row.ci_95) return null;
+  const blocks = row.effective_nonoverlap_blocks;
+  return `신뢰구간 보류 (유효 블록 ${isNum(blocks) ? blocks : "?"}개 < 5)`;
+}
+
+export function ciIncludesZero(ci: [number, number] | null | undefined) {
+  return !!ci && ci[0] <= 0 && ci[1] >= 0;
+}
+
+export function ciBelowZero(ci: [number, number] | null | undefined) {
+  return !!ci && ci[1] < 0;
+}
+
+export function ciAboveZero(ci: [number, number] | null | undefined) {
+  return !!ci && ci[0] > 0;
+}
+
+export function findHorizon(bundle: WorkbenchBundle, months: number): HorizonRun | undefined {
+  return bundle.horizons?.horizons.find((h) => h.horizon_months === months);
+}
+
+const TREE_MODELS = ["랜덤포레스트", "XGBoost"];
+
+/** Summary of one exploratory horizon run for takeaways and step 9. */
+export function horizonSummary(run: HorizonRun) {
+  const vs = run.vs_mean_baseline;
+  const better = vs.filter((c) => ciBelowZero(c.ci_95));
+  const worse = vs.filter((c) => ciAboveZero(c.ci_95));
+  const pending = vs.filter((c) => !c.ci_95);
+  const newsZero = run.news_vs_b0.filter((c) => ciIncludesZero(c.ci_95));
+  const derivedTrees = vs.filter((c) => TREE_MODELS.includes(c.model) && ["B0", "B1", "B2"].includes(c.feature_group));
+  const s0Trees = vs.filter((c) => TREE_MODELS.includes(c.model) && c.feature_group === "S0");
+  const range = (rows: Comparison[]) =>
+    rows.length ? ([Math.min(...rows.map((r) => r.mean_error_difference_pp)), Math.max(...rows.map((r) => r.mean_error_difference_pp))] as [number, number]) : null;
+  return {
+    comparisons: vs.length,
+    better,
+    worse,
+    pending,
+    newsComparisons: run.news_vs_b0.length,
+    newsIncludingZero: newsZero.length,
+    newsPending: run.news_vs_b0.filter((c) => !c.ci_95).length,
+    derivedTreesAllWorse: derivedTrees.length > 0 && derivedTrees.every((c) => ciAboveZero(c.ci_95)),
+    derivedTreeRange: range(derivedTrees),
+    s0TreeRange: range(s0Trees),
+    blocks: vs[0]?.effective_nonoverlap_blocks ?? null,
+    meanBaseline: run.metrics.find((m) => m.model === MEAN_BASELINE)?.mae_pp ?? null,
+    s0Rf: vs.find((c) => c.model === "랜덤포레스트" && c.feature_group === "S0"),
+    s0Xgb: vs.find((c) => c.model === "XGBoost" && c.feature_group === "S0"),
+  };
+}
+
+/* ---------------- Korean news classifier (exploratory) ---------------- */
+
+export function findClassifierHorizon(bundle: WorkbenchBundle, months: number): ClassifierHorizon | undefined {
+  return bundle.news_classifier?.horizons.find((h) => h.horizon_months === months);
+}
+
+export function pick(rows: Comparison[], model: string, group: string) {
+  return rows.find((r) => r.model === model && r.feature_group === group);
+}
+
+/** Seoul monthly tone: classifier vs the lexicon index (same months), plus their Pearson r. */
+export function classifierVsLexicon(bundle: WorkbenchBundle, panel: PanelData) {
+  const lexicon = new Map(seoulNewsSeries(panel).map((r) => [r.month, r.seoul_tone]));
+  const rows = (bundle.news_classifier?.seoul_monthly ?? []).map((r) => ({
+    month: r.month,
+    classifier: r.seoul_tone,
+    lexicon: lexicon.get(r.month) ?? null,
+  }));
+  const pairs = rows.filter((r) => isNum(r.classifier) && isNum(r.lexicon)) as { classifier: number; lexicon: number }[];
+  let r: number | null = null;
+  if (pairs.length > 2) {
+    const mx = pairs.reduce((a, p) => a + p.classifier, 0) / pairs.length;
+    const my = pairs.reduce((a, p) => a + p.lexicon, 0) / pairs.length;
+    let sxy = 0;
+    let sxx = 0;
+    let syy = 0;
+    for (const p of pairs) {
+      sxy += (p.classifier - mx) * (p.lexicon - my);
+      sxx += (p.classifier - mx) ** 2;
+      syy += (p.lexicon - my) ** 2;
+    }
+    r = sxy / Math.sqrt(sxx * syy);
+  }
+  return { rows, seoulMonthlyR: r };
+}

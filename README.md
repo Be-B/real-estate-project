@@ -23,6 +23,20 @@ uv run streamlit run app.py --server.address 0.0.0.0 --server.port 8501
 
 합성 예시만 확인하려면 `HOUSING_DEMO=1 uv run streamlit run app.py`를 사용합니다. 명시적인 `HOUSING_ARTIFACT_DIR`가 있으면 그 경로가 우선합니다.
 
+### 새 웹(발표용)
+
+`web/`은 분석 단계를 0~9 순서로 보여 주는 발표용 프런트엔드입니다(Vite + React + TypeScript + Tailwind). Streamlit 앱과 같은 공개 패키지를 읽으며, 기존 앱은 그대로 둡니다. Node 20 이상이 필요합니다.
+
+```bash
+uv run python scripts/export_web_data.py   # public_artifacts/current → web/public/data/*.json
+cd web
+npm ci
+npm run build                              # 타입 검사 + dist/ 생성
+npm run preview -- --host 0.0.0.0 --port 5173
+```
+
+`http://localhost:5173/#/step/0`을 엽니다(개발 중에는 `npm run dev`). 단계마다 `#/step/N` 주소가 있고, ←/→ 키로 이동합니다. `F` 또는 “발표 모드” 버튼은 전체 화면·큰 글씨로 바꾸며 `Esc`로 끝냅니다. 상단의 “탐색 모드”(`#/explore/market` 등)는 질의응답용 지도·시계열·모델 표와 CSV 내려받기입니다. 관심 구, 지도 지표·월, 비용 계산 입력은 주소의 쿼리로 남아 그대로 공유할 수 있습니다. 검증은 `npm run lint`, `npm run test`(비용 계산의 Python 일치와 게시 수치 재현)입니다. 웹에는 월 집계와 지표만 들어가며 기사·댓글 원문과 ID는 내보내지 않습니다.
+
 ## 문서
 
 - [원본 기획안](docs/proposal.pdf): 전달받은 18쪽 PDF. 파일명만 정리했고 내용은 변경하지 않았습니다.

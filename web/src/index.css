@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------
+   Design tokens — "Seoul survey sheet"
+   Cool paper grey + deep ink, one line-green accent borrowed from the
+   metro map that the step rail imitates. Data colors live in chartTheme.ts.
+   --------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --surface-2: #f7f9fa;
+  --ink: #0e1a2b;
+  --ink-2: #44505f;
+  --muted: #626d7d;
+  --line: #dde2e8;
+  --line-strong: #c5cdd6;
+  --accent: #0a7558;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2f1eb;
+  --caution: #7a4307;
+  --caution-bg: #fdf3e1;
+  --caution-line: #ebc98a;
+  --info: #1f4f86;
+  --info-bg: #e9f1fb;
+  --info-line: #b9d0ee;
+  --danger: #b42318;
+  --ring: #0a7558;
+  --shadow-pop: 0 12px 32px -12px rgb(14 26 43 / 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d131a;
+    --surface: #141c25;
+    --surface-2: #19232e;
+    --ink: #e7ecf1;
+    --ink-2: #a8b3bf;
+    --muted: #8693a1;
+    --line: #253140;
+    --line-strong: #34414f;
+    --accent: #3fbf94;
+    --accent-ink: #062a1f;
+    --accent-soft: #12322a;
+    --caution: #f2c98a;
+    --caution-bg: #2a2112;
+    --caution-line: #5c4720;
+    --info: #a9c8f0;
+    --info-bg: #142336;
+    --info-line: #2b4566;
+    --danger: #ff8a7a;
+    --ring: #3fbf94;
+    --shadow-pop: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d131a;
+  --surface: #141c25;
+  --surface-2: #19232e;
+  --ink: #e7ecf1;
+  --ink-2: #a8b3bf;
+  --muted: #8693a1;
+  --line: #253140;
+  --line-strong: #34414f;
+  --accent: #3fbf94;
+  --accent-ink: #062a1f;
+  --accent-soft: #12322a;
+  --caution: #f2c98a;
+  --caution-bg: #2a2112;
+  --caution-line: #5c4720;
+  --info: #a9c8f0;
+  --info-bg: #142336;
+  --info-line: #2b4566;
+  --danger: #ff8a7a;
+  --ring: #3fbf94;
+  --shadow-pop: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-caution: var(--caution);
+  --color-caution-bg: var(--caution-bg);
+  --color-caution-line: var(--caution-line);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-info-line: var(--info-line);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+
+  /* Type scale ~1.25 (minor third-ish), tuned for Hangul */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.45;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.72;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 1.32;
+  --text-3xl: 2.375rem;
+  --text-3xl--line-height: 1.22;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 1.12;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  html.present {
+    font-size: 125%;
+  }
+  @media (min-width: 1800px) {
+    html.present {
+      font-size: 140%;
+    }
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: "ss06";
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Recharts: keep chrome recessive and fonts consistent */
+.recharts-wrapper,
+.recharts-surface {
+  font-family: inherit;
+}
+.recharts-cartesian-axis-tick-value {
+  font-variant-numeric: tabular-nums;
+}
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+/* One orchestrated moment: the slide body settles in when a step changes. */
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.step-enter {
+  animation: step-enter 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

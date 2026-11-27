@@ -1,0 +1,212 @@
+import { Caveat, DataTable, Panel, Takeaways } from "@/components/common";
+import { StepHeader } from "@/components/Shell";
+import { Badge } from "@/components/ui/badge";
+import { Disclosure } from "@/components/ui/disclosure";
+import { useWorkbench } from "@/lib/context";
+import { ciIncludesZero, findClassifierHorizon, findHorizon, horizonSummary, pick, youtubeSummary } from "@/lib/derived";
+import { fmt } from "@/lib/format";
+
+export function Step9Conclusion() {
+  const { bundle } = useWorkbench();
+  const h = bundle.research.news_hypothesis;
+  const gain = bundle.research.news_model_gain.comparisons;
+  const c = bundle.research.clustering;
+  const h6run = findHorizon(bundle, 6);
+  const h12run = findHorizon(bundle, 12);
+  const s6 = h6run ? horizonSummary(h6run) : null;
+  const s12 = h12run ? horizonSummary(h12run) : null;
+  const rq1Horizons = [h6run, h12run].filter((r) => r !== undefined);
+  const rq1AllZero = rq1Horizons.every((r) => ciIncludesZero(r.rq1.block_ci_95));
+  const nc = bundle.news_classifier;
+  const c6 = findClassifierHorizon(bundle, 6);
+  const cRuns = [...(nc?.horizons ?? [])].sort((a, b) => a.horizon_months - b.horizon_months);
+  const c6Reverse = !!c6?.rq1.block_ci_95 && !ciIncludesZero(c6.rq1.block_ci_95);
+  const c6NewsZero = !!c6 && c6.classifier_vs_b0.filter((c) => c.feature_group === "B1").every((c) => ciIncludesZero(c.ci_95));
+  const yt = youtubeSummary(bundle.youtube_aux);
+  const exps = bundle.youtube_aux?.experiments ?? [];
+  const h6 = exps.find((e) => e.horizon_months === 6)?.comparison?.models ?? [];
+  const h12 = exps.find((e) => e.horizon_months === 12)?.comparison?.models ?? [];
+  const h6AllZero = h6.length > 0 && h6.every((m) => ciIncludesZero(m.ci_95));
+  const h12Pending = h12.length > 0 && h12.every((m) => !m.ci_95);
+
+  const stored = [...bundle.research.limitations, ...bundle.research.diagnostics.limitations, ...(bundle.experiment.limitations ?? [])].filter(
+    (l) => !/유튜브|YouTube/i.test(l),
+  );
+  const currentLimitations = [
+    ...stored,
+    ...(bundle.youtube_aux
+      ? [
+          `유튜브 댓글 보조 분석(Y1 = B1 + 댓글 지수, 6·12개월)은 완료했습니다. 측정은 미검증 교차 언어 감성 대리 지표이며 주택가격 낙관을 뜻하지 않습니다.`,
+          `댓글 지수의 사람 라벨 검증은 ${fmt.int(yt?.sampleRows)}건 표본만 준비했고 라벨링은 아직입니다.`,
+        ]
+      : []),
+    ...(nc
+      ? [
+          `뉴스 제목 ${fmt.int(nc.human_validation.sample_rows)}건(블라인드 시트 2부)의 사람 라벨링 표본을 준비했지만 라벨링은 아직입니다. 사전·분류 모델 두 뉴스 지수 모두 미검증입니다.`,
+          `구별 기사 부족으로 뉴스 방향 지수의 서울 대체 비율 ${fmt.share2(nc.seoul_fallback_share)}는 측정 방식을 바꿔도 줄지 않았습니다.`,
+        ]
+      : []),
+  ];
+
+  const verdicts = [
+    {
+      RQ: "RQ1",
+      기준: "α = 0.05, d ≥ 0.2, 95% 구간",
+      결과: `24개월 차이 ${fmt.pp2(h.difference_pp)}, d ${fmt.d2(h.cohens_d)}, Welch p ${fmt.d3(h.welch_p_naive)}, 블록 구간 ${fmt.ci(h.block_ci_95)}${rq1Horizons.length ? ` · 사전 지수 탐색: ${rq1Horizons.map((r) => `${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${fmt.ci(r.rq1.block_ci_95)}`).join(", ")}` : ""}${cRuns.length ? ` · 분류 모델 지수: ${cRuns.map((r) => `${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${fmt.ci(r.rq1.block_ci_95)}`).join(", ")}` : ""}`,
+      판정: c6Reverse ? "사전 지수 유의하지 않음 · 분류 지수 6개월 역방향 탐색 신호" : "지지 근거 없음",
+      tone: "caution" as const,
+    },
+    {
+      RQ: "RQ2 (뉴스)",
+      기준: "MAE 차이 95% 구간 상한 < 0",
+      결과: `XGBoost B1·B2 − B0 = ${gain
+        .filter((g) => g.model === "XGBoost")
+        .map((g) => fmt.pp3(g.mean_error_difference_pp))
+        .join(" / ")}, 유효 블록 ${gain[0]?.effective_nonoverlap_blocks ?? "?"}개로 구간 보류${s6 ? ` · 6개월 탐색: ${s6.newsComparisons}개 비교 중 ${s6.newsIncludingZero}개 구간이 0 포함` : ""}${c6 ? ` · 분류 지수 6개월 새 B1 − B0: ${["선형회귀", "랜덤포레스트", "XGBoost"].map((m) => `${m} ${fmt.pp3(pick(c6.classifier_vs_b0, m, "B1")?.mean_error_difference_pp)} ${fmt.ci(pick(c6.classifier_vs_b0, m, "B1")?.ci_95, 3)}`).join(", ")}` : ""}`,
+      판정: s6 && s6.newsIncludingZero === s6.newsComparisons && (!c6 || c6NewsZero) ? (c6 ? "두 측정 모두 이득 확인 안 됨" : "이득 확인 안 됨") : "판정 불가",
+      tone: "caution" as const,
+    },
+    ...(s6
+      ? [
+          {
+            RQ: "6개월 탐색 (S0)",
+            기준: "모델 − 과거 평균 95% 구간 < 0",
+            결과: `S0 랜덤포레스트 ${fmt.pp3(s6.s0Rf?.mean_error_difference_pp)} ${fmt.ci(s6.s0Rf?.ci_95, 3)}, S0 XGBoost ${fmt.pp3(s6.s0Xgb?.mean_error_difference_pp)} ${fmt.ci(s6.s0Xgb?.ci_95, 3)} · 보정 없는 ${s6.comparisons}개 비교 중${s12 ? ` · 12개월은 블록 ${s12.blocks}개로 보류` : ""}`,
+            판정: "탐색적 신호 · 재검증 필요",
+            tone: "info" as const,
+          },
+        ]
+      : []),
+    {
+      RQ: "RQ2 (댓글, 보조)",
+      기준: "Y1 − B1 95% 구간 상한 < 0",
+      결과: `6개월: ${h6AllZero ? "세 모델 모두 구간이 0 포함" : "확인 필요"} · 12개월: ${h12Pending ? `유효 블록 ${h12[0]?.effective_nonoverlap_blocks}개로 구간 보류` : "확인 필요"}`,
+      판정: "개선 근거 없음",
+      tone: "caution" as const,
+    },
+    {
+      RQ: "RQ3",
+      기준: "유형별 계수 비교·상호작용 검정",
+      결과: `K = ${c.selected_k} 유형 기술(ARI ${fmt.d3(c.selected_mean_pairwise_ari)}), 유형별 오차 비교만 수행`,
+      판정: "검정 미수행",
+      tone: "neutral" as const,
+    },
+  ];
+
+  return (
+    <>
+      <StepHeader n={9} />
+      <Takeaways
+        items={[
+          {
+            figure: "RQ1 · 차이 확인 안 됨",
+            text: `사전 지수는 24개월 ${fmt.pp2(h.difference_pp)} ${fmt.ci(h.block_ci_95)}로 0을 포함했고${rq1Horizons.length && rq1AllZero ? " 6·12개월도 마찬가지였습니다" : ""}.${c6Reverse && c6 ? ` 분류 모델 지수의 6개월만 ${fmt.pp2(c6.rq1.difference_pp)} ${fmt.ci(c6.rq1.block_ci_95)}의 역방향 탐색 신호가 있어 재검증이 필요합니다.` : ""}`,
+            source: "5단계 · RQ1 검정",
+          },
+          {
+            figure: "RQ2 · 이득 확인 안 됨",
+            text: `24개월은 구간을 만들 블록이 부족했고 반복 검증에서 토픽은 오히려 악화시켰습니다.${s6 ? ` 블록 ${s6.blocks}개인 6개월 탐색에서도 뉴스 추가 ${s6.newsComparisons}개 비교의 구간이 모두 0을 포함했습니다.` : ""}${c6 && c6NewsZero ? " 한국어 분류 모델로 측정을 바꿔도 같았습니다." : ""}`,
+            source: "6단계 · holdout·반복 검증",
+          },
+          {
+            figure: "댓글 지수 · 개선 없음",
+            text: `6개월은 세 모델 모두 Y1 − B1 구간이 0을 포함했고, 12개월은 구간을 보류했습니다. 사람 라벨 검증도 ${yt?.labeled ? "완료" : "아직"}입니다.`,
+            source: "6단계 · 유튜브 보조 실험",
+          },
+          ...(s6
+            ? [
+                {
+                  figure: `6개월 S0 · ${fmt.pp3(s6.s0Rf?.mean_error_difference_pp)}`,
+                  text: `가격·전세가율·금리만 쓴 S0 트리 모델이 6개월 예측에서 과거 평균보다 나았고 구간이 0 미만이었습니다(랜덤포레스트 ${fmt.ci(s6.s0Rf?.ci_95, 3)}). 사후 추가 변수군·보정 없는 ${s6.comparisons}개 비교 중 하나라 다음 독립 검증의 가설로 둡니다.`,
+                  source: "연구 결과 문서 · 예측 기간 재분석",
+                },
+              ]
+            : []),
+        ]}
+      />
+
+      <Panel className="mt-8" title="사전 기준으로 본 연구 질문별 판정">
+        <DataTable
+          caption="연구 질문별 판정"
+          rows={verdicts}
+          columns={[
+            { key: "RQ", label: "질문", className: "whitespace-nowrap font-semibold" },
+            { key: "기준", label: "사전 판단 기준" },
+            { key: "결과", label: "실제 결과", className: "tnum" },
+            { key: "판정", label: "판정", render: (r) => <Badge tone={r.tone} className="whitespace-normal">{r.판정}</Badge> },
+          ]}
+        />
+      </Panel>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Panel title="이번 결과의 한계">
+          <ul className="list-disc space-y-2 pl-5 text-sm text-ink-2 marker:text-muted">
+            <li>2026년 현재 snapshot의 회고 분석입니다. 과거 신고·해제·정정 이력을 복원한 point-in-time 검증이 아닙니다.</li>
+            <li>뉴스 방향 지수는 소형 사전의 미검증 대리값이며, 기사 {fmt.share2(bundle.news.scored_article_share)}만 점수가 있고 구·월의 대부분이 서울 값으로 대체됐습니다.</li>
+            {nc && (
+              <li>
+                한국어 분류 모델 지수는 모든 제목을 점수화했지만 기업 뉴스 감성 모델을 옮겨 쓴 미검증 대리 지표입니다. 구를 언급한 기사가 7,952건(1.9%)뿐이라 서울 대체 비율은{" "}
+                {fmt.share2(nc.seoul_fallback_share)}로 그대로이고, 가중치가 시험 기간 이후 공개됐으며 라이선스 표기가 업로더 선언에 의존합니다.
+              </li>
+            )}
+            <li>시험 기간이 짧아 24개월 비중첩 블록이 1개뿐이었고, 모델 비교 신뢰구간을 만들지 못했습니다.</li>
+            <li>S0는 holdout을 본 뒤 추가한 변수군이며, 최종 holdout은 이미 열람했기 때문에 독립 미열람 시험이 남아 있지 않습니다.</li>
+            {s6 && (
+              <li>
+                6·12개월 재분석은 시험 기간을 이미 본 뒤 예측 기간만 바꾼 탐색적 분석이며 다중 비교를 보정하지 않았습니다. 6개월 결과의 B0 트리 모델은 과거 평균보다
+                유의하게 나빴고(+{fmt.d1(s6.derivedTreeRange?.[0])}~{fmt.d1(s6.derivedTreeRange?.[1])}%p), 12개월은 블록 {s12?.blocks ?? "?"}개라 구간을 보류했습니다.
+              </li>
+            )}
+            <li>학습 표본과 시험 표본의 목표 분포가 크게 달랐습니다(평균 변동률 {fmt.pct1(bundle.experiment.target_distribution?.train.mean_return_pct)} → {fmt.pct1(bundle.experiment.target_distribution?.evaluation.mean_return_pct)}).</li>
+          </ul>
+          <h3 className="mt-5 flex items-center gap-2 text-sm font-semibold text-ink">
+            유튜브 댓글 보조 분석의 한계 <Badge tone="caution">미검증</Badge>
+          </h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-ink-2 marker:text-muted">
+            <li>{bundle.youtube_aux?.notice ?? "보조 분석이 패키지에 없습니다."}</li>
+            <li>관련도 순 검색으로 고른 20개 채널의 상위 댓글이며 확률 표본이나 전체 여론이 아닙니다.</li>
+            <li>사람 라벨 검증용 {fmt.int(yt?.sampleRows)}건 표본은 준비만 했고 라벨링하지 않았습니다. rolling 검증도 하지 않았습니다.</li>
+            <li>12개월 선형회귀의 큰 악화(Y1 − B1 {fmt.pp3(h12.find((m) => m.model === "선형회귀")?.mean_error_difference_pp)})는 짧은 학습 기간의 외삽 불안정일 수 있으나 원인을 진단하지 않았습니다.</li>
+          </ul>
+        </Panel>
+        <Panel title="다음 단계">
+          <ol className="space-y-3 text-sm">
+            {[
+              ["측정 검증", "준비한 뉴스 제목·댓글 각 300건 블라인드 표본에 사람 라벨을 붙여 사전·분류 모델·댓글 지수의 정확도를 확인하고, 그 전까지는 ‘감정’이라 부르지 않는다."],
+              ...(c6Reverse ? [["역방향 신호 재검증", "분류 모델 지수 6개월의 역방향 연관을 새 기간과 사전 등록한 기준으로 다시 검정한다."]] : []),
+              ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 6개월 S0 트리 모델이 과거 평균보다 낫다는 탐색적 신호를 사전 등록한 기준으로 다시 확인한다."],
+              ["블록 수 확보", "예측 기간을 줄이거나 시험 기간을 늘려 비중첩 블록 5개 이상을 확보한 뒤 신뢰구간을 계산한다."],
+              ["RQ3 검정", "구 유형 × 뉴스 상호작용을 사전 정의 실험으로 넣어 기획안의 RQ3를 검정한다."],
+              ["의사결정 연결", "예측 구간이 검증되면 비용 계산기의 손익분기율과 비교하는 판정을 추가하되, 확률과 범위로 제시한다."],
+            ].map(([k, v], i) => (
+              <li key={k} className="flex gap-3">
+                <span className="tnum grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-bold text-accent">{i + 1}</span>
+                <span>
+                  <strong className="text-ink">{k}</strong> <span className="text-ink-2">— {v}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Panel>
+      </div>
+
+      <Disclosure title="실행 기록에 남은 한계 문장 보기" className="mt-6">
+        <div className="space-y-3 text-sm text-ink-2">
+          <p className="text-xs text-muted">
+            주 연구 실행({bundle.run.run_id})과 실험 기록에 저장된 한계입니다. 유튜브 댓글은 이 실행 뒤 별도 사전 설정(docs/youtube-aux-protocol.md)으로 보조 분석을
+            마쳤으므로, 당시의 ‘유튜브 제외’ 문장 대신 현재 상태를 적었습니다.
+          </p>
+          <ul className="list-disc space-y-1 pl-5">
+            {currentLimitations.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </div>
+      </Disclosure>
+
+      <Caveat className="mt-6" title="이 발표의 결론을 쓰는 법">
+        이 결과는 데이터과학 수업의 재현 가능한 회고 워크벤치입니다. 미래 가격 보장이나 투자 판단의 근거가 아니며, 어느 구도 ‘지금 사야 할 곳’으로 제시하지 않습니다.
+      </Caveat>
+    </>
+  );
+}

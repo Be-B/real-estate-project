@@ -1,0 +1,513 @@
+/* Types and helpers for the JSON written by scripts/export_web_data.py. */
+import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
+
+type Num = number | null;
+type Row = Record<string, unknown>;
+
+export interface PanelData {
+  schema_version: number;
+  run_id: string;
+  months: string[];
+  districts: { code: string; name: string }[];
+  columns: Record<string, { label: string; unit: string }>;
+  codes: Record<string, string[]>;
+  values: Record<string, (number | boolean | null)[][]>;
+}
+
+export interface MetricRow {
+  model: string;
+  feature_group: string;
+  horizon_months: number;
+  mae_pp: number;
+  rmse_pp: number;
+  r2?: number;
+  n_train?: number;
+  n_test: number;
+  train_end?: string;
+  test_start?: string;
+  test_end?: string;
+}
+
+export interface Comparison {
+  model: string;
+  feature_group: string;
+  reference_group?: string;
+  paired_rows?: number;
+  mean_error_difference_pp: number;
+  interpretation?: string;
+  months?: number;
+  block_months?: number;
+  effective_nonoverlap_blocks?: number;
+  ci_95?: [number, number] | null;
+  [key: string]: unknown;
+}
+
+export interface RollingValidation {
+  reserved_test_start: string;
+  label_cutoff: string;
+  horizon_months: number;
+  requested_folds: number;
+  eligible_folds: number;
+  validation_months: number;
+  folds: { fold: number; start: string; end: string; n_train: number; n_test: number; train_months: number; test_months: number }[];
+  skipped_folds: { fold: number; start: string; end: string; reason: string }[];
+  method: string;
+  summary: (MetricRow & { folds: number; fold_wins_against_mean: number })[];
+  fold_metrics: (MetricRow & { fold: number })[];
+  limitations: string[];
+}
+
+export interface Experiment {
+  horizon_months: number;
+  as_of_month: string;
+  reporting_lag_months_assumed: number;
+  train_months: number;
+  test_months: number;
+  evaluation_coverage?: {
+    requested_start: string;
+    requested_end: string;
+    requested_window_rows: number;
+    evaluated_rows: number;
+    requested_month_count: number;
+    eligible_test_months: string[];
+    missing_target_rows?: number;
+    missing_persistence_rows_after_target?: number;
+    note?: string;
+  };
+  last_training_label_available_month?: string;
+  target_distribution?: Record<"train" | "evaluation", { rows: number; mean_return_pct: number; median_return_pct: number; negative_share: number }>;
+  seed?: number;
+  features?: Record<string, string[]>;
+  news_coverage?: { train: number; evaluation: number; minimum_required_share: number; b1_included: boolean; note?: string };
+  information_mode?: string;
+  limitations?: string[];
+  rolling_validation?: RollingValidation;
+  [key: string]: unknown;
+}
+
+export interface NewsMeta {
+  articles: number;
+  tone_method: string;
+  count_definition: string;
+  direction_definition: string;
+  scored_articles: number;
+  scored_article_share: number;
+  validated_direction_measure: boolean;
+  notice: string;
+  original_text_public: boolean;
+  quality_totals: { export_rows: number; after_provider_exclusions: number; normalized_articles: number } | null;
+  coverage_month_count: number;
+  coverage_start: string | null;
+  coverage_end: string | null;
+  acquisition: {
+    start: string;
+    end: string;
+    verified_files: number;
+    raw_rows: number;
+    coverage_complete: boolean;
+    query: string;
+    search_scope: string;
+    export_files: number;
+    exports: { start: string; end: string; rows: number }[];
+  };
+}
+
+export interface YoutubeCollection {
+  status: "ok" | "expired" | "invalid";
+  videos?: number;
+  channels?: number;
+  collected_comments?: number;
+  unavailable_videos?: number;
+  failed_videos?: number;
+  start?: string;
+  end?: string;
+  collected_at?: string;
+  delete_or_refresh_by?: string;
+  complete?: boolean;
+  all_comments_complete?: boolean;
+  search_sample_complete?: boolean;
+  policy_status?: string;
+  disclaimer?: string;
+}
+
+/** Optional auxiliary block (youtube_aux.v1). See scripts/export_web_data.py docstring. */
+export interface YoutubeAuxComparisonModel {
+  model: string;
+  paired_rows?: number;
+  mae_pp?: Record<string, number>;
+  rmse_pp?: Record<string, number>;
+  mean_error_difference_pp: number;
+  interpretation?: string;
+  months?: number;
+  block_months?: number;
+  effective_nonoverlap_blocks?: number;
+  ci_95: [number, number] | null;
+  status?: string;
+  note?: string;
+}
+
+export interface YoutubeAuxExperiment {
+  run_id?: string;
+  horizon_months: number;
+  origin_start?: string;
+  reporting_lag_months_assumed?: number;
+  train_months?: number;
+  test_months?: number;
+  youtube_coverage?: Record<string, unknown> & { status?: string; reason?: string };
+  metrics?: MetricRow[];
+  comparison?: { loss?: string; difference?: string; notice?: string; models?: YoutubeAuxComparisonModel[] };
+}
+
+export interface YoutubeAux {
+  schema?: string;
+  protocol?: string;
+  measurement?: string;
+  validated_housing_optimism?: boolean;
+  notice?: string;
+  month_rule?: string;
+  tone_definition?: string;
+  model?: { id?: string; revision?: string; license?: string; korean_in_training_languages?: boolean };
+  corpus?: {
+    source_period?: { start: string; end: string };
+    files_by_status?: Record<string, number>;
+    unique_comments?: number;
+    collected_at?: string;
+  };
+  coverage?: {
+    start?: string;
+    end?: string;
+    scored_comments?: number;
+    outside_requested_months?: number;
+    excluded_edited_after_month?: number;
+    usable_comments?: number;
+    min_comments?: number;
+    months_total?: number;
+    months_available?: number;
+  };
+  human_validation?: { sample_rows?: number; labeled?: boolean };
+  monthly_index?: { month: string; yt_tone: number | null; yt_comment_count?: number; yt_available?: number }[];
+  experiments?: YoutubeAuxExperiment[];
+  [key: string]: unknown;
+}
+
+/** Optional exploratory 6/12-month reanalysis (horizons.v1, scripts/package_horizons.py). */
+export interface HorizonRq1 {
+  horizon_months: number;
+  positive_months: number;
+  negative_months: number;
+  positive_mean_pct: number;
+  negative_mean_pct: number;
+  difference_pp: number;
+  cohens_d: number | null;
+  welch_p_naive: number;
+  block_months: number;
+  effective_nonoverlap_blocks: number;
+  block_ci_95: [number, number] | null;
+  status: string;
+}
+
+export interface HorizonRun {
+  run_id?: string;
+  horizon_months: number;
+  train_end: string;
+  test_start: string;
+  test_end: string;
+  test_months: number;
+  metrics: MetricRow[];
+  vs_mean_baseline: Comparison[];
+  news_vs_b0: Comparison[];
+  rq1: HorizonRq1;
+}
+
+export interface Horizons {
+  schema: string;
+  protocol?: string;
+  status: string;
+  notice: string;
+  horizons: HorizonRun[];
+}
+
+/** Optional exploratory Korean news classifier index (news_classifier.v1). */
+export interface ClassifierHorizon {
+  horizon_months: number;
+  test_start: string;
+  test_end: string;
+  n_test: number;
+  news_mae: { model: string; feature_group: string; mae_pp_lexicon: number; mae_pp_classifier: number }[];
+  classifier_vs_b0: Comparison[];
+  classifier_vs_lexicon: Comparison[];
+  classifier_vs_mean_baseline: Comparison[];
+  rq1: HorizonRq1;
+}
+
+export interface NewsClassifier {
+  schema: string;
+  protocol?: string;
+  status: string;
+  measurement: string;
+  notice: string;
+  validated_direction_measure: boolean;
+  model: { id: string; revision: string; license: string };
+  articles: {
+    normalized_after_dedupe: number;
+    in_coverage_months?: number;
+    model_label_counts: Record<"neutral" | "negative" | "positive", number>;
+    polarity_mean?: number;
+    polarity_std?: number;
+  };
+  index_stats?: Record<string, number>;
+  seoul_fallback_share: number;
+  human_validation: { sample_rows: number; labeled: boolean };
+  seoul_monthly: { month: string; seoul_articles: number; seoul_tone: number | null; district_rows: number }[];
+  horizons: ClassifierHorizon[];
+}
+
+export interface Research {
+  schema_version: number;
+  training_end: string;
+  news_status: string;
+  limitations: string[];
+  diagnostics: {
+    horizon_months: number;
+    target_eda: {
+      rows: number;
+      histogram: { counts: number[]; edges: number[] };
+      quantiles: Record<string, number>;
+      year_summaries: { year: string; rows: number; mean: number; median: number; std: number; q25: number; q75: number }[];
+      spearman_correlations: { feature: string; rho: number; rows: number }[];
+      note: string;
+    };
+    quality: { rate_cutpoints_pct: number[]; by_rate_regime: { rate_regime: string; rows: number; missing_prices: number; missing_share: number }[]; note: string };
+    rq1_news: { status: string; note: string };
+    structural_rate_contrast: Row & {
+      status: string;
+      note: string;
+      low_rate: Row & { months: number; mean: number };
+      high_rate: Row & { months: number; mean: number };
+      high_minus_low: number;
+      welch: { statistic: number; p_value_naive: number; ci_95_naive: [number, number] };
+      levene_p_naive: number;
+      mann_whitney: { statistic: number; p_value_naive: number };
+      hedges_g: number;
+    };
+    linear_regression: {
+      rows: number;
+      features: string[];
+      coefficients: { feature: string; coefficient_pp_per_sd: number; standard_error: number; p_value_naive: number }[];
+      vif: { feature: string; vif: number }[];
+      r_squared: number;
+      adjusted_r_squared: number;
+      residual_diagnostics: {
+        qq_points: { theoretical: number; residual: number }[];
+        shapiro: Row;
+        breusch_pagan: Row;
+        durbin_watson_row_order: number;
+        monthly_mean_residual_acf: { lag_months: number; correlation: number }[];
+      };
+      note: string;
+    };
+    permutation_importance: {
+      repeats: number;
+      rows: { model: string; feature_group: string; feature: string; mae_increase_pp: number; repeat_std_pp: number }[];
+      note: string;
+    };
+    model_error_comparison: { models: Comparison[]; loss: string; difference: string };
+    limitations: string[];
+  };
+  clustering: {
+    status: string;
+    reason?: string;
+    selected_k: number;
+    selected_mean_pairwise_ari: number;
+    selected_silhouette: number;
+    pca_explained_variance_ratio: number[];
+    assignments: { gu_code: string; gu: string; cluster: number; cluster_name: string; pc1: number; pc2: number }[];
+    profiles: { cluster: number; cluster_name: string; district_count: number; mean_price_per_m2: number; mean_jeonse_ratio: number; mean_trade_cnt: number; return_volatility: number; [k: string]: unknown }[];
+    candidates: { k: number; valid: boolean; silhouette: number; mean_pairwise_ari: number; stable: boolean }[];
+    feature_definitions: Record<string, string>;
+    model_use: string;
+    training_start: string;
+    training_end_actual: string;
+    stability_repeats: number;
+    cluster_numbering?: string;
+  };
+  segment_errors: { dimension: string; segment: string; model: string; feature_group: string; rows: number; months: number; mae_pp: number; rmse_pp: number }[];
+  news_hypothesis: Row & {
+    status: string;
+    available_months: number;
+    positive_months: number;
+    negative_months: number;
+    positive_mean_pct: number;
+    negative_mean_pct: number;
+    difference_pp: number;
+    cohens_d: number | null;
+    welch_p_naive: number;
+    welch_ci_95_naive: [number, number];
+    levene_p_naive: number;
+    mann_whitney_p_naive: number;
+    shapiro_positive_p_naive: number;
+    shapiro_negative_p_naive: number;
+    qq_points: { group: string; theoretical: number; observed_return_pct: number }[];
+    block_months: number;
+    effective_nonoverlap_blocks: number;
+    valid_bootstrap_draws: number;
+    block_ci_95: [number, number] | null;
+    threshold_rule: string;
+    note: string;
+  };
+  news_model_gain: { status: string; comparisons: Comparison[] };
+  news_topics: {
+    status: string;
+    training_start_actual: string;
+    training_end_actual: string;
+    training_articles: number;
+    eligible_training_articles: number;
+    vocabulary_size: number;
+    total_articles_transformed: number;
+    n_topics: number;
+    text_processor?: string;
+    tfidf_terms: { term: string; weight: number }[];
+    topics: { topic: number; terms: string[] }[];
+    monthly_topic_shares: ({ month: string } & Record<string, number | string>)[];
+    notice: string;
+  };
+}
+
+export interface WorkbenchBundle {
+  schema_version: number;
+  run: {
+    run_id: string;
+    is_demo: boolean;
+    label?: string;
+    created_at?: string;
+    data_as_of?: string;
+    data_complete?: boolean;
+    row_count?: number;
+    source_names?: string[];
+    information_mode?: string;
+    not_implemented?: string[];
+    notice?: string;
+    runtime?: Row;
+    analysis_runtime?: Row;
+    files_sha256?: Record<string, string>;
+  };
+  news: NewsMeta;
+  experiment: Experiment;
+  metrics: MetricRow[];
+  predictions: {
+    horizon_months: number;
+    months: string[];
+    series: { model: string; feature_group: string }[];
+    by_gu: Record<string, { y_true: Num[]; y_pred: Num[][] }>;
+  };
+  research: Research;
+  sources: { name: string; access: string; coverage: string; implemented: boolean; note: string; url: string }[];
+  geo_attribution: Record<string, string | number | null>;
+  optional_sections: string[];
+  youtube_collection?: YoutubeCollection;
+  youtube_aux?: YoutubeAux;
+  horizons?: Horizons;
+  news_classifier?: NewsClassifier;
+}
+
+export type SeoulGeo = FeatureCollection<Polygon | MultiPolygon, { gu_code: string; gu: string }>;
+
+export interface WorkbenchData {
+  bundle: WorkbenchBundle;
+  panel: PanelData;
+  geo: SeoulGeo;
+}
+
+export async function loadWorkbench(base = "./data/"): Promise<WorkbenchData> {
+  const get = async <T,>(name: string): Promise<T> => {
+    const response = await fetch(base + name);
+    if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+    return (await response.json()) as T;
+  };
+  const [bundle, panel, geo] = await Promise.all([
+    get<WorkbenchBundle>("bundle.json"),
+    get<PanelData>("panel.json"),
+    get<SeoulGeo>("seoul_gu.geojson"),
+  ]);
+  if (bundle.schema_version !== 1 || panel.schema_version !== 1) {
+    throw new Error("웹 데이터 schema_version이 1이 아닙니다. 내보내기 스크립트를 다시 실행하세요.");
+  }
+  return { bundle, panel, geo };
+}
+
+/* ---------- panel helpers ---------- */
+
+export interface MonthRow {
+  month: string;
+  [column: string]: number | boolean | string | null;
+}
+
+export function districtIndex(panel: PanelData, gu: string): number {
+  return panel.districts.findIndex((d) => d.name === gu);
+}
+
+export function numAt(panel: PanelData, column: string, gi: number, mi: number): number | null {
+  const v = panel.values[column]?.[gi]?.[mi];
+  return typeof v === "number" ? v : null;
+}
+
+/** Rows for one district within [start, end], with tone_source decoded. */
+export function districtRows(panel: PanelData, gu: string, start: string, end: string): MonthRow[] {
+  const gi = districtIndex(panel, gu);
+  if (gi < 0) return [];
+  const rows: MonthRow[] = [];
+  panel.months.forEach((month, mi) => {
+    if (month < start || month > end) return;
+    const row: MonthRow = { month };
+    for (const [col, matrix] of Object.entries(panel.values)) {
+      const v = matrix[gi][mi];
+      if (panel.codes[col] && typeof v === "number") row[col] = panel.codes[col][v] ?? null;
+      else row[col] = v;
+    }
+    rows.push(row);
+  });
+  return rows;
+}
+
+/** One month across all districts. */
+export function monthRows(panel: PanelData, month: string) {
+  const mi = panel.months.indexOf(month);
+  return panel.districts.map((d, gi) => ({
+    gu_code: d.code,
+    gu: d.name,
+    price_per_m2: mi < 0 ? null : numAt(panel, "price_per_m2", gi, mi),
+    jeonse_ratio: mi < 0 ? null : numAt(panel, "jeonse_ratio", gi, mi),
+    trade_cnt: mi < 0 ? null : numAt(panel, "trade_cnt", gi, mi),
+    present: mi >= 0,
+  }));
+}
+
+export function countWhere(panel: PanelData, column: string, predicate: (v: number | boolean | null) => boolean) {
+  let n = 0;
+  for (const row of panel.values[column] ?? []) for (const v of row) if (predicate(v)) n += 1;
+  return n;
+}
+
+export const FEATURE_LABELS: Record<string, string> = {
+  price_per_m2: "면적당 가격",
+  jeonse_ratio: "전세가율",
+  base_rate: "기준금리",
+  trade_cnt: "거래 건수",
+  ret_6m: "직전 6개월 변동률",
+  ret_12m: "직전 12개월 변동률",
+  rate_chg: "12개월 금리 변화",
+  bldg_age: "건축 연수",
+  gu_code: "자치구",
+  news_tone: "가격 방향 지수",
+  news_count: "뉴스 기사 수",
+  topic_1_share: "토픽 1 비중",
+  topic_2_share: "토픽 2 비중",
+};
+
+export const GROUP_LABELS: Record<string, string> = {
+  baseline: "단순 기준선",
+  S0: "S0 · 가격·전세가율·금리·구",
+  B0: "B0 · S0+거래·시차·건축연령",
+  B1: "B1 · B0+기사 수·방향 점수",
+  B2: "B2 · B1+학습 기간 토픽",
+};

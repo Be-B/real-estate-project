@@ -354,6 +354,17 @@ def _analyze(args: argparse.Namespace) -> None:
     if (args.bundle / "rolling_audit").exists():
         shutil.copytree(args.bundle / "rolling_audit", args.output / "rolling_audit")
     _save_new_json(args.output / "research.json", report)
+    experiment = bundle.manifest["experiment"].copy()
+    experiment["limitations"] = [
+        note.replace(
+            "튜닝·블록 CI 미수행",
+            "튜닝 미수행; 모델 오차 비교 CI는 연구 보고서의 유효 블록 수에 따라 계산·보류",
+        ).replace(
+            "rolling CV·튜닝·블록 CI는 후속 단계",
+            "튜닝 미수행; 반복 검증과 모델 오차 비교 CI의 상태는 실행별 연구 보고서를 따름",
+        )
+        for note in experiment.get("limitations", [])
+    ]
     manifest = {
         **bundle.manifest,
         "run_id": args.run_id,
@@ -361,6 +372,7 @@ def _analyze(args: argparse.Namespace) -> None:
         "parent_run_id": bundle.manifest["run_id"],
         "created_at": datetime.now(UTC).isoformat(),
         "analysis_runtime": _runtime_info(),
+        "experiment": experiment,
         "not_implemented": [
             "rolling CV" if item == "rolling CV·블록 CI" else item
             for item in bundle.manifest.get("not_implemented", [])

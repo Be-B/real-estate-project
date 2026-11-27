@@ -65,6 +65,10 @@ def test_research_cli_loads_charts_and_rejects_report_tampering(tmp_path, monkey
     result = load_bundle(analyzed)
     assert not any("블록 CI" in item for item in result.manifest["not_implemented"])
     assert "rolling CV" in result.manifest["not_implemented"]
+    assert not any(
+        "블록 CI는 후속 단계" in note or "블록 CI 미수행" in note
+        for note in result.manifest["experiment"]["limitations"]
+    )
     assert result.research["diagnostics"]["rq1_news"]["status"] == "needs_news"
     assert result.research["clustering"]["status"] == "insufficient_data"
     from test_app import APP

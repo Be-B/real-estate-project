@@ -282,7 +282,11 @@ def run_rolling_validation(
             include_xgboost=include_xgboost,
             as_of_month=plan["label_cutoff"],
             feature_ablation=feature_ablation,
-            news_articles=news_articles,
+            # Later titles cannot contribute to this validation window. Avoid
+            # tokenizing and transforming the unused future corpus in every fold.
+            news_articles=news_articles.loc[news_articles.month.le(window["end"])]
+            if news_articles is not None
+            else None,
             topic_tokenizer=topic_tokenizer,
         )
         metrics["fold"], predictions["fold"] = window["fold"], window["fold"]

@@ -1,0 +1,209 @@
+# 서울 주거 의사결정 워크벤치
+
+서울 아파트 가격·금리·뉴스를 살펴보고, **지금 매수와 전세 2년 뒤 매수**의 비용을 같은 조건에서 비교하는 데이터과학 텀 프로젝트입니다. 연구 결과를 다른 사람도 브라우저에서 탐색할 수 있는 웹 워크벤치를 목표로 합니다.
+
+현재는 **서울 전체 실데이터·클릭 가능한 구 지도·고정 모델 비교·분석 진단·비용 시뮬레이션이 동작하는 로컬 웹 앱**입니다. 기본 실행은 검토한 `public_artifacts/current`(`seoul-research-v4`)를 읽습니다. 국토부 상세 매매·전월세 7,700개 구·월 조회를 완료했고, 공개 패키지는 25개 구 × 154개월의 집계 3,850행과 분석 결과만 포함합니다. 뉴스는 2014-01~2014-06의 공개 가능한 집계와 탐색 토픽까지만 연결했으며, 목표 기간인 2014-01~2026-10의 수집과 뉴스 핵심 가설 검정은 진행 중입니다. 유튜브 파생 지표는 별도 정책 승인을 확인하지 못해 분석에서 제외했습니다. 외부 호스팅 배포는 하지 않았습니다.
+
+## 실행
+
+Python 3.12와 uv를 기준으로 검증했습니다. 의존성 버전은 `uv.lock`으로 고정합니다.
+
+```bash
+uv sync --python 3.12
+uv run streamlit run app.py
+```
+
+브라우저에서 `http://localhost:8501`을 엽니다. SSH로 연결한 Mac에서 실행하고 다른 기기로 볼 때는 아래처럼 실행한 뒤 같은 네트워크 또는 Tailscale의 Mac 주소에 `:8501`을 붙여 접속할 수 있습니다. Tailscale 주소는 같은 tailnet에 연결된 기기에서 접근합니다.
+
+```bash
+uv run streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+```
+
+구·기간·화면과 비용 비교 입력은 URL에 보존됩니다. 모든 예시 화면과 다운로드에는 예시 표시를 넣으며, 미학습 모델의 성능·예측 숫자는 생성하지 않습니다.
+
+합성 예시만 확인하려면 `HOUSING_DEMO=1 uv run streamlit run app.py`를 사용합니다. 명시적인 `HOUSING_ARTIFACT_DIR`가 있으면 그 경로가 우선합니다.
+
+## 문서
+
+- [원본 기획안](docs/proposal.pdf): 전달받은 18쪽 PDF. 파일명만 정리했고 내용은 변경하지 않았습니다.
+- [기획안 추출 텍스트](docs/proposal.txt): 요구사항의 위치를 인용하기 위한 원문 추출본입니다.
+- [구현 계획](.omx/plans/workbench-plan.md): 범위, 분석 설계, 단계별 산출물과 완료 기준입니다.
+- [화면·사용성 설계](DESIGN.md): 방문자 흐름, 화면 구성, 디자인과 접근성 기준입니다.
+- [공식 데이터 수집 경로](docs/data-sources.md): API 제공 여부, 키 신청, 정확한 endpoint와 검증 범위입니다.
+- [표준 패널 형식](docs/panel-format.md): 기존 CSV를 웹 화면에 연결하는 열·단위 계약입니다.
+- [실제 수집 목록과 무결성 정보](docs/data-inventory.json): 수집 기간·행 수·누락·집계 checksum입니다.
+
+## 만들려는 경험
+
+1. 관심 구와 기준 월을 고르고 가격·전세가율·금리·뉴스 흐름을 함께 봅니다.
+2. 가격·금리만 쓴 모델과 뉴스 변수를 더한 모델을 동일한 평가 기간에서 비교합니다.
+3. 매수가·대출·금리·전세보증금 등의 가정을 바꿔 2년 비용 차이와 예측 결과를 비교합니다.
+4. 사용한 데이터의 시점, 표본 수, 오차와 한계까지 확인하고 결과 링크를 공유합니다.
+
+현재 지도는 가격·전세가율·거래 수를 월별로 색상 비교하고, 구를 클릭하면 사이드바와 차트의 관심 구가 함께 바뀝니다. 지도 지표와 기준 월도 URL에 포함합니다. 저거래·결측·미수집은 회색 계열로 구별하며 표로도 확인할 수 있습니다. 별도 지도 API 키나 배경 타일 요청은 필요하지 않습니다. 경계는 [KOSTAT 2013 / southkorea·seoul-maps](https://github.com/southkorea/seoul-maps) 단순화 자료이며 기준 연도·라이선스·고정 commit은 `assets/seoul_gu.source.json`에 기록했습니다.
+
+## 현재 고정 실험 결과의 해석
+
+현재 24개월 회고 시험은 요청한 2022-01~2024-10의 850개 구·월 중 성숙 정답·과거 변동률을 갖춘 **748행**을 공통 평가합니다. 34개 월이 모두 일부 구에서 포함되지만 모든 구·월이 완전한 표본은 아닙니다. 가격 결측 등으로 정답이 없는 58행과 기준선의 과거값이 없는 44행은 제외했습니다.
+
+| 변수군 | 고정 설정 | MAE(%p) |
+| --- | --- | ---: |
+| 기준선 | 과거 평균 | 23.193 |
+| 기준선 | 직전 변동률 지속 | 30.299 |
+| S0 | 선형회귀 | 28.337 |
+| S0 | 랜덤포레스트 | 18.992 |
+| S0 | XGBoost | 20.018 |
+| B0 | 선형회귀 | 63.679 |
+| B0 | 랜덤포레스트 | 51.107 |
+| B0 | XGBoost | 47.890 |
+
+S0는 `가격·전세가율·금리 + 구`, B0는 거래량·6/12개월 수익률·금리 변화·건축연령 파생 변수를 추가한 변수군입니다. S0 랜덤포레스트는 이 표본에서 과거 평균보다 MAE가 낮았지만, 이미 holdout을 본 뒤 추가한 변수군의 **사후 탐색 결과**이므로 독립적인 성능 확인이 아닙니다. B0 학습 모델은 모두 과거 평균보다 오차가 컸습니다. 고정 설정 회고 분석이며 예측 구간·최종 모델 채택·매수 권고를 제공하지 않습니다.
+
+모델과 과거 평균의 월별 오차 차이는 구별 행을 월 안에서 먼저 평균한 뒤 24개월 블록으로 평가합니다. 시험 기간이 34개월이라 유효 비중첩 블록이 1개뿐이므로 95% 신뢰구간을 만들지 않았습니다. 행 수 748개를 독립 표본으로 간주해 신뢰구간을 부풀리지 않습니다.
+
+별도로 **학습 구간 반복 검증**을 실행했습니다. 2022-01 이전에 정답까지 확인할 수 있었던 구간만 사용하며, 매 회 전처리와 모델을 새로 적합합니다. 6개월 구간 5회 중 2회는 purge 후 학습 월이 24개 미만이라 제외했고, 2018-06~2019-11의 3회·442행을 평가했습니다. 마지막 정답의 가용 월은 2021-12입니다.
+
+| 고정 설정 | 반복 검증 합산 MAE(%p) | 과거 평균보다 낮은 오차 회수 |
+| --- | ---: | ---: |
+| 과거 평균 기준선 | 29.38 | — |
+| 직전 변동률 지속 | 28.41 | 2/3 |
+| 선형회귀 | 27.89 | 3/3 |
+| 랜덤포레스트 | 27.12 | 2/3 |
+| XGBoost | 27.55 | 2/3 |
+
+앞선 시기의 작은 오차 개선이 이후 holdout으로 이어지지 않았습니다. 기존 holdout 결과를 이미 확인한 뒤 구성한 **탐색 진단**이며, 미열람 최종 시험이나 튜닝 결과가 아닙니다. 검증 기준 월은 겹치지 않지만 24개월 목표 기간은 겹칠 수 있어 독립 표본이나 유의성 검정으로 해석하지 않습니다. 합산 오차는 평가 행 수로 가중하며 신뢰구간을 추정하지 않았습니다. 웹의 실험 비교 화면에서 회차별 오차·기간·제외 사유·요약 CSV를 확인할 수 있습니다.
+
+## 구현 방향
+
+현재 웹은 **Streamlit + Plotly + pandas + requests**로 동작합니다. scikit-learn·SciPy/statsmodels·XGBoost는 `analysis`, Kiwi 형태소 분석은 `text` 선택 의존성입니다. 웹의 `분석 결과` 화면은 목표 분포·상관, 금리 구간별 결측, 학습 구간 전용 수치형 OLS·VIF·QQ/잔차·Shapiro/Breusch–Pagan/ACF, RF/XGBoost 변수군별 permutation 재적합 검증, 구 군집과 세그먼트 오차를 보여 줍니다. 이 OLS는 구 고정효과가 없는 설명용 진단으로 예측 파이프라인과 다르며, 시계열 의존성을 보정하지 않은 p값은 참고값입니다.
+
+```mermaid
+flowchart LR
+    A[실거래·금리·뉴스 원본] --> B[품질 점검·시점 정렬]
+    B --> C[구 × 월 패널]
+    C --> D[시간 분할·학습·평가]
+    D --> E[공개 가능한 집계·예측 산출물]
+    E --> F[웹 탐색·비교·비용 시뮬레이션]
+```
+
+팀원의 수집·학습 작업과 방문자의 조회를 분리합니다. 공개 웹은 검증된 산출물을 읽고, 비용 가정에 따른 계산만 수행하도록 설계합니다. 데이터가 아직 없는 화면에는 빈 상태를 표시하며, 예시 데이터를 쓰는 경우 모든 화면에 예시임을 표시합니다.
+
+## API로 원본 가져오기
+
+국토부는 공공데이터포털에서 **일반 매매·상세 매매·전월세를 필요한 서비스별로 활용신청**합니다. ECOS는 한국은행 API 포털에서 키를 발급받습니다. 키는 `.env.example`의 이름으로 Git에서 제외한 프로젝트 `.env`에 설정합니다. export된 환경변수가 있으면 `.env`보다 우선합니다. 실제 키는 서버에서만 사용하며 화면·다운로드·요청 로그에 출력하지 않습니다.
+
+- `DATA_GO_KR_SERVICE_KEY`: 국토부 매매·전월세. URL-encoded/decoded 키 모두 한 번만 인코딩하도록 처리합니다.
+- `ECOS_API_KEY`: 한국은행 ECOS.
+- `YOUTUBE_API_KEY`: 보조 분석용. 키 인증과 제한된 상위 댓글 수집 명령을 구현했습니다. 실제 연구 대상 채널·영상 코호트는 아직 수집하지 않았습니다.
+
+키 값을 명령 인자로 넘기지 않습니다. 설정 여부는 아래 명령으로 확인합니다.
+
+```bash
+uv run housing sources
+uv run housing fetch-molit --kind sale --gu 11680 --month 202410
+uv run housing fetch-molit --kind sale --sale-service detailed --gu 11680 --month 202410
+uv run housing fetch-molit --kind rent --gu 11680 --month 202410
+uv run housing fetch-ecos --start 201401 --end 202610
+```
+
+월·구는 원하는 범위로 바꿉니다. 각 명령은 전체 페이지를 수집해 `data/raw/` 아래에 시각이 붙은 JSON snapshot을 저장합니다. 키가 없거나 응답이 잘못되면 실패하며, 오류를 거래 0건으로 처리하지 않습니다. 기존 파일은 덮어쓰지 않습니다.
+
+## 장기 이력 → 패널 → 초기 모델 비교
+
+상세 매매·전월세를 구·월별로 저장하고, 같은 명령을 다시 실행하면 성공한 파일을 재사용합니다. 실패한 조회는 0건으로 바꾸지 않고 재시도 대상으로 남깁니다. 기본 병렬도는 3이며 서비스의 신청 계정 쿼터에 맞춰 범위를 조정합니다.
+
+```bash
+uv run housing collect-history --start 201401 --end 202610 --sale-service detailed --workers 3 --output data/raw/seoul-history-201401-202610
+```
+
+집계 명령은 한 번에 한 구만 원본 메모리에 올립니다. 아래 `rates.json`에는 `fetch-ecos`로 저장한 실제 파일 경로를 지정합니다.
+
+```bash
+uv run housing build-history --history data/raw/seoul-history-201401-202610 --rates path/to/rates.json --start 201401 --end 202610 --run-id seoul-panel-v1 --output artifacts/seoul-panel-v1
+```
+
+기본 면적대는 **60㎡ 이상 85㎡ 미만**입니다. `--min-area`, `--max-area`, `--min-trades`로 바꿀 수 있습니다. 매매 해제·직거래와 월세를 제외하고, 표본 5건 미만 월의 가격은 결측으로 둡니다. 전세가율은 같은 면적대의 매매·전세 중위 면적당 가격 비율이며, 서로 다른 거래 구성의 영향을 받을 수 있습니다. 준공 전 계약의 미래 건축연도는 음수 건축연수로 사용하지 않습니다.
+
+```bash
+uv sync --extra analysis --extra text --python 3.12
+uv run --extra analysis --extra text housing train --bundle artifacts/seoul-panel-v1 --test-start 2022-01 --test-end 2024-10 --horizon 24 --rolling-folds 5 --rolling-months 6 --feature-ablation --run-id seoul-models --output artifacts/seoul-models
+uv run --extra analysis --extra text housing analyze --bundle artifacts/seoul-models --run-id seoul-research --output artifacts/seoul-research
+HOUSING_ARTIFACT_DIR=artifacts/seoul-research uv run streamlit run app.py
+```
+
+macOS에서 XGBoost의 OpenMP 런타임이 없으면 `brew install libomp`가 필요합니다. 현재 Mac에는 설치하고 실행을 확인했습니다.
+
+학습량이 커지면 GPU를 사용합니다. 현재 Mac의 Apple M4 Pro GPU는 Metal을 지원하지만, [XGBoost GPU 학습](https://xgboost.readthedocs.io/en/stable/gpu/index.html)은 NVIDIA CUDA가 필요하므로 기존 표형 모델은 CPU로 실행했습니다. 향후 PyTorch 기반 텍스트·신경망 분석을 추가할 때는 [MPS 장치](https://docs.pytorch.org/docs/stable/notes/mps.html)의 실제 사용 가능 여부를 확인하고 로컬 GPU를 우선 사용합니다. 현재 PyTorch 설치나 GPU 학습을 수행한 상태는 아닙니다.
+
+학습 명령은 6·12·24개월 목표와 기본 1개월 공표 지연 **가정**을 지원합니다. 각 학습 라벨은 시험 시작 전에 정답이 확인 가능한 경우만 쓰며, 모델들은 같은 성숙 라벨과 과거 변동률이 있는 시험 표본으로 비교합니다. 최소 24개 학습 월과 2개 시험 월이 필요합니다.
+
+기본 명령은 **고정 설정 단일 holdout 회고 분석**이며, `--rolling-folds`를 지정하면 시험 이전의 반복 검증 진단을 추가합니다. `--rolling-folds 0`은 기존 동작을 유지합니다. 공표 지연과 정답 성숙도를 반영해 구성 가능한 구간 수와 제외 이유를 기록하며, 2회 미만이면 실패합니다. 각 회차의 개별 예측과 지표는 로컬 산출물의 `rolling_audit/`, 공개 가능한 요약은 manifest에 저장합니다.
+
+현재 snapshot으로 과거 당시의 신고 이력을 복원했다고 주장하지 않습니다. 튜닝·최종 모델 선택·미래 예측 구간은 제공하지 않습니다. 학습·시험 뉴스 확인 비율이 각각 80% 이상일 때만 B1을 만들고, B2 토픽은 각 fold의 학습 기간에서 따로 적합합니다. 합성 예시 패널은 이 학습 명령이 거부합니다.
+
+이미 표준화한 CSV를 가져오는 경로도 지원합니다.
+
+```bash
+uv run housing import-panel --csv path/to/panel.csv --source "검토한 자료 출처" --run-id my-snapshot --output artifacts/my-snapshot
+HOUSING_ARTIFACT_DIR=artifacts/my-snapshot uv run streamlit run app.py
+```
+
+합성 파일을 가져오는 경우 `import-panel`에 `--demo`를 지정합니다. 형식·단위·필수 열은 표준 패널 문서를 따릅니다. 앱은 이 경로의 `manifest.json`, `district_month.csv`를 읽으며 checksum이 있으면 확인합니다. 손상된 지정 폴더를 자동으로 예시 결과로 바꾸지 않습니다.
+
+## 유튜브·뉴스
+
+```bash
+uv run housing fetch-youtube --video-id VIDEO_ID_11 --max-pages 2
+```
+
+유튜브는 요청 단계에서 작성자 필드를 제외하고 상위 댓글의 ID·영상·게시/수정 시각·텍스트만 제한 수집합니다. 키 인증과 수집 코드는 검증했지만 연구 코호트는 수집하지 않았습니다. YouTube 정책상 Viewer Sentiment 같은 신규 파생 지표에는 별도 허가·감사가 필요하며 현재 승인 여부를 알 수 없으므로, 유튜브 분석은 제외합니다. 공개 앱에 원문 댓글을 넣지 않습니다.
+
+빅카인즈는 로그인한 공식 UI의 다운로드 응답을 받아 허용한 5개 열만 로컬 파일로 저장합니다. 브라우저 쿠키나 프로필을 복사하지 않고 파일 SHA-256·행 수를 검사하며, 큰 XLSX 한 건은 투영 CSV와 정규화 결과의 동등성까지 확인했습니다. 현재 공개 패키지는 2014-01~2014-06의 정제 기사 10,000건에서 만든 6개월 집계와 탐색 TF-IDF/LDA만 포함합니다. 전체 목표 기간 수집은 진행 중이며 RQ1은 뉴스 확인 월이 부족해 수행하지 않았습니다.
+
+공식 export를 패널에 연결하고 같은 파일로 B2를 재현하는 명령은 다음과 같습니다. `<export...>`에는 직접 내려받은 CSV/XLSX 전체를 넣습니다. `train --news-files`는 import manifest의 파일명과 SHA-256이 정확히 같은 입력만 허용합니다.
+
+```bash
+uv run --extra analysis housing import-news --bundle artifacts/seoul-panel-v1 --files <export1.xlsx> <export2.csv> --coverage-start 2014-01 --coverage-end 2026-10 --allow-unvalidated-direction --run-id seoul-news --output artifacts/seoul-news
+uv run --extra analysis --extra text housing train --bundle artifacts/seoul-news --test-start 2022-01 --test-end 2024-10 --horizon 24 --rolling-folds 5 --rolling-months 6 --feature-ablation --news-files <export1.xlsx> <export2.csv> --topic-tokenizer kiwi --run-id seoul-news-models --output artifacts/seoul-news-models
+uv run --extra analysis --extra text housing analyze --bundle artifacts/seoul-news-models --news-files <export1.xlsx> <export2.csv> --topic-tokenizer kiwi --run-id seoul-news-research --output artifacts/seoul-news-research
+```
+
+`--allow-unvalidated-direction`은 원 기획안의 가격 방향 어휘를 탐색 점수로 쓸 때만 지정합니다. 이 값은 검증된 감성·정서 점수가 아닙니다. `analyze --news-files`는 학습 산출물에 토픽 적합 정보가 없을 때의 fallback입니다. 토픽 학습은 월 층화 고정 표본을 최대 20,000건 사용합니다.
+
+## 기획안 요구 추적
+
+| 필수 영역 | 현재 산출물 | 상태 |
+| --- | --- | --- |
+| EDA·품질 | 분포·상관·연도 요약, 금리 구간별 결측 | 구현·공개 |
+| 구조적 통계 진단 | 학습 전용 OLS/VIF/잔차 진단, 금리 구간 대조 | 구현·탐색; 뉴스 RQ1의 대체가 아님 |
+| 뉴스·텍스트 | 6개월 집계와 탐색 TF-IDF/LDA | 부분; 2014-01~2026-10 수집 및 RQ1 대기 |
+| 예측·검증 | 기준선/S0/B0, 단일 holdout, 3개 유효 rolling fold | 구현; 사후 변수군 결과는 독립 확인 아님 |
+| 구 유형·세그먼트 | K=3, 25개 구, 평균 ARI 0.895, silhouette 0.272, PCA 설명분산 0.578+0.252, 세그먼트 오차 | 구현·탐색 |
+| 비용·의사결정 | 양쪽 24개월 후 동일 주택 보유, 이자·사용자 비용·여유자금 기회비용·수익률 민감도 | 구현; 명목비용·이자만 상환, 법정 기본값·자동 권고 없음 |
+
+## 현재 검증과 다음 단계
+
+```bash
+uv run --extra analysis --extra text pytest
+uv run ruff check .
+uv run ruff format --check .
+```
+
+비용 계산의 고정 기대값, API 페이지네이션·오류·키 비노출, 표준 패널·다운로드 출처 표시, Streamlit의 7개 화면·필터·공유 링크를 테스트합니다. 비용 화면은 양쪽이 24개월 뒤 같은 주택을 보유한다고 놓고 이자·사용자 입력 비용·여유자금 기회비용·수익률 민감도를 명목금액으로 비교합니다. 법정 세율·대출 적격성·현재가치 할인·자동 권고를 제공하지 않습니다.
+
+다음 단계는 빅카인즈 목표 기간 수집을 마치고 뉴스 측정의 타당성을 검토한 뒤 RQ1과 B1/B2를 다시 실행하는 것입니다. 유튜브는 파생 지표 승인이 확인되기 전까지 보조 분석에서도 제외합니다.
+
+공개용 소형 산출물을 다시 만들 때는 검토한 완결 패널·실험 폴더에서 아래처럼 새 경로로 패키징합니다. 이는 로컬 파일 준비이며 외부 호스팅 배포 명령이 아닙니다.
+
+```bash
+uv run python scripts/package_public.py --source artifacts/seoul-research-v4 --output public_artifacts/new-snapshot
+```
+
+수집 원본 거래·기사·댓글·인증값은 포함하지 않습니다. 공개 패키지는 패널·평가 예측·지표·연구 진단·허용된 manifest만 포함합니다. 뉴스 입력 파일명과 checksum은 재현성 정보로 manifest에 남기며, 패키지를 다시 읽어 checksum·평가 표본·정답·지표의 일치를 확인합니다.
+
+## 저장소 상태
+
+- Git 기본 브랜치: `main`.
+- 원본 PDF SHA-256: `f00effc8eaffca72e8001d7774493cfffd78dc6e32b8a5e4226dc517238e65a9`.
+- 원본 데이터, 모델 파일, API 키, 로컬 실행 기록은 기본적으로 Git에서 제외합니다.
+- 실제 배포 시에는 원본 데이터와 별개로 검토한 소형 공개 산출물을 배포 패키지에 포함합니다. 공개 범위와 데이터 이용 조건은 배포 전에 확정합니다.

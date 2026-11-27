@@ -1,0 +1,23 @@
+{
+  "collected_as_of": "2026-11-26T06:51:22.467631+00:00",
+  "period_start": "2014-01",
+  "period_end": "2026-10",
+  "districts": 25,
+  "months": 154,
+  "raw_sale_rows": 953307,
+  "raw_rent_rows": 2673247,
+  "snapshots_expected": 7700,
+  "snapshots_present": 7700,
+  "unresolved_request_errors": 0,
+  "panel_rows": 3850,
+  "price_missing_rows": 68,
+  "area_m2": {
+    "min_inclusive": 60,
+    "max_exclusive": 85
+  },
+  "min_trades": 5,
+  "panel_sha256": "b3ca392cf3438732eec1dc7c883a1c4b979edd62f09a8e55c00e4975c80dac24",
+  "raw_index_sha256": "8c6e7cbe525f6eda5eb6ac15e9b45678e859a2c917e5a3311a942a40c3446516",
+  "information_mode": "current-snapshot retrospective; not point-in-time",
+  "notice": "현재 snapshot의 회고 분석 자료. 원본 거래·키는 Git에 포함하지 않음"
+}

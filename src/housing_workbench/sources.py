@@ -56,7 +56,7 @@ def source_status() -> list[dict]:
             "YOUTUBE_API_KEY",
             "현재 접근 가능한 공개 댓글",
             True,
-            "키 인증 확인·상위 댓글 제한 수집 구현. 연구용 채널 목록·집계는 준비 중.",
+            "API 키로 공개 영상·댓글 수집 가능. 댓글 감성 등 파생 분석의 추가 약관 적용은 별도 확인.",
             "https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list",
         ),
     ]

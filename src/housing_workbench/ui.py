@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import math
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, is_dataclass
+from datetime import UTC, datetime
 from html import escape
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -381,6 +384,62 @@ def _render_explore(
     _download_panel(selected, bundle, gu)
 
 
+def _render_youtube_collection(path: Path | None = None) -> None:
+    """Show local collection provenance without loading comment text or calling APIs."""
+    path = path or Path(__file__).resolve().parents[2] / "data/raw/youtube-study/manifest.json"
+    if not path.exists():
+        return
+    with st.expander("YouTube 영상·댓글 수집 상태", expanded=True):
+        try:
+            inventory = json.loads(path.read_text())
+            deadline = datetime.fromisoformat(
+                inventory["delete_or_refresh_by"].replace("Z", "+00:00")
+            )
+            if deadline.tzinfo is None:
+                raise ValueError
+            if deadline <= datetime.now(UTC):
+                st.info("저장된 YouTube 자료의 갱신 기한이 지나 수집 현황 표시를 보류했습니다.")
+                return
+            counts = [inventory[key] for key in ("videos", "channels", "collected_comments")]
+            if any(
+                isinstance(value, bool) or not isinstance(value, int) or value < 0
+                for value in counts
+            ):
+                raise ValueError
+            for column, label, value in zip(
+                st.columns(3),
+                ("수집 대상 영상", "선택 채널", "저장한 공개 댓글"),
+                counts,
+                strict=True,
+            ):
+                column.metric(label, f"{value:,}")
+            st.caption(
+                f"영상 게시 기간 {inventory['start']}~{inventory['end']} · 수집 {inventory['collected_at'][:10]} · 갱신·삭제 기한 {deadline.date()}"
+            )
+            st.write(
+                "공개 영상·댓글 수집 결과입니다. 댓글 감성 점수와 예측 보조 변수는 아직 계산하지 않았으며, 기존 뉴스 모델의 성능과 구분합니다."
+            )
+            st.caption(
+                "분기별 검색 표본과 영상별 제한 페이지의 상위 댓글입니다. 전체 댓글·과거 여론의 대표 표본을 뜻하지 않으며, 수집 현황은 관심 구·기간 필터와 별개입니다. 작성자 이름·계정 필드는 수집하지 않습니다."
+            )
+            if "unavailable_videos" in inventory and "failed_videos" in inventory:
+                st.caption(
+                    f"댓글 이용 불가 {inventory['unavailable_videos']:,}개 영상 · 재시도 대상 {inventory['failed_videos']:,}개 영상. 이용 불가와 실패는 댓글 0건을 뜻하지 않습니다."
+                )
+            if not inventory["complete"]:
+                st.info(
+                    "일부 수집이 남아 있습니다. 실패와 이용 불가 영상은 댓글 0건으로 처리하지 않습니다."
+                )
+            elif not inventory["all_comments_complete"]:
+                st.caption(
+                    "전체 댓글을 확인한 상태가 아닙니다. 페이지 상한과 댓글 이용 불가 상태를 함께 확인하세요."
+                )
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            st.info(
+                "YouTube 수집 현황 파일을 확인할 수 없습니다. 댓글 수나 분석 결과를 추정하지 않습니다."
+            )
+
+
 def _render_news(bundle: Bundle, selected: pd.DataFrame, gu: str, _start: str, _end: str) -> None:
     _page_header(
         "뉴스와 여론",
@@ -392,6 +451,8 @@ def _render_news(bundle: Bundle, selected: pd.DataFrame, gu: str, _start: str, _
         return
 
     is_demo = bool(bundle.manifest.get("is_demo", False))
+    if not is_demo:
+        _render_youtube_collection()
     if is_demo:
         st.warning(
             "뉴스 지표도 합성 예시입니다. 실제 기사·댓글 수집 또는 논조 분석 결과가 아닙니다."

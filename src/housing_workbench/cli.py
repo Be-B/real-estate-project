@@ -511,6 +511,49 @@ def _youtube(args: argparse.Namespace) -> None:
     print("갱신·삭제 기한:", payload["delete_or_refresh_by"])
 
 
+def _youtube_corpus(args: argparse.Namespace) -> None:
+    from housing_workbench.youtube_corpus import collect_corpus
+
+    load_credentials()
+    result = collect_corpus(
+        os.environ.get("YOUTUBE_API_KEY", ""),
+        output=args.output,
+        start=args.start,
+        end=args.end,
+        queries=tuple(args.query),
+        max_channels=args.max_channels,
+        videos_per_query=args.videos_per_query,
+        comment_pages=args.comment_pages,
+    )
+    fields = (
+        "start",
+        "end",
+        "videos",
+        "channels",
+        "collected_comments",
+        "unavailable_videos",
+        "failed_videos",
+        "complete",
+        "all_comments_complete",
+        "delete_or_refresh_by",
+    )
+    print(json.dumps({key: result.get(key) for key in fields}, ensure_ascii=False, indent=2))
+    print(
+        "수집 원문은 비공개 로컬 파일에만 저장했습니다. 감성 점수와 예측 피처는 계산하지 않았습니다."
+    )
+    if not result["complete"]:
+        raise ValueError("일부 영상 수집이 완료되지 않았습니다. 같은 명령으로 재개할 수 있습니다.")
+
+
+def _youtube_purge(args: argparse.Namespace) -> None:
+    from housing_workbench.youtube_corpus import purge_expired
+
+    paths = purge_expired(args.output, dry_run=not args.apply)
+    print(f"만료된 YouTube 파일 {len(paths)}개 {'삭제' if args.apply else '삭제 대상 확인'}")
+    if not args.apply:
+        print("실제 삭제는 --apply를 지정할 때만 실행합니다.")
+
+
 def _history_collect(args: argparse.Namespace) -> None:
     from housing_workbench.districts import DISTRICTS
     from housing_workbench.history import collect_history
@@ -686,6 +729,19 @@ def main(argv: list[str] | None = None) -> int:
     youtube.add_argument("--video-id", required=True)
     youtube.add_argument("--max-pages", type=int, default=2)
     youtube.add_argument("--output", type=Path)
+    corpus = commands.add_parser(
+        "collect-youtube", help="기간별 공개 영상과 댓글을 재개 가능하게 수집"
+    )
+    corpus.add_argument("--start", default="2020-01", help="영상 게시 시작 월 YYYY-MM")
+    corpus.add_argument("--end", default="2026-10", help="영상 게시 종료 월 YYYY-MM")
+    corpus.add_argument("--query", nargs="+", default=["서울 아파트 집값", "부동산 전망"])
+    corpus.add_argument("--max-channels", type=int, default=20)
+    corpus.add_argument("--videos-per-query", type=int, default=5)
+    corpus.add_argument("--comment-pages", type=int, default=2)
+    corpus.add_argument("--output", type=Path, default=Path("data/raw/youtube-study"))
+    purge = commands.add_parser("purge-youtube", help="수집한 YouTube 원문의 만료 파일 확인·삭제")
+    purge.add_argument("--output", type=Path, default=Path("data/raw/youtube-study"))
+    purge.add_argument("--apply", action="store_true", help="확인한 만료 파일을 실제로 삭제")
     history = commands.add_parser(
         "collect-history", help="서울 구별 매매·전월세 이력을 캐시하며 수집"
     )
@@ -731,6 +787,10 @@ def main(argv: list[str] | None = None) -> int:
             _import_news(args)
         elif args.command == "fetch-youtube":
             _youtube(args)
+        elif args.command == "collect-youtube":
+            _youtube_corpus(args)
+        elif args.command == "purge-youtube":
+            _youtube_purge(args)
         elif args.command == "collect-history":
             _history_collect(args)
         elif args.command == "build-history":

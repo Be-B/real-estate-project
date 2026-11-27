@@ -2,7 +2,7 @@ import pytest
 from test_ingestion import FakeResponse, FakeSession
 
 from housing_workbench.ingestion import SourceError
-from housing_workbench.youtube import fetch_comments
+from housing_workbench.youtube import YouTubeError, fetch_comments
 
 VIDEO = "Abcdefgh123"
 
@@ -64,3 +64,42 @@ def test_errors_do_not_turn_into_zero_comments_or_expose_key():
     with pytest.raises(SourceError) as error:
         fetch_comments(VIDEO, "private-test-key", session=session)
     assert "private-test-key" not in str(error.value)
+
+
+def test_known_api_reason_is_typed_without_exposing_remote_message():
+    session = FakeSession(
+        [
+            FakeResponse(
+                status_code=403,
+                payload={
+                    "error": {
+                        "message": "secret-key appeared in remote message",
+                        "errors": [{"reason": "commentsDisabled"}],
+                    }
+                },
+            )
+        ]
+    )
+    with pytest.raises(YouTubeError) as error:
+        fetch_comments(VIDEO, "secret-key", session=session)
+    assert error.value.reason == "commentsDisabled"
+    assert "secret-key" not in str(error.value)
+
+
+def test_unknown_api_reason_is_reduced_to_generic_error():
+    session = FakeSession(
+        [FakeResponse(status_code=403, payload={"error": {"errors": [{"reason": "leak-me"}]}})]
+    )
+    with pytest.raises(YouTubeError) as error:
+        fetch_comments(VIDEO, "secret-key", session=session)
+    assert error.value.reason == "unknown"
+    assert "leak-me" not in str(error.value)
+
+
+def test_malformed_api_reason_is_also_generic():
+    session = FakeSession(
+        [FakeResponse(status_code=403, payload={"error": {"errors": [{"reason": []}]}})]
+    )
+    with pytest.raises(YouTubeError) as error:
+        fetch_comments(VIDEO, "secret-key", session=session)
+    assert error.value.reason == "unknown"

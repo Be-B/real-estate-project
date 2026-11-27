@@ -5,7 +5,54 @@ from datetime import UTC, datetime
 
 import requests
 
-from housing_workbench.ingestion import SourceError, _required_secret, _safe_get
+from housing_workbench.ingestion import SourceError, _required_secret
+
+_KNOWN_REASONS = {
+    "accessNotConfigured",
+    "authError",
+    "commentsDisabled",
+    "dailyLimitExceeded",
+    "forbidden",
+    "keyInvalid",
+    "keyExpired",
+    "quotaExceeded",
+    "rateLimitExceeded",
+    "userRateLimitExceeded",
+    "unauthorized",
+    "videoNotFound",
+}
+
+
+class YouTubeError(SourceError):
+    """Sanitized YouTube API failure with an allowlisted machine reason."""
+
+    def __init__(self, reason: str = "unknown", *, status_code: int | None = None) -> None:
+        self.reason = reason if isinstance(reason, str) and reason in _KNOWN_REASONS else "unknown"
+        self.status_code = (
+            status_code if type(status_code) is int and 100 <= status_code <= 599 else None
+        )
+        super().__init__(f"YouTube Data API: 요청 오류({self.reason})입니다.")
+
+
+def _request_json(client, url: str, params: dict) -> dict:
+    try:
+        response = client.get(url, timeout=30, params=params)
+    except Exception:
+        raise YouTubeError() from None
+    status = getattr(response, "status_code", None)
+    try:
+        payload = response.json()
+    except Exception:
+        raise YouTubeError(status_code=status) from None
+    if not isinstance(payload, dict):
+        raise YouTubeError(status_code=status)
+    if status != 200 or "error" in payload:
+        try:
+            reason = payload["error"]["errors"][0]["reason"]
+        except (KeyError, IndexError, TypeError):
+            reason = "unknown"
+        raise YouTubeError(reason, status_code=status)
+    return payload
 
 
 def fetch_comments(video_id: str, api_key: str, *, max_pages: int = 2, session=None) -> dict:
@@ -30,21 +77,12 @@ def fetch_comments(video_id: str, api_key: str, *, max_pages: int = 2, session=N
         }
         if next_token:
             params["pageToken"] = next_token
-        response = _safe_get(
+        payload = _request_json(
             client,
-            "YouTube Data API",
             "https://www.googleapis.com/youtube/v3/commentThreads",
-            params=params,
+            params,
         )
-        try:
-            payload = response.json()
-        except Exception:
-            raise SourceError("YouTube: JSON 응답을 해석할 수 없습니다.") from None
-        if (
-            not isinstance(payload, dict)
-            or "error" in payload
-            or not isinstance(payload.get("items"), list)
-        ):
+        if not isinstance(payload.get("items"), list):
             raise SourceError("YouTube: 댓글 목록 응답 형식이 유효하지 않습니다.")
         for item in payload["items"]:
             try:

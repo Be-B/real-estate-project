@@ -8,13 +8,13 @@
 - 상세 매매 `RTMSDataSvcAptTradeDev`: 서비스 활용신청 반영 후 같은 조건 **305행** 수집 성공. 일반·상세는 별도 서비스이며 각각 승인되어야 한다.
 - 전월세 `RTMSDataSvcAptRent`: 강남구 2024-10 **1,728행** 전체 페이지 수집 성공.
 - ECOS 사용자 키: 2014-01~2026-10 **154개월** 수집 성공. 공개 샘플만 확인한 상태에서 실제 사용자 키 수집으로 진행했다.
-- YouTube: 사용자가 지정한 기존 프로젝트 `.env`의 `YOUTUBE_API_KEY`를 로컬 설정으로 복사하고, 공식 `i18nLanguages.list`의 HTTP 200 응답으로 키 활성화를 확인했다. 아직 연구용 채널·영상 코호트의 댓글을 수집하지 않았다.
+- YouTube: 사용자가 지정한 기존 프로젝트 `.env`의 `YOUTUBE_API_KEY`로 공식 `i18nLanguages.list`의 HTTP 200 응답을 확인한 뒤, 2020-01~2026-10의 20개 채널·70개 영상에서 상위 댓글 3,763건을 비공개 수집했다. 실패 영상은 0개, 접근 불가는 1개다. 공개 데이터 조회에는 Google 사용자 로그인이나 OAuth가 필요하지 않다. 파생 분석은 수행하지 않았다.
 - 서울 25개 구 장기 수집은 재시도 후 **7,700개 snapshot 완료·잔여 오류 0**이다. 매매 953,307행·전월세 2,673,247행 원본 응답을 보존하고 3,850행 패널을 만들었다. 전체 성공·누락은 `data/raw/seoul-history-201401-202610/summary.json`, 공유용 집계 목록은 `docs/data-inventory.json`에서 확인한다.
 - BigKinds: 회원 로그인 상태의 공식 검색·다운로드 흐름으로 2014-01~2026-10의 154개월을 수집했다. 54개 파일·원시 433,532행의 기간 연속성, UI 건수·파일 행 수·SHA-256을 검증했고 정규화 뒤 415,685건을 집계했다.
 
 ## 결론
 
-핵심 패널은 API로 수집할 수 있다. 국토교통부의 아파트 매매·전월세 실거래가는 공공데이터포털 REST API가 있고, 한국은행 기준금리는 ECOS Open API가 있다. 두 경로 모두 인증키가 필요하다. 뉴스는 빅카인즈의 회원 다운로드로 먼저 확보하는 것이 공식 안내에서 확실히 확인된 경로다. 유튜브 댓글은 YouTube Data API로 기술적으로 조회할 수 있지만, 약관상 저장·공개 조건과 쿼터를 먼저 검토해야 한다.
+핵심 패널은 API로 수집할 수 있다. 국토교통부의 아파트 매매·전월세 실거래가는 공공데이터포털 REST API가 있고, 한국은행 기준금리는 ECOS Open API가 있다. 두 경로 모두 인증키가 필요하다. 뉴스는 빅카인즈의 회원 다운로드로 먼저 확보하는 것이 공식 안내에서 확실히 확인된 경로다. 유튜브 공개 댓글 원문도 현재 API 키로 조회할 수 있다. 다만 원문 보존·공개와 별개로, 댓글 감성 같은 파생 지표는 추가 정책 절차가 필요하다.
 
 | 데이터 | 현재 권장 수집 경로 | API/인증 상태 | 이번 단계의 판정 |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@
 | 기준금리 | 한국은행 ECOS `StatisticSearch` | ECOS Open API 인증키 신청 | 구현·실제 수집 확인 |
 | 기준금리 대조 | 한국은행 기준금리 변동표 | 키 없음, 웹 표 | API 장애/결측 대조용 |
 | 뉴스 | 빅카인즈 검색 결과 다운로드 | 회원 로그인 필요, 공식 공개 REST endpoint는 이번 확인에서 찾지 못함 | 공식 UI export 2014-01~2026-10 수집·검증 완료 |
-| 유튜브 영상·댓글 | YouTube Data API v3 | Google Cloud 프로젝트·자격 증명·쿼터 | 키 활성화·제한 수집 코드 확인, 코호트 미수집 |
+| 유튜브 영상·댓글 | YouTube Data API v3 | API 키로 공개 데이터 조회; 파생 지표 승인은 별도 | 20채널·70영상·상위 댓글 3,763건 비공개 수집; 파생 분석 안 함 |
 | 정책 보도자료 | 기관별 공공데이터포털 API 또는 수동 목록 | 기관별로 분리 확인 필요 | 정책 목록 파일 먼저 |
 
 ## 1. 국토교통부 아파트 매매
@@ -124,15 +124,29 @@ GET https://www.googleapis.com/youtube/v3/commentThreads
 | `textFormat` | `plainText` | 분석용 텍스트 형식 |
 | API key | Google Cloud 프로젝트의 키 | 코드·Git·클라이언트에 노출 금지 |
 
-상위 댓글의 게시 시각은 API `snippet`에서 확인할 수 있으나, 댓글 thread 응답에는 모든 답글이 포함된다는 보장이 없다. 공식 문서는 완전한 답글을 위해 `comments.list`와 `parentId`를 추가 호출해야 한다고 설명한다. 기본 프로젝트의 일일 할당량은 10,000 단위이며 `commentThreads.list`는 호출당 1 단위라고 명시되어 있다. 페이지마다 비용이 발생하므로 대상 채널·동영상·기간을 먼저 고정한다.
+상위 댓글의 게시 시각은 API `snippet`에서 확인할 수 있으나, 댓글 thread 응답에는 모든 답글이 포함된다는 보장이 없다. 공식 문서는 완전한 답글을 위해 `comments.list`와 `parentId`를 추가 호출해야 한다고 설명한다. [2026-11-12 기준 공식 쿼터 표](https://developers.google.com/youtube/data/determine_quota_cost)는 `search.list`를 다른 쿼터와 분리된 하루 100회·호출당 1회로, 그 밖의 API 메서드를 합계 하루 10,000 units로 설명한다. `commentThreads.list`는 호출당 1 unit이고 각 페이지 요청에도 비용이 발생한다. 과거의 “검색 호출당 100 units” 설명을 현행값으로 사용하지 않는다.
 
 중요한 제한:
 
-- Google Cloud에서 프로젝트·자격증명을 만들어야 한다. [YouTube Developer Policies](https://developers.google.com/youtube/terms/developer-policies)는 자격 증명·개인정보 처리·약관 표기를 요구한다.
+- Google Cloud 프로젝트의 현재 API 키로 공개 영상과 공개 댓글을 조회할 수 있다. 이 흐름에는 Google 사용자 로그인이나 OAuth가 필요하지 않다. [YouTube Developer Policies](https://developers.google.com/youtube/terms/developer-policies)의 자격 증명·개인정보 처리·약관 표기 조건은 별도로 지킨다.
 - API로 얻은 비인가 데이터는 필요한 기간만, 최대 30일 저장 후 삭제 또는 갱신해야 한다고 정책에 적혀 있다. 따라서 수년치 댓글 원문을 장기 보관해 공개·재현하는 설계는 정책 검토 없이는 진행하지 않는다.
-- [YouTube Derived Metrics Policy](https://developers.google.com/youtube/terms/derived-metrics-policy)는 Viewer Sentiment Analysis 같은 댓글 NLP 파생 지표를 승인 대상 Analytics & Reporting 사용 사례로 다룬다. 현재 프로젝트의 추가 약관·감사 승인을 확인하지 못했으므로 댓글 파생 지표와 유튜브 보조 분석은 수행하지 않는다.
-- 작성자 이름·채널 ID·프로필 정보는 수집하지 않는다. 공개 앱에는 원문 댓글과 댓글별 식별자를 넣지 않고, 정책상 허용되는 집계 피처만 검토 후 포함한다.
+- [YouTube Derived Metrics Policy](https://developers.google.com/youtube/terms/derived-metrics-policy)는 Viewer Sentiment Analysis 같은 댓글 NLP 파생 지표를 승인 대상 Analytics & Reporting 사용 사례로 다룬다. 승인된 경우에도 독자 생성 지표임을 YouTube API 데이터와 명확히 구분하고, 통계·파생 지표는 최대 36개월만 보관한다. 현재 추가 약관·감사 승인 여부는 확인되지 않았으므로 원문 수집과 파생 분석을 분리한다.
+- 댓글 작성자의 이름·채널 ID·프로필 정보는 수집하지 않는다. 영상 게시 채널의 ID·이름과 영상 제목·게시 시각은 코호트 출처를 위해 비공개 저장한다. 공개 앱에는 원문 댓글과 댓글별 식별자를 넣지 않고, 정책상 허용되는 집계 피처만 검토 후 포함한다.
 - 웹 스크래핑은 YouTube 정책에서 금지한다. API 키 없이 수집으로 우회하지 않는다.
+
+현재 코퍼스는 다음 명령으로 만들었다. 같은 설정으로 다시 실행하면 검증한 로컬 캐시를 재사용해 이어간다.
+
+```bash
+uv run housing collect-youtube --start 2020-01 --end 2026-10 --max-channels 20 --videos-per-query 5 --comment-pages 2 --output data/raw/youtube-study
+uv run housing purge-youtube --output data/raw/youtube-study
+uv run housing purge-youtube --output data/raw/youtube-study --apply  # 확인한 만료 파일을 실제 삭제할 때만
+```
+
+검색어는 `서울 아파트 집값`, `부동산 전망`이다. 각 검색어와 분기에서 현재 관련도 상위 5개씩 총 280개 후보를 만들고, 시간·검색어 순으로 처음 나타난 20개 고유 채널을 고정한 뒤 채널 필터와 중복 제거를 거쳐 70개 영상을 선택했다. 첫 수집 실행은 검색 56회, 댓글 84회 요청으로 댓글 3,763건을 저장했으며 실패 0건·접근 불가 영상 1개로 작업 자체는 완료됐다. 다만 영상별 상위 댓글을 최대 2페이지만 수집했으므로 `all_comments_complete=false`이고, 전체 채널·영상·댓글이나 여론을 대표하지 않는다.
+
+원문 갱신·삭제 기한은 `2026-12-27T10:42:51.717118+00:00`로 manifest에 기록했다. `purge-youtube`는 기본 dry run이고 `--apply`에서만 실제 삭제한다. 만료 파일 관리 동작은 구현했지만 자동 실행 스케줄은 설치하지 않았으므로 기한 전에 사람이 재수집 또는 삭제 명령을 실행해야 한다. 원문과 키는 Git·공개 앱에 포함하지 않는다.
+
+신청 폼의 Section 5에서 `Education & Research`와 `Analytics & Reporting`을 선택하려면 숫자형 Google Cloud 프로젝트 번호, 법적 이름·연락처·주소, HTTPS 앱·개인정보 처리방침 URL, 스크린샷 또는 스크린캐스트가 필요하다. Console은 로그인 화면까지만 확인되어 프로젝트 번호를 임의로 채우지 않았다. 사실관계 초안과 제출 조건은 [YouTube 파생 지표 승인 신청 준비](youtube-access-request.md)에 정리했으며, 소유자 최종 검토와 동의 전에는 제출하지 않는다.
 
 ## 6. 정책 보도자료
 
@@ -152,7 +166,7 @@ GET https://www.googleapis.com/youtube/v3/commentThreads
 - 사용자 키로 일반·상세 매매·전월세·ECOS의 실제 수집을 확인했다. 장기 수집은 구·월 snapshot을 캐시하고 실패만 재시도한다. API 키 값과 원본 요청 URL은 로그에 남기지 않는다.
 - 원본 정규화·25개 구×154개월 집계, 고정 설정 holdout, 성숙 라벨만 쓰는 반복 검증 3개 fold를 구현했다. EDA, 설명용 OLS/VIF/잔차, RF·XGBoost permutation 중요도, K-means 안정성/PCA와 세그먼트 오차도 `research.json`에 저장한다.
 - BigKinds export 정규화와 154개월 월 집계, Kiwi 토큰화 기반 TF-IDF/LDA, B1/B2와 탐색 RQ1을 실행했다. 제목 방향 표현이 확인된 기사는 26,706건(6.42%)이고 구별 방향 점수의 서울 대체율은 96.36%라 검증된 감성·여론 측정으로 해석하지 않는다.
-- 유튜브 댓글 제한 수집은 작성자 필드를 요청에서 제외한다. 원문/ID는 비공개 원본에만 저장하고, 일부 페이지 수집은 `complete=false`, 갱신·삭제 기한을 metadata에 기록한다. 연구용 수집·자동 갱신/삭제·집계 피처는 아직 완료하지 않았다.
+- 유튜브 댓글 코퍼스 수집은 작성자 필드를 요청에서 제외한다. 20개 채널·70개 영상에서 상위 댓글 3,763건을 비공개 수집했고, 작업 실패는 0건이었다. 영상별 2페이지만 가져와 전체 댓글 완료 상태는 아니며, 갱신·삭제 기한을 metadata에 기록했다. 자동 스케줄과 파생 집계 피처는 구현·실행하지 않았다.
 
 ## 연결·범위 체크리스트
 
@@ -162,7 +176,11 @@ GET https://www.googleapis.com/youtube/v3/commentThreads
 - [x] 1개 구·1개월씩 매매·전월세 API를 실제 키로 호출하고 XML 필드·단위·페이지네이션 확인, 전체 이력 수집 완료
 - [x] ECOS 2014-01~2026-10 월별 결과를 실제 키로 수집
 - [x] 빅카인즈 2014-01~2026-10 기간 수집과 기간 연속성 검증 완료; 검색식·저장 열은 고정, 원문은 재배포하지 않음
-- [x] 유튜브 키 활성화와 30일 갱신·삭제 조건 확인; 파생 지표 승인을 확인하지 못해 연구 코호트 수집과 분석 제외
+- [x] 유튜브 키 활성화와 공개 댓글 조회, 30일 원문 갱신·삭제 조건 확인
+- [x] 제한된 YouTube 연구 코퍼스 수집 완료; 전체 모집단 대표성이나 전체 댓글 수집은 주장하지 않음
+- [x] 만료 대상 dry run과 `--apply` 삭제 명령 구현
+- [ ] 30일 이내 재수집·삭제 담당과 실행 절차 확인(자동화하면 스케줄 동작 검증)
+- [ ] 파생 지표 amendment·감사 승인 확인; 승인 전에는 감성 지표를 생성·공개하지 않음
 
 ## 공식 근거
 
@@ -171,4 +189,4 @@ GET https://www.googleapis.com/youtube/v3/commentThreads
 - [한국은행 ECOS Open API](https://ecos.bok.or.kr/api/): 인증키 신청 포털.
 - [한국은행 기준금리 추이](https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200761): 변경일 기준의 공식 대조 표.
 - [빅카인즈 사용자 매뉴얼](https://www.bigkinds.or.kr/manual/%EB%B9%85%EC%B9%B4%EC%9D%B8%EC%A6%88_%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A7%A4%EB%89%B4%EC%96%BC.pdf): 회원 다운로드와 검색 결과 export 범위.
-- [YouTube 댓글 thread API](https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list), [쿼터 계산](https://developers.google.com/youtube/data/determine_quota_cost), [개발자 정책](https://developers.google.com/youtube/terms/developer-policies), [파생 지표 정책](https://developers.google.com/youtube/terms/derived-metrics-policy): 호출 조건, 쿼터, 보관·공개·파생 분석 승인 제약.
+- [YouTube 댓글 thread API](https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list), [쿼터 계산](https://developers.google.com/youtube/data/determine_quota_cost), [개발자 정책](https://developers.google.com/youtube/terms/developer-policies), [파생 지표 정책](https://developers.google.com/youtube/terms/derived-metrics-policy), [감사·쿼터 신청 폼](https://support.google.com/youtube/contact/yt_api_form): 호출 조건, 현행 쿼터, 보관·공개·파생 분석 승인과 제출 정보.

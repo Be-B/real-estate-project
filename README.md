@@ -139,7 +139,7 @@ macOS에서 XGBoost의 OpenMP 런타임이 없으면 `brew install libomp`가 �
 
 기본 명령은 **고정 설정 단일 holdout 회고 분석**이며, `--rolling-folds`를 지정하면 시험 이전의 반복 검증 진단을 추가합니다. `--rolling-folds 0`은 기존 동작을 유지합니다. 공표 지연과 정답 성숙도를 반영해 구성 가능한 구간 수와 제외 이유를 기록하며, 2회 미만이면 실패합니다. 각 회차의 개별 예측과 지표는 로컬 산출물의 `rolling_audit/`, 공개 가능한 요약은 manifest에 저장합니다.
 
-현재 snapshot으로 과거 당시의 신고 이력을 복원했다고 주장하지 않습니다. 튜닝·최종 모델 선택·미래 예측 구간은 제공하지 않습니다. 학습·시험 뉴스 확인 비율이 각각 80% 이상일 때만 B1을 만들고, B2 토픽은 각 fold의 학습 기간에서 따로 적합합니다. 합성 예시 패널은 이 학습 명령이 거부합니다.
+현재 snapshot으로 과거 당시의 신고 이력을 복원했다고 주장하지 않습니다. 튜닝·최종 모델 선택·미래 예측 구간은 제공하지 않습니다. 학습·시험 구·월 행에서 뉴스량과 방향 지수가 함께 있는 비율이 각각 80% 이상일 때만 B1을 만듭니다. 이는 기사 점수 비율이나 감성 측정 정확도 기준이 아닙니다. 기사 중 점수를 확인한 비율은 별도로 기록하며, 방향 지수는 해당 표현이 있는 일부 제목의 미검증 대리 지표입니다. B2 토픽은 각 fold의 학습 기간에서 따로 적합합니다. 합성 예시 패널은 이 학습 명령이 거부합니다.
 
 이미 표준화한 CSV를 가져오는 경로도 지원합니다.
 
@@ -160,7 +160,14 @@ uv run housing fetch-youtube --video-id VIDEO_ID_11 --max-pages 2
 
 빅카인즈는 로그인한 공식 UI의 다운로드 응답을 받아 허용한 5개 열만 로컬 파일로 저장합니다. 브라우저 쿠키나 프로필을 복사하지 않고 파일 SHA-256·행 수를 검사하며, 큰 XLSX 한 건은 투영 CSV와 정규화 결과의 동등성까지 확인했습니다. 현재 공개 패키지는 2014-01~2014-06의 정제 기사 10,000건에서 만든 6개월 집계와 탐색 TF-IDF/LDA만 포함합니다. 전체 목표 기간 수집은 진행 중이며 RQ1은 뉴스 확인 월이 부족해 수행하지 않았습니다.
 
-공식 export를 패널에 연결하고 같은 파일로 B2를 재현하는 명령은 다음과 같습니다. `<export...>`에는 직접 내려받은 CSV/XLSX 전체를 넣습니다. `train --news-files`는 import manifest의 파일명과 SHA-256이 정확히 같은 입력만 허용합니다.
+이번 수집 파일은 sidecar에 기록한 날짜 범위·검색식·행 수·SHA-256을 먼저 검증합니다. 모든 날짜가 겹침·공백 없이 2014-01-01~2026-10-31을 채워야 아래 전체 실행이 시작됩니다. 동일 파일의 XLSX/CSV 두 표현을 중복 입력하지 않습니다.
+
+```bash
+uv run --extra analysis --extra text python scripts/news_pipeline.py --verify-only
+uv run --extra analysis --extra text python scripts/news_pipeline.py --base artifacts/seoul-live-2014-2026-v1 --prefix seoul-full-news-v1
+```
+
+직접 다른 공식 export를 패널에 연결하는 명령은 다음과 같습니다. `<export...>`에는 실제 조회 범위를 모두 채운 CSV/XLSX 전체를 넣습니다. `--coverage-start/end`는 사용자의 조회 완료 선언이므로 파일의 최소·최대 기사 날짜만으로 정하지 않습니다. `train --news-files`는 import manifest의 파일명과 SHA-256이 정확히 같은 입력만 허용합니다.
 
 ```bash
 uv run --extra analysis housing import-news --bundle artifacts/seoul-panel-v1 --files <export1.xlsx> <export2.csv> --coverage-start 2014-01 --coverage-end 2026-10 --allow-unvalidated-direction --run-id seoul-news --output artifacts/seoul-news

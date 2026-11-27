@@ -119,10 +119,28 @@ def test_low_district_count_falls_back_to_seoul_and_unqueried_month_is_absent(tm
     output = pd.DataFrame(result["rows"])
     january = output.loc[output.month.eq("2020-01") & output.gu.eq("강남구")].iloc[0]
     february = output.loc[output.month.eq("2020-02") & output.gu.eq("강남구")].iloc[0]
-    assert january.used_seoul_fallback and january.news_count == 5 and january.seoul_count == 5
+    assert january.used_seoul_fallback and january.news_count == 1 and january.seoul_count == 5
+    assert january.tone_article_count == 5
     assert february.news_count == 0 and february.news_missing and february.tone_source == "missing"
     assert "2020-03" not in set(output.month)
     json.dumps(result, ensure_ascii=False, allow_nan=False)
+
+
+def test_news_volume_keeps_district_units_across_tone_fallback_threshold(tmp_path):
+    path = tmp_path / "news.csv"
+    write_news(
+        path,
+        [row(f"g{i}", title=f"강남구 집값 상승 {i}") for i in range(10)]
+        + [row(f"j{i}", title=f"종로구 집값 하락 {i}", gu="종로구") for i in range(9)]
+        + [row(f"c{i}", title=f"서울 주택 기사 {i}", gu="") for i in range(100)],
+    )
+    output = pd.DataFrame(aggregate_news(read_news(path), ["2020-01"])["rows"]).set_index("gu")
+    assert output.loc["강남구", "news_count"] == 10
+    assert not output.loc["강남구", "used_seoul_fallback"]
+    assert output.loc["종로구", "news_count"] == 9
+    assert output.loc["종로구", "used_seoul_fallback"]
+    assert output.loc["종로구", "tone_article_count"] == 119
+    assert output.loc["중구", "news_count"] == 0
 
 
 def test_unvalidated_direction_lexicon_is_opt_in(tmp_path):

@@ -421,6 +421,10 @@ def _import_news(args: argparse.Namespace) -> None:
                 "articles": len(articles),
                 "quality_by_file": quality,
                 "tone_method": aggregation["tone_method"],
+                "count_definition": aggregation["count_definition"],
+                "direction_definition": aggregation["direction_definition"],
+                "scored_articles": aggregation["scored_article_count"],
+                "scored_article_share": aggregation["scored_article_share"],
                 "validated_direction_measure": False,
                 "notice": aggregation["notice"],
                 "inputs": [

@@ -291,7 +291,9 @@ def aggregate_news(
                     "gu_code": code,
                     "gu": gu,
                     "month": month,
-                    "news_count": int(len(selected)),
+                    # Volume always counts district mentions, even when tone
+                    # uses the city fallback. Never mix city and district units.
+                    "news_count": int(len(district)),
                     "news_tone": tone,
                     "tone_source": tone_source,
                     "district_count": int(len(district)),
@@ -299,6 +301,7 @@ def aggregate_news(
                     "used_seoul_fallback": scope == "seoul_fallback",
                     "news_missing": tone is None,
                     "scored_articles": int(len(values)),
+                    "tone_article_count": int(len(selected)),
                     "scored_share": float(len(values) / len(selected)) if len(selected) else None,
                 }
             )
@@ -307,6 +310,10 @@ def aggregate_news(
         "rows": rows,
         "coverage_months": months,
         "article_count": int(len(work)),
+        "scored_article_count": int(work.direction_tone.notna().sum()),
+        "scored_article_share": float(work.direction_tone.notna().mean()) if len(work) else None,
+        "count_definition": "district-title mentions only; never replaced by Seoul volume",
+        "direction_definition": "mean score among scored titles only; district or marked Seoul fallback",
         "tone_method": "manual annotation; unvalidated direction fallback allowed"
         if accept_unvalidated
         else "manual annotation only",

@@ -407,7 +407,10 @@ def _render_news(bundle: Bundle, selected: pd.DataFrame, gu: str, _start: str, _
             "이 지수는 미검증 가격 방향 사전 또는 검증 전 수동 입력의 탐색 점수입니다. 검증된 감성·정서 측정이나 RQ1의 확정 결론으로 해석하지 않습니다."
         )
         st.caption(
-            f"실제 조회 확인 {len(news_metadata.get('coverage_months', []))}개월. 구의 기사가 10건 미만이면 같은 월 서울 지수로 대체하며, 조회하지 않은 월은 결측입니다."
+            f"실제 조회 확인 {len(news_metadata.get('coverage_months', []))}개월. 기사 수는 항상 해당 구를 언급한 제목 수입니다. 10건 미만이면 방향 지수만 같은 월 서울 지수로 대체하며, 조회하지 않은 월은 결측입니다."
+        )
+        st.caption(
+            "방향 지수는 방향 표현에 점수가 매겨진 제목 일부의 평균입니다. 점수 확인 비율(scored_share)은 지수 산출에 선택한 구 또는 서울 기사 수(tone_article_count)를 분모로 하며, 모든 기사의 감성을 대표하지 않습니다."
         )
 
     title_suffix = "예시 논조" if is_demo else "저장된 뉴스 논조"
@@ -449,6 +452,7 @@ def _render_news(bundle: Bundle, selected: pd.DataFrame, gu: str, _start: str, _
             "district_count",
             "seoul_count",
             "scored_articles",
+            "tone_article_count",
             "scored_share",
         )
         if column in selected

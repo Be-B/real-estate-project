@@ -213,7 +213,23 @@ def run_holdout(
             **news_coverage,
             "minimum_required_share": 0.8,
             "b1_included": "B1" in groups,
-            "note": "조회·점수 확인 비율이 학습·평가 각각 80% 이상일 때만 B1 비교를 수행합니다.",
+            "article_scoring_share_by_row": {
+                name: {
+                    "nonmissing_rows": int(rows.scored_share.notna().sum()),
+                    "median": float(rows.scored_share.median())
+                    if rows.scored_share.notna().any()
+                    else None,
+                    "minimum": float(rows.scored_share.min())
+                    if rows.scored_share.notna().any()
+                    else None,
+                    "p10": float(rows.scored_share.quantile(0.1))
+                    if rows.scored_share.notna().any()
+                    else None,
+                }
+                for name, rows in (("train", train), ("evaluation", test))
+                if "scored_share" in rows
+            },
+            "note": "80% 기준은 학습·평가 구·월 행에서 뉴스량과 방향 지수가 비결측인 비율입니다. 기사 점수 확인 비율이나 측정 정확도 기준이 아닙니다. 방향 지수는 점수가 매겨진 일부 제목만의 미검증 대리 지표이며, scored_share 분포를 별도로 기록합니다.",
         },
         "train_digest": hashlib.sha256(
             train[[*base, "gu_code", "target"]].to_csv(index=False).encode()
@@ -225,7 +241,7 @@ def run_holdout(
         "limitations": [
             "고정 설정 단일 holdout; rolling CV·튜닝·블록 CI는 후속 단계",
             "과거 신고 이력 미복원; 진정한 당시 정보 기반 검증이 아님",
-            "정책·토픽·군집 피처 및 RQ1/RQ3·예측 구간 미구현",
+            "정책·군집 예측 피처와 검증된 감성 라벨·미래 예측 구간은 포함하지 않음",
         ],
     }
     return pd.DataFrame(metrics), pd.concat(predictions, ignore_index=True), context

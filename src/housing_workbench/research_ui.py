@@ -122,18 +122,23 @@ def render_research(bundle: Bundle, _selected: pd.DataFrame, gu: str, _start: st
                 st.warning("안정성 기준을 통과한 분할이 없어 탐색용으로만 표시합니다.")
             points = pd.DataFrame(cluster["assignments"])
             points["관심 구"] = points.gu.eq(gu).map({True: 18, False: 10})
+            points["구 이름"] = points.gu.where(points.gu.eq(gu), "")
             figure = px.scatter(
                 points,
                 x="pc1",
                 y="pc2",
                 color="cluster_name",
-                text="gu",
+                text="구 이름",
                 size="관심 구",
                 hover_name="gu",
                 labels={"pc1": "주성분 1", "pc2": "주성분 2", "cluster_name": "구 유형"},
             )
             figure.update_traces(textposition="top center")
+            figure.update_layout(legend=dict(orientation="h", y=1.1, title_text="구 유형"))
             st.plotly_chart(figure, width="stretch")
+            st.caption(
+                "관심 구만 이름표로 강조합니다. 다른 점을 가리키거나 누르면 구 이름을 확인할 수 있습니다."
+            )
             variance = cluster["pca_explained_variance_ratio"]
             st.caption(
                 f"PCA 설명력 {variance[0]:.1%} + {variance[1]:.1%}. 유형 번호는 가치·매수 추천 순위가 아닙니다. {cluster['model_use']}"
@@ -150,12 +155,12 @@ def render_research(bundle: Bundle, _selected: pd.DataFrame, gu: str, _start: st
                 },
             )
             with st.expander("구 배정·후보 K·피처 정의"):
-                _table(points.drop(columns="관심 구"))
+                _table(points.drop(columns=["관심 구", "구 이름"]))
                 _table(cluster["candidates"])
                 st.json(cluster["feature_definitions"])
             st.download_button(
                 "구 유형 CSV 내려받기",
-                csv_for_download(points.drop(columns="관심 구"), bundle),
+                csv_for_download(points.drop(columns=["관심 구", "구 이름"]), bundle),
                 file_name="district_types.csv",
                 mime="text/csv",
             )

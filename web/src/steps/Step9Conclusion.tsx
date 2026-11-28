@@ -3,7 +3,7 @@ import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useWorkbench } from "@/lib/context";
-import { ciIncludesZero, findClassifierHorizon, findHorizon, findLlmHorizon, historyExtensionSummary, horizonSummary, pick, youtubeSummary } from "@/lib/derived";
+import { ciIncludesZero, findClassifierHorizon, findHorizon, findLlmHorizon, featureGroupSummary, historyExtensionSummary, horizonSummary, kpiSummary, MEASURE_LABELS, pick, rq3Summary, seasonalitySummary, shapSummary, youtubeLlmSummary, youtubeSummary } from "@/lib/derived";
 import { fmt } from "@/lib/format";
 
 export function Step9Conclusion() {
@@ -35,6 +35,16 @@ export function Step9Conclusion() {
   const h12 = exps.find((e) => e.horizon_months === 12)?.comparison?.models ?? [];
   const h6AllZero = h6.length > 0 && h6.every((m) => ciIncludesZero(m.ci_95));
   const h12Pending = h12.length > 0 && h12.every((m) => !m.ci_95);
+
+  const rq3 = rq3Summary(bundle.plan_tests);
+  const kpi = kpiSummary(bundle.plan_tests);
+  const fg6 = featureGroupSummary(bundle.feature_groups, 6);
+  const shap = shapSummary(bundle.eda_extras);
+  const stl = seasonalitySummary(bundle.eda_extras);
+  const yl = youtubeLlmSummary(bundle.youtube_llm);
+  const treesWorseThanMean =
+    !!fg6 && fg6.meanMae !== null && fg6.b0pTreeMae.xgb !== null && fg6.b0pTreeMae.rf !== null && Math.min(fg6.b0pTreeMae.xgb, fg6.b0pTreeMae.rf) > fg6.meanMae;
+  const llmSix = yl?.six ?? [];
 
   const stored = [...bundle.research.limitations, ...bundle.research.diagnostics.limitations, ...(bundle.experiment.limitations ?? [])].filter(
     (l) => !/유튜브|YouTube/i.test(l),
@@ -87,17 +97,47 @@ export function Step9Conclusion() {
     {
       RQ: "RQ2 (댓글, 보조)",
       기준: "Y1 − B1 95% 구간 상한 < 0",
-      결과: `6개월: ${h6AllZero ? "세 모델 모두 구간이 0 포함" : "확인 필요"} · 12개월: ${h12Pending ? `유효 블록 ${h12[0]?.effective_nonoverlap_blocks}개로 구간 보류` : "확인 필요"}`,
-      판정: "개선 근거 없음",
+      결과: `6개월: ${h6AllZero ? "세 모델 모두 구간이 0 포함" : "확인 필요"} · 12개월: ${h12Pending ? `유효 블록 ${h12[0]?.effective_nonoverlap_blocks}개로 구간 보류` : "확인 필요"}${yl ? ` · LLM 라벨 Y1 6개월: ${llmSix.map((m) => `${m.model} ${fmt.pp3(m.mean_error_difference_pp)} ${fmt.ci(m.ci_95, 3)}`).join(", ")}, 12개월은 블록 ${yl.h12?.y1_vs_b1[0]?.effective_nonoverlap_blocks ?? "?"}개로 보류` : ""}`,
+      판정: yl ? (yl.anyWorse6 ? "개선 근거 없음 · LLM 라벨 XGBoost 6개월은 유의하게 악화" : "개선 근거 없음") : "개선 근거 없음",
       tone: "caution" as const,
     },
-    {
-      RQ: "RQ3",
-      기준: "유형별 계수 비교·상호작용 검정",
-      결과: `K = ${c.selected_k} 유형 기술(ARI ${fmt.d3(c.selected_mean_pairwise_ari)}), 유형별 오차 비교만 수행`,
-      판정: "검정 미수행",
-      tone: "neutral" as const,
-    },
+    ...(fg6
+      ? [
+          {
+            RQ: "피처 추가 (탐색)",
+            기준: "같은 모델 B0 대비 오차 차이 95% 구간 < 0",
+            결과: `6개월 holdout B0c XGBoost ${fmt.pp3(fg6.c.xgb?.mean_error_difference_pp)} ${fmt.ci(fg6.c.xgb?.ci_95, 3)} · B0p XGBoost ${fmt.pp3(fg6.p.xgb?.mean_error_difference_pp)} ${fmt.ci(fg6.p.xgb?.ci_95, 3)}, 랜덤포레스트 ${fmt.pp3(fg6.p.rf?.mean_error_difference_pp)} ${fmt.ci(fg6.p.rf?.ci_95, 3)} · B0p 트리 MAE ${fmt.d2(fg6.b0pTreeMae.xgb)}·${fmt.d2(fg6.b0pTreeMae.rf)}%p, 과거 평균 ${fmt.d2(fg6.meanMae)}%p`,
+            판정: treesWorseThanMean ? "B0c 효과 없음 · B0p는 B0 트리 오차를 줄였지만 과거 평균보다 여전히 나쁨" : "탐색적 신호 · 재검증 필요",
+            tone: "caution" as const,
+          },
+        ]
+      : []),
+    rq3
+      ? {
+          RQ: "RQ3",
+          기준: "유형 × 뉴스 상호작용 결합 Wald 검정, α = 0.05",
+          결과: `주 분석(${rq3.primary.horizon_months}개월·${MEASURE_LABELS[rq3.primary.measure]}) χ²(${rq3.primary.joint_wald.df}) = ${fmt.d2(rq3.primary.joint_wald.statistic)}, p = ${fmt.d3(rq3.primary.joint_wald.p_value)} · 6개월 민감도 ${rq3.sens.filter((x) => x.horizon_months === 6).map((x) => `${MEASURE_LABELS[x.measure]} p = ${fmt.d3(x.joint_wald.p_value)}`).join(", ")}${rq3.h6AllReject ? "(모두 기각)" : ""} · 표본의 ${fmt.share1(rq3.fallbackShare)}가 서울 공통 뉴스, ${rq3.tests}개 검정 미보정`,
+          판정: rq3.primary.joint_wald.reject_null ? "주 분석에서 유형별 차이 확인 (탐색적)" : "유형별 차이 근거 없음 · 6개월 기각은 서울 공통 뉴스·미보정이라 약함",
+          tone: "caution" as const,
+        }
+      : {
+          RQ: "RQ3",
+          기준: "유형별 계수 비교·상호작용 검정",
+          결과: `K = ${c.selected_k} 유형 기술(ARI ${fmt.d3(c.selected_mean_pairwise_ari)}), 유형별 오차 비교만 수행`,
+          판정: "검정 미수행",
+          tone: "neutral" as const,
+        },
+    ...(kpi
+      ? [
+          {
+            RQ: "비즈니스 KPI",
+            기준: "모델 판단의 2년 뒤 결과가 전세가율 통념보다 좋다",
+            결과: `holdout ${fmt.int(kpi.scope.district_months)}행: 학습 모델 ${kpi.trainedCount}개 중 ${kpi.nearAllBuy}개가 거의 전부 ‘매수’ → 정밀도 ${fmt.d3(kpi.primary?.precision)} = 기저 비율 ${fmt.d3(kpi.baseRate)} · 통념 규칙은 매수 ${kpi.conventional.buy_signals}행, 정밀도 ${fmt.d3(kpi.conventional.precision)} · 평균 실현 이익 차이 ${fmt.pp2(kpi.scope.primary_comparison.mean_advantage_difference_pp)}(합산 ${fmt.pp2(kpi.pooled.primary_comparison.mean_advantage_difference_pp)}), 신뢰구간 보류(블록 ${kpi.blocks}개)`,
+            판정: "미충족 · ‘항상 매수’ 대 ‘거의 안 함’의 차이일 뿐",
+            tone: "caution" as const,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -120,6 +160,24 @@ export function Step9Conclusion() {
             text: `6개월은 세 모델 모두 Y1 − B1 구간이 0을 포함했고, 12개월은 구간을 보류했습니다. 사람 라벨 검증도 ${yt?.labeled ? "완료" : "아직"}입니다.`,
             source: "6단계 · 유튜브 보조 실험",
           },
+          ...(rq3
+            ? [
+                {
+                  figure: `RQ3 · p = ${fmt.d3(rq3.primary.joint_wald.p_value)}`,
+                  text: `주 분석(${rq3.primary.horizon_months}개월·${MEASURE_LABELS[rq3.primary.measure]})에서 구 유형별로 뉴스와 가격의 관계가 다르다는 근거가 없었습니다. 6개월 민감도는 ${rq3.h6AllReject ? "세 지수 모두 기각했지만" : "일부 기각했지만"} 표본의 ${fmt.share1(rq3.fallbackShare)}가 서울 공통 뉴스이고 ${rq3.tests}개 검정을 보정하지 않았습니다.`,
+                  source: "7단계 · 유형 × 뉴스 상호작용",
+                },
+              ]
+            : []),
+          ...(kpi
+            ? [
+                {
+                  figure: "KPI · 미충족",
+                  text: `모델 ${kpi.trainedCount}개 중 ${kpi.nearAllBuy}개가 거의 모든 행에 ‘매수’를 내 정밀도(${fmt.d3(kpi.primary?.precision)})가 기저 비율과 같았습니다. 통념 대비 우위(${fmt.pp2(kpi.scope.primary_comparison.mean_advantage_difference_pp)})는 ‘항상 매수’ 대 ‘거의 안 함’의 차이이고 신뢰구간은 보류했습니다.`,
+                  source: "8단계 · KPI 사후 검증",
+                },
+              ]
+            : []),
           ...(s6
             ? [
                 {
@@ -176,6 +234,26 @@ export function Step9Conclusion() {
                 학습 이력을 2011년부터로 늘린 재계산은 탐색적이며 뉴스 자료가 없어 기준선·S0·B0만 평가했습니다. 과거 평균 기준선이 학습 창에 따라 달라졌고({fmt.pp2(hx.holdoutMeanShift?.mean_error_difference_pp)} {fmt.ci(hx.holdoutMeanShift?.ci_95)}, 2022+ 시험), 2022년 금리 충격 이후 국면이 달라 이전 기간의 B0 트리 이득이 이어지지 않았습니다.
               </li>
             )}
+            {(rq3 || fg6 || stl || shap || yl) && (
+              <li>
+                RQ3 상호작용·KPI·B0c/B0p·계절성·SHAP·댓글 LLM 라벨은 2022-01 이후 시험 기간을 이미 본 뒤의 탐색적 분석이며, 비교를 보정하지 않았습니다.
+              </li>
+            )}
+            {rq3 && (
+              <li>
+                RQ3는 구 뉴스가 거의 없어({fmt.share1(rq3.fallbackShare)}가 서울 공통 값) 유형 간 차이를 구별 뉴스 효과로 읽을 수 없고, 6개월 민감도의 기각도 같은 이유로 약합니다.
+              </li>
+            )}
+            {kpi && (
+              <li>
+                KPI 사후 검증에서 모델이 거의 항상 ‘매수’를 냈고(상승기 학습), {kpi.k.assumptions.area_m2}㎡·자기자본 {fmt.share1(kpi.k.assumptions.equity_share)}·단순 이자만 반영해 세금·거래비용·보유비용이 없으며, 비중첩 블록 {kpi.blocks}개라 신뢰구간이 없습니다.
+              </li>
+            )}
+            {shap && (
+              <li>
+                SHAP은 모델이 무엇에 기댔는지의 설명이지 인과가 아닙니다. 뉴스 논조({shap.news?.rank}위)는 논조가 낮을수록 예측을 올리는 역방향 관계를 학습했습니다. 가격 계절성은 약하고(KW p = {fmt.d3(stl?.kwP)}) 달 효과도 유의하지 않았습니다.
+              </li>
+            )}
             <li>학습 표본과 시험 표본의 목표 분포가 크게 달랐습니다(평균 변동률 {fmt.pct1(bundle.experiment.target_distribution?.train.mean_return_pct)} → {fmt.pct1(bundle.experiment.target_distribution?.evaluation.mean_return_pct)}).</li>
           </ul>
           <h3 className="mt-5 flex items-center gap-2 text-sm font-semibold text-ink">
@@ -185,20 +263,29 @@ export function Step9Conclusion() {
             <li>{bundle.youtube_aux?.notice ?? "보조 분석이 패키지에 없습니다."}</li>
             <li>관련도 순 검색으로 고른 20개 채널의 상위 댓글이며 확률 표본이나 전체 여론이 아닙니다.</li>
             <li>사람 라벨 검증용 {fmt.int(yt?.sampleRows)}건 표본은 준비만 했고 라벨링하지 않았습니다. rolling 검증도 하지 않았습니다.</li>
+            {yl && (
+              <li>
+                댓글 LLM 라벨({fmt.int(yl.y.comments.labeled)}건)의 Sonnet–Opus κ {fmt.d3(yl.y.llm_agreement.cohen_kappa)}는 LLM 간 일치도이며 사람 검증이 아닙니다. Y1은 6개월에서 개선이 없었고 XGBoost는 {fmt.pp3(yl.xgb6?.mean_error_difference_pp)} {fmt.ci(yl.xgb6?.ci_95, 3)}로 유의하게 나빠졌습니다.
+              </li>
+            )}
             <li>12개월 선형회귀의 큰 악화(Y1 − B1 {fmt.pp3(h12.find((m) => m.model === "선형회귀")?.mean_error_difference_pp)})는 짧은 학습 기간의 외삽 불안정일 수 있으나 원인을 진단하지 않았습니다.</li>
           </ul>
         </Panel>
         <Panel title="다음 단계">
           <ol className="space-y-3 text-sm">
             {[
-              ["측정 검증", `준비한 뉴스 제목·댓글 각 300건 블라인드 표본에 사람 라벨을 붙여 사전·분류 모델·${llm ? "LLM 논조·" : ""}댓글 지수의 정확도를 확인하고, 그 전까지는 ‘감정’이라 부르지 않는다.${llm ? " LLM 간 κ는 사람 검증을 대신하지 못한다." : ""}`],
+              ["측정 검증", `준비한 뉴스 제목·댓글 각 300건 블라인드 표본에 사람 라벨을 붙여 사전·분류 모델·${llm ? "LLM 논조·" : ""}댓글${yl ? "(대리 지표·LLM 라벨)" : ""} 지수의 정확도를 확인하고, 그 전까지는 ‘감정’이라 부르지 않는다.${llm ? " LLM 간 κ는 사람 검증을 대신하지 못한다." : ""}${rq3 && kpi ? " 사람 300건 라벨링이 기획안에서 남은 마지막 항목이다." : ""}`],
               ...(c6Reverse ? [["역방향 신호 재검증", l6Zero ? "분류 모델 지수 6개월의 역방향 연관은 LLM 지수에서 재현되지 않았다. 사람 라벨로 두 지수의 타당도를 가린 뒤, 새 기간과 사전 등록한 기준으로만 다시 검정한다." : "분류 모델 지수 6개월의 역방향 연관을 새 기간과 사전 등록한 기준으로 다시 검정한다."]] : []),
               s0Fragile
                 ? ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 2022년 이후에도 어떤 모델이 과거 평균을 이기는지(예: B0 트리)를 학습 시작 시점과 기준선 정의를 사전 등록해 확인한다. 6개월 S0 신호는 학습 이력에 따라 사라졌으므로 가설로도 약하다."]
                 : ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 6개월 S0 트리 모델이 과거 평균보다 낫다는 탐색적 신호를 사전 등록한 기준으로 다시 확인한다."],
               ["블록 수 확보", "예측 기간을 줄이거나 시험 기간을 늘려 비중첩 블록 5개 이상을 확보한 뒤 신뢰구간을 계산한다."],
-              ["RQ3 검정", "구 유형 × 뉴스 상호작용을 사전 정의 실험으로 넣어 기획안의 RQ3를 검정한다."],
-              ["의사결정 연결", "예측 구간이 검증되면 비용 계산기의 손익분기율과 비교하는 판정을 추가하되, 확률과 범위로 제시한다."],
+              rq3
+                ? ["RQ3 재검정", "구별 뉴스를 충분히 확보해 서울 공통 값 비율을 낮춘 뒤, 사전 등록한 기준으로 유형 × 뉴스 상호작용을 다시 검정한다. 지금은 구별 뉴스 효과를 식별할 수 없다."]
+                : ["RQ3 검정", "구 유형 × 뉴스 상호작용을 사전 정의 실험으로 넣어 기획안의 RQ3를 검정한다."],
+              kpi
+                ? ["의사결정 연결", "KPI는 모델이 항상 ‘매수’를 내 성립하지 않았다. 하락기를 학습에 포함하고 미열람 시험 구간에서 매수·전세를 가려내는지 확인한 뒤, 비용 계산기의 손익분기율과 비교하는 판정을 확률과 범위로 제시한다."]
+                : ["의사결정 연결", "예측 구간이 검증되면 비용 계산기의 손익분기율과 비교하는 판정을 추가하되, 확률과 범위로 제시한다."],
             ].map(([k, v], i) => (
               <li key={k} className="flex gap-3">
                 <span className="tnum grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-bold text-accent">{i + 1}</span>

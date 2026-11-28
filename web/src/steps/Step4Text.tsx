@@ -7,6 +7,7 @@ import { useChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
 import { classifierVsLexicon, seoulNewsSeries, toneMeasures, youtubeSummary } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
+import { YoutubeLlmMeasurePanel } from "@/sections/PlanExtras";
 
 /** Exploratory topic names from docs/research-results.md, in topic order. */
 const TOPIC_NAMES = ["가격·전세·대출", "분양·공급·임대", "대책·시장·투자"];
@@ -190,6 +191,8 @@ export function Step4Text() {
           공개 패키지에 youtube_aux.json이 없어 댓글 지수를 표시하지 않습니다.
         </Caveat>
       )}
+
+      <YoutubeLlmMeasurePanel />
     </>
   );
 }

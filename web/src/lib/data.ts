@@ -480,6 +480,180 @@ export interface Research {
   };
 }
 
+/** Optional exploratory plan items C1 (RQ3) and C2 (KPI) (plan_tests.v1, scripts/package_plan_tests.py). */
+export interface Rq3Coefficient {
+  estimate: number;
+  se: number;
+  p_value: number;
+}
+
+export interface Rq3Run {
+  measure: "lexicon" | "classifier" | "llm";
+  role: "primary" | "sensitivity";
+  horizon_months: number;
+  sample: { rows: number; months: number; districts: number; first_month: string; last_month: string; seoul_fallback_share: number };
+  reference_type: string;
+  coefficients: Record<string, Rq3Coefficient>;
+  news_tone_slopes: { cluster_name: string; districts: number; rows: number; news_tone_slope: number; se: number; ci_95: [number, number]; p_value: number }[];
+  joint_wald: { terms: string[]; statistic: number; df: number; p_value: number; alpha: number; reject_null: boolean };
+  r_squared: number;
+  covariance: { type: string };
+}
+
+export interface KpiModelRow {
+  model: string;
+  feature_group: string;
+  n: number;
+  buy_signals: number;
+  actual_buy: number;
+  true_positive: number;
+  precision: number | null;
+  recall: number | null;
+  accuracy: number | null;
+  mean_realized_advantage_pp: number;
+}
+
+export interface KpiScope {
+  district_months: number;
+  months: number;
+  first_month: string;
+  last_month: string;
+  actual_buy_share: number;
+  mean_break_even_pct: number;
+  models: KpiModelRow[];
+  conventional: Omit<KpiModelRow, "model" | "feature_group">;
+  primary_comparison: {
+    model: string;
+    feature_group: string;
+    paired_rows: number;
+    mean_advantage_difference_pp: number;
+    effective_nonoverlap_blocks: number;
+    ci_95: [number, number] | null;
+    status: string;
+  };
+}
+
+export interface PlanTests {
+  schema: string;
+  status: string;
+  notice: string;
+  limitations: string[];
+  deviations?: { item: string; protocol: string; actual: string; reason: string }[];
+  rq3: {
+    model: string;
+    clustering: { training_end: string; selected_k: number; status: string; districts_per_type: Record<string, number> };
+    runs: Rq3Run[];
+    limitation?: string;
+  };
+  kpi: {
+    assumptions: { area_m2: number; equity_share: number; loan_spread_pp: number; months: number };
+    rules: { truth: string; model: string; conventional: string; realized_advantage: string };
+    conventional_thresholds: { holdout: { train_end: string; rows: number; threshold: number } };
+    primary: string;
+    scopes: { holdout: KpiScope; rolling: KpiScope; pooled: KpiScope };
+  };
+}
+
+/** Optional exploratory cluster-type (B0c) and policy-event (B0p) features (feature_groups.v1). */
+export interface FeatureComparisons {
+  models: (Comparison & { mae_pp: { a: number; b: number }; status: string })[];
+}
+
+export interface FeatureGroupRun {
+  feature_group: "B0c" | "B0p";
+  horizon_months: number;
+  test_start: string;
+  test_end: string;
+  test_months: number;
+  metrics: MetricRow[];
+  holdout_vs_b0: FeatureComparisons;
+  rolling: { eligible_folds: number; pooled_vs_b0: FeatureComparisons };
+  cluster_assignments?: { folds: { training_end: string; selected_k: number }[] };
+  policy_events?: { events: number; first_announced_date: string; last_announced_date: string; direction_counts: Record<string, number> };
+}
+
+export interface FeatureGroups {
+  schema: string;
+  status: string;
+  notice: string;
+  horizons: { horizon_months: number; B0c: FeatureGroupRun; B0p: FeatureGroupRun }[];
+}
+
+/** Optional exploratory STL seasonality and SHAP (eda_extras.v1). */
+export interface StlSeries {
+  trend_strength: number;
+  seasonal_strength: number;
+  seasonal_by_calendar_month: { calendar_month: number; seasonal_pct_of_mean_price?: number; seasonal_pct_approx?: number }[];
+}
+
+export interface CalendarKw {
+  h_statistic: number;
+  p_value: number;
+  n: number;
+  by_calendar_month: { calendar_month: number; n: number; median: number; mean: number }[];
+}
+
+export interface ShapRanking {
+  rows: number;
+  ranking: { rank: number; feature: string; mean_abs_shap_pp: number; mean_shap_pp: number }[];
+  news_by_origin_year: { origin_year: number; rows: number; news_tone_mean_shap_pp: number; news_tone_mean_value: number }[];
+}
+
+export interface EdaExtras {
+  schema: string;
+  status: string;
+  notice: string;
+  seasonality: {
+    series: { start: string; end: string; months: number };
+    price_stl: StlSeries;
+    trade_stl: StlSeries;
+    price_change_by_calendar_month: CalendarKw;
+    trade_change_by_calendar_month: CalendarKw;
+    limitations: string[];
+  };
+  shap: {
+    model: string;
+    feature_group: string;
+    horizon_months: number;
+    refit_check: { max_abs_difference: number };
+    units: string;
+    holdout: ShapRanking;
+    limitations: string[];
+  };
+}
+
+/** Optional exploratory YouTube comment LLM labels (youtube_llm.v1). */
+export interface YoutubeLlmComparison {
+  model: string;
+  mean_error_difference_pp: number;
+  months: number;
+  effective_nonoverlap_blocks: number;
+  ci_95: [number, number] | null;
+  status: string;
+}
+
+export interface YoutubeLlm {
+  schema: string;
+  status: string;
+  measurement: string;
+  notice: string;
+  validated_housing_optimism: boolean;
+  model: { id: string; check_model: string };
+  comments: { in_period: number; labeled: number; unlabeled: number; label_counts: Record<"낙관" | "중립" | "비관", number> };
+  coverage: { start: string; end: string; usable_comments: number; min_comments: number; months_available: number };
+  llm_agreement: { comparison: string; n_pairs: number; agreement: number; cohen_kappa: number; threshold: number; confusion: Record<string, Record<string, number>> };
+  human_validation: { sample_rows: number; labeled: boolean };
+  monthly_index: { month: string; yt_tone: number | null; yt_comment_count?: number; yt_available?: number }[];
+  horizons: {
+    horizon_months: number;
+    test_start: string;
+    test_end: string;
+    n_test: number;
+    mae: { model: string; feature_group: string; mae_pp: number }[];
+    y1_vs_b1: YoutubeLlmComparison[];
+  }[];
+}
+
 export interface WorkbenchBundle {
   schema_version: number;
   run: {
@@ -517,6 +691,10 @@ export interface WorkbenchBundle {
   news_classifier?: NewsClassifier;
   llm_tone?: LlmTone;
   history_extension?: HistoryExtension;
+  plan_tests?: PlanTests;
+  feature_groups?: FeatureGroups;
+  eda_extras?: EdaExtras;
+  youtube_llm?: YoutubeLlm;
 }
 
 export type SeoulGeo = FeatureCollection<Polygon | MultiPolygon, { gu_code: string; gu: string }>;

@@ -2,7 +2,7 @@
  * Every number a takeaway shows is computed here from the exported JSON, so the
  * slides cannot drift from public_artifacts/current. Covered by derived.test.ts.
  */
-import type { ClassifierHorizon, Comparison, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, WorkbenchBundle, YoutubeAux } from "./data";
+import type { ClassifierHorizon, Comparison, EdaExtras, FeatureGroups, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux, YoutubeLlm } from "./data";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -412,4 +412,171 @@ export function historyExtensionSummary(ext: HistoryExtension) {
     panelStart: ext.panel.start,
     panelRows: ext.panel.rows,
   };
+}
+
+/* ---------------- plan items: RQ3 and KPI (plan_tests.v1) ---------------- */
+
+export const MEASURE_LABELS: Record<string, string> = { lexicon: "사전 지수", classifier: "분류 모델 지수", llm: "LLM 지수" };
+
+export function rq3Summary(pt: PlanTests | undefined) {
+  if (!pt?.rq3?.runs?.length) return null;
+  const runs = pt.rq3.runs;
+  const primary = runs.find((r) => r.role === "primary") ?? runs[0];
+  const sens = runs.filter((r) => r !== primary);
+  const rejects = runs.filter((r) => r.joint_wald.reject_null);
+  const h6 = runs.filter((r) => r.horizon_months === 6);
+  const h24 = runs.filter((r) => r.horizon_months === 24);
+  const slopes = primary.news_tone_slopes;
+  const mostNegative = [...slopes].sort((a, b) => a.news_tone_slope - b.news_tone_slope)[0];
+  return {
+    runs,
+    primary,
+    sens,
+    tests: runs.length,
+    rejectCount: rejects.length,
+    h6AllReject: h6.length > 0 && h6.every((r) => r.joint_wald.reject_null),
+    h24NoneReject: h24.length > 0 && h24.every((r) => !r.joint_wald.reject_null),
+    fallbackShare: primary.sample.seoul_fallback_share,
+    mostNegative,
+    districtsPerType: pt.rq3.clustering.districts_per_type,
+  };
+}
+
+export function kpiSummary(pt: PlanTests | undefined) {
+  const k = pt?.kpi;
+  const scope = k?.scopes.holdout;
+  if (!k || !scope) return null;
+  const trained = scope.models.filter((m) => m.feature_group !== "baseline");
+  const allBuy = trained.filter((m) => m.buy_signals === m.n);
+  const nearAllBuy = trained.filter((m) => m.buy_signals / m.n >= 0.99);
+  const primary = scope.models.find((m) => m.model === scope.primary_comparison.model && m.feature_group === scope.primary_comparison.feature_group);
+  const mean = scope.models.find((m) => m.model === MEAN_BASELINE);
+  return {
+    k,
+    scope,
+    trained,
+    nearAllBuy: nearAllBuy.length,
+    allBuy: allBuy.length,
+    trainedCount: trained.length,
+    baseRate: scope.actual_buy_share,
+    primary,
+    primaryBuyShare: primary ? primary.buy_signals / primary.n : null,
+    mean,
+    conventional: scope.conventional,
+    threshold: k.conventional_thresholds.holdout.threshold,
+    breakEven: scope.mean_break_even_pct,
+    blocks: scope.primary_comparison.effective_nonoverlap_blocks,
+    pooled: k.scopes.pooled,
+  };
+}
+
+/* ---------------- B0c / B0p (feature_groups.v1) ---------------- */
+
+export function featureGroupSummary(fg: FeatureGroups | undefined, months: number) {
+  const h = fg?.horizons.find((x) => x.horizon_months === months);
+  if (!h) return null;
+  const find = <T extends { model: string }>(rows: T[], model: string) => rows.find((r) => r.model === model);
+  const mae = (run: typeof h.B0p, model: string, group: string) => run.metrics.find((m) => m.model === model && m.feature_group === group)?.mae_pp ?? null;
+  return {
+    h,
+    c: { xgb: find(h.B0c.holdout_vs_b0.models, "XGBoost"), rf: find(h.B0c.holdout_vs_b0.models, "랜덤포레스트"), lin: find(h.B0c.holdout_vs_b0.models, "선형회귀") },
+    p: { xgb: find(h.B0p.holdout_vs_b0.models, "XGBoost"), rf: find(h.B0p.holdout_vs_b0.models, "랜덤포레스트"), lin: find(h.B0p.holdout_vs_b0.models, "선형회귀") },
+    pRolling: { xgb: find(h.B0p.rolling.pooled_vs_b0.models, "XGBoost"), rf: find(h.B0p.rolling.pooled_vs_b0.models, "랜덤포레스트"), lin: find(h.B0p.rolling.pooled_vs_b0.models, "선형회귀") },
+    meanMae: mae(h.B0p, MEAN_BASELINE, "baseline"),
+    s0Mae: [mae(h.B0p, "랜덤포레스트", "S0"), mae(h.B0p, "XGBoost", "S0")].filter(isNum),
+    b0pTreeMae: { rf: mae(h.B0p, "랜덤포레스트", "B0p"), xgb: mae(h.B0p, "XGBoost", "B0p") },
+    clusterFoldKs: (h.B0c.cluster_assignments?.folds ?? []).map((f) => f.selected_k),
+  };
+}
+
+/* ---------------- STL seasonality and SHAP (eda_extras.v1) ---------------- */
+
+export function seasonalitySummary(eda: EdaExtras | undefined) {
+  const s = eda?.seasonality;
+  if (!s) return null;
+  const tradePct = s.trade_stl.seasonal_by_calendar_month.map((m) => ({ month: m.calendar_month, pct: m.seasonal_pct_approx ?? 0 }));
+  const lowest = [...tradePct].sort((a, b) => a.pct - b.pct)[0];
+  const highest = [...tradePct].sort((a, b) => b.pct - a.pct)[0];
+  const pricePct = s.price_stl.seasonal_by_calendar_month.map((m) => ({ month: m.calendar_month, pct: m.seasonal_pct_of_mean_price ?? 0 }));
+  return {
+    s,
+    tradePct,
+    pricePct,
+    tradeLowest: lowest,
+    tradeHighest: highest,
+    priceSeasonal: s.price_stl.seasonal_strength,
+    priceTrend: s.price_stl.trend_strength,
+    tradeSeasonal: s.trade_stl.seasonal_strength,
+    kwP: s.price_change_by_calendar_month.p_value,
+    kwH: s.price_change_by_calendar_month.h_statistic,
+    kwSignificant: s.price_change_by_calendar_month.p_value < 0.05,
+    tradeKwP: s.trade_change_by_calendar_month.p_value,
+  };
+}
+
+export function shapSummary(eda: EdaExtras | undefined) {
+  const sh = eda?.shap;
+  if (!sh) return null;
+  const ranking = sh.holdout.ranking;
+  const news = ranking.find((r) => r.feature === "news_tone");
+  const count = ranking.find((r) => r.feature === "news_count");
+  const years = sh.holdout.news_by_origin_year;
+  return {
+    sh,
+    ranking,
+    news,
+    count,
+    years,
+    top3: ranking.slice(0, 3),
+    // low tone -> higher forecast: the year with the lowest mean tone has the largest positive SHAP
+    inverse: years.length > 1 && [...years].sort((a, b) => a.news_tone_mean_value - b.news_tone_mean_value)[0].news_tone_mean_shap_pp > 0 && [...years].sort((a, b) => b.news_tone_mean_value - a.news_tone_mean_value)[0].news_tone_mean_shap_pp < 0,
+  };
+}
+
+/* ---------------- YouTube LLM labels (youtube_llm.v1) ---------------- */
+
+export function youtubeLlmSummary(y: YoutubeLlm | undefined) {
+  if (!y) return null;
+  const h6 = y.horizons.find((h) => h.horizon_months === 6);
+  const h12 = y.horizons.find((h) => h.horizon_months === 12);
+  const cm = y.llm_agreement.confusion;
+  const valued = y.monthly_index.filter((r) => isNum(r.yt_tone)) as { month: string; yt_tone: number }[];
+  const six = h6?.y1_vs_b1 ?? [];
+  return {
+    y,
+    h6,
+    h12,
+    six,
+    xgb6: six.find((m) => m.model === "XGBoost"),
+    anyBetter6: six.some((m) => ciBelowZero(m.ci_95)),
+    anyWorse6: six.some((m) => ciAboveZero(m.ci_95)),
+    h12Pending: !!h12 && h12.y1_vs_b1.every((m) => !m.ci_95),
+    opposite: (cm["낙관"]?.["비관"] ?? 0) + (cm["비관"]?.["낙관"] ?? 0),
+    months: valued.length,
+    first: valued[0]?.month,
+    last: valued[valued.length - 1]?.month,
+    labelTotal: y.comments.label_counts["낙관"] + y.comments.label_counts["중립"] + y.comments.label_counts["비관"],
+  };
+}
+
+/** Monthly LLM comment index next to the earlier YouTube proxy index (same months), plus their Pearson r. */
+export function youtubeLlmVsProxy(bundle: WorkbenchBundle) {
+  const proxy = new Map((bundle.youtube_aux?.monthly_index ?? []).map((r) => [r.month, isNum(r.yt_tone) ? r.yt_tone : null]));
+  const rows = (bundle.youtube_llm?.monthly_index ?? []).map((r) => ({
+    month: r.month,
+    llm: isNum(r.yt_tone) ? r.yt_tone : null,
+    proxy: proxy.get(r.month) ?? null,
+    count: r.yt_comment_count ?? null,
+  }));
+  const both = rows.filter((r) => r.llm !== null && r.proxy !== null) as { month: string; llm: number; proxy: number }[];
+  let r: number | null = null;
+  if (both.length > 2) {
+    const mx = both.reduce((a, b) => a + b.llm, 0) / both.length;
+    const my = both.reduce((a, b) => a + b.proxy, 0) / both.length;
+    const sxy = both.reduce((a, b) => a + (b.llm - mx) * (b.proxy - my), 0);
+    const sxx = both.reduce((a, b) => a + (b.llm - mx) ** 2, 0);
+    const syy = both.reduce((a, b) => a + (b.proxy - my) ** 2, 0);
+    r = sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : null;
+  }
+  return { rows, r, pairedMonths: both.length };
 }

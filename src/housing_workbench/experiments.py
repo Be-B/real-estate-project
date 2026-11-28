@@ -7,6 +7,51 @@ import pandas as pd
 
 from housing_workbench.validation import expanding_window_plan, holdout_masks, price_labels
 
+POLICY_DIRECTIONS = ("tighten", "ease", "supply")
+POLICY_COLUMNS = ["policy_gap", *(f"policy_dir_{name}" for name in POLICY_DIRECTIONS)]
+_POLICY_EVENT_COLUMNS = ["announced_date", "name_ko", "direction", "issuer", "source_url", "note"]
+
+
+def validate_policy_events(events: pd.DataFrame) -> pd.DataFrame:
+    """Check an officially sourced housing-policy event list and parse announcement dates."""
+    missing = [column for column in _POLICY_EVENT_COLUMNS if column not in events]
+    if missing:
+        raise ValueError("정책 이벤트 파일 열이 부족합니다: " + ", ".join(missing))
+    frame = events[_POLICY_EVENT_COLUMNS].copy()
+    if frame.empty:
+        raise ValueError("정책 이벤트가 없습니다.")
+    dates = pd.to_datetime(frame.announced_date, format="%Y-%m-%d", errors="coerce")
+    if dates.isna().any():
+        raise ValueError("정책 발표일은 YYYY-MM-DD 형식이어야 합니다.")
+    if not frame.direction.isin(POLICY_DIRECTIONS).all():
+        raise ValueError("정책 방향은 tighten, ease, supply 중 하나여야 합니다.")
+    for column in ("name_ko", "issuer", "source_url"):
+        if frame[column].isna().any() or frame[column].astype(str).str.strip().eq("").any():
+            raise ValueError(f"정책 이벤트의 {column}이 비어 있습니다.")
+    if not frame.source_url.astype(str).str.match(r"https?://").all():
+        raise ValueError("정책 이벤트 출처는 http(s) URL이어야 합니다.")
+    frame["announced_date"] = dates
+    frame["announced_month"] = dates.dt.to_period("M")
+    return frame.sort_values("announced_date", kind="stable").reset_index(drop=True)
+
+
+def policy_features(months: pd.Series, events: pd.DataFrame) -> pd.DataFrame:
+    """Months since the latest event announced in an earlier month, and its direction."""
+    events = validate_policy_events(events)
+    rows = {}
+    for month in pd.unique(months):
+        period = pd.Period(month, freq="M")
+        prior = events.loc[events.announced_month.lt(period)]
+        if prior.empty:
+            rows[month] = [float("nan"), *(0.0 for _ in POLICY_DIRECTIONS)]
+            continue
+        # Same-date announcements are treated together as the most recent event.
+        latest = prior.loc[prior.announced_date.eq(prior.announced_date.max())]
+        gap = float(period.ordinal - latest.announced_month.iloc[0].ordinal)
+        rows[month] = [gap, *(float(latest.direction.eq(name).any()) for name in POLICY_DIRECTIONS)]
+    table = pd.DataFrame.from_dict(rows, orient="index", columns=POLICY_COLUMNS)
+    return table.reindex(months.to_numpy()).set_axis(months.index)
+
 
 def run_holdout(
     panel: pd.DataFrame,
@@ -22,6 +67,8 @@ def run_holdout(
     topic_tokenizer: str = "regex",
     origin_start: str | None = None,
     youtube_features: bool = False,
+    cluster_feature: bool = False,
+    policy_events: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     # Optional analysis packages are loaded only by the offline command.
     try:
@@ -132,6 +179,66 @@ def run_holdout(
                 test[column] = test.month.map(monthly[column])
             if all(rows[topic_columns].notna().all(axis=1).mean() >= 0.8 for rows in (train, test)):
                 groups["B2"] = [*groups["B1"], *topic_columns]
+    extra_context = {}
+    if cluster_feature:
+        from housing_workbench.clustering import cluster_districts
+
+        # District types use only panel months through the last month in which a
+        # training label became available; that month precedes the first test origin.
+        cluster_end = str(train.label_available_month.max())
+        cluster_fit = cluster_districts(panel, training_end=cluster_end, seed=42)
+        cluster_context = {
+            "training_end": cluster_end,
+            "status": cluster_fit["status"],
+            "reason": cluster_fit["reason"],
+            "b0c_included": False,
+        }
+        if cluster_fit.get("assignments"):
+            assigned = {
+                str(row["gu_code"]): int(row["cluster"]) for row in cluster_fit["assignments"]
+            }
+            cluster_columns = [f"cluster_{k}" for k in range(1, cluster_fit["selected_k"] + 1)]
+            for rows in (train, test):
+                types = rows.gu_code.astype(str).map(assigned)
+                for k, column in enumerate(cluster_columns, start=1):
+                    rows[column] = types.eq(k).astype(float)
+            groups["B0c"] = [*base, *cluster_columns]
+            cluster_context.update(
+                {
+                    "b0c_included": True,
+                    "selected_k": cluster_fit["selected_k"],
+                    "selected_silhouette": cluster_fit["selected_silhouette"],
+                    "selected_mean_pairwise_ari": cluster_fit["selected_mean_pairwise_ari"],
+                    "assignments": [
+                        {key: row[key] for key in ("gu_code", "gu", "cluster")}
+                        for row in cluster_fit["assignments"]
+                    ],
+                    "excluded_districts": cluster_fit["excluded_districts"],
+                    "encoding": "one-hot cluster_k columns; unassigned districts are all zero",
+                }
+            )
+        extra_context["cluster_feature"] = cluster_context
+    if policy_events is not None:
+        events = validate_policy_events(policy_events)
+        for rows in (train, test):
+            rows[POLICY_COLUMNS] = policy_features(rows.month, events)
+        groups["B0p"] = [*base, *POLICY_COLUMNS]
+        extra_context["policy_feature"] = {
+            "events": len(events),
+            "first_announced_date": events.announced_date.min().strftime("%Y-%m-%d"),
+            "last_announced_date": events.announced_date.max().strftime("%Y-%m-%d"),
+            "direction_counts": {
+                name: int(events.direction.eq(name).sum()) for name in POLICY_DIRECTIONS
+            },
+            "definition": (
+                "policy_gap = row month minus announcement month of the latest event announced "
+                "in an earlier month (1 in the first effective month); direction one-hot of that "
+                "event, same-date events combined; before the first event gap is missing and "
+                "imputed by the training-median imputer with a missing indicator"
+            ),
+            "train_rows_before_first_event": int(train.policy_gap.isna().sum()),
+            "evaluation_rows_before_first_event": int(test.policy_gap.isna().sum()),
+        }
     estimators = {
         "선형회귀": lambda: LinearRegression(),
         "랜덤포레스트": lambda: RandomForestRegressor(
@@ -296,10 +403,13 @@ def run_holdout(
             test[["gu_code", "month"]].to_csv(index=False).encode()
         ).hexdigest(),
         "information_mode": "current-snapshot retrospective; reporting lag is an assumption",
+        **extra_context,
         "limitations": [
             "고정 설정 단일 holdout; rolling CV·튜닝·블록 CI는 후속 단계",
             "과거 신고 이력 미복원; 진정한 당시 정보 기반 검증이 아님",
-            "정책·군집 예측 피처와 검증된 감성 라벨·미래 예측 구간은 포함하지 않음",
+            "정책·군집 예측 피처와 검증된 감성 라벨·미래 예측 구간은 포함하지 않음"
+            if not extra_context
+            else "검증된 감성 라벨·미래 예측 구간은 포함하지 않음; 정책·군집 피처는 탐색적 B0p·B0c 비교로만 포함",
         ],
     }
     return pd.DataFrame(metrics), pd.concat(predictions, ignore_index=True), context
@@ -318,6 +428,8 @@ def run_rolling_validation(
     feature_ablation: bool = False,
     news_articles: pd.DataFrame | None = None,
     topic_tokenizer: str = "regex",
+    cluster_feature: bool = False,
+    policy_events: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Refit fixed models in expanding windows; never tune on the final holdout."""
     plan = expanding_window_plan(
@@ -346,6 +458,8 @@ def run_rolling_validation(
             if news_articles is not None
             else None,
             topic_tokenizer=topic_tokenizer,
+            cluster_feature=cluster_feature,
+            policy_events=policy_events,
         )
         metrics["fold"], predictions["fold"] = window["fold"], window["fold"]
         all_metrics.append(metrics)

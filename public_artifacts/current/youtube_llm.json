@@ -1,0 +1,721 @@
+{
+ "schema": "youtube_llm.v1",
+ "protocol": "docs/improvement-protocol.md#부록-c-기획안-미이행-항목-2026-11-28-결과-계산-전-고정",
+ "status": "exploratory",
+ "measurement": "llm_youtube_direction_label_not_human_validated",
+ "notice": "Claude Sonnet 5.5가 YouTube 댓글을 주택가격 방향(낙관·중립·비관)으로 분류한 월 지수입니다. 사람 라벨로 검증하지 않았고 Claude Opus 5.5와의 LLM 간 일치도만 확인했습니다. 관련도 검색으로 고른 20개 채널의 상위 댓글이며 전체 여론의 표본이 아닙니다.",
+ "validated_housing_optimism": false,
+ "model": {
+  "id": "claude-sonnet-5-5",
+  "check_model": "claude-opus-5-5"
+ },
+ "comments": {
+  "in_period": 9718,
+  "labeled": 9718,
+  "unlabeled": 0,
+  "label_counts": {
+   "중립": 6770,
+   "낙관": 1548,
+   "비관": 1400
+  }
+ },
+ "usage_tokens_batch": {
+  "input": 702413,
+  "output": 51020
+ },
+ "coverage": {
+  "start": "2020-01",
+  "end": "2026-10",
+  "usable_comments": 9660,
+  "min_comments": 5,
+  "months_available": 81
+ },
+ "llm_agreement": {
+  "comparison": "claude-sonnet-5-5 vs claude-opus-5-5 (LLM 간 일치도, 사람 검증 아님)",
+  "n_pairs": 300,
+  "agreement": 0.89,
+  "cohen_kappa": 0.7581354441512753,
+  "threshold": 0.6,
+  "confusion": {
+   "낙관": {
+    "낙관": 36,
+    "비관": 3,
+    "중립": 2
+   },
+   "비관": {
+    "낙관": 2,
+    "비관": 32,
+    "중립": 4
+   },
+   "중립": {
+    "낙관": 13,
+    "비관": 9,
+    "중립": 199
+   }
+  }
+ },
+ "human_validation": {
+  "sample_rows": 300,
+  "labeled": false
+ },
+ "monthly_index": [
+  {
+   "month": "2020-01",
+   "yt_tone": 0.031746031746031744,
+   "yt_comment_count": 126,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-02",
+   "yt_tone": 0.06779661016949153,
+   "yt_comment_count": 59,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-03",
+   "yt_tone": -0.03007518796992481,
+   "yt_comment_count": 133,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-04",
+   "yt_tone": -0.08695652173913043,
+   "yt_comment_count": 92,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-05",
+   "yt_tone": -0.015151515151515152,
+   "yt_comment_count": 132,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-06",
+   "yt_tone": 0.09623430962343096,
+   "yt_comment_count": 239,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-07",
+   "yt_tone": 0.020942408376963352,
+   "yt_comment_count": 191,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-08",
+   "yt_tone": 0.08092485549132948,
+   "yt_comment_count": 173,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-09",
+   "yt_tone": -0.027522935779816515,
+   "yt_comment_count": 218,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-10",
+   "yt_tone": 0.12272727272727273,
+   "yt_comment_count": 220,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-11",
+   "yt_tone": 0.029748283752860413,
+   "yt_comment_count": 437,
+   "yt_available": 1
+  },
+  {
+   "month": "2020-12",
+   "yt_tone": 0.062381852551984876,
+   "yt_comment_count": 529,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-01",
+   "yt_tone": 0.09536082474226804,
+   "yt_comment_count": 388,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-02",
+   "yt_tone": 0.058333333333333334,
+   "yt_comment_count": 120,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-03",
+   "yt_tone": 0.016,
+   "yt_comment_count": 125,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-04",
+   "yt_tone": -0.015772870662460567,
+   "yt_comment_count": 317,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-05",
+   "yt_tone": 0.08139534883720931,
+   "yt_comment_count": 172,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-06",
+   "yt_tone": -0.053763440860215055,
+   "yt_comment_count": 93,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-07",
+   "yt_tone": 0.055970149253731345,
+   "yt_comment_count": 268,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-08",
+   "yt_tone": 0.08558558558558559,
+   "yt_comment_count": 222,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-09",
+   "yt_tone": 0.05434782608695652,
+   "yt_comment_count": 184,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-10",
+   "yt_tone": 0.006896551724137931,
+   "yt_comment_count": 145,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-11",
+   "yt_tone": 0.061855670103092786,
+   "yt_comment_count": 291,
+   "yt_available": 1
+  },
+  {
+   "month": "2021-12",
+   "yt_tone": 0.04918032786885246,
+   "yt_comment_count": 122,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-01",
+   "yt_tone": -0.05982905982905983,
+   "yt_comment_count": 117,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-02",
+   "yt_tone": 0.025,
+   "yt_comment_count": 40,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-03",
+   "yt_tone": -0.16434540389972144,
+   "yt_comment_count": 359,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-04",
+   "yt_tone": 0.06944444444444445,
+   "yt_comment_count": 72,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-05",
+   "yt_tone": -0.006711409395973154,
+   "yt_comment_count": 149,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-06",
+   "yt_tone": 0.012345679012345678,
+   "yt_comment_count": 81,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-07",
+   "yt_tone": 0.04,
+   "yt_comment_count": 25,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-08",
+   "yt_tone": -0.09230769230769231,
+   "yt_comment_count": 65,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-09",
+   "yt_tone": -0.08928571428571429,
+   "yt_comment_count": 168,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-10",
+   "yt_tone": -0.13966480446927373,
+   "yt_comment_count": 179,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-11",
+   "yt_tone": -0.15151515151515152,
+   "yt_comment_count": 33,
+   "yt_available": 1
+  },
+  {
+   "month": "2022-12",
+   "yt_tone": -0.25,
+   "yt_comment_count": 12,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-01",
+   "yt_tone": 0.2,
+   "yt_comment_count": 10,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-02",
+   "yt_tone": -0.14285714285714285,
+   "yt_comment_count": 21,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-03",
+   "yt_tone": 0.0,
+   "yt_comment_count": 8,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-04",
+   "yt_tone": 0.23076923076923078,
+   "yt_comment_count": 13,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-05",
+   "yt_tone": -0.225,
+   "yt_comment_count": 40,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-06",
+   "yt_tone": 0.0,
+   "yt_comment_count": 24,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-07",
+   "yt_tone": 0.04,
+   "yt_comment_count": 25,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-08",
+   "yt_tone": -0.3333333333333333,
+   "yt_comment_count": 15,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-09",
+   "yt_tone": 0.0,
+   "yt_comment_count": 20,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-10",
+   "yt_tone": -0.16071428571428573,
+   "yt_comment_count": 56,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-11",
+   "yt_tone": -0.288135593220339,
+   "yt_comment_count": 59,
+   "yt_available": 1
+  },
+  {
+   "month": "2023-12",
+   "yt_tone": -0.0898876404494382,
+   "yt_comment_count": 89,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-01",
+   "yt_tone": -0.06521739130434782,
+   "yt_comment_count": 46,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-02",
+   "yt_tone": -0.1935483870967742,
+   "yt_comment_count": 186,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-03",
+   "yt_tone": -0.12643678160919541,
+   "yt_comment_count": 87,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-04",
+   "yt_tone": 0.05,
+   "yt_comment_count": 20,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-05",
+   "yt_tone": -0.0625,
+   "yt_comment_count": 16,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-06",
+   "yt_tone": -0.3333333333333333,
+   "yt_comment_count": 6,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-07",
+   "yt_tone": 0.0967741935483871,
+   "yt_comment_count": 93,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-08",
+   "yt_tone": -0.125,
+   "yt_comment_count": 8,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-09",
+   "yt_tone": 0.028089887640449437,
+   "yt_comment_count": 178,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-10",
+   "yt_tone": -0.0392156862745098,
+   "yt_comment_count": 51,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-11",
+   "yt_tone": 0.0,
+   "yt_comment_count": 25,
+   "yt_available": 1
+  },
+  {
+   "month": "2024-12",
+   "yt_tone": 0.06666666666666667,
+   "yt_comment_count": 15,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-01",
+   "yt_tone": 0.21428571428571427,
+   "yt_comment_count": 14,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-02",
+   "yt_tone": null,
+   "yt_comment_count": 4,
+   "yt_available": 0
+  },
+  {
+   "month": "2025-03",
+   "yt_tone": 0.0,
+   "yt_comment_count": 15,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-04",
+   "yt_tone": 0.2,
+   "yt_comment_count": 10,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-05",
+   "yt_tone": 0.3333333333333333,
+   "yt_comment_count": 6,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-06",
+   "yt_tone": 0.1,
+   "yt_comment_count": 10,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-07",
+   "yt_tone": 0.0,
+   "yt_comment_count": 13,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-08",
+   "yt_tone": 0.2,
+   "yt_comment_count": 10,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-09",
+   "yt_tone": 0.21621621621621623,
+   "yt_comment_count": 37,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-10",
+   "yt_tone": 0.1388888888888889,
+   "yt_comment_count": 36,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-11",
+   "yt_tone": -0.10344827586206896,
+   "yt_comment_count": 29,
+   "yt_available": 1
+  },
+  {
+   "month": "2025-12",
+   "yt_tone": 0.10377358490566038,
+   "yt_comment_count": 106,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-01",
+   "yt_tone": 0.11538461538461539,
+   "yt_comment_count": 52,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-02",
+   "yt_tone": -0.09774436090225563,
+   "yt_comment_count": 133,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-03",
+   "yt_tone": 0.11724137931034483,
+   "yt_comment_count": 145,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-04",
+   "yt_tone": 0.22033898305084745,
+   "yt_comment_count": 59,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-05",
+   "yt_tone": 0.2755102040816326,
+   "yt_comment_count": 98,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-06",
+   "yt_tone": 0.20069204152249134,
+   "yt_comment_count": 289,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-07",
+   "yt_tone": 0.0,
+   "yt_comment_count": 103,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-08",
+   "yt_tone": -0.047619047619047616,
+   "yt_comment_count": 147,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-09",
+   "yt_tone": -0.03557312252964427,
+   "yt_comment_count": 253,
+   "yt_available": 1
+  },
+  {
+   "month": "2026-10",
+   "yt_tone": 0.0029239766081871343,
+   "yt_comment_count": 684,
+   "yt_available": 1
+  }
+ ],
+ "horizons": [
+  {
+   "horizon_months": 6,
+   "test_start": "2023-07",
+   "test_end": "2026-04",
+   "n_test": 844,
+   "mae": [
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mae_pp": 8.830433254947122,
+     "mae_pp_y1_model_proxy": 8.933385252766419
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mae_pp": 12.819432663144916,
+     "mae_pp_y1_model_proxy": 12.793340036563203
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mae_pp": 10.668552675618544,
+     "mae_pp_y1_model_proxy": 10.66561797005926
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "Y1",
+     "mae_pp": 8.815204696276865,
+     "mae_pp_y1_model_proxy": 8.933385252766419
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "Y1",
+     "mae_pp": 12.802701605663612,
+     "mae_pp_y1_model_proxy": 12.793340036563203
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "Y1",
+     "mae_pp": 10.85834523353096,
+     "mae_pp_y1_model_proxy": 10.66561797005926
+    }
+   ],
+   "y1_vs_b1": [
+    {
+     "model": "선형회귀",
+     "mean_error_difference_pp": -0.014350377002256982,
+     "interpretation": "negative_favors_Y1",
+     "months": 34,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 5,
+     "ci_95": [
+      -0.21647613001529434,
+      0.05703152705216764
+     ],
+     "status": "computed"
+    },
+    {
+     "model": "랜덤포레스트",
+     "mean_error_difference_pp": -0.01780755874724055,
+     "interpretation": "negative_favors_Y1",
+     "months": 34,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 5,
+     "ci_95": [
+      -0.08643772101997871,
+      0.08241635505420573
+     ],
+     "status": "computed"
+    },
+    {
+     "model": "XGBoost",
+     "mean_error_difference_pp": 0.18859746100125235,
+     "interpretation": "positive_favors_B1",
+     "months": 34,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 5,
+     "ci_95": [
+      0.0026594552321032236,
+      0.3459409839398531
+     ],
+     "status": "computed"
+    }
+   ],
+   "metrics_sha256": "591ef0cb924e8cf606d2384853004196c4646d819a7f6f6e69fe23eb458e516b"
+  },
+  {
+   "horizon_months": 12,
+   "test_start": "2023-07",
+   "test_end": "2025-10",
+   "n_test": 653,
+   "mae": [
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mae_pp": 23.15069482599962,
+     "mae_pp_y1_model_proxy": 32.058511754546835
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mae_pp": 16.22366762854942,
+     "mae_pp_y1_model_proxy": 16.240480292837578
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mae_pp": 15.598488194557197,
+     "mae_pp_y1_model_proxy": 15.569505549110074
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "Y1",
+     "mae_pp": 23.15929587318082,
+     "mae_pp_y1_model_proxy": 32.058511754546835
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "Y1",
+     "mae_pp": 16.28728178659987,
+     "mae_pp_y1_model_proxy": 16.240480292837578
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "Y1",
+     "mae_pp": 15.507629119866097,
+     "mae_pp_y1_model_proxy": 15.569505549110074
+    }
+   ],
+   "y1_vs_b1": [
+    {
+     "model": "선형회귀",
+     "mean_error_difference_pp": 0.09511682192714178,
+     "interpretation": "positive_favors_B1",
+     "months": 28,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 2,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "랜덤포레스트",
+     "mean_error_difference_pp": 0.06412736140406931,
+     "interpretation": "positive_favors_B1",
+     "months": 28,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 2,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "XGBoost",
+     "mean_error_difference_pp": -0.07653390017841588,
+     "interpretation": "negative_favors_Y1",
+     "months": 28,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 2,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    }
+   ],
+   "metrics_sha256": "f2b2697c7f097d6358aeea70f5d1dd24b00f8a260935e7b94ed922fa1664e616"
+  }
+ ],
+ "original_text_public": false
+}

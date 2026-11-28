@@ -77,12 +77,12 @@ def unique_titles(articles: pd.DataFrame) -> pd.DataFrame:
     return frame.drop_duplicates("title_id").reset_index(drop=True)
 
 
-def request_params(model: str, titles: list[str]) -> dict:
+def request_params(model: str, titles: list[str], system: str = SYSTEM) -> dict:
     user = "\n".join(f"{k}\t{title}" for k, title in enumerate(titles))
     params = {
         "model": model,
         "max_tokens": 8000,
-        "system": SYSTEM,
+        "system": system,
         "messages": [{"role": "user", "content": user}],
         "output_config": {"format": {"type": "json_schema", "schema": SCHEMA}, "effort": "low"},
     }

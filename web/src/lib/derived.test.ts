@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { PanelData, WorkbenchBundle } from "./data";
-import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, findLlmHorizon, newsMeasureRuns, toneMeasures, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary } from "./derived";
+import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, findLlmHorizon, newsMeasureRuns, toneMeasures, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary, rq3Summary, kpiSummary, featureGroupSummary, seasonalitySummary, shapSummary, youtubeLlmSummary } from "./derived";
 
 // Checks the derived figures against the numbers published in docs/research-results.md.
 const dataDir = fileURLToPath(new URL("../../public/data/", import.meta.url));
@@ -289,5 +289,106 @@ describe("history extension (2011-) matches docs/improvement-protocol.md appendi
     expect(f3(h.holdoutS0RfShift?.mean_error_difference_pp)).toBe("0.750");
     expect(f3(h.holdoutB0RfShift?.mean_error_difference_pp)).toBe("-5.179");
     expect(f3(h.holdoutB0XgbShift?.mean_error_difference_pp)).toBe("-6.258");
+  });
+});
+
+describe("unfulfilled plan items match docs/research-results.md (기획안 미이행 항목)", () => {
+  const f3 = (v?: number | null) => v?.toFixed(3);
+  const ci = (v?: [number, number] | null, d = 3) => v?.map((x) => x.toFixed(d));
+  it("RQ3: primary 24m lexicon does not reject, 6m rejects for all three measures", () => {
+    const r = rq3Summary(bundle.plan_tests)!;
+    expect(r.tests).toBe(6);
+    expect(r.primary.measure).toBe("lexicon");
+    expect(r.primary.horizon_months).toBe(24);
+    expect(r.primary.joint_wald.statistic.toFixed(2)).toBe("3.72");
+    expect(f3(r.primary.joint_wald.p_value)).toBe("0.156");
+    expect(r.primary.sample.rows).toBe(2709);
+    expect(r.primary.sample.months).toBe(118);
+    expect(r.h6AllReject).toBe(true);
+    expect(r.h24NoneReject).toBe(true);
+    expect(r.rejectCount).toBe(3);
+    expect((100 * r.fallbackShare).toFixed(1)).toBe("98.0");
+    expect(r.mostNegative.cluster_name).toBe("유형2");
+    expect(r.mostNegative.news_tone_slope.toFixed(2)).toBe("-21.87");
+    expect(ci(r.mostNegative.ci_95, 2)).toEqual(["-37.65", "-6.08"]);
+  });
+  it("RQ3 p-values of the sensitivity runs", () => {
+    const r = rq3Summary(bundle.plan_tests)!;
+    const p = (m: string, h: number) => f3(r.runs.find((x) => x.measure === m && x.horizon_months === h)?.joint_wald.p_value);
+    expect(p("lexicon", 6)).toBe("0.028");
+    expect(p("classifier", 24)).toBe("0.056");
+    expect(p("classifier", 6)).toBe("0.019"); // doc prints 0.020 for 0.01948
+    expect(p("llm", 24)).toBe("0.103");
+    expect(p("llm", 6)).toBe("0.025");
+  });
+  it("KPI: every trained model says buy, so precision equals the base rate", () => {
+    const k = kpiSummary(bundle.plan_tests)!;
+    expect(k.scope.district_months).toBe(748);
+    expect(f3(k.baseRate)).toBe("0.623");
+    expect(k.nearAllBuy).toBe(k.trainedCount);
+    expect(k.primary?.buy_signals).toBe(748);
+    expect(f3(k.primary?.precision)).toBe("0.623");
+    expect(k.conventional.buy_signals).toBe(9);
+    expect(f3(k.conventional.precision)).toBe("0.889");
+    expect(f3(k.threshold)).toBe("0.738");
+    expect(k.scope.primary_comparison.mean_advantage_difference_pp.toFixed(2)).toBe("4.29");
+    expect(k.pooled.primary_comparison.mean_advantage_difference_pp.toFixed(2)).toBe("16.73");
+    expect(k.pooled.district_months).toBe(1190);
+    expect(k.blocks).toBe(1);
+    expect(k.scope.primary_comparison.ci_95).toBeNull();
+  });
+  it("B0c: no effect; B0p: lowers B0 tree error at 6m but stays far worse than the mean and S0", () => {
+    const g = featureGroupSummary(bundle.feature_groups, 6)!;
+    expect(f3(g.c.xgb?.mean_error_difference_pp)).toBe("-0.001");
+    expect(ci(g.c.rf?.ci_95)).toEqual(["-0.021", "-0.004"]);
+    expect(Math.abs(g.c.lin?.mean_error_difference_pp ?? 1)).toBeLessThan(1e-9);
+    expect(f3(g.p.xgb?.mean_error_difference_pp)).toBe("-1.180");
+    expect(ci(g.p.xgb?.ci_95)).toEqual(["-1.804", "-0.721"]);
+    expect(f3(g.p.rf?.mean_error_difference_pp)).toBe("-0.157");
+    expect(f3(g.p.lin?.mean_error_difference_pp)).toBe("0.694");
+    expect(ci(g.pRolling.xgb?.ci_95)).toEqual(["-0.384", "0.123"]);
+    expect(g.b0pTreeMae.xgb?.toFixed(2)).toBe("14.16");
+    expect(g.b0pTreeMae.rf?.toFixed(2)).toBe("14.69"); // doc 14.692; bundle keeps 6 significant digits
+    expect(g.meanMae?.toFixed(3)).toBe("10.903");
+    expect(g.s0Mae.map((v) => v.toFixed(1))).toEqual(["9.6", "9.8"]);
+    expect(g.h.B0p.policy_events?.events).toBe(52);
+    expect(g.h.B0p.policy_events?.direction_counts).toEqual({ tighten: 23, ease: 13, supply: 16 });
+    expect(featureGroupSummary(bundle.feature_groups, 12)?.p.xgb?.ci_95).toBeNull();
+  });
+  it("STL: weak price seasonality, trade low in January and high in Jun-Jul", () => {
+    const s = seasonalitySummary(bundle.eda_extras)!;
+    expect(f3(s.priceTrend)).toBe("0.965");
+    expect(f3(s.priceSeasonal)).toBe("0.128");
+    expect(s.kwH.toFixed(2)).toBe("19.10");
+    expect(f3(s.kwP)).toBe("0.059");
+    expect(s.kwSignificant).toBe(false);
+    expect(f3(s.tradeSeasonal)).toBe("0.275");
+    expect(s.tradeLowest.month).toBe(1);
+    expect(s.tradeLowest.pct.toFixed(0)).toBe("-22");
+    expect(s.tradeHighest.month).toBe(7);
+    expect(f3(s.tradeKwP)).toBe("0.081");
+  });
+  it("SHAP: news_tone ranks 7th with an inverse relation; refit matches saved predictions", () => {
+    const sh = shapSummary(bundle.eda_extras)!;
+    expect(sh.sh.refit_check.max_abs_difference).toBe(0);
+    expect(sh.top3.map((r) => r.feature)).toEqual(["ret_12m", "rate_chg", "price_per_m2"]);
+    expect(sh.news?.rank).toBe(7);
+    expect(sh.news?.mean_abs_shap_pp.toFixed(2)).toBe("2.20");
+    expect(sh.count?.mean_abs_shap_pp.toFixed(2)).toBe("0.04");
+    expect(sh.years.map((y) => y.news_tone_mean_shap_pp.toFixed(2))).toEqual(["2.36", "0.50", "-0.42"]);
+    expect(sh.inverse).toBe(true);
+  });
+  it("YouTube LLM: kappa 0.758, no Y1 gain, XGBoost significantly worse at 6m, 12m withheld", () => {
+    const y = youtubeLlmSummary(bundle.youtube_llm)!;
+    expect(y.y.comments.labeled).toBe(9718);
+    expect(y.y.comments.label_counts).toEqual({ 낙관: 1548, 중립: 6770, 비관: 1400 });
+    expect(y.y.llm_agreement.agreement.toFixed(3)).toBe("0.890");
+    expect(f3(y.y.llm_agreement.cohen_kappa)).toBe("0.758");
+    expect(y.months).toBe(81);
+    expect(y.anyBetter6).toBe(false);
+    expect(f3(y.xgb6?.mean_error_difference_pp)).toBe("0.189");
+    expect(ci(y.xgb6?.ci_95)).toEqual(["0.003", "0.346"]);
+    expect(y.anyWorse6).toBe(true);
+    expect(y.h12Pending).toBe(true);
   });
 });

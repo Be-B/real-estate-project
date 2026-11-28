@@ -6,9 +6,11 @@ import { MapLegend, SeoulMap, type MapDatum } from "@/components/SeoulMap";
 import { Select } from "@/components/ui/select";
 import { useChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
+import { rq3Summary } from "@/lib/derived";
 import { fmt } from "@/lib/format";
 import { useFilters, useParam } from "@/lib/state";
 import { MapAttribution } from "@/sections/MapExplorer";
+import { Rq3Panel } from "@/sections/PlanExtras";
 
 const DIMENSION_LABEL: Record<string, string> = { cluster_name: "구 유형", origin_year: "예측 기준 연도", realized_regime: "실현 국면" };
 
@@ -24,6 +26,7 @@ export function Step7Clusters() {
   const premium = [...profiles].sort((a, b) => b.mean_price_per_m2 - a.mean_price_per_m2)[0];
   const others = profiles.filter((p) => p.cluster !== premium.cluster);
   const selected = c.assignments.find((a) => a.gu === gu);
+  const rq3 = rq3Summary(bundle.plan_tests);
 
   const mapData: MapDatum[] = c.assignments.map((a) => ({
     gu_code: a.gu_code,
@@ -72,7 +75,7 @@ export function Step7Clusters() {
           },
           {
             figure: `${fmt.d1(xgbPremium?.mae_pp)} vs ${xgbOthers.map((s) => fmt.d1(s.mae_pp)).join("·")}%p`,
-            text: `XGBoost B1의 유형별 holdout MAE. ${premium.cluster_name}의 오차가 가장 작았지만 유형 × 뉴스 상호작용 검정은 이번 결과 범위에 없습니다.`,
+            text: `XGBoost B1의 유형별 holdout MAE. ${premium.cluster_name}의 오차가 가장 작았습니다.${rq3 ? ` 유형 × 뉴스 상호작용 검정은 아래 RQ3 절에서 다룹니다(주 분석 p = ${fmt.d3(rq3.primary.joint_wald.p_value)}).` : " 유형 × 뉴스 상호작용 검정은 이번 결과 범위에 없습니다."}`,
             source: "연구 진단 · 유형별 오차",
           },
         ]}
@@ -197,9 +200,12 @@ export function Step7Clusters() {
         </Panel>
       </div>
 
+      <Rq3Panel />
+
       <Caveat className="mt-6" title="RQ3 범위">
-        기획안의 ‘유형별 뉴스 계수 비교와 유형 × 뉴스 상호작용 검정’은 수행하지 않았습니다. 여기서는 유형을 기술하고 유형별 오차를 비교했을 뿐이며, 특정 유형을 매수 유불리로 해석하지
-        않습니다.
+        {rq3
+          ? "유형별 뉴스 계수와 유형 × 뉴스 상호작용 검정은 위 탐색적 분석으로 수행했지만, 구별 뉴스가 거의 없어 유형 간 차이를 구별 뉴스 효과로 읽을 수 없습니다. 특정 유형을 매수 유불리로 해석하지 않습니다."
+          : "기획안의 ‘유형별 뉴스 계수 비교와 유형 × 뉴스 상호작용 검정’은 수행하지 않았습니다. 여기서는 유형을 기술하고 유형별 오차를 비교했을 뿐이며, 특정 유형을 매수 유불리로 해석하지 않습니다."}
       </Caveat>
     </>
   );

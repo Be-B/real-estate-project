@@ -8,6 +8,7 @@ import { FEATURE_LABELS, monthRows } from "@/lib/data";
 import { fmt, monthLabel } from "@/lib/format";
 import { MapExplorer } from "@/sections/MapExplorer";
 import { PriceAndJeonse, SelectedSummary } from "@/sections/Market";
+import { SeasonalityPanel } from "@/sections/PlanExtras";
 
 export function Step3Eda() {
   const { bundle, panel } = useWorkbench();
@@ -156,6 +157,8 @@ export function Step3Eda() {
           />
         </ChartBlock>
       </Panel>
+
+      <SeasonalityPanel />
     </>
   );
 }

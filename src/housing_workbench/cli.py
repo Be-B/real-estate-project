@@ -242,6 +242,13 @@ def _train(args: argparse.Namespace) -> None:
             .drop_duplicates("article_id")
             .drop_duplicates(["published_at", "title"])
         )
+    policy_events = None
+    if args.policy_events:
+        from housing_workbench.experiments import validate_policy_events
+
+        policy_events = validate_policy_events(
+            pd.read_csv(args.policy_events, dtype=str, keep_default_na=False)
+        )
     rolling = None
     if args.rolling_folds:
         rolling = run_rolling_validation(
@@ -255,6 +262,8 @@ def _train(args: argparse.Namespace) -> None:
             feature_ablation=args.feature_ablation,
             news_articles=news_articles,
             topic_tokenizer=args.topic_tokenizer,
+            cluster_feature=args.cluster_feature,
+            policy_events=policy_events,
         )
     metrics, predictions, context = run_holdout(
         bundle.panel,
@@ -268,9 +277,20 @@ def _train(args: argparse.Namespace) -> None:
         topic_tokenizer=args.topic_tokenizer,
         origin_start=args.origin_start,
         youtube_features=args.youtube_features,
+        cluster_feature=args.cluster_feature,
+        policy_events=policy_events,
     )
+    if policy_events is not None:
+        context["policy_feature"]["source_file"] = args.policy_events.name
+        context["policy_feature"]["source_sha256"] = hashlib.sha256(
+            args.policy_events.read_bytes()
+        ).hexdigest()
     if "news" in bundle.manifest:
         context["news_measurement"] = bundle.manifest["news"]
+    youtube_aux = bundle.manifest.get("youtube_aux") or {}
+    if "Y1" in context["features"] and youtube_aux.get("measurement"):
+        # The panel records which comment measure built yt_tone (model proxy or LLM labels).
+        context["youtube_measurement"] = youtube_aux["measurement"]
     if "Y1" in context["features"]:
         from housing_workbench.youtube_sentiment import y1_vs_b1_differences
 
@@ -303,6 +323,11 @@ def _train(args: argparse.Namespace) -> None:
         context["limitations"][0] = (
             "고정 설정 단일 holdout과 별도 학습 구간 rolling 진단; 튜닝·블록 CI 미수행"
         )
+    missing_features = [
+        name
+        for name, group in (("정책", "B0p"), ("토픽", "B2"), ("군집", "B0c"))
+        if group not in context["features"]
+    ]
     manifest = {
         **bundle.manifest,
         "run_id": args.run_id,
@@ -313,7 +338,7 @@ def _train(args: argparse.Namespace) -> None:
         "not_implemented": [
             "과거 신고·정정 이력 복원",
             "블록 CI" if rolling is not None else "rolling CV·블록 CI",
-            "정책·군집 피처" if "B2" in context["features"] else "정책·토픽·군집 피처",
+            *([f"{'·'.join(missing_features)} 피처"] if missing_features else []),
             "실시간 미래 예측",
         ],
         "parent_run_id": bundle.manifest["run_id"],
@@ -586,7 +611,9 @@ def _import_youtube(args: argparse.Namespace) -> None:
         raise ValueError("YouTube 점수 summary.json 형식이 유효하지 않습니다.") from error
     if hashlib.sha256(args.index.read_bytes()).hexdigest() != expected:
         raise ValueError("월 지수 파일 checksum이 summary와 다릅니다.")
-    if summary.get("measurement") != MEASUREMENT:
+    from housing_workbench.llm_youtube import MEASUREMENT as LLM_MEASUREMENT
+
+    if summary.get("measurement") not in (MEASUREMENT, LLM_MEASUREMENT):
         raise ValueError("YouTube 측정 이름이 사전 설정과 다릅니다.")
     columns = ["month", "yt_tone", "yt_comment_count", "yt_available"]
     index = pd.read_csv(args.index, dtype={"month": str})
@@ -627,7 +654,7 @@ def _import_youtube(args: argparse.Namespace) -> None:
                 (args.output / "district_month.csv").read_bytes()
             ).hexdigest(),
             "youtube_aux": {
-                "measurement": MEASUREMENT,
+                "measurement": summary["measurement"],
                 "model": summary.get("model", {}).get("id"),
                 "revision": summary.get("model", {}).get("revision"),
                 "device": summary.get("runtime", {}).get("device"),
@@ -638,7 +665,7 @@ def _import_youtube(args: argparse.Namespace) -> None:
                 "summary_sha256": hashlib.sha256(args.summary.read_bytes()).hexdigest(),
                 "broadcast": "같은 월 값을 25개 구 행에 동일하게 연결; 구별 측정 아님",
                 "original_text_public": False,
-                "notice": NOTICE,
+                "notice": summary.get("notice", NOTICE),
             },
             "source_names": [*bundle.manifest.get("source_names", []), source_name]
             if source_name not in bundle.manifest.get("source_names", [])
@@ -877,6 +904,16 @@ def main(argv: list[str] | None = None) -> int:
         "--youtube-features",
         action="store_true",
         help="B1에 YouTube 댓글 미검증 감성 대리 지표를 더한 Y1 보조 비교 (rolling 제외)",
+    )
+    train.add_argument(
+        "--cluster-feature",
+        action="store_true",
+        help="각 학습 구간까지로 적합한 구 유형 원-핫을 B0에 더한 B0c 탐색 비교",
+    )
+    train.add_argument(
+        "--policy-events",
+        type=Path,
+        help="공식 출처 정책 이벤트 CSV; policy_gap·최근 방향을 B0에 더한 B0p 탐색 비교",
     )
     analyze = commands.add_parser("analyze", help="저장된 실험의 EDA·회귀 진단·블록 CI·구 군집")
     analyze.add_argument("--bundle", type=Path, required=True)

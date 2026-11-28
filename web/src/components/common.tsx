@@ -82,7 +82,7 @@ export function Takeaways({ items }: { items: TakeawayItem[] }) {
       aria-label="이 단계의 핵심 관찰"
       className={cn(
         "grid gap-px overflow-hidden rounded-2xl border border-line bg-line",
-        items.length >= 4 ? "sm:grid-cols-2 xl:grid-cols-4" : items.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2",
+        items.length >= 6 ? "sm:grid-cols-2 xl:grid-cols-3" : items.length >= 4 ? "sm:grid-cols-2 xl:grid-cols-4" : items.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2",
       )}
     >
       {items.map((item, i) => (

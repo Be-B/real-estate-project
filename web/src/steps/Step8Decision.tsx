@@ -6,7 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useChartTheme } from "@/lib/chartTheme";
 import { compareInterest, compareScenarios, DecisionInputError, sensitivityCurve } from "@/lib/decision";
+import { kpiSummary } from "@/lib/derived";
+import { useWorkbench } from "@/lib/context";
 import { fmt } from "@/lib/format";
+import { KpiPanel } from "@/sections/PlanExtras";
 import { numberParam, useParams } from "@/lib/state";
 
 const MONEY_MAX = 1_000_000;
@@ -94,6 +97,8 @@ const man = (won: number) => `${fmt.int(won / 10_000)}만원`;
 
 export function Step8Decision() {
   const t = useChartTheme();
+  const { bundle } = useWorkbench();
+  const kpi = kpiSummary(bundle.plan_tests);
   const [params, patch] = useParams();
   const v = Object.fromEntries([...BASE_FIELDS, ...EXTRA_FIELDS, ASSUMED].map((s) => [s.key, fieldValue(s, params)])) as Record<string, number>;
   const commit = (key: string) => (value: number | null) => patch({ [key]: value === null ? null : String(value) });
@@ -141,6 +146,15 @@ export function Step8Decision() {
             text: "모델의 독립 최종 검증과 예측 구간 검증이 끝나지 않아 매수·전세 판정을 자동으로 내리지 않습니다.",
             source: "기존 워크벤치 안내",
           },
+          ...(kpi
+            ? [
+                {
+                  figure: "KPI 미충족",
+                  text: `사후 검증에서 학습한 모델 ${kpi.trainedCount}개 중 ${kpi.nearAllBuy}개가 거의 모든 행에 ‘매수’를 내 정밀도 ${fmt.d3(kpi.primary?.precision)}가 기저 비율 ${fmt.d3(kpi.baseRate)}과 같았습니다.`,
+                  source: "기획안 KPI 사후 검증 · holdout",
+                },
+              ]
+            : []),
         ]}
       />
 
@@ -254,6 +268,8 @@ export function Step8Decision() {
           </ChartBlock>
         </Panel>
       )}
+
+      <KpiPanel />
     </>
   );
 }

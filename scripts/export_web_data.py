@@ -357,6 +357,10 @@ OPTIONAL_BLOCKS = {
     "news_classifier": "news_classifier.json",
     "history_extension": "history_extension.json",
     "llm_tone": "llm_tone.json",
+    "youtube_llm": "youtube_llm.json",
+    "plan_tests": "plan_tests.json",
+    "eda_extras": "eda_extras.json",
+    "feature_groups": "feature_groups.json",
 }
 
 

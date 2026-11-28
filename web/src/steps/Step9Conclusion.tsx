@@ -3,7 +3,7 @@ import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useWorkbench } from "@/lib/context";
-import { ciIncludesZero, findClassifierHorizon, findHorizon, historyExtensionSummary, horizonSummary, pick, youtubeSummary } from "@/lib/derived";
+import { ciIncludesZero, findClassifierHorizon, findHorizon, findLlmHorizon, historyExtensionSummary, horizonSummary, pick, youtubeSummary } from "@/lib/derived";
 import { fmt } from "@/lib/format";
 
 export function Step9Conclusion() {
@@ -24,6 +24,11 @@ export function Step9Conclusion() {
   const cRuns = [...(nc?.horizons ?? [])].sort((a, b) => a.horizon_months - b.horizon_months);
   const c6Reverse = !!c6?.rq1.block_ci_95 && !ciIncludesZero(c6.rq1.block_ci_95);
   const c6NewsZero = !!c6 && c6.classifier_vs_b0.filter((c) => c.feature_group === "B1").every((c) => ciIncludesZero(c.ci_95));
+  const llm = bundle.llm_tone;
+  const l6 = findLlmHorizon(bundle, 6);
+  const lRuns = [...(llm?.horizons ?? [])].sort((a, b) => a.horizon_months - b.horizon_months);
+  const l6Zero = !!l6 && ciIncludesZero(l6.rq1.block_ci_95);
+  const l6NewsZero = !!l6 && l6.llm_vs_b0.filter((c) => c.feature_group === "B1").every((c) => ciIncludesZero(c.ci_95));
   const yt = youtubeSummary(bundle.youtube_aux);
   const exps = bundle.youtube_aux?.experiments ?? [];
   const h6 = exps.find((e) => e.horizon_months === 6)?.comparison?.models ?? [];
@@ -44,7 +49,7 @@ export function Step9Conclusion() {
       : []),
     ...(nc
       ? [
-          `뉴스 제목 ${fmt.int(nc.human_validation.sample_rows)}건(블라인드 시트 2부)의 사람 라벨링 표본을 준비했지만 라벨링은 아직입니다. 사전·분류 모델 두 뉴스 지수 모두 미검증입니다.`,
+          `뉴스 제목 ${fmt.int(nc.human_validation.sample_rows)}건(블라인드 시트 2부)의 사람 라벨링 표본을 준비했지만 라벨링은 아직입니다. ${llm ? "사전·분류 모델·LLM 세" : "사전·분류 모델 두"} 뉴스 지수 모두 미검증입니다.`,
           `구별 기사 부족으로 뉴스 방향 지수의 서울 대체 비율 ${fmt.share2(nc.seoul_fallback_share)}는 측정 방식을 바꿔도 줄지 않았습니다.`,
         ]
       : []),
@@ -54,8 +59,8 @@ export function Step9Conclusion() {
     {
       RQ: "RQ1",
       기준: "α = 0.05, d ≥ 0.2, 95% 구간",
-      결과: `24개월 차이 ${fmt.pp2(h.difference_pp)}, d ${fmt.d2(h.cohens_d)}, Welch p ${fmt.d3(h.welch_p_naive)}, 블록 구간 ${fmt.ci(h.block_ci_95)}${rq1Horizons.length ? ` · 사전 지수 탐색: ${rq1Horizons.map((r) => `${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${fmt.ci(r.rq1.block_ci_95)}`).join(", ")}` : ""}${cRuns.length ? ` · 분류 모델 지수: ${cRuns.map((r) => `${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${fmt.ci(r.rq1.block_ci_95)}`).join(", ")}` : ""}`,
-      판정: c6Reverse ? "사전 지수 유의하지 않음 · 분류 지수 6개월 역방향 탐색 신호" : "지지 근거 없음",
+      결과: `24개월 차이 ${fmt.pp2(h.difference_pp)}, d ${fmt.d2(h.cohens_d)}, Welch p ${fmt.d3(h.welch_p_naive)}, 블록 구간 ${fmt.ci(h.block_ci_95)}${rq1Horizons.length ? ` · 사전 지수 탐색: ${rq1Horizons.map((r) => `${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${fmt.ci(r.rq1.block_ci_95)}`).join(", ")}` : ""}${cRuns.length ? ` · 분류 모델 지수: ${cRuns.map((r) => `${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${fmt.ci(r.rq1.block_ci_95)}`).join(", ")}` : ""}${lRuns.length ? ` · LLM 지수: ${lRuns.map((r) => `${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${r.rq1.block_ci_95 ? fmt.ci(r.rq1.block_ci_95) : "구간 보류"}`).join(", ")}` : ""}`,
+      판정: c6Reverse ? (l6 ? (l6Zero ? "지지 근거 없음 · 분류 지수의 6개월 역방향 신호는 LLM 지수에서 재현되지 않음" : "분류·LLM 지수 모두 6개월 역방향 탐색 신호") : "사전 지수 유의하지 않음 · 분류 지수 6개월 역방향 탐색 신호(재검증 전)") : "지지 근거 없음",
       tone: "caution" as const,
     },
     {
@@ -64,8 +69,8 @@ export function Step9Conclusion() {
       결과: `XGBoost B1·B2 − B0 = ${gain
         .filter((g) => g.model === "XGBoost")
         .map((g) => fmt.pp3(g.mean_error_difference_pp))
-        .join(" / ")}, 유효 블록 ${gain[0]?.effective_nonoverlap_blocks ?? "?"}개로 구간 보류${s6 ? ` · 6개월 탐색: ${s6.newsComparisons}개 비교 중 ${s6.newsIncludingZero}개 구간이 0 포함` : ""}${c6 ? ` · 분류 지수 6개월 새 B1 − B0: ${["선형회귀", "랜덤포레스트", "XGBoost"].map((m) => `${m} ${fmt.pp3(pick(c6.classifier_vs_b0, m, "B1")?.mean_error_difference_pp)} ${fmt.ci(pick(c6.classifier_vs_b0, m, "B1")?.ci_95, 3)}`).join(", ")}` : ""}`,
-      판정: s6 && s6.newsIncludingZero === s6.newsComparisons && (!c6 || c6NewsZero) ? (c6 ? "두 측정 모두 이득 확인 안 됨" : "이득 확인 안 됨") : "판정 불가",
+        .join(" / ")}, 유효 블록 ${gain[0]?.effective_nonoverlap_blocks ?? "?"}개로 구간 보류${s6 ? ` · 6개월 탐색: ${s6.newsComparisons}개 비교 중 ${s6.newsIncludingZero}개 구간이 0 포함` : ""}${c6 ? ` · 분류 지수 6개월 새 B1 − B0: ${["선형회귀", "랜덤포레스트", "XGBoost"].map((m) => `${m} ${fmt.pp3(pick(c6.classifier_vs_b0, m, "B1")?.mean_error_difference_pp)} ${fmt.ci(pick(c6.classifier_vs_b0, m, "B1")?.ci_95, 3)}`).join(", ")}` : ""}${l6 ? ` · LLM 지수 6개월 새 B1 − B0: ${["선형회귀", "랜덤포레스트", "XGBoost"].map((m) => `${m} ${fmt.pp3(pick(l6.llm_vs_b0, m, "B1")?.mean_error_difference_pp)} ${fmt.ci(pick(l6.llm_vs_b0, m, "B1")?.ci_95, 3)}`).join(", ")}` : ""}`,
+      판정: s6 && s6.newsIncludingZero === s6.newsComparisons && (!c6 || c6NewsZero) && (!l6 || l6NewsZero) ? (l6 ? "세 측정 모두 이득 확인 안 됨" : c6 ? "두 측정 모두 이득 확인 안 됨" : "이득 확인 안 됨") : "판정 불가",
       tone: "caution" as const,
     },
     ...(s6
@@ -102,12 +107,12 @@ export function Step9Conclusion() {
         items={[
           {
             figure: "RQ1 · 차이 확인 안 됨",
-            text: `사전 지수는 24개월 ${fmt.pp2(h.difference_pp)} ${fmt.ci(h.block_ci_95)}로 0을 포함했고${rq1Horizons.length && rq1AllZero ? " 6·12개월도 마찬가지였습니다" : ""}.${c6Reverse && c6 ? ` 분류 모델 지수의 6개월만 ${fmt.pp2(c6.rq1.difference_pp)} ${fmt.ci(c6.rq1.block_ci_95)}의 역방향 탐색 신호가 있어 재검증이 필요합니다.` : ""}`,
+            text: `사전 지수는 24개월 ${fmt.pp2(h.difference_pp)} ${fmt.ci(h.block_ci_95)}로 0을 포함했고${rq1Horizons.length && rq1AllZero ? " 6·12개월도 마찬가지였습니다" : ""}.${c6Reverse && c6 ? ` 분류 모델 지수의 6개월에만 ${fmt.pp2(c6.rq1.difference_pp)} ${fmt.ci(c6.rq1.block_ci_95)}의 역방향 탐색 신호가 있었지만,${l6 ? ` LLM 지수의 6개월은 ${fmt.pp2(l6.rq1.difference_pp)} ${fmt.ci(l6.rq1.block_ci_95)}로 ${l6Zero ? "0을 포함해 재현되지 않았습니다. 측정에 따라 달라지는 신호는 견고하지 않습니다" : "0을 포함하지 않았습니다"}.` : " 재검증이 필요합니다."}` : ""}`,
             source: "5단계 · RQ1 검정",
           },
           {
             figure: "RQ2 · 이득 확인 안 됨",
-            text: `24개월은 구간을 만들 블록이 부족했고 반복 검증에서 토픽은 오히려 악화시켰습니다.${s6 ? ` 블록 ${s6.blocks}개인 6개월 탐색에서도 뉴스 추가 ${s6.newsComparisons}개 비교의 구간이 모두 0을 포함했습니다.` : ""}${c6 && c6NewsZero ? " 한국어 분류 모델로 측정을 바꿔도 같았습니다." : ""}`,
+            text: `24개월은 구간을 만들 블록이 부족했고 반복 검증에서 토픽은 오히려 악화시켰습니다.${s6 ? ` 블록 ${s6.blocks}개인 6개월 탐색에서도 뉴스 추가 ${s6.newsComparisons}개 비교의 구간이 모두 0을 포함했습니다.` : ""}${c6 && c6NewsZero ? " 한국어 분류 모델로 측정을 바꿔도 같았습니다." : ""}${l6 && l6NewsZero ? " LLM 논조 지수(6개월 새 B1 − B0 세 모델 모두 구간이 0 포함)도 마찬가지여서, 세 가지 뉴스 측정 어디에서도 예측 이득을 찾지 못했습니다." : ""}`,
             source: "6단계 · holdout·반복 검증",
           },
           {
@@ -146,7 +151,7 @@ export function Step9Conclusion() {
         <Panel title="이번 결과의 한계">
           <ul className="list-disc space-y-2 pl-5 text-sm text-ink-2 marker:text-muted">
             <li>2026년 현재 snapshot의 회고 분석입니다. 과거 신고·해제·정정 이력을 복원한 point-in-time 검증이 아닙니다.</li>
-            <li>뉴스 방향 지수는 소형 사전의 미검증 대리값이며, 기사 {fmt.share2(bundle.news.scored_article_share)}만 점수가 있고 구·월의 대부분이 서울 값으로 대체됐습니다.</li>
+            <li>뉴스 방향 지수(주 결과)는 소형 사전의 미검증 대리값이며, 기사 {fmt.share2(bundle.news.scored_article_share)}만 점수가 있고 구·월의 대부분이 서울 값으로 대체됐습니다.</li>
             {nc && (
               <li>
                 한국어 분류 모델 지수는 모든 제목을 점수화했지만 기업 뉴스 감성 모델을 옮겨 쓴 미검증 대리 지표입니다. 구를 언급한 기사가 7,952건(1.9%)뿐이라 서울 대체 비율은{" "}
@@ -159,6 +164,11 @@ export function Step9Conclusion() {
               <li>
                 6·12개월 재분석은 시험 기간을 이미 본 뒤 예측 기간만 바꾼 탐색적 분석이며 다중 비교를 보정하지 않았습니다. 6개월 결과의 B0 트리 모델은 과거 평균보다
                 유의하게 나빴고(+{fmt.d1(s6.derivedTreeRange?.[0])}~{fmt.d1(s6.derivedTreeRange?.[1])}%p), 12개월은 블록 {s12?.blocks ?? "?"}개라 구간을 보류했습니다.
+              </li>
+            )}
+            {llm && (
+              <li>
+                LLM 논조 지수는 Claude Sonnet 5.5가 제목만 보고 붙인 라벨로, 사람 라벨로 검증하지 않았습니다. Opus 5.5와의 κ {fmt.d2(llm.llm_agreement.cohen_kappa)}는 LLM 간 일치도이며 사람 검증이 아닙니다. LLM이 이후 가격 흐름을 학습했을 가능성(사후 지식 누설)도 배제하지 못하고, 서울 대체 비율 {fmt.share2(llm.seoul_fallback_share)}도 그대로입니다.
               </li>
             )}
             {hx && (
@@ -181,8 +191,8 @@ export function Step9Conclusion() {
         <Panel title="다음 단계">
           <ol className="space-y-3 text-sm">
             {[
-              ["측정 검증", "준비한 뉴스 제목·댓글 각 300건 블라인드 표본에 사람 라벨을 붙여 사전·분류 모델·댓글 지수의 정확도를 확인하고, 그 전까지는 ‘감정’이라 부르지 않는다."],
-              ...(c6Reverse ? [["역방향 신호 재검증", "분류 모델 지수 6개월의 역방향 연관을 새 기간과 사전 등록한 기준으로 다시 검정한다."]] : []),
+              ["측정 검증", `준비한 뉴스 제목·댓글 각 300건 블라인드 표본에 사람 라벨을 붙여 사전·분류 모델·${llm ? "LLM 논조·" : ""}댓글 지수의 정확도를 확인하고, 그 전까지는 ‘감정’이라 부르지 않는다.${llm ? " LLM 간 κ는 사람 검증을 대신하지 못한다." : ""}`],
+              ...(c6Reverse ? [["역방향 신호 재검증", l6Zero ? "분류 모델 지수 6개월의 역방향 연관은 LLM 지수에서 재현되지 않았다. 사람 라벨로 두 지수의 타당도를 가린 뒤, 새 기간과 사전 등록한 기준으로만 다시 검정한다." : "분류 모델 지수 6개월의 역방향 연관을 새 기간과 사전 등록한 기준으로 다시 검정한다."]] : []),
               s0Fragile
                 ? ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 2022년 이후에도 어떤 모델이 과거 평균을 이기는지(예: B0 트리)를 학습 시작 시점과 기준선 정의를 사전 등록해 확인한다. 6개월 S0 신호는 학습 이력에 따라 사라졌으므로 가설로도 약하다."]
                 : ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 6개월 S0 트리 모델이 과거 평균보다 낫다는 탐색적 신호를 사전 등록한 기준으로 다시 확인한다."],

@@ -356,6 +356,7 @@ OPTIONAL_BLOCKS = {
     "horizons": "horizons.json",
     "news_classifier": "news_classifier.json",
     "history_extension": "history_extension.json",
+    "llm_tone": "llm_tone.json",
 }
 
 

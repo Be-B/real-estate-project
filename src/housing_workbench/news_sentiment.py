@@ -27,6 +27,8 @@ LICENSE_NOTE = (
     "korfin-asc CC-BY-SA-4.0, twice_kr_fin); base klue/roberta-base"
 )
 MEASUREMENT = "unvalidated_korean_finnews_sentiment_proxy"
+# LLM title labels (housing_workbench.llm_tone) share the import path below.
+LLM_MEASUREMENT = "llm_housing_direction_label_not_human_validated"
 NOTICE = (
     "기업 뉴스 호재·악재·중립 감성으로 학습된 한국어 모델을 주택 뉴스 제목에 적용한 미검증 대리 "
     "지표입니다. 주택가격 방향의 검증된 측정이 아니며, 사람 라벨 검증 전에는 정확도를 주장하지 않습니다."
@@ -730,7 +732,7 @@ def _import(args: argparse.Namespace) -> None:
         raise ValueError("뉴스 점수 summary.json 형식이 유효하지 않습니다.") from error
     if _sha256(args.index) != expected:
         raise ValueError("구·월 지수 파일 checksum이 summary와 다릅니다.")
-    if summary.get("measurement") != MEASUREMENT:
+    if summary.get("measurement") not in (MEASUREMENT, LLM_MEASUREMENT):
         raise ValueError("뉴스 측정 이름이 사전 설정과 다릅니다.")
     supplied = {item["name"]: item["sha256"] for item in summary.get("inputs", [])}
     if supplied != {item["name"]: item["sha256"] for item in previous["inputs"]}:
@@ -769,8 +771,10 @@ def _import(args: argparse.Namespace) -> None:
     }
     news = {
         **previous,
-        "measurement": MEASUREMENT,
-        "tone_method": "pinned local Korean finance-news sentiment model; every title scored",
+        "measurement": summary["measurement"],
+        "tone_method": summary.get(
+            "tone_method", "pinned local Korean finance-news sentiment model; every title scored"
+        ),
         "direction_definition": summary.get("tone_definition"),
         "scored_articles": summary.get("articles", {}).get("in_coverage_months"),
         "scored_article_share": 1.0,
@@ -785,7 +789,7 @@ def _import(args: argparse.Namespace) -> None:
         "index_sha256": expected,
         "summary_sha256": _sha256(args.summary),
         "limitations": summary.get("limitations", LIMITATIONS),
-        "notice": NOTICE,
+        "notice": summary.get("notice", NOTICE),
     }
     manifest.update(
         {

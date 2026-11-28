@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { PanelData, WorkbenchBundle } from "./data";
-import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary } from "./derived";
+import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, findLlmHorizon, newsMeasureRuns, toneMeasures, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary } from "./derived";
 
 // Checks the derived figures against the numbers published in docs/research-results.md.
 const dataDir = fileURLToPath(new URL("../../public/data/", import.meta.url));
@@ -157,6 +157,82 @@ describe("Korean news classifier matches research-results.md", () => {
     const { rows, seoulMonthlyR } = classifierVsLexicon(bundle, panel);
     expect(rows).toHaveLength(154);
     expect(seoulMonthlyR?.toFixed(2)).toBe("0.54");
+  });
+});
+
+describe("LLM tone index (llm_tone.v1)", () => {
+  const llm = bundle.llm_tone!;
+  const l6 = findLlmHorizon(bundle, 6)!;
+  const l12 = findLlmHorizon(bundle, 12)!;
+  const l24 = findLlmHorizon(bundle, 24)!;
+  const f3 = (v?: number | null) => v?.toFixed(3);
+  const ci3 = (ci?: [number, number] | null) => ci?.map((v) => v.toFixed(3));
+  it("labels 415,381 of 415,685 titles, unvalidated by humans", () => {
+    expect(llm.schema).toBe("llm_tone.v1");
+    expect(llm.articles.in_coverage_months).toBe(415685);
+    expect(llm.articles.labeled).toBe(415381);
+    expect(llm.articles.unlabeled).toBe(304);
+    expect(llm.articles.model_label_counts).toEqual({ 낙관: 138685, 중립: 192671, 비관: 84025 });
+    expect(llm.articles.labeled + llm.articles.unlabeled).toBe(llm.articles.in_coverage_months);
+    expect(llm.human_validation.labeled).toBe(false);
+    expect(llm.validated_direction_measure).toBe(false);
+    expect(llm.seoul_fallback_share.toFixed(3)).toBe("0.964");
+  });
+  it("LLM-vs-LLM agreement is 0.863 / kappa 0.790 with 3 of 300 opposite labels", () => {
+    const ag = llm.llm_agreement;
+    expect(ag.n_pairs).toBe(300);
+    expect(ag.agreement.toFixed(3)).toBe("0.863");
+    expect(ag.cohen_kappa.toFixed(3)).toBe("0.790");
+    expect(ag.threshold).toBe(0.6);
+    expect(ag.confusion["낙관"]["비관"] + ag.confusion["비관"]["낙관"]).toBe(3);
+    const diag = ag.confusion["낙관"]["낙관"] + ag.confusion["중립"]["중립"] + ag.confusion["비관"]["비관"];
+    expect(diag / 300).toBeCloseTo(ag.agreement, 3);
+  });
+  it("6-month B1 - B0 intervals all include zero (RF -0.369 [-1.038, 0.256])", () => {
+    expect(f3(pick(l6.llm_vs_b0, "랜덤포레스트", "B1")?.mean_error_difference_pp)).toBe("-0.369");
+    expect(ci3(pick(l6.llm_vs_b0, "랜덤포레스트", "B1")?.ci_95)).toEqual(["-1.038", "0.256"]);
+    expect(l6.llm_vs_b0.filter((c) => c.ci_95).length).toBe(6);
+    expect(l6.llm_vs_b0.every((c) => ciIncludesZero(c.ci_95))).toBe(true);
+    expect(l6.llm_vs_lexicon.every((c) => ciIncludesZero(c.ci_95))).toBe(true);
+  });
+  it("vs mean baseline: B2 linear lower, tree models significantly worse", () => {
+    const lin = pick(l6.llm_vs_mean_baseline, "선형회귀", "B2")!;
+    expect(f3(lin.mean_error_difference_pp)).toBe("-0.792");
+    expect(ci3(lin.ci_95)).toEqual(["-1.801", "-0.079"]);
+    const trees = l6.llm_vs_mean_baseline.filter((c) => c.model !== "선형회귀" && (c.feature_group === "B1" || c.feature_group === "B2"));
+    expect(trees).toHaveLength(4);
+    expect(trees.every((c) => !!c.ci_95 && c.ci_95[0] > 0)).toBe(true);
+    const diffs = trees.map((c) => c.mean_error_difference_pp);
+    expect(Math.min(...diffs)).toBeGreaterThan(4.2);
+    expect(Math.max(...diffs)).toBeLessThan(4.9);
+  });
+  it("RQ1 6-month -3.18 pp, d -0.46, block CI includes zero; the classifier reverse signal does not replicate", () => {
+    expect(l6.rq1.difference_pp.toFixed(2)).toBe("-3.18");
+    expect(l6.rq1.cohens_d?.toFixed(2)).toBe("-0.46");
+    expect(l6.rq1.block_ci_95?.map((v) => v.toFixed(2))).toEqual(["-6.88", "0.22"]);
+    expect(ciIncludesZero(l6.rq1.block_ci_95)).toBe(true);
+    const c6 = findClassifierHorizon(bundle, 6)!;
+    expect(ciBelowZero(c6.rq1.block_ci_95)).toBe(true);
+    expect(Math.sign(l6.rq1.difference_pp)).toBe(Math.sign(c6.rq1.difference_pp));
+  });
+  it("24- and 12-month model-comparison intervals are withheld", () => {
+    expect(l24.rq1.difference_pp.toFixed(2)).toBe("-4.64");
+    expect(l24.rq1.block_ci_95?.map((v) => v.toFixed(2))).toEqual(["-18.48", "8.37"]);
+    expect(l24.llm_vs_b0.every((c) => c.ci_95 === null)).toBe(true);
+    expect(l12.llm_vs_b0.every((c) => c.ci_95 === null)).toBe(true);
+    expect(l12.rq1.block_ci_95?.map((v) => v.toFixed(2))).toEqual(["-5.32", "6.80"]);
+  });
+  it("normalized measure runs expose both measures per horizon", () => {
+    expect(newsMeasureRuns(bundle, 6).map((r) => r.key)).toEqual(["classifier", "llm"]);
+    const run = newsMeasureRuns(bundle, 6)[1];
+    expect(run.vsB0).toBe(l6.llm_vs_b0);
+    expect(run.newsMae).toHaveLength(6);
+  });
+  it("monthly Seoul LLM tone covers 154 months and is positively correlated with the others", () => {
+    const m = toneMeasures(bundle, panel);
+    expect(m.rows).toHaveLength(154);
+    expect(m.rVsLexicon).toBeGreaterThan(0);
+    expect(m.rVsClassifier).toBeGreaterThan(0);
   });
 });
 

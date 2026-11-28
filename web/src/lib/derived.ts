@@ -2,7 +2,7 @@
  * Every number a takeaway shows is computed here from the exported JSON, so the
  * slides cannot drift from public_artifacts/current. Covered by derived.test.ts.
  */
-import type { ClassifierHorizon, Comparison, HistoryExtension, HorizonRun, MetricRow, PanelData, WorkbenchBundle, YoutubeAux } from "./data";
+import type { ClassifierHorizon, Comparison, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, WorkbenchBundle, YoutubeAux } from "./data";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -286,6 +286,75 @@ export function classifierVsLexicon(bundle: WorkbenchBundle, panel: PanelData) {
     r = sxy / Math.sqrt(sxx * syy);
   }
   return { rows, seoulMonthlyR: r };
+}
+
+/* ---------------- LLM tone index (exploratory) ---------------- */
+
+export type NewsMeasureKey = "classifier" | "llm";
+
+export interface NewsMeasureRun {
+  key: NewsMeasureKey;
+  label: string;
+  n_test: number;
+  test_start: string;
+  test_end: string;
+  vsB0: Comparison[];
+  vsLexicon: Comparison[];
+  vsMean: Comparison[];
+  newsMae: { model: string; feature_group: string; lexicon: number; alt: number }[];
+  rq1: HorizonRq1;
+}
+
+/** Classifier and LLM runs of one horizon in a common shape (only those present in the bundle). */
+export function newsMeasureRuns(bundle: WorkbenchBundle, months: number): NewsMeasureRun[] {
+  const out: NewsMeasureRun[] = [];
+  const c = findClassifierHorizon(bundle, months);
+  if (c)
+    out.push({
+      key: "classifier", label: "한국어 분류 모델", n_test: c.n_test, test_start: c.test_start, test_end: c.test_end,
+      vsB0: c.classifier_vs_b0, vsLexicon: c.classifier_vs_lexicon, vsMean: c.classifier_vs_mean_baseline,
+      newsMae: c.news_mae.map((r) => ({ model: r.model, feature_group: r.feature_group, lexicon: r.mae_pp_lexicon, alt: r.mae_pp_classifier })),
+      rq1: c.rq1,
+    });
+  const l = findLlmHorizon(bundle, months);
+  if (l)
+    out.push({
+      key: "llm", label: "LLM 논조", n_test: l.n_test, test_start: l.test_start, test_end: l.test_end,
+      vsB0: l.llm_vs_b0, vsLexicon: l.llm_vs_lexicon, vsMean: l.llm_vs_mean_baseline,
+      newsMae: l.news_mae.map((r) => ({ model: r.model, feature_group: r.feature_group, lexicon: r.mae_pp_lexicon, alt: r.mae_pp_llm })),
+      rq1: l.rq1,
+    });
+  return out;
+}
+
+export function findLlmHorizon(bundle: WorkbenchBundle, months: number): LlmHorizon | undefined {
+  return bundle.llm_tone?.horizons.find((h) => h.horizon_months === months);
+}
+
+/** Seoul monthly tone for all three measures on the same months (lexicon, classifier, LLM) and the LLM-vs-others Pearson r. */
+export function toneMeasures(bundle: WorkbenchBundle, panel: PanelData) {
+  const lexicon = new Map(seoulNewsSeries(panel).map((r) => [r.month, r.seoul_tone]));
+  const classifier = new Map((bundle.news_classifier?.seoul_monthly ?? []).map((r) => [r.month, r.seoul_tone]));
+  const rows = (bundle.llm_tone?.seoul_monthly ?? []).map((r) => ({
+    month: r.month,
+    llm: r.seoul_tone,
+    classifier: classifier.get(r.month) ?? null,
+    lexicon: lexicon.get(r.month) ?? null,
+  }));
+  const corr = (k: "classifier" | "lexicon") => {
+    const pairs = rows.filter((r) => isNum(r.llm) && isNum(r[k])) as { llm: number; classifier: number; lexicon: number }[];
+    if (pairs.length < 3) return null;
+    const mx = pairs.reduce((a, p) => a + p.llm, 0) / pairs.length;
+    const my = pairs.reduce((a, p) => a + p[k], 0) / pairs.length;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (const p of pairs) {
+      sxy += (p.llm - mx) * (p[k] - my);
+      sxx += (p.llm - mx) ** 2;
+      syy += (p[k] - my) ** 2;
+    }
+    return sxy / Math.sqrt(sxx * syy);
+  };
+  return { rows, rVsLexicon: corr("lexicon"), rVsClassifier: corr("classifier") };
 }
 
 /* ---------------- history extension (2011-, exploratory) ---------------- */

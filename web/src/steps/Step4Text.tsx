@@ -5,7 +5,7 @@ import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { useChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
-import { classifierVsLexicon, seoulNewsSeries, youtubeSummary } from "@/lib/derived";
+import { classifierVsLexicon, seoulNewsSeries, toneMeasures, youtubeSummary } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 
 /** Exploratory topic names from docs/research-results.md, in topic order. */
@@ -43,7 +43,7 @@ export function Step4Text() {
           {
             figure: `${fmt.int(news.scored_articles)}건 (${fmt.share2(news.scored_article_share)})`,
             text: bundle.news_classifier
-              ? `소형 사전이 방향 점수를 준 기사입니다. 탐색적으로 적용한 한국어 분류 모델은 ${fmt.int(bundle.news_classifier.articles.normalized_after_dedupe)}건 전부를 점수화했습니다.`
+              ? `소형 사전이 방향 점수를 준 기사입니다. 탐색적으로 적용한 한국어 분류 모델은 ${fmt.int(bundle.news_classifier.articles.normalized_after_dedupe)}건 전부를 점수화했고${bundle.llm_tone ? `, LLM은 ${fmt.int(bundle.llm_tone.articles.labeled)}건에 낙관·중립·비관 라벨을 붙였습니다` : ""}.`
               : "소형 사전으로 가격 방향 표현이 확인된 기사입니다. 나머지 기사는 방향 점수 없이 기사 수에만 들어갑니다.",
             source: "뉴스 수집 검증 기록",
           },
@@ -96,6 +96,8 @@ export function Step4Text() {
       </div>
 
       <ClassifierPanel />
+
+      <LlmPanel />
 
       <Panel className="mt-6">
         <ChartBlock
@@ -311,6 +313,147 @@ function ClassifierPanel() {
           업로더가 모델 카드에 Apache-2.0으로 표기했지만 별도 LICENSE 파일이 없고, 학습 자료의 라이선스가 섞여 있습니다(번역 Financial PhraseBank, CC-BY-SA-4.0 등). 가중치가
           시험 기간 이후에 공개돼 시험 기간 자료로 학습됐을 수 있습니다.
         </Caveat>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- exploratory LLM tone labels ---------------- */
+
+const LLM_LABELS = ["낙관", "중립", "비관"] as const;
+
+function LlmPanel() {
+  const { bundle, panel } = useWorkbench();
+  const t = useChartTheme();
+  const llm = bundle.llm_tone;
+  const m = useMemo(() => toneMeasures(bundle, panel), [bundle, panel]);
+  if (!llm) return null;
+  const counts = llm.articles.model_label_counts;
+  const total = LLM_LABELS.reduce((a, k) => a + counts[k], 0);
+  const colors = { 낙관: t.series[0], 중립: t.neutral, 비관: t.series[1] };
+  const ag = llm.llm_agreement;
+  const cm = ag.confusion;
+  const opposite = (cm["낙관"]?.["비관"] ?? 0) + (cm["비관"]?.["낙관"] ?? 0);
+  return (
+    <section className="mt-10" aria-labelledby="llm-title">
+      <h2 id="llm-title" className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.015em] text-ink">
+        측정 개선: LLM 논조 라벨 <Badge tone="caution">탐색적 · 사람 검증 전</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        기획안이 계획했던 방식입니다. {llm.model.id}가 뉴스 제목만 보고 주택가격 방향을 낙관·중립·비관으로 분류했고, 이후 가격을 아는 것처럼 판단하지 말라고 지시했습니다. 월 지수는 낙관 − 비관 비율의 평균입니다.
+      </p>
+      <div role="note" className="mt-4 rounded-2xl border-2 border-caution-line bg-caution-bg p-5 text-caution">
+        <p className="text-lg font-semibold leading-snug">{llm.notice}</p>
+        <p className="mt-2 text-sm">
+          측정 이름 <code className="font-semibold">{llm.measurement}</code> · 주택가격 방향 검증 여부: {llm.validated_direction_measure ? "예" : "아니오"} · 사람 라벨:{" "}
+          {llm.human_validation.labeled ? "완료" : `미실행 (${fmt.int(llm.human_validation.sample_rows)}건 표본 준비)`}
+        </p>
+      </div>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <Stat label="라벨을 붙인 제목" value={`${fmt.int(llm.articles.labeled)}건`} note={`분석 구간 ${fmt.int(llm.articles.in_coverage_months)}건 중 · 라벨 없음 ${fmt.int(llm.articles.unlabeled)}건`} />
+        <Stat label="LLM 간 일치도 (κ)" value={fmt.d2(ag.cohen_kappa)} note={`일치율 ${fmt.share1(ag.agreement)} · ${ag.n_pairs}건 · LLM 간 일치도이며 사람 검증 아님`} />
+        <Stat label="서울 대체 구·월 비율" value={fmt.share2(llm.seoul_fallback_share)} note="다른 두 지수와 같음 (구별 기사 부족)" />
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <Panel>
+          <ChartBlock
+            title="서울 월 지수: 세 가지 뉴스 측정"
+            description={`모두 −1~1 범위의 제목 평균입니다. LLM 지수는 사전과 r = ${fmt.d2(m.rVsLexicon)}, 분류 모델과 r = ${fmt.d2(m.rVsClassifier)}.`}
+            legend={
+              <Legend
+                items={[
+                  { label: "LLM 지수", color: t.series[0] },
+                  { label: "한국어 분류 모델", color: t.series[1] },
+                  { label: "기존 사전", color: t.neutral, kind: "dash" },
+                ]}
+              />
+            }
+            table={
+              <DataTable
+                caption="서울 월 지수 비교"
+                rows={m.rows.map((r) => ({ 월: r.month, LLM: r.llm, 분류: r.classifier, 사전: r.lexicon }))}
+                columns={[
+                  { key: "월", label: "월" },
+                  { key: "LLM", label: "LLM", align: "right" },
+                  { key: "분류", label: "분류 모델", align: "right" },
+                  { key: "사전", label: "기존 사전", align: "right" },
+                ]}
+                maxHeight={320}
+              />
+            }
+          >
+            <TimeSeriesChart
+              data={m.rows}
+              series={[
+                { key: "lexicon", label: "기존 사전", color: t.neutral, dash: true },
+                { key: "classifier", label: "분류 모델", color: t.series[1] },
+                { key: "llm", label: "LLM", color: t.series[0] },
+              ]}
+              height={240}
+              refY={0}
+              yDomain={[-1, 1]}
+              yTicks={[-1, -0.5, 0, 0.5, 1]}
+              ariaLabel="서울 월별 LLM 지수, 분류 모델 지수, 기존 사전 지수"
+            />
+          </ChartBlock>
+        </Panel>
+        <Panel title="LLM이 붙인 라벨" description={`${fmt.int(total)}개 제목. 주택가격 방향 기준의 낙관·중립·비관입니다.`}>
+          <div className="flex h-8 w-full gap-[2px] overflow-hidden rounded-md" aria-hidden>
+            {LLM_LABELS.map((k) => (
+              <span key={k} className="block h-full" style={{ width: `${(100 * counts[k]) / total}%`, background: colors[k] }} />
+            ))}
+          </div>
+          <ul className="mt-4 space-y-2 text-sm">
+            {LLM_LABELS.map((k) => (
+              <li key={k} className="flex items-center justify-between gap-3">
+                <span className="flex items-center gap-2 text-ink-2">
+                  <span className="inline-block size-2.5 rounded-[3px]" style={{ background: colors[k] }} aria-hidden />
+                  {k}
+                </span>
+                <span className="tnum text-ink">
+                  <strong>{fmt.int(counts[k])}</strong> <span className="text-muted">({fmt.share1(counts[k] / total)})</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 border-t border-line pt-4">
+            <KeyValueList
+              items={[
+                ["모델", <span className="break-all">{llm.model.id}</span>],
+                ["버전", llm.model.revision],
+              ]}
+            />
+          </div>
+        </Panel>
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <Panel
+          title="LLM 간 일치도: Sonnet 5.5 vs Opus 5.5"
+          description={`블라인드 ${ag.n_pairs}건 표본. 일치율 ${fmt.share1(ag.agreement)}, Cohen's κ ${fmt.d2(ag.cohen_kappa)} (사전 기준 ${fmt.d1(ag.threshold)} 이상). 낙관↔비관이 정반대로 갈린 것은 ${opposite}건입니다.`}
+        >
+          <DataTable
+            caption="Sonnet 라벨(행) 대 Opus 라벨(열) 건수"
+            rows={LLM_LABELS.map((r) => ({ Sonnet: r, 낙관: cm[r]?.["낙관"] ?? 0, 중립: cm[r]?.["중립"] ?? 0, 비관: cm[r]?.["비관"] ?? 0 }))}
+            columns={[
+              { key: "Sonnet", label: "Sonnet ↓ / Opus →" },
+              { key: "낙관", label: "낙관", align: "right" },
+              { key: "중립", label: "중립", align: "right" },
+              { key: "비관", label: "비관", align: "right" },
+            ]}
+          />
+          <p className="mt-3 text-xs text-muted">같은 회사의 두 모델이 서로 일치한다는 뜻이지 라벨이 맞다는 증거가 아닙니다. 사람 라벨과의 비교가 필요합니다.</p>
+        </Panel>
+        <div className="space-y-3">
+          <Caveat title="사후 지식 누설 가능성">
+            LLM은 학습 시점 이후의 가격 흐름을 알고 있을 수 있습니다. 제목만 주고 사후 판단을 금지했지만 이를 확인할 수는 없어, 시험 기간 결과에 낙관 편향이 섞였을 수 있습니다.
+          </Caveat>
+          <Caveat title="구별 측정은 그대로입니다">
+            서울 대체 구·월 비율은 {fmt.share2(llm.seoul_fallback_share)}로 다른 두 지수와 같습니다. 개선된 것은 방향 판단 방식뿐입니다.
+          </Caveat>
+        </div>
       </div>
     </section>
   );

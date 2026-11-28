@@ -1,0 +1,1915 @@
+{
+ "schema": "llm_tone.v1",
+ "protocol": "docs/improvement-protocol.md#부록-b-llm-논조-라벨링-2026-11-28-결과-계산-전-고정",
+ "status": "exploratory",
+ "measurement": "llm_housing_direction_label_not_human_validated",
+ "notice": "Claude Sonnet 5.5가 뉴스 제목을 주택가격 방향(낙관·중립·비관)으로 분류한 지수입니다. 사람 라벨로 검증하지 않았고, Claude Opus 5.5와의 LLM 간 일치도만 확인했습니다. LLM은 이후 가격 흐름을 학습했을 수 있어 사후 지식 누설 가능성이 있습니다.",
+ "limitations": [
+  "사람 라벨 검증 전입니다. Opus 대비 κ는 같은 회사 모델 간 일치도이며 타당도 검증이 아닙니다.",
+  "LLM의 학습 자료가 시험 기간(2022-01 이후)을 포함해 사후 지식이 라벨에 스며들 수 있습니다.",
+  "제목만 사용하며 본문은 사용하지 않습니다."
+ ],
+ "validated_direction_measure": false,
+ "model": {
+  "id": "claude-sonnet-5-5",
+  "revision": "API alias at run time",
+  "license": "Anthropic API terms"
+ },
+ "prompt_sha256": "af3a07c6c790cff664fc10a9f66993e43be694d721b4de8cd84cd816c250431a",
+ "articles": {
+  "in_coverage_months": 415685,
+  "labeled": 415381,
+  "unlabeled": 304,
+  "unique_titles": 409004,
+  "model_label_counts": {
+   "중립": 192671,
+   "낙관": 138685,
+   "비관": 84025
+  },
+  "polarity_mean": 0.131590034209557
+ },
+ "usage_tokens": {
+  "input": 17930257,
+  "output": 2221638
+ },
+ "index_stats": {
+  "news_tone_mean": 0.13035776533259918,
+  "news_tone_std": 0.20241559609587928,
+  "news_tone_min": -1.0,
+  "news_tone_max": 1.0
+ },
+ "seoul_fallback_share": 0.9636363636363636,
+ "llm_agreement": {
+  "comparison": "claude-sonnet-5-5 vs claude-opus-5-5 (LLM 간 일치도, 사람 검증 아님)",
+  "n_pairs": 300,
+  "agreement": 0.8633333333333333,
+  "cohen_kappa": 0.7897328068106056,
+  "threshold": 0.6,
+  "confusion": {
+   "낙관": {
+    "낙관": 98,
+    "비관": 1,
+    "중립": 4
+   },
+   "비관": {
+    "낙관": 2,
+    "비관": 58,
+    "중립": 12
+   },
+   "중립": {
+    "낙관": 16,
+    "비관": 6,
+    "중립": 103
+   }
+  },
+  "sonnet_counts": {
+   "중립": 119,
+   "낙관": 116,
+   "비관": 65
+  },
+  "opus_counts": {
+   "중립": 125,
+   "낙관": 103,
+   "비관": 72
+  }
+ },
+ "human_validation": {
+  "sample_rows": 300,
+  "labeled": false
+ },
+ "seoul_monthly": [
+  {
+   "month": "2014-01",
+   "seoul_articles": 1592,
+   "seoul_tone": 0.353643216080402,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-02",
+   "seoul_articles": 1860,
+   "seoul_tone": 0.36666666666666664,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-03",
+   "seoul_articles": 1968,
+   "seoul_tone": 0.21951219512195122,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-04",
+   "seoul_articles": 1634,
+   "seoul_tone": 0.13157894736842105,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-05",
+   "seoul_articles": 1473,
+   "seoul_tone": 0.0835030549898167,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-06",
+   "seoul_articles": 1473,
+   "seoul_tone": 0.19823489477257297,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-07",
+   "seoul_articles": 1831,
+   "seoul_tone": 0.2845439650464227,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-08",
+   "seoul_articles": 1490,
+   "seoul_tone": 0.3496644295302013,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-09",
+   "seoul_articles": 2907,
+   "seoul_tone": 0.24183006535947713,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-10",
+   "seoul_articles": 3522,
+   "seoul_tone": 0.1944917660420216,
+   "district_rows": 2
+  },
+  {
+   "month": "2014-11",
+   "seoul_articles": 3159,
+   "seoul_tone": 0.16081038303260525,
+   "district_rows": 0
+  },
+  {
+   "month": "2014-12",
+   "seoul_articles": 2955,
+   "seoul_tone": 0.16311336717428088,
+   "district_rows": 0
+  },
+  {
+   "month": "2015-01",
+   "seoul_articles": 2751,
+   "seoul_tone": 0.22973464194838242,
+   "district_rows": 2
+  },
+  {
+   "month": "2015-02",
+   "seoul_articles": 2644,
+   "seoul_tone": 0.30521936459909227,
+   "district_rows": 2
+  },
+  {
+   "month": "2015-03",
+   "seoul_articles": 4266,
+   "seoul_tone": 0.26629160806375995,
+   "district_rows": 3
+  },
+  {
+   "month": "2015-04",
+   "seoul_articles": 3998,
+   "seoul_tone": 0.24687343671835918,
+   "district_rows": 1
+  },
+  {
+   "month": "2015-05",
+   "seoul_articles": 3281,
+   "seoul_tone": 0.2462663822005486,
+   "district_rows": 2
+  },
+  {
+   "month": "2015-06",
+   "seoul_articles": 3192,
+   "seoul_tone": 0.27725563909774437,
+   "district_rows": 1
+  },
+  {
+   "month": "2015-07",
+   "seoul_articles": 2015,
+   "seoul_tone": 0.39851116625310173,
+   "district_rows": 0
+  },
+  {
+   "month": "2015-08",
+   "seoul_articles": 1806,
+   "seoul_tone": 0.35603543743078625,
+   "district_rows": 1
+  },
+  {
+   "month": "2015-09",
+   "seoul_articles": 1949,
+   "seoul_tone": 0.42226782965623394,
+   "district_rows": 1
+  },
+  {
+   "month": "2015-10",
+   "seoul_articles": 2151,
+   "seoul_tone": 0.37099023709902373,
+   "district_rows": 0
+  },
+  {
+   "month": "2015-11",
+   "seoul_articles": 2050,
+   "seoul_tone": 0.27463414634146344,
+   "district_rows": 0
+  },
+  {
+   "month": "2015-12",
+   "seoul_articles": 1985,
+   "seoul_tone": 0.16221662468513853,
+   "district_rows": 0
+  },
+  {
+   "month": "2016-01",
+   "seoul_articles": 2161,
+   "seoul_tone": 0.22767237390097178,
+   "district_rows": 0
+  },
+  {
+   "month": "2016-02",
+   "seoul_articles": 1846,
+   "seoul_tone": 0.1847237269772481,
+   "district_rows": 2
+  },
+  {
+   "month": "2016-03",
+   "seoul_articles": 1558,
+   "seoul_tone": 0.1668806161745828,
+   "district_rows": 1
+  },
+  {
+   "month": "2016-04",
+   "seoul_articles": 1452,
+   "seoul_tone": 0.27892561983471076,
+   "district_rows": 1
+  },
+  {
+   "month": "2016-05",
+   "seoul_articles": 1508,
+   "seoul_tone": 0.2957559681697613,
+   "district_rows": 1
+  },
+  {
+   "month": "2016-06",
+   "seoul_articles": 1677,
+   "seoul_tone": 0.22242098986285033,
+   "district_rows": 1
+  },
+  {
+   "month": "2016-07",
+   "seoul_articles": 1471,
+   "seoul_tone": 0.13324269204622705,
+   "district_rows": 0
+  },
+  {
+   "month": "2016-08",
+   "seoul_articles": 1345,
+   "seoul_tone": 0.18364312267657992,
+   "district_rows": 1
+  },
+  {
+   "month": "2016-09",
+   "seoul_articles": 1287,
+   "seoul_tone": 0.2812742812742813,
+   "district_rows": 0
+  },
+  {
+   "month": "2016-10",
+   "seoul_articles": 1789,
+   "seoul_tone": 0.19005030743432086,
+   "district_rows": 0
+  },
+  {
+   "month": "2016-11",
+   "seoul_articles": 1427,
+   "seoul_tone": -0.023125437981779958,
+   "district_rows": 0
+  },
+  {
+   "month": "2016-12",
+   "seoul_articles": 1375,
+   "seoul_tone": -0.11345454545454546,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-01",
+   "seoul_articles": 1311,
+   "seoul_tone": 0.034324942791762014,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-02",
+   "seoul_articles": 1211,
+   "seoul_tone": 0.18166804293971925,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-03",
+   "seoul_articles": 1368,
+   "seoul_tone": 0.2236842105263158,
+   "district_rows": 1
+  },
+  {
+   "month": "2017-04",
+   "seoul_articles": 1353,
+   "seoul_tone": 0.344419807834442,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-05",
+   "seoul_articles": 1460,
+   "seoul_tone": 0.4184931506849315,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-06",
+   "seoul_articles": 2348,
+   "seoul_tone": 0.01575809199318569,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-07",
+   "seoul_articles": 1634,
+   "seoul_tone": 0.29865361077111385,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-08",
+   "seoul_articles": 2499,
+   "seoul_tone": -0.21008403361344538,
+   "district_rows": 1
+  },
+  {
+   "month": "2017-09",
+   "seoul_articles": 1625,
+   "seoul_tone": 0.057846153846153846,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-10",
+   "seoul_articles": 1288,
+   "seoul_tone": 0.07065217391304347,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-11",
+   "seoul_articles": 1684,
+   "seoul_tone": 0.13064133016627077,
+   "district_rows": 0
+  },
+  {
+   "month": "2017-12",
+   "seoul_articles": 1604,
+   "seoul_tone": 0.1477556109725686,
+   "district_rows": 0
+  },
+  {
+   "month": "2018-01",
+   "seoul_articles": 2845,
+   "seoul_tone": 0.1360281195079086,
+   "district_rows": 2
+  },
+  {
+   "month": "2018-02",
+   "seoul_articles": 1613,
+   "seoul_tone": 0.12647241165530068,
+   "district_rows": 0
+  },
+  {
+   "month": "2018-03",
+   "seoul_articles": 2023,
+   "seoul_tone": -0.012357884330202669,
+   "district_rows": 1
+  },
+  {
+   "month": "2018-04",
+   "seoul_articles": 2192,
+   "seoul_tone": -0.017791970802919707,
+   "district_rows": 2
+  },
+  {
+   "month": "2018-05",
+   "seoul_articles": 1811,
+   "seoul_tone": -0.05080066261733849,
+   "district_rows": 0
+  },
+  {
+   "month": "2018-06",
+   "seoul_articles": 1537,
+   "seoul_tone": -0.003903708523096942,
+   "district_rows": 0
+  },
+  {
+   "month": "2018-07",
+   "seoul_articles": 1918,
+   "seoul_tone": 0.11418143899895725,
+   "district_rows": 1
+  },
+  {
+   "month": "2018-08",
+   "seoul_articles": 2736,
+   "seoul_tone": 0.21783625730994152,
+   "district_rows": 3
+  },
+  {
+   "month": "2018-09",
+   "seoul_articles": 4121,
+   "seoul_tone": 0.010434360592089298,
+   "district_rows": 1
+  },
+  {
+   "month": "2018-10",
+   "seoul_articles": 2909,
+   "seoul_tone": 0.0048126503953248535,
+   "district_rows": 1
+  },
+  {
+   "month": "2018-11",
+   "seoul_articles": 1984,
+   "seoul_tone": -0.08014112903225806,
+   "district_rows": 0
+  },
+  {
+   "month": "2018-12",
+   "seoul_articles": 2180,
+   "seoul_tone": -0.12385321100917432,
+   "district_rows": 0
+  },
+  {
+   "month": "2019-01",
+   "seoul_articles": 2495,
+   "seoul_tone": -0.24569138276553107,
+   "district_rows": 2
+  },
+  {
+   "month": "2019-02",
+   "seoul_articles": 1986,
+   "seoul_tone": -0.2865055387713998,
+   "district_rows": 1
+  },
+  {
+   "month": "2019-03",
+   "seoul_articles": 2642,
+   "seoul_tone": -0.1336109008327025,
+   "district_rows": 0
+  },
+  {
+   "month": "2019-04",
+   "seoul_articles": 2111,
+   "seoul_tone": -0.10421601136901942,
+   "district_rows": 0
+  },
+  {
+   "month": "2019-05",
+   "seoul_articles": 2112,
+   "seoul_tone": -0.03361742424242424,
+   "district_rows": 1
+  },
+  {
+   "month": "2019-06",
+   "seoul_articles": 1766,
+   "seoul_tone": 0.14156285390713477,
+   "district_rows": 1
+  },
+  {
+   "month": "2019-07",
+   "seoul_articles": 2376,
+   "seoul_tone": 0.1308922558922559,
+   "district_rows": 0
+  },
+  {
+   "month": "2019-08",
+   "seoul_articles": 2535,
+   "seoul_tone": 0.07140039447731755,
+   "district_rows": 1
+  },
+  {
+   "month": "2019-09",
+   "seoul_articles": 2045,
+   "seoul_tone": 0.33496332518337407,
+   "district_rows": 0
+  },
+  {
+   "month": "2019-10",
+   "seoul_articles": 2610,
+   "seoul_tone": 0.21417624521072798,
+   "district_rows": 1
+  },
+  {
+   "month": "2019-11",
+   "seoul_articles": 2615,
+   "seoul_tone": 0.25124282982791585,
+   "district_rows": 0
+  },
+  {
+   "month": "2019-12",
+   "seoul_articles": 3198,
+   "seoul_tone": 0.11726078799249531,
+   "district_rows": 0
+  },
+  {
+   "month": "2020-01",
+   "seoul_articles": 3081,
+   "seoul_tone": 0.038299253489126904,
+   "district_rows": 3
+  },
+  {
+   "month": "2020-02",
+   "seoul_articles": 2298,
+   "seoul_tone": 0.09399477806788512,
+   "district_rows": 0
+  },
+  {
+   "month": "2020-03",
+   "seoul_articles": 2312,
+   "seoul_tone": 0.018598615916955018,
+   "district_rows": 1
+  },
+  {
+   "month": "2020-04",
+   "seoul_articles": 2183,
+   "seoul_tone": -0.03756298671552909,
+   "district_rows": 0
+  },
+  {
+   "month": "2020-05",
+   "seoul_articles": 2163,
+   "seoul_tone": 0.07073509015256588,
+   "district_rows": 0
+  },
+  {
+   "month": "2020-06",
+   "seoul_articles": 3221,
+   "seoul_tone": 0.22694815274759392,
+   "district_rows": 0
+  },
+  {
+   "month": "2020-07",
+   "seoul_articles": 6403,
+   "seoul_tone": 0.1892862720599719,
+   "district_rows": 1
+  },
+  {
+   "month": "2020-08",
+   "seoul_articles": 5449,
+   "seoul_tone": 0.19086070838685998,
+   "district_rows": 3
+  },
+  {
+   "month": "2020-09",
+   "seoul_articles": 3181,
+   "seoul_tone": 0.23074504872681548,
+   "district_rows": 3
+  },
+  {
+   "month": "2020-10",
+   "seoul_articles": 3722,
+   "seoul_tone": 0.31354110693175713,
+   "district_rows": 2
+  },
+  {
+   "month": "2020-11",
+   "seoul_articles": 4122,
+   "seoul_tone": 0.3165938864628821,
+   "district_rows": 2
+  },
+  {
+   "month": "2020-12",
+   "seoul_articles": 4084,
+   "seoul_tone": 0.3770812928501469,
+   "district_rows": 1
+  },
+  {
+   "month": "2021-01",
+   "seoul_articles": 3597,
+   "seoul_tone": 0.371976647206005,
+   "district_rows": 0
+  },
+  {
+   "month": "2021-02",
+   "seoul_articles": 3048,
+   "seoul_tone": 0.12532808398950132,
+   "district_rows": 0
+  },
+  {
+   "month": "2021-03",
+   "seoul_articles": 3991,
+   "seoul_tone": 0.07166123778501629,
+   "district_rows": 2
+  },
+  {
+   "month": "2021-04",
+   "seoul_articles": 4501,
+   "seoul_tone": 0.22794934459009109,
+   "district_rows": 3
+  },
+  {
+   "month": "2021-05",
+   "seoul_articles": 3306,
+   "seoul_tone": 0.3275862068965517,
+   "district_rows": 2
+  },
+  {
+   "month": "2021-06",
+   "seoul_articles": 3291,
+   "seoul_tone": 0.3433606806441811,
+   "district_rows": 3
+  },
+  {
+   "month": "2021-07",
+   "seoul_articles": 3490,
+   "seoul_tone": 0.38853868194842406,
+   "district_rows": 1
+  },
+  {
+   "month": "2021-08",
+   "seoul_articles": 3406,
+   "seoul_tone": 0.3209042865531415,
+   "district_rows": 1
+  },
+  {
+   "month": "2021-09",
+   "seoul_articles": 3002,
+   "seoul_tone": 0.34177215189873417,
+   "district_rows": 2
+  },
+  {
+   "month": "2021-10",
+   "seoul_articles": 2954,
+   "seoul_tone": 0.1905890318212593,
+   "district_rows": 0
+  },
+  {
+   "month": "2021-11",
+   "seoul_articles": 3191,
+   "seoul_tone": -0.012221874020683171,
+   "district_rows": 0
+  },
+  {
+   "month": "2021-12",
+   "seoul_articles": 3401,
+   "seoul_tone": -0.03498970890914437,
+   "district_rows": 3
+  },
+  {
+   "month": "2022-01",
+   "seoul_articles": 2823,
+   "seoul_tone": -0.1420474672334396,
+   "district_rows": 1
+  },
+  {
+   "month": "2022-02",
+   "seoul_articles": 2394,
+   "seoul_tone": -0.13826232247284878,
+   "district_rows": 0
+  },
+  {
+   "month": "2022-03",
+   "seoul_articles": 2957,
+   "seoul_tone": 0.19174839364220495,
+   "district_rows": 0
+  },
+  {
+   "month": "2022-04",
+   "seoul_articles": 3057,
+   "seoul_tone": 0.18776578344782466,
+   "district_rows": 0
+  },
+  {
+   "month": "2022-05",
+   "seoul_articles": 2945,
+   "seoul_tone": 0.20339558573853989,
+   "district_rows": 0
+  },
+  {
+   "month": "2022-06",
+   "seoul_articles": 2506,
+   "seoul_tone": 0.010375099760574621,
+   "district_rows": 0
+  },
+  {
+   "month": "2022-07",
+   "seoul_articles": 2807,
+   "seoul_tone": -0.2500890630566441,
+   "district_rows": 2
+  },
+  {
+   "month": "2022-08",
+   "seoul_articles": 2857,
+   "seoul_tone": -0.2709135456772839,
+   "district_rows": 1
+  },
+  {
+   "month": "2022-09",
+   "seoul_articles": 2819,
+   "seoul_tone": -0.3093295494856332,
+   "district_rows": 1
+  },
+  {
+   "month": "2022-10",
+   "seoul_articles": 2621,
+   "seoul_tone": -0.40900419687142314,
+   "district_rows": 0
+  },
+  {
+   "month": "2022-11",
+   "seoul_articles": 2848,
+   "seoul_tone": -0.2731741573033708,
+   "district_rows": 1
+  },
+  {
+   "month": "2022-12",
+   "seoul_articles": 3276,
+   "seoul_tone": -0.3498168498168498,
+   "district_rows": 0
+  },
+  {
+   "month": "2023-01",
+   "seoul_articles": 3561,
+   "seoul_tone": -0.21286155574276888,
+   "district_rows": 2
+  },
+  {
+   "month": "2023-02",
+   "seoul_articles": 2513,
+   "seoul_tone": -0.11142061281337047,
+   "district_rows": 1
+  },
+  {
+   "month": "2023-03",
+   "seoul_articles": 2834,
+   "seoul_tone": 0.06033874382498236,
+   "district_rows": 2
+  },
+  {
+   "month": "2023-04",
+   "seoul_articles": 3028,
+   "seoul_tone": -0.06010568031704095,
+   "district_rows": 1
+  },
+  {
+   "month": "2023-05",
+   "seoul_articles": 2854,
+   "seoul_tone": 0.06797477224947442,
+   "district_rows": 2
+  },
+  {
+   "month": "2023-06",
+   "seoul_articles": 2462,
+   "seoul_tone": 0.169374492282697,
+   "district_rows": 1
+  },
+  {
+   "month": "2023-07",
+   "seoul_articles": 2416,
+   "seoul_tone": 0.20364238410596028,
+   "district_rows": 1
+  },
+  {
+   "month": "2023-08",
+   "seoul_articles": 2016,
+   "seoul_tone": 0.2648809523809524,
+   "district_rows": 0
+  },
+  {
+   "month": "2023-09",
+   "seoul_articles": 2165,
+   "seoul_tone": 0.24942263279445728,
+   "district_rows": 1
+  },
+  {
+   "month": "2023-10",
+   "seoul_articles": 2477,
+   "seoul_tone": 0.0662091239402503,
+   "district_rows": 1
+  },
+  {
+   "month": "2023-11",
+   "seoul_articles": 2747,
+   "seoul_tone": -0.015653440116490717,
+   "district_rows": 1
+  },
+  {
+   "month": "2023-12",
+   "seoul_articles": 2391,
+   "seoul_tone": -0.10999581764951903,
+   "district_rows": 1
+  },
+  {
+   "month": "2024-01",
+   "seoul_articles": 2420,
+   "seoul_tone": -0.08512396694214876,
+   "district_rows": 0
+  },
+  {
+   "month": "2024-02",
+   "seoul_articles": 2438,
+   "seoul_tone": 0.04224774405250205,
+   "district_rows": 0
+  },
+  {
+   "month": "2024-03",
+   "seoul_articles": 2568,
+   "seoul_tone": 0.1366822429906542,
+   "district_rows": 2
+  },
+  {
+   "month": "2024-04",
+   "seoul_articles": 2358,
+   "seoul_tone": 0.19550466497031382,
+   "district_rows": 0
+  },
+  {
+   "month": "2024-05",
+   "seoul_articles": 2455,
+   "seoul_tone": 0.26232179226069247,
+   "district_rows": 1
+  },
+  {
+   "month": "2024-06",
+   "seoul_articles": 2885,
+   "seoul_tone": 0.35077989601386483,
+   "district_rows": 2
+  },
+  {
+   "month": "2024-07",
+   "seoul_articles": 3678,
+   "seoul_tone": 0.3939641109298532,
+   "district_rows": 3
+  },
+  {
+   "month": "2024-08",
+   "seoul_articles": 4257,
+   "seoul_tone": 0.24289405684754523,
+   "district_rows": 1
+  },
+  {
+   "month": "2024-09",
+   "seoul_articles": 3497,
+   "seoul_tone": 0.2127537889619674,
+   "district_rows": 1
+  },
+  {
+   "month": "2024-10",
+   "seoul_articles": 2883,
+   "seoul_tone": 0.05931321540062435,
+   "district_rows": 1
+  },
+  {
+   "month": "2024-11",
+   "seoul_articles": 2593,
+   "seoul_tone": -0.05360586193598149,
+   "district_rows": 0
+  },
+  {
+   "month": "2024-12",
+   "seoul_articles": 2249,
+   "seoul_tone": -0.006669630947087594,
+   "district_rows": 0
+  },
+  {
+   "month": "2025-01",
+   "seoul_articles": 2091,
+   "seoul_tone": -0.01673840267814443,
+   "district_rows": 0
+  },
+  {
+   "month": "2025-02",
+   "seoul_articles": 2374,
+   "seoul_tone": 0.12805391743892164,
+   "district_rows": 0
+  },
+  {
+   "month": "2025-03",
+   "seoul_articles": 3745,
+   "seoul_tone": 0.19759679572763686,
+   "district_rows": 3
+  },
+  {
+   "month": "2025-04",
+   "seoul_articles": 2752,
+   "seoul_tone": 0.203125,
+   "district_rows": 3
+  },
+  {
+   "month": "2025-05",
+   "seoul_articles": 2627,
+   "seoul_tone": 0.3174724019794442,
+   "district_rows": 2
+  },
+  {
+   "month": "2025-06",
+   "seoul_articles": 3946,
+   "seoul_tone": 0.26964014191586416,
+   "district_rows": 1
+  },
+  {
+   "month": "2025-07",
+   "seoul_articles": 4028,
+   "seoul_tone": -0.010923535253227408,
+   "district_rows": 1
+  },
+  {
+   "month": "2025-08",
+   "seoul_articles": 2709,
+   "seoul_tone": 0.11258767072720562,
+   "district_rows": 0
+  },
+  {
+   "month": "2025-09",
+   "seoul_articles": 3144,
+   "seoul_tone": 0.19942748091603055,
+   "district_rows": 2
+  },
+  {
+   "month": "2025-10",
+   "seoul_articles": 6000,
+   "seoul_tone": 0.084,
+   "district_rows": 1
+  },
+  {
+   "month": "2025-11",
+   "seoul_articles": 3729,
+   "seoul_tone": 0.20085813891123624,
+   "district_rows": 0
+  },
+  {
+   "month": "2025-12",
+   "seoul_articles": 3144,
+   "seoul_tone": 0.29325699745547074,
+   "district_rows": 1
+  },
+  {
+   "month": "2026-01",
+   "seoul_articles": 3600,
+   "seoul_tone": 0.2538888888888889,
+   "district_rows": 2
+  },
+  {
+   "month": "2026-02",
+   "seoul_articles": 3910,
+   "seoul_tone": -0.06879795396419437,
+   "district_rows": 2
+  },
+  {
+   "month": "2026-03",
+   "seoul_articles": 4053,
+   "seoul_tone": -0.04120404638539354,
+   "district_rows": 5
+  },
+  {
+   "month": "2026-04",
+   "seoul_articles": 3603,
+   "seoul_tone": 0.09270052733832918,
+   "district_rows": 3
+  },
+  {
+   "month": "2026-05",
+   "seoul_articles": 3618,
+   "seoul_tone": 0.3015478164731896,
+   "district_rows": 1
+  },
+  {
+   "month": "2026-06",
+   "seoul_articles": 3491,
+   "seoul_tone": 0.28788312804354055,
+   "district_rows": 0
+  },
+  {
+   "month": "2026-07",
+   "seoul_articles": 4442,
+   "seoul_tone": 0.1735704637550653,
+   "district_rows": 1
+  },
+  {
+   "month": "2026-08",
+   "seoul_articles": 4641,
+   "seoul_tone": 0.12626589097177332,
+   "district_rows": 3
+  },
+  {
+   "month": "2026-09",
+   "seoul_articles": 4157,
+   "seoul_tone": 0.2167428433966803,
+   "district_rows": 2
+  },
+  {
+   "month": "2026-10",
+   "seoul_articles": 3932,
+   "seoul_tone": 0.2077822990844354,
+   "district_rows": 1
+  }
+ ],
+ "horizons": [
+  {
+   "horizon_months": 24,
+   "test_start": "2022-01",
+   "test_end": "2024-10",
+   "n_test": 748,
+   "news_mae": [
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 62.93825320290418,
+     "mae_pp_llm": 62.86527635759081
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 50.4254714185096,
+     "mae_pp_llm": 49.88622601501233
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 46.07310912494236,
+     "mae_pp_llm": 46.971996273342725
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 62.54812884049636,
+     "mae_pp_llm": 64.1874361041827
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 50.588684733947595,
+     "mae_pp_llm": 49.76967779602065
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 45.28205346622236,
+     "mae_pp_llm": 47.49682672272009
+    }
+   ],
+   "rq1": {
+    "horizon_months": 24,
+    "positive_months": 98,
+    "negative_months": 32,
+    "positive_mean_pct": 20.61993768702551,
+    "negative_mean_pct": 25.261269865537052,
+    "difference_pp": -4.641332178511544,
+    "cohens_d": -0.26403300417993525,
+    "welch_p_naive": 0.29739149609300514,
+    "block_months": 24,
+    "effective_nonoverlap_blocks": 5,
+    "block_ci_95": [
+     -18.48447942279409,
+     8.365402181181986
+    ],
+    "status": "computed_exploratory_proxy"
+   },
+   "metrics_sha256": "3d0c6a5054c3127a823395ceb39172896d17fc76c212ecd63ce319506379da75",
+   "llm_vs_b0": [
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.9044445191768982,
+     "interpretation": "negative_favors_added_news",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.3016072362877606,
+     "interpretation": "negative_favors_added_news",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -1.226567979234226,
+     "interpretation": "negative_favors_added_news",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -1.319282351678648,
+     "interpretation": "negative_favors_added_news",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.7258583157070903,
+     "interpretation": "negative_favors_added_news",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": 0.6187850197704927,
+     "interpretation": "positive_favors_B0",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    }
+   ],
+   "llm_vs_lexicon": [
+    {
+     "model": "XGBoost",
+     "mean_error_difference_pp": 0.8785814444410623,
+     "interpretation": "positive_favors_a",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "랜덤포레스트",
+     "mean_error_difference_pp": -0.5580773817507619,
+     "interpretation": "negative_favors_b",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "선형회귀",
+     "mean_error_difference_pp": -0.04787887526112448,
+     "interpretation": "negative_favors_b",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "XGBoost",
+     "mean_error_difference_pp": 2.237210858567304,
+     "interpretation": "positive_favors_a",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    },
+    {
+     "model": "랜덤포레스트",
+     "mean_error_difference_pp": -0.8163990274035354,
+     "interpretation": "negative_favors_b",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    },
+    {
+     "model": "선형회귀",
+     "mean_error_difference_pp": 1.6649588910944435,
+     "interpretation": "positive_favors_a",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    }
+   ],
+   "llm_vs_mean_baseline": [
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mean_error_difference_pp": 39.77646440884961,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mean_error_difference_pp": 26.9424134937621,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mean_error_difference_pp": 24.066982205775997,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "mean_error_difference_pp": 41.12110774432719,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "mean_error_difference_pp": 26.849699121317677,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "mean_error_difference_pp": 24.66981948866513,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 34,
+     "block_months": 24,
+     "effective_nonoverlap_blocks": 1,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    }
+   ]
+  },
+  {
+   "horizon_months": 6,
+   "test_start": "2022-01",
+   "test_end": "2026-04",
+   "n_test": 1164,
+   "news_mae": [
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 10.233332740298504,
+     "mae_pp_llm": 10.229810685527712
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 14.674390767829163,
+     "mae_pp_llm": 14.495671578004838
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 15.142201778722866,
+     "mae_pp_llm": 15.117299248211241
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 10.002417215213805,
+     "mae_pp_llm": 10.05797097351534
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 14.635925867951839,
+     "mae_pp_llm": 14.49937776517384
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 15.264717456612797,
+     "mae_pp_llm": 14.837442525446438
+    }
+   ],
+   "rq1": {
+    "horizon_months": 6,
+    "positive_months": 111,
+    "negative_months": 37,
+    "positive_mean_pct": 4.5147058875816,
+    "negative_mean_pct": 7.6904224619475166,
+    "difference_pp": -3.175716574365916,
+    "cohens_d": -0.45909030187915584,
+    "welch_p_naive": 0.017950137518007607,
+    "block_months": 6,
+    "effective_nonoverlap_blocks": 24,
+    "block_ci_95": [
+     -6.880364877439422,
+     0.22436169545434506
+    ],
+    "status": "computed_exploratory_proxy"
+   },
+   "metrics_sha256": "a415e369637a7f74f55935cc34075d996a943fb6af44061de82dc1290190180b",
+   "llm_vs_b0": [
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.30083119471037356,
+     "interpretation": "negative_favors_added_news",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.3453583207475788,
+      0.7837679044868668
+     ],
+     "status": "computed"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.5794317336267716,
+     "interpretation": "negative_favors_added_news",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.740969353975342,
+      0.4848707537343691
+     ],
+     "status": "computed"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.36905163851134,
+     "interpretation": "negative_favors_added_news",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.0378726833644607,
+      0.2562549111755396
+     ],
+     "status": "computed"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.35874305654468436,
+     "interpretation": "negative_favors_added_news",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.1485409642813555,
+      0.3527254808656445
+     ],
+     "status": "computed"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": 0.047363895993335486,
+     "interpretation": "positive_favors_B0",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -0.562369802862609,
+      0.726690753639193
+     ],
+     "status": "computed"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.15700680494735642,
+     "interpretation": "negative_favors_added_news",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.113491614692483,
+      0.8245023028769685
+     ],
+     "status": "computed"
+    }
+   ],
+   "llm_vs_lexicon": [
+    {
+     "model": "XGBoost",
+     "mean_error_difference_pp": -0.25167492206668063,
+     "interpretation": "negative_favors_b",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.5193241503996087,
+      0.9365410154138205
+     ],
+     "status": "computed",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "랜덤포레스트",
+     "mean_error_difference_pp": -0.22502188324419575,
+     "interpretation": "negative_favors_b",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -0.7622020320686604,
+      0.2959868580156539
+     ],
+     "status": "computed",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "선형회귀",
+     "mean_error_difference_pp": -0.0444224897664007,
+     "interpretation": "negative_favors_b",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -0.466105166335348,
+      0.39204805199729226
+     ],
+     "status": "computed",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "XGBoost",
+     "mean_error_difference_pp": -0.5586279440230202,
+     "interpretation": "negative_favors_b",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.3355128143130797,
+      0.09333776145295708
+     ],
+     "status": "computed",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    },
+    {
+     "model": "랜덤포레스트",
+     "mean_error_difference_pp": -0.17946924523809418,
+     "interpretation": "negative_favors_b",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -0.6713303395480299,
+      0.23306721141653797
+     ],
+     "status": "computed",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    },
+    {
+     "model": "선형회귀",
+     "mean_error_difference_pp": 0.054204704504565396,
+     "interpretation": "positive_favors_a",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -0.11031848980305828,
+      0.23466818804057896
+     ],
+     "status": "computed",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    }
+   ],
+   "llm_vs_mean_baseline": [
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mean_error_difference_pp": -0.5877760283718538,
+     "interpretation": "negative_favors_model",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.6646053436837778,
+      0.07173780307680443
+     ],
+     "status": "computed",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mean_error_difference_pp": 4.280253630993119,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      0.9913432579086173,
+      8.778331582225638
+     ],
+     "status": "computed",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mean_error_difference_pp": 4.836352278413917,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      1.8665062866454956,
+      8.997300198417848
+     ],
+     "status": "computed",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "mean_error_difference_pp": -0.7921467293125457,
+     "interpretation": "negative_favors_model",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      -1.8014411970950506,
+      -0.0790658756493197
+     ],
+     "status": "computed",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "mean_error_difference_pp": 4.290562212959776,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      1.0120415261552853,
+      8.868338859344803
+     ],
+     "status": "computed",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "mean_error_difference_pp": 4.557751739497517,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 52,
+     "block_months": 6,
+     "effective_nonoverlap_blocks": 8,
+     "ci_95": [
+      1.580708629851214,
+      8.567288986263728
+     ],
+     "status": "computed",
+     "reference_group": "과거 평균"
+    }
+   ]
+  },
+  {
+   "horizon_months": 12,
+   "test_start": "2022-01",
+   "test_end": "2025-10",
+   "n_test": 1035,
+   "news_mae": [
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 15.616528614077152,
+     "mae_pp_llm": 15.326762513171936
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 17.81447237813164,
+     "mae_pp_llm": 17.834312597759254
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mae_pp_lexicon": 18.993902839961358,
+     "mae_pp_llm": 18.31080142555789
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 14.02191767291567,
+     "mae_pp_llm": 14.032589948146294
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 18.344790580252393,
+     "mae_pp_llm": 18.602522387877038
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "mae_pp_lexicon": 18.559434106261293,
+     "mae_pp_llm": 17.765506456430327
+    }
+   ],
+   "rq1": {
+    "horizon_months": 12,
+    "positive_months": 107,
+    "negative_months": 35,
+    "positive_mean_pct": 10.35286640040878,
+    "negative_mean_pct": 9.76177583983847,
+    "difference_pp": 0.5910905605703096,
+    "cohens_d": 0.059341741461046336,
+    "welch_p_naive": 0.7863424012002942,
+    "block_months": 12,
+    "effective_nonoverlap_blocks": 11,
+    "block_ci_95": [
+     -5.32129960261781,
+     6.797828461204832
+    ],
+    "status": "computed_exploratory_proxy"
+   },
+   "metrics_sha256": "ca84c01ab8871fde6cd3ebfc786d35aee1891bac1b6a00c59818b658ad66edee",
+   "llm_vs_b0": [
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.781764274726302,
+     "interpretation": "negative_favors_added_news",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -1.3200063945839353,
+     "interpretation": "negative_favors_added_news",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.009440650504186163,
+     "interpretation": "negative_favors_added_news",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": 0.7473682884800127,
+     "interpretation": "positive_favors_B0",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -0.24550947197380224,
+     "interpretation": "negative_favors_added_news",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "reference_group": "B0",
+     "mean_error_difference_pp": -1.4925356723681031,
+     "interpretation": "negative_favors_added_news",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    }
+   ],
+   "llm_vs_lexicon": [
+    {
+     "model": "XGBoost",
+     "mean_error_difference_pp": -0.7678048229785268,
+     "interpretation": "negative_favors_b",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "랜덤포레스트",
+     "mean_error_difference_pp": 0.012151939869867363,
+     "interpretation": "positive_favors_a",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "선형회귀",
+     "mean_error_difference_pp": -0.2736258423844071,
+     "interpretation": "negative_favors_b",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B1",
+     "reference_group": "B1 사전"
+    },
+    {
+     "model": "XGBoost",
+     "mean_error_difference_pp": -0.8416971126922522,
+     "interpretation": "negative_favors_b",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    },
+    {
+     "model": "랜덤포레스트",
+     "mean_error_difference_pp": 0.27601495986868035,
+     "interpretation": "positive_favors_a",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    },
+    {
+     "model": "선형회귀",
+     "mean_error_difference_pp": 0.007834386954231104,
+     "interpretation": "positive_favors_a",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "feature_group": "B2",
+     "reference_group": "B2 사전"
+    }
+   ],
+   "llm_vs_mean_baseline": [
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "mean_error_difference_pp": 1.1760233594080793,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "mean_error_difference_pp": 4.118124648642566,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "mean_error_difference_pp": 4.554473445454108,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "mean_error_difference_pp": -0.07100284098622144,
+     "interpretation": "negative_favors_model",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "mean_error_difference_pp": 4.874933587626765,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "mean_error_difference_pp": 4.0162313255964746,
+     "interpretation": "positive_favors_mean_baseline",
+     "months": 46,
+     "block_months": 12,
+     "effective_nonoverlap_blocks": 3,
+     "ci_95": null,
+     "status": "insufficient_blocks",
+     "reference_group": "과거 평균"
+    }
+   ]
+  }
+ ],
+ "original_text_public": false
+}

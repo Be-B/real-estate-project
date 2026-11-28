@@ -322,6 +322,53 @@ export interface NewsClassifier {
   horizons: ClassifierHorizon[];
 }
 
+/** Optional exploratory LLM tone index (llm_tone.v1, scripts/package_llm_tone.py). */
+export interface LlmHorizon {
+  horizon_months: number;
+  test_start: string;
+  test_end: string;
+  n_test: number;
+  news_mae: { model: string; feature_group: string; mae_pp_lexicon: number; mae_pp_llm: number }[];
+  llm_vs_b0: Comparison[];
+  llm_vs_lexicon: Comparison[];
+  llm_vs_mean_baseline: Comparison[];
+  rq1: HorizonRq1;
+}
+
+export interface LlmTone {
+  schema: string;
+  protocol?: string;
+  status: string;
+  measurement: string;
+  notice: string;
+  limitations?: string[];
+  validated_direction_measure: boolean;
+  model: { id: string; revision: string; license: string };
+  articles: {
+    in_coverage_months: number;
+    labeled: number;
+    unlabeled: number;
+    unique_titles?: number;
+    model_label_counts: Record<"낙관" | "중립" | "비관", number>;
+    polarity_mean?: number;
+  };
+  index_stats?: Record<string, number>;
+  seoul_fallback_share: number;
+  llm_agreement: {
+    comparison: string;
+    n_pairs: number;
+    agreement: number;
+    cohen_kappa: number;
+    threshold: number;
+    confusion: Record<string, Record<string, number>>;
+    sonnet_counts?: Record<string, number>;
+    opus_counts?: Record<string, number>;
+  };
+  human_validation: { sample_rows: number; labeled: boolean };
+  seoul_monthly: { month: string; seoul_articles: number; seoul_tone: number | null; district_rows: number }[];
+  horizons: LlmHorizon[];
+}
+
 export interface Research {
   schema_version: number;
   training_end: string;
@@ -468,6 +515,7 @@ export interface WorkbenchBundle {
   youtube_aux?: YoutubeAux;
   horizons?: Horizons;
   news_classifier?: NewsClassifier;
+  llm_tone?: LlmTone;
   history_extension?: HistoryExtension;
 }
 

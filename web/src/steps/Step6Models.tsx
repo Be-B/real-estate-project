@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useChartTheme, type ChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
 import { GROUP_LABELS, type Comparison, type HistoryExtension, type HorizonRun, type YoutubeAuxExperiment } from "@/lib/data";
-import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, findClassifierHorizon, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
+import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, newsMeasureRuns, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 import { useFilters, useParam } from "@/lib/state";
 
@@ -80,7 +80,7 @@ export function Step6Models() {
       <YoutubeExperimentPanel />
 
       <Caveat className="mt-6" title="RQ2를 읽는 법">
-        뉴스(사전 지수와 한국어 분류 모델 지수 모두)·토픽·댓글 변수의 이득은 어느 예측 기간에서도 신뢰구간으로 확인되지 않았습니다. 6개월 S0 트리 모델이 과거 평균보다 나았다는 결과는 사후에 추가한 변수군과 보정 없는 다중
+        뉴스(사전 지수·한국어 분류 모델 지수{bundle.llm_tone ? "·LLM 지수" : ""} 모두)·토픽·댓글 변수의 이득은 어느 예측 기간에서도 신뢰구간으로 확인되지 않았습니다. 6개월 S0 트리 모델이 과거 평균보다 나았다는 결과는 사후에 추가한 변수군과 보정 없는 다중
         비교에서 나온 탐색적 신호였고,{" "}
         {bundle.history_extension ? "학습 이력을 2011년부터로 늘리자 2022년 이후 시험에서 사라져 견고하지 않았습니다. " : "다음 독립 검증에서 확인할 가설입니다. "}모든 결과는 회고 분석이며 매수 권고가 아닙니다.
       </Caveat>
@@ -620,7 +620,7 @@ function YoutubeExperiment({ exp }: { exp: YoutubeAuxExperiment }) {
   );
 }
 
-/* ---------------- exploratory: news measured by the Korean classifier ---------------- */
+/* ---------------- exploratory: news measured by the Korean classifier or the LLM ---------------- */
 
 const NC_VIEWS = [
   { value: "b0", label: "B0 대비" },
@@ -636,31 +636,44 @@ function ClassifierModelPanel({ months }: { months: number }) {
   const { bundle } = useWorkbench();
   const t = useChartTheme();
   const [raw, setRaw] = useParam("nc");
-  const run = findClassifierHorizon(bundle, months);
-  if (!run) return null;
+  const [rawMeasure, setRawMeasure] = useParam("nm");
+  const runs = newsMeasureRuns(bundle, months);
+  if (runs.length === 0) return null;
+  const run = runs.find((r) => r.key === rawMeasure) ?? runs.find((r) => r.key === "llm") ?? runs[0];
+  const measureOptions = runs.map((r) => ({ value: r.key, label: r.label }));
   const view = NC_VIEWS.some((v) => v.value === raw) ? (raw as string) : "b0";
-  const rows = view === "b0" ? run.classifier_vs_b0 : view === "lexicon" ? run.classifier_vs_lexicon : run.classifier_vs_mean_baseline;
+  const rows = view === "b0" ? run.vsB0 : view === "lexicon" ? run.vsLexicon : run.vsMean;
   const order = (c: Comparison) => GROUPS.indexOf(c.feature_group) * 10 + MODELS.indexOf(c.model);
   const sorted = [...rows].sort((a, b) => order(a) - order(b));
   const reference = view === "b0" ? "같은 모델 B0" : view === "lexicon" ? "같은 모델·변수군의 기존 사전 지수" : "과거 평균 기준선";
-  const hasCi = run.classifier_vs_b0.some((c) => c.ci_95);
-  const blocks = run.classifier_vs_b0[0]?.effective_nonoverlap_blocks;
-  const b1 = (m: string) => pick(run.classifier_vs_b0, m, "B1");
-  const lexRf1 = pick(run.classifier_vs_lexicon, "랜덤포레스트", "B1");
-  const lexRf2 = pick(run.classifier_vs_lexicon, "랜덤포레스트", "B2");
-  const meanLin = pick(run.classifier_vs_mean_baseline, "선형회귀", "B1");
-  const newsAllZero = run.classifier_vs_b0.filter((c) => c.feature_group === "B1").every((c) => ciIncludesZero(c.ci_95));
+  const hasCi = run.vsB0.some((c) => c.ci_95);
+  const blocks = run.vsB0[0]?.effective_nonoverlap_blocks;
+  const b1 = (m: string) => pick(run.vsB0, m, "B1");
+  const lexRf1 = pick(run.vsLexicon, "랜덤포레스트", "B1");
+  const lexRf2 = pick(run.vsLexicon, "랜덤포레스트", "B2");
+  const meanLin = pick(run.vsMean, "선형회귀", "B1")?.ci_95 && ciBelowZero(pick(run.vsMean, "선형회귀", "B1")?.ci_95) ? pick(run.vsMean, "선형회귀", "B1") : pick(run.vsMean, "선형회귀", "B2");
+  const meanLinB0 = meanLin ? pick(run.vsB0, meanLin.model, meanLin.feature_group) : undefined;
+  const meanTrees = run.vsMean.filter((c) => c.feature_group !== "baseline" && c.model !== "선형회귀" && (c.feature_group === "B1" || c.feature_group === "B2"));
+  const meanTreesWorse = meanTrees.length > 0 && meanTrees.every((c) => ciAboveZero(c.ci_95));
+  const newsAllZero = run.vsB0.filter((c) => c.feature_group === "B1").every((c) => ciIncludesZero(c.ci_95));
   const cell = (c?: Comparison) => (c ? `${fmt.pp3(c.mean_error_difference_pp)} ${fmt.ci(c.ci_95, 3)}` : "—");
+  const source = `연구 결과 문서 · ${run.label} 지수`;
+  const unvalidated = run.key === "llm" ? "탐색적 · 사람 검증 전" : "탐색적 · 미검증";
 
   return (
     <section className="mt-10" aria-labelledby="nc-model-title">
       <h2 id="nc-model-title" className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.015em] text-ink">
-        뉴스 측정을 바꾸면: 한국어 분류 모델 지수 · {months}개월 <Badge tone="caution">탐색적 · 미검증</Badge>
+        뉴스 측정을 바꾸면: {run.label} 지수 · {months}개월 <Badge tone="caution">{unvalidated}</Badge>
       </h2>
       <p className="mt-1 max-w-[72ch] text-sm text-ink-2">
-        B1·B2의 뉴스 방향 지수만 분류 모델 지수로 바꾸고 나머지는 그대로 두었습니다. 뉴스를 쓰지 않는 기준선·S0·B0와 평가 행({fmt.int(run.n_test)}행)은 기존 실행과 같습니다. 음수면 새
+        B1·B2의 뉴스 방향 지수만 {run.label} 지수로 바꾸고 나머지는 그대로 두었습니다. 뉴스를 쓰지 않는 기준선·S0·B0와 평가 행({fmt.int(run.n_test)}행)은 기존 실행과 같습니다. 음수면 새
         지수 쪽 오차가 작습니다.
       </p>
+      {measureOptions.length > 1 && (
+        <div className="mt-3">
+          <Segmented label="새 뉴스 지수" value={run.key} onValueChange={(v) => setRawMeasure(v === "llm" ? null : v)} options={measureOptions} className="w-full sm:w-[22rem]" />
+        </div>
+      )}
 
       {hasCi && newsAllZero && b1("선형회귀") ? (
         <div className="mt-4">
@@ -669,23 +682,38 @@ function ClassifierModelPanel({ months }: { months: number }) {
               {
                 figure: "뉴스 이득 확인 안 됨",
                 text: `새 B1 − B0: 선형회귀 ${cell(b1("선형회귀"))}, 랜덤포레스트 ${cell(b1("랜덤포레스트"))}, XGBoost ${cell(b1("XGBoost"))}. 모두 구간이 0을 포함합니다.`,
-                source: "연구 결과 문서 · 한국어 뉴스 분류 지수",
+                source,
               },
               ...(lexRf1 && ciAboveZero(lexRf1.ci_95)
                 ? [
                     {
                       figure: `랜덤포레스트 ${fmt.pp3(lexRf1.mean_error_difference_pp)}`,
                       text: `새 지수에서 오히려 유의하게 나빠졌습니다. 새 B1 − 기존 B1 ${fmt.ci(lexRf1.ci_95, 3)}, 새 B2 − 기존 B2 ${cell(lexRf2)}.`,
-                      source: "연구 결과 문서 · 한국어 뉴스 분류 지수",
+                      source,
                     },
                   ]
-                : []),
+                : [
+                    {
+                      figure: "기존 사전과 차이 없음",
+                      text: `새 − 기존 사전 (B1): 선형회귀 ${cell(pick(run.vsLexicon, "선형회귀", "B1"))}, 랜덤포레스트 ${cell(lexRf1)}, XGBoost ${cell(pick(run.vsLexicon, "XGBoost", "B1"))}.`,
+                      source,
+                    },
+                  ]),
               ...(meanLin && ciBelowZero(meanLin.ci_95)
                 ? [
                     {
-                      figure: `새 B1 선형 ${fmt.pp3(meanLin.mean_error_difference_pp)}`,
-                      text: `과거 평균보다는 구간 ${fmt.ci(meanLin.ci_95, 3)}로 유의하게 낮지만, 같은 모델 B0와의 차이가 유의하지 않아 뉴스 효과로 해석하지 않습니다.`,
-                      source: "연구 결과 문서 · 한국어 뉴스 분류 지수",
+                      figure: `새 ${meanLin.feature_group} 선형 ${fmt.pp3(meanLin.mean_error_difference_pp)}`,
+                      text: `과거 평균보다는 구간 ${fmt.ci(meanLin.ci_95, 3)}로 유의하게 낮지만, 같은 모델 B0와의 차이가 ${meanLinB0 ? `${fmt.ci(meanLinB0.ci_95, 3)}로 ` : ""}유의하지 않아 뉴스 효과로 해석하지 않습니다.`,
+                      source,
+                    },
+                  ]
+                : []),
+              ...(meanTreesWorse
+                ? [
+                    {
+                      figure: "트리 모델은 과거 평균보다 나쁨",
+                      text: `B1·B2 트리 모델의 과거 평균 대비 차이는 ${fmt.pp3(Math.min(...meanTrees.map((c) => c.mean_error_difference_pp)))} ~ ${fmt.pp3(Math.max(...meanTrees.map((c) => c.mean_error_difference_pp)))}이고 구간이 모두 0보다 큽니다.`,
+                      source,
                     },
                   ]
                 : []),
@@ -712,7 +740,7 @@ function ClassifierModelPanel({ months }: { months: number }) {
           />
           <div className="mt-3">
             <IntervalPlot
-              ariaLabel={`${months}개월 분류 모델 지수의 ${reference} 대비 오차 차이`}
+              ariaLabel={`${months}개월 ${run.label} 지수의 ${reference} 대비 오차 차이`}
               negativeLabel="새 지수 쪽이 나음"
               positiveLabel="비교 대상이 나음"
               digits={3}
@@ -727,23 +755,23 @@ function ClassifierModelPanel({ months }: { months: number }) {
             />
           </div>
         </Panel>
-        <Panel title="B1·B2 MAE: 기존 사전 → 분류 모델 (%p)" description={`시험 ${monthLabel(run.test_start)}–${monthLabel(run.test_end)} · ${fmt.int(run.n_test)}행`}>
+        <Panel title={`B1·B2 MAE: 기존 사전 → ${run.label} (%p)`} description={`시험 ${monthLabel(run.test_start)}–${monthLabel(run.test_end)} · ${fmt.int(run.n_test)}행`}>
           <DataTable
             caption="뉴스 측정별 MAE"
-            rows={[...run.news_mae]
+            rows={[...run.newsMae]
               .sort((a, b) => GROUPS.indexOf(a.feature_group) * 10 + MODELS.indexOf(a.model) - (GROUPS.indexOf(b.feature_group) * 10 + MODELS.indexOf(b.model)))
-              .map((r) => ({ 설정: `${r.feature_group} ${r.model}`, 사전: r.mae_pp_lexicon, 분류: r.mae_pp_classifier, 차이: r.mae_pp_classifier - r.mae_pp_lexicon }))}
+              .map((r) => ({ 설정: `${r.feature_group} ${r.model}`, 사전: r.lexicon, 새지수: r.alt, 차이: r.alt - r.lexicon }))}
             columns={[
               { key: "설정", label: "설정", className: "whitespace-nowrap" },
               { key: "사전", label: "기존 사전", align: "right", render: (r) => fmt.d3(r["사전"] as number) },
-              { key: "분류", label: "분류 모델", align: "right", render: (r) => fmt.d3(r["분류"] as number) },
+              { key: "새지수", label: run.label, align: "right", render: (r) => fmt.d3(r["새지수"] as number) },
               { key: "차이", label: "차이", align: "right", render: (r) => fmt.signed2(r["차이"] as number) },
             ]}
           />
           <p className="mt-3 text-xs text-muted">MAE 차이는 행 단위 단순 차이이고, 왼쪽 구간 그림은 월을 같은 가중치로 둔 paired 차이라 값이 다를 수 있습니다.</p>
         </Panel>
       </div>
-      <p className="mt-3 text-xs text-muted">{bundle.news_classifier?.notice}</p>
+      <p className="mt-3 text-xs text-muted">{run.key === "llm" ? bundle.llm_tone?.notice : bundle.news_classifier?.notice}</p>
     </section>
   );
 }

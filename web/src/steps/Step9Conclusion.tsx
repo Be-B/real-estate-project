@@ -3,7 +3,7 @@ import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useWorkbench } from "@/lib/context";
-import { ciIncludesZero, findClassifierHorizon, findHorizon, findLlmHorizon, featureGroupSummary, historyExtensionSummary, horizonSummary, kpiSummary, MEASURE_LABELS, pick, rq3Summary, seasonalitySummary, shapSummary, youtubeLlmSummary, youtubeSummary } from "@/lib/derived";
+import { ciIncludesZero, dongMatchingSummary, effectBoundsSummary, findClassifierHorizon, findHorizon, findLlmHorizon, featureGroupSummary, historyExtensionSummary, horizonSummary, kpiSummary, MEASURE_LABELS, pick, rq3Summary, seasonalitySummary, shapSummary, youtubeLlmSummary, youtubeSummary } from "@/lib/derived";
 import { fmt } from "@/lib/format";
 
 export function Step9Conclusion() {
@@ -42,6 +42,9 @@ export function Step9Conclusion() {
   const shap = shapSummary(bundle.eda_extras);
   const stl = seasonalitySummary(bundle.eda_extras);
   const yl = youtubeLlmSummary(bundle.youtube_llm);
+  const eb = effectBoundsSummary(bundle.effect_bounds, bundle);
+  const dg = dongMatchingSummary(bundle.dong_matching, bundle);
+  const dgSignal = !!dg?.first;
   const treesWorseThanMean =
     !!fg6 && fg6.meanMae !== null && fg6.b0pTreeMae.xgb !== null && fg6.b0pTreeMae.rf !== null && Math.min(fg6.b0pTreeMae.xgb, fg6.b0pTreeMae.rf) > fg6.meanMae;
   const llmSix = yl?.six ?? [];
@@ -60,7 +63,7 @@ export function Step9Conclusion() {
     ...(nc
       ? [
           `뉴스 제목 ${fmt.int(nc.human_validation.sample_rows)}건(블라인드 시트 2부)의 사람 라벨링 표본을 준비했지만 라벨링은 아직입니다. ${llm ? "사전·분류 모델·LLM 세" : "사전·분류 모델 두"} 뉴스 지수 모두 미검증입니다.`,
-          `구별 기사 부족으로 뉴스 방향 지수의 서울 대체 비율 ${fmt.share2(nc.seoul_fallback_share)}는 측정 방식을 바꿔도 줄지 않았습니다.`,
+          `구별 기사 부족으로 뉴스 방향 지수의 서울 대체 비율 ${fmt.share2(nc.seoul_fallback_share)}는 측정 방식을 바꿔도 줄지 않았습니다.${dg ? ` 법정동 이름으로 구를 더 찾는 탐색적 확장에서만 ${fmt.share1(dg.fallbackBefore)}에서 ${fmt.share1(dg.fallbackAfter)}로 줄었습니다.` : ""}`,
         ]
       : []),
   ];
@@ -79,8 +82,8 @@ export function Step9Conclusion() {
       결과: `XGBoost B1·B2 − B0 = ${gain
         .filter((g) => g.model === "XGBoost")
         .map((g) => fmt.pp3(g.mean_error_difference_pp))
-        .join(" / ")}, 유효 블록 ${gain[0]?.effective_nonoverlap_blocks ?? "?"}개로 구간 보류${s6 ? ` · 6개월 탐색: ${s6.newsComparisons}개 비교 중 ${s6.newsIncludingZero}개 구간이 0 포함` : ""}${c6 ? ` · 분류 지수 6개월 새 B1 − B0: ${["선형회귀", "랜덤포레스트", "XGBoost"].map((m) => `${m} ${fmt.pp3(pick(c6.classifier_vs_b0, m, "B1")?.mean_error_difference_pp)} ${fmt.ci(pick(c6.classifier_vs_b0, m, "B1")?.ci_95, 3)}`).join(", ")}` : ""}${l6 ? ` · LLM 지수 6개월 새 B1 − B0: ${["선형회귀", "랜덤포레스트", "XGBoost"].map((m) => `${m} ${fmt.pp3(pick(l6.llm_vs_b0, m, "B1")?.mean_error_difference_pp)} ${fmt.ci(pick(l6.llm_vs_b0, m, "B1")?.ci_95, 3)}`).join(", ")}` : ""}`,
-      판정: s6 && s6.newsIncludingZero === s6.newsComparisons && (!c6 || c6NewsZero) && (!l6 || l6NewsZero) ? (l6 ? "세 측정 모두 이득 확인 안 됨" : c6 ? "두 측정 모두 이득 확인 안 됨" : "이득 확인 안 됨") : "판정 불가",
+        .join(" / ")}, 유효 블록 ${gain[0]?.effective_nonoverlap_blocks ?? "?"}개로 구간 보류${s6 ? ` · 6개월 탐색: ${s6.newsComparisons}개 비교 중 ${s6.newsIncludingZero}개 구간이 0 포함` : ""}${c6 ? ` · 분류 지수 6개월 새 B1 − B0: ${["선형회귀", "랜덤포레스트", "XGBoost"].map((m) => `${m} ${fmt.pp3(pick(c6.classifier_vs_b0, m, "B1")?.mean_error_difference_pp)} ${fmt.ci(pick(c6.classifier_vs_b0, m, "B1")?.ci_95, 3)}`).join(", ")}` : ""}${l6 ? ` · LLM 지수 6개월 새 B1 − B0: ${["선형회귀", "랜덤포레스트", "XGBoost"].map((m) => `${m} ${fmt.pp3(pick(l6.llm_vs_b0, m, "B1")?.mean_error_difference_pp)} ${fmt.ci(pick(l6.llm_vs_b0, m, "B1")?.ci_95, 3)}`).join(", ")}` : ""}${eb ? ` · 효과 상한(6개월 ${eb.news.comparisons}개 비교): 개선 확인 ${eb.news.ci_excluding_zero_below}개, 효과가 있더라도 최대 ${fmt.d2(eb.news.largest_compatible_improvement_pp)}%p(${eb.news.at.measure} ${eb.news.at.model} ${eb.news.at.feature_group}, B0 MAE의 ${fmt.int(eb.news.largest_compatible_improvement_share * 100)}%), 그만큼 좋아져도 MAE ${fmt.d1(eb.maxCaseMae)}로 과거 평균 ${fmt.d2(eb.meanMae)}보다 나쁨` : ""}${dg?.first ? ` · 동 이름 확장 LLM 지수(서울 대체 ${fmt.share1(dg.fallbackBefore)} → ${fmt.share1(dg.fallbackAfter)}): ${dg.first.model} ${dg.first.feature_group} − B0 ${fmt.pp3(dg.first.mean_error_difference_pp)} ${fmt.ci(dg.first.ci_95, 2)}로 처음 0을 벗어났으나 나머지 ${dg.includingZero}개는 0 포함, 그 모델 MAE ${fmt.d2(dg.firstMae)}는 과거 평균 ${fmt.d2(dg.meanMae)}보다 크게 나쁨(보정 없는 여러 비교 중 하나)` : ""}`,
+      판정: s6 && s6.newsIncludingZero === s6.newsComparisons && (!c6 || c6NewsZero) && (!l6 || l6NewsZero) ? (l6 ? "세 측정 모두 이득 확인 안 됨" : c6 ? "두 측정 모두 이득 확인 안 됨" : "이득 확인 안 됨") + (eb ? ` · 효과가 있더라도 최대 ~${fmt.d1(eb.news.largest_compatible_improvement_pp)}%p, 과거 평균을 못 이김` : "") + (dgSignal ? " · 동 이름 지수의 랜덤포레스트 B1만 탐색적 신호(쓸 만한 이득 아님)" : "") : "판정 불가",
       tone: "caution" as const,
     },
     ...(s6
@@ -116,7 +119,7 @@ export function Step9Conclusion() {
       ? {
           RQ: "RQ3",
           기준: "유형 × 뉴스 상호작용 결합 Wald 검정, α = 0.05",
-          결과: `주 분석(${rq3.primary.horizon_months}개월·${MEASURE_LABELS[rq3.primary.measure]}) χ²(${rq3.primary.joint_wald.df}) = ${fmt.d2(rq3.primary.joint_wald.statistic)}, p = ${fmt.d3(rq3.primary.joint_wald.p_value)} · 6개월 민감도 ${rq3.sens.filter((x) => x.horizon_months === 6).map((x) => `${MEASURE_LABELS[x.measure]} p = ${fmt.d3(x.joint_wald.p_value)}`).join(", ")}${rq3.h6AllReject ? "(모두 기각)" : ""} · 표본의 ${fmt.share1(rq3.fallbackShare)}가 서울 공통 뉴스, ${rq3.tests}개 검정 미보정`,
+          결과: `주 분석(${rq3.primary.horizon_months}개월·${MEASURE_LABELS[rq3.primary.measure]}) χ²(${rq3.primary.joint_wald.df}) = ${fmt.d2(rq3.primary.joint_wald.statistic)}, p = ${fmt.d3(rq3.primary.joint_wald.p_value)} · 6개월 민감도 ${rq3.sens.filter((x) => x.horizon_months === 6).map((x) => `${MEASURE_LABELS[x.measure]} p = ${fmt.d3(x.joint_wald.p_value)}`).join(", ")}${rq3.h6AllReject ? "(모두 기각)" : ""} · 표본의 ${fmt.share1(rq3.fallbackShare)}가 서울 공통 뉴스, ${rq3.tests}개 검정 미보정${dg?.rq3 ? ` · 동 이름 확장 LLM 지수 민감도(${dg.rq3.horizon_months}개월) p = ${fmt.d3(dg.rq3.joint_wald.p_value)}, 서울 대체 ${fmt.share1(dg.fallbackAfter)}로 줄었어도 근거가 더 약해짐` : ""}`,
           판정: rq3.primary.joint_wald.reject_null ? "주 분석에서 유형별 차이 확인 (탐색적)" : "유형별 차이 근거 없음 · 6개월 기각은 서울 공통 뉴스·미보정이라 약함",
           tone: "caution" as const,
         }
@@ -152,8 +155,8 @@ export function Step9Conclusion() {
           },
           {
             figure: "RQ2 · 이득 확인 안 됨",
-            text: `24개월은 구간을 만들 블록이 부족했고 반복 검증에서 토픽은 오히려 악화시켰습니다.${s6 ? ` 블록 ${s6.blocks}개인 6개월 탐색에서도 뉴스 추가 ${s6.newsComparisons}개 비교의 구간이 모두 0을 포함했습니다.` : ""}${c6 && c6NewsZero ? " 한국어 분류 모델로 측정을 바꿔도 같았습니다." : ""}${l6 && l6NewsZero ? " LLM 논조 지수(6개월 새 B1 − B0 세 모델 모두 구간이 0 포함)도 마찬가지여서, 세 가지 뉴스 측정 어디에서도 예측 이득을 찾지 못했습니다." : ""}`,
-            source: "6단계 · holdout·반복 검증",
+            text: `24개월은 구간을 만들 블록이 부족했고 반복 검증에서 토픽은 오히려 악화시켰습니다.${s6 ? ` 블록 ${s6.blocks}개인 6개월 탐색에서도 뉴스 추가 ${s6.newsComparisons}개 비교의 구간이 모두 0을 포함했습니다.` : ""}${c6 && c6NewsZero ? " 한국어 분류 모델로 측정을 바꿔도 같았습니다." : ""}${l6 && l6NewsZero ? " LLM 논조 지수(6개월 새 B1 − B0 세 모델 모두 구간이 0 포함)도 마찬가지여서, 세 가지 뉴스 측정 어디에서도 예측 이득을 찾지 못했습니다." : ""}${eb ? ` 효과가 있더라도 6개월 최대 ${fmt.d2(eb.news.largest_compatible_improvement_pp)}%p이고 그만큼 좋아져도 과거 평균(${fmt.d2(eb.meanMae)})을 못 이깁니다.` : ""}${dgSignal && dg?.first ? ` 구 찾기를 개선한 지수에서는 ${dg.first.model} ${dg.first.feature_group}만 ${fmt.ci(dg.first.ci_95, 2)}로 0을 벗어났지만 보정 없는 여러 비교 중 하나이고 MAE ${fmt.d2(dg.firstMae)}는 여전히 과거 평균보다 나빠 탐색적 신호일 뿐입니다.` : ""}`,
+            source: "6단계 · holdout·반복 검증·효과 상한",
           },
           {
             figure: "댓글 지수 · 개선 없음",
@@ -164,7 +167,7 @@ export function Step9Conclusion() {
             ? [
                 {
                   figure: `RQ3 · p = ${fmt.d3(rq3.primary.joint_wald.p_value)}`,
-                  text: `주 분석(${rq3.primary.horizon_months}개월·${MEASURE_LABELS[rq3.primary.measure]})에서 구 유형별로 뉴스와 가격의 관계가 다르다는 근거가 없었습니다. 6개월 민감도는 ${rq3.h6AllReject ? "세 지수 모두 기각했지만" : "일부 기각했지만"} 표본의 ${fmt.share1(rq3.fallbackShare)}가 서울 공통 뉴스이고 ${rq3.tests}개 검정을 보정하지 않았습니다.`,
+                  text: `주 분석(${rq3.primary.horizon_months}개월·${MEASURE_LABELS[rq3.primary.measure]})에서 구 유형별로 뉴스와 가격의 관계가 다르다는 근거가 없었습니다. 6개월 민감도는 ${rq3.h6AllReject ? "세 지수 모두 기각했지만" : "일부 기각했지만"} 표본의 ${fmt.share1(rq3.fallbackShare)}가 서울 공통 뉴스이고 ${rq3.tests}개 검정을 보정하지 않았습니다.${dg?.rq3 ? ` 동 이름으로 구를 더 찾은 지수로 같은 주 분석을 다시 돌리면 p = ${fmt.d3(dg.rq3.joint_wald.p_value)}로 근거가 더 약해졌습니다.` : ""}`,
                   source: "7단계 · 유형 × 뉴스 상호작용",
                 },
               ]
@@ -229,6 +232,16 @@ export function Step9Conclusion() {
                 LLM 논조 지수는 Claude Sonnet 5.5가 제목만 보고 붙인 라벨로, 사람 라벨로 검증하지 않았습니다. Opus 5.5와의 κ {fmt.d2(llm.llm_agreement.cohen_kappa)}는 LLM 간 일치도이며 사람 검증이 아닙니다. LLM이 이후 가격 흐름을 학습했을 가능성(사후 지식 누설)도 배제하지 못하고, 서울 대체 비율 {fmt.share2(llm.seoul_fallback_share)}도 그대로입니다.
               </li>
             )}
+            {dg && (
+              <li>
+                동 이름 매칭은 사후 탐색적 분석입니다. 서울 값 대체 비율은 {fmt.share1(dg.fallbackBefore)}에서 {fmt.share1(dg.fallbackAfter)}로 줄었지만 여전히 대부분이고, 무작위 {dg.fpSample}건 점검에서 {dg.fpCount}건이 오매칭이었으며 {dg.droppedNames.join("·")} 약 {fmt.int(dg.droppedArticles)}건(대부분 오매칭)을 규칙대로 남겼습니다. 방향 점수는 사람 검증 전의 LLM 라벨입니다.
+              </li>
+            )}
+            {eb && (
+              <li>
+                효과 상한은 95% 블록 구간 하한을 읽은 서술이며 동등성 검정이 아니고, 블록 {eb.newsRow?.blocks ?? "8"}개의 6개월 비교를 보정 없이 나열했습니다.
+              </li>
+            )}
             {hx && (
               <li>
                 학습 이력을 2011년부터로 늘린 재계산은 탐색적이며 뉴스 자료가 없어 기준선·S0·B0만 평가했습니다. 과거 평균 기준선이 학습 창에 따라 달라졌고({fmt.pp2(hx.holdoutMeanShift?.mean_error_difference_pp)} {fmt.ci(hx.holdoutMeanShift?.ci_95)}, 2022+ 시험), 2022년 금리 충격 이후 국면이 달라 이전 기간의 B0 트리 이득이 이어지지 않았습니다.
@@ -274,7 +287,7 @@ export function Step9Conclusion() {
         <Panel title="다음 단계">
           <ol className="space-y-3 text-sm">
             {[
-              ["측정 검증", `준비한 뉴스 제목·댓글 각 300건 블라인드 표본에 사람 라벨을 붙여 사전·분류 모델·${llm ? "LLM 논조·" : ""}댓글${yl ? "(대리 지표·LLM 라벨)" : ""} 지수의 정확도를 확인하고, 그 전까지는 ‘감정’이라 부르지 않는다.${llm ? " LLM 간 κ는 사람 검증을 대신하지 못한다." : ""}${rq3 && kpi ? " 사람 300건 라벨링이 기획안에서 남은 마지막 항목이다." : ""}`],
+              ["측정 검증", `준비한 뉴스 제목·댓글 각 300건 블라인드 표본에 사람 라벨을 붙여 사전·분류 모델·${llm ? "LLM 논조·" : ""}댓글${yl ? "(대리 지표·LLM 라벨)" : ""} 지수의 정확도를 확인하고, 그 전까지는 ‘감정’이라 부르지 않는다.${llm ? " LLM 간 κ는 사람 검증을 대신하지 못한다." : ""}${rq3 && kpi ? " 사람 300건 라벨링이 기획안에서 남은 마지막 항목이다." : ""} 라벨링은 tools/labeling/index.html 도구로 할 수 있다.`],
               ...(c6Reverse ? [["역방향 신호 재검증", l6Zero ? "분류 모델 지수 6개월의 역방향 연관은 LLM 지수에서 재현되지 않았다. 사람 라벨로 두 지수의 타당도를 가린 뒤, 새 기간과 사전 등록한 기준으로만 다시 검정한다." : "분류 모델 지수 6개월의 역방향 연관을 새 기간과 사전 등록한 기준으로 다시 검정한다."]] : []),
               s0Fragile
                 ? ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 2022년 이후에도 어떤 모델이 과거 평균을 이기는지(예: B0 트리)를 학습 시작 시점과 기준선 정의를 사전 등록해 확인한다. 6개월 S0 신호는 학습 이력에 따라 사라졌으므로 가설로도 약하다."]

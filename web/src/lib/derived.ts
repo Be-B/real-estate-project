@@ -2,7 +2,7 @@
  * Every number a takeaway shows is computed here from the exported JSON, so the
  * slides cannot drift from public_artifacts/current. Covered by derived.test.ts.
  */
-import type { ClassifierHorizon, Comparison, EdaExtras, FeatureGroups, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux, YoutubeLlm } from "./data";
+import type { ClassifierHorizon, Comparison, DongMatching, EdaExtras, EffectBounds, FeatureGroups, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux, YoutubeLlm } from "./data";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -579,4 +579,69 @@ export function youtubeLlmVsProxy(bundle: WorkbenchBundle) {
     r = sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : null;
   }
   return { rows, r, pairedMonths: both.length };
+}
+
+/* ---------------- weakness follow-up (effect_bounds, dong_matching) ---------------- */
+
+/** Largest compatible improvement per news / YouTube comparison, with the historical-mean MAE for context. */
+export function effectBoundsSummary(eb: EffectBounds | undefined, bundle: WorkbenchBundle) {
+  if (!eb) return null;
+  const meanMae = findHorizon(bundle, 6)?.metrics.find((m) => m.model === MEAN_BASELINE)?.mae_pp ?? null; // 6-month historical mean
+  const atRow = (g: EffectBounds["news"]) => eb.rows.find((r) => r.measure === g.at.measure && r.model === g.at.model && r.feature_group === g.at.feature_group);
+  const newsRow = atRow(eb.news);
+  const ytRow = atRow(eb.youtube);
+  const newsRows = eb.rows.filter((r) => r.reference === "같은 모델 B0");
+  const ytRows = eb.rows.filter((r) => r.reference !== "같은 모델 B0");
+  return {
+    news: eb.news,
+    youtube: eb.youtube,
+    newsRow,
+    ytRow,
+    newsRows,
+    ytRows,
+    meanMae,
+    /** MAE of the max-improvement model if it really improved by the largest compatible amount */
+    maxCaseMae: newsRow ? newsRow.reference_mae_pp - eb.news.largest_compatible_improvement_pp : null,
+    maxCaseStillWorse: newsRow && meanMae !== null ? newsRow.reference_mae_pp - eb.news.largest_compatible_improvement_pp > meanMae : null,
+    noNewsImprovement: eb.news.ci_excluding_zero_below === 0,
+    axisMax: Math.max(0, ...eb.rows.map((r) => r.max_improvement_pp)),
+    rowsWorseSide: eb.rows.filter((r) => r.max_improvement_pp < 0).length,
+  };
+}
+
+/** Dong-name matching: coverage change and the 6-month rerun with the new LLM index. */
+export function dongMatchingSummary(dm: DongMatching | undefined, bundle: WorkbenchBundle) {
+  if (!dm) return null;
+  const h6 = dm.horizons.find((h) => h.horizon_months === 6);
+  const meanMae = findHorizon(bundle, 6)?.metrics.find((m) => m.model === MEAN_BASELINE)?.mae_pp ?? null; // 6-month historical mean
+  const vsB0 = h6?.dong_vs_b0 ?? [];
+  const excluding = vsB0.filter((c) => ciBelowZero(c.ci_95));
+  const first = excluding[0];
+  const firstMae = first ? h6?.news_mae.find((m) => m.model === first.model && m.feature_group === first.feature_group)?.mae_pp_llm_dong ?? null : null;
+  const rq3 = dm.rq3_primary_rerun.runs.find((r) => r.role === "rerun");
+  const f = dm.seoul_fallback_share;
+  return {
+    h6,
+    meanMae,
+    vsB0,
+    excluding,
+    first,
+    firstMae,
+    includingZero: vsB0.filter((c) => ciIncludesZero(c.ci_95)).length,
+    rq1: h6?.rq1,
+    rq3,
+    fallbackBefore: f.before,
+    fallbackAfter: f.after,
+    districtRowsBefore: f.district_rows_before,
+    districtRowsAfter: f.district_rows_after,
+    articlesBefore: dm.match.with_district_before,
+    articlesAfter: dm.match.with_district_after,
+    dictNames: dm.dictionary.names,
+    dictAmbiguous: dm.dictionary.ambiguous_excluded,
+    fpSample: dm.false_positive_review.sample_size,
+    fpCount: dm.false_positive_review.false_positives,
+    droppedNames: dm.post_hoc_diagnostic.dropped_names,
+    droppedArticles: dm.post_hoc_diagnostic.articles_matching_dropped_names,
+    fallbackWithoutDropped: dm.post_hoc_diagnostic.index_without_dropped_names.seoul_fallback_share,
+  };
 }

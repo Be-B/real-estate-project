@@ -695,6 +695,77 @@ export interface WorkbenchBundle {
   feature_groups?: FeatureGroups;
   eda_extras?: EdaExtras;
   youtube_llm?: YoutubeLlm;
+  effect_bounds?: EffectBounds;
+  dong_matching?: DongMatching;
+}
+
+
+/* ---------- weakness follow-up blocks (effect_bounds.v1, dong_matching.v1) ---------- */
+
+export interface EffectBoundRow {
+  measure: string;
+  model: string;
+  feature_group: string;
+  reference: string;
+  point_pp: number;
+  ci_95: [number, number];
+  max_improvement_pp: number;
+  max_worsening_pp: number;
+  reference_mae_pp: number;
+  max_improvement_share_of_reference_mae: number;
+  blocks: number;
+}
+
+export interface EffectBoundGroup {
+  comparisons: number;
+  ci_excluding_zero_below: number;
+  ci_excluding_zero_above: number;
+  largest_compatible_improvement_pp: number;
+  largest_compatible_improvement_share: number;
+  at: { measure: string; model: string; feature_group: string };
+  median_compatible_improvement_pp: number;
+}
+
+export interface EffectBounds {
+  schema?: string;
+  status?: string;
+  horizon_months: number;
+  notice: string;
+  news: EffectBoundGroup;
+  youtube: EffectBoundGroup;
+  rows: EffectBoundRow[];
+}
+
+export interface DongMatchingNewsMae {
+  model: string;
+  feature_group: string;
+  mae_pp_llm_gu_name: number;
+  mae_pp_llm_dong: number;
+}
+
+export interface DongMatchingHorizon {
+  horizon_months: number;
+  test_start: string;
+  test_end: string;
+  n_test: number;
+  news_mae: DongMatchingNewsMae[];
+  rq1: { difference_pp: number; block_ci_95?: [number, number] | null; effective_nonoverlap_blocks?: number };
+  dong_vs_b0: Comparison[];
+  dong_vs_llm_gu_name: Comparison[];
+}
+
+export interface DongMatching {
+  schema?: string;
+  status?: string;
+  notice: string;
+  dictionary: { source: string; path: string; names: number; ambiguous_excluded: number; ambiguous_names: { dong: string }[] };
+  match: { articles: number; with_district_before: number; with_district_after: number; gained_district: number; with_dong_match: number; top_dongs: { dong: string; articles: number }[] };
+  false_positive_review: { sample_size: number; false_positives: number; false_positive_names: string[] };
+  seoul_fallback_share: { before: number; after: number; district_rows_before: number; district_rows_after: number; rows: number };
+  post_hoc_diagnostic: { dropped_names: string[]; articles_matching_dropped_names: number; index_without_dropped_names: { seoul_fallback_share: number } };
+  horizons: DongMatchingHorizon[];
+  rq3_primary_rerun: { runs: { measure: string; role: string; horizon_months: number; joint_wald: { statistic: number; df: number; p_value: number; reject_null: boolean } }[] };
+  limitations?: string[];
 }
 
 export type SeoulGeo = FeatureCollection<Polygon | MultiPolygon, { gu_code: string; gu: string }>;

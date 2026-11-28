@@ -16,6 +16,8 @@ import {
   ciAboveZero,
   ciBelowZero,
   ciPendingText,
+  dongMatchingSummary,
+  effectBoundsSummary,
   featureGroupSummary,
   kpiSummary,
   MEASURE_LABELS,
@@ -677,6 +679,214 @@ export function KpiPanel() {
       <Caveat className="mt-4" title="읽는 법">
         모델이 항상 ‘매수’를 내면 정밀도는 기저 비율이 되고 평균 이익도 ‘늘 매수’ 전략과 같습니다. 통념 규칙은 매수를 거의 내지 않아 정밀도는 높지만({fmt.d3(conv.precision)}) 매수가 유리한 행의 대부분을 놓칩니다. 이 비교는 투자 판단이 아니며 {a.months}개월 비중첩 블록이 부족해 불확실성을 정량화하지 못했습니다.
       </Caveat>
+    </section>
+  );
+}
+
+/* ================= weakness follow-up: effect bounds (Step 6) ================= */
+
+const MEASURE_ORDER = ["사전 지수", "분류 모델 지수", "LLM 지수", "YouTube 모델 대리 지수", "YouTube LLM 지수"];
+
+export function EffectBoundsPanel() {
+  const { bundle } = useWorkbench();
+  const s = effectBoundsSummary(bundle.effect_bounds, bundle);
+  if (!s || !bundle.effect_bounds) return null;
+  const eb = bundle.effect_bounds;
+  const axis = Math.ceil(s.axisMax * 2) / 2;
+  const groups = MEASURE_ORDER.map((m) => ({
+    measure: m,
+    rows: eb.rows
+      .filter((r) => r.measure === m)
+      .sort((a, b) => b.max_improvement_pp - a.max_improvement_pp),
+  })).filter((g) => g.rows.length > 0);
+  const isMax = (r: (typeof eb.rows)[number]) => s.newsRow === r || s.ytRow === r;
+  return (
+    <section className="mt-10" aria-labelledby="eb-title">
+      <h2 id="eb-title" className={H2}>
+        효과 상한: 있더라도 얼마나 클 수 있나 <Badge tone="caution">탐색적 · {eb.horizon_months}개월</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        &ldquo;이득 없음&rdquo;을 크기로 말하기 위해, 같은 모델 B0(댓글은 B1) 대비 오차 차이의 95% 블록 구간 하한을 자료와 양립하는 최대 개선 폭으로 읽었습니다. 막대가 짧을수록 효과가 있어도 작다는 뜻입니다.
+      </p>
+      <Takeaways
+        items={[
+          {
+            figure: s.noNewsImprovement ? `뉴스 ${s.news.comparisons}개 비교 · 개선 확인 0개` : `뉴스 ${s.news.comparisons}개 비교`,
+            text: `개선 쪽으로 구간이 0을 벗어난 비교가 ${s.news.ci_excluding_zero_below}개였고, 최대 개선 폭의 중앙값은 ${fmt.d2(s.news.median_compatible_improvement_pp)}%p였습니다.`,
+            source: "효과 상한 · 뉴스 B − B0 (6개월)",
+          },
+          {
+            figure: `최대 ${fmt.d2(s.news.largest_compatible_improvement_pp)}%p`,
+            text: `가장 큰 값은 ${s.news.at.measure} ${s.news.at.model} ${s.news.at.feature_group}로, B0 MAE ${fmt.d2(s.newsRow?.reference_mae_pp)}의 ${fmt.int(s.news.largest_compatible_improvement_share * 100)}%입니다. 그만큼 좋아져도 MAE는 약 ${fmt.d1(s.maxCaseMae)}로 과거 평균(${fmt.d2(s.meanMae)})${s.maxCaseStillWorse ? "보다 나쁩니다" : "과 비슷합니다"}.`,
+            source: "효과 상한 · 최대 개선 폭",
+          },
+          {
+            figure: `댓글 Y1 최대 ${fmt.d2(s.youtube.largest_compatible_improvement_pp)}%p`,
+            text: `${s.youtube.comparisons}개 비교 모두 ${fmt.d2(s.youtube.largest_compatible_improvement_pp)}%p(B1 MAE의 ${fmt.d1(s.youtube.largest_compatible_improvement_share * 100)}%) 이하입니다. 댓글 지수의 효과는 있더라도 매우 작습니다.`,
+            source: "효과 상한 · Y1 − B1 (6개월)",
+          },
+        ]}
+      />
+      <Panel className="mt-6" title="비교별 자료와 양립하는 최대 개선 폭 (%p)" description={`막대 길이는 95% 구간 하한의 부호를 바꾼 값입니다. 0%p는 개선 근거가 없다는 뜻이고, 눈금은 0~${fmt.d1(axis)}%p입니다. 강조한 막대가 각 묶음의 최댓값입니다.`}>
+        <div className="space-y-6">
+          {groups.map((g) => (
+            <div key={g.measure}>
+              <h3 className="text-sm font-semibold text-ink">
+                {g.measure} <span className="font-normal text-muted">· {g.rows[0].reference} 대비 {g.rows.length}개</span>
+              </h3>
+              <ul className="mt-2 space-y-1.5">
+                {g.rows.map((r) => {
+                  const w = Math.max(0, r.max_improvement_pp) / axis;
+                  const worse = r.max_improvement_pp < 0;
+                  return (
+                    <li key={`${r.model}-${r.feature_group}`} className="grid grid-cols-[7.5rem_minmax(0,1fr)_4.75rem] items-center gap-2 text-xs sm:grid-cols-[9rem_minmax(0,1fr)_7rem]">
+                      <span className={`truncate ${isMax(r) ? "font-semibold text-ink" : "text-ink-2"}`}>
+                        {r.feature_group} {r.model}
+                      </span>
+                      <span className="relative block h-3.5 rounded-sm bg-surface-2" aria-hidden>
+                        <span className={`absolute inset-y-0 left-0 rounded-sm ${isMax(r) ? "bg-accent" : "bg-line-strong"}`} style={{ width: `${Math.min(100, w * 100)}%`, minWidth: w > 0 ? 2 : 0 }} />
+                      </span>
+                      <span className="tnum text-right text-ink">
+                        {worse ? <span className="text-danger">악화 쪽</span> : `${fmt.d2(r.max_improvement_pp)}%p`}
+                        <span className="sr-only"> 구간 {ciText(r.ci_95, 2)}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <Disclosure title="24개 비교의 수치 표 보기" className="mt-4">
+          <DataTable
+            caption="비교별 점추정, 95% 구간, 최대 개선 폭"
+            rows={groups.flatMap((g) => g.rows).map((r) => ({ ...r, 비교: `${r.measure} · ${r.feature_group} ${r.model}` }))}
+            columns={[
+              { key: "비교", label: "비교", className: "whitespace-nowrap" },
+              { key: "point_pp", label: "차이", align: "right", render: (r) => fmt.pp3(r.point_pp as number) },
+              { key: "ci_95", label: "95% 구간", align: "right", render: (r) => ciText(r.ci_95 as [number, number], 2) },
+              { key: "max_improvement_pp", label: "최대 개선", align: "right", render: (r) => fmt.pp2(clean(r.max_improvement_pp as number)) },
+              { key: "reference_mae_pp", label: "기준 MAE", align: "right", render: (r) => fmt.d2(r.reference_mae_pp as number) },
+            ]}
+            maxHeight={320}
+          />
+        </Disclosure>
+      </Panel>
+      <p className="mt-3 text-xs text-muted">{eb.notice}</p>
+    </section>
+  );
+}
+
+/* ================= weakness follow-up: dong matching, measurement (Step 4) ================= */
+
+export function DongMatchingMeasurePanel() {
+  const { bundle } = useWorkbench();
+  const s = dongMatchingSummary(bundle.dong_matching, bundle);
+  const dm = bundle.dong_matching;
+  if (!s || !dm) return null;
+  const pct = (v: number) => `${(100 * v).toFixed(1)}%`;
+  return (
+    <section className="mt-10" aria-labelledby="dong-title">
+      <h2 id="dong-title" className={H2}>
+        측정 개선: 동 이름으로 구 찾기 <Badge tone="caution">탐색적</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        제목에 구 이름이 없어도 법정동 이름(예: 목동, 대치동)이 나오면 그 구의 기사로 셌습니다. 사전은 2014년 이후 국토부 거래 원본의 법정동 이름 중 한 구에만 속하는 {s.dictNames}개이고, 두 구 이상에 나오는 {s.dictAmbiguous}개(길동·봉천동·신정동 등)는 뺐습니다.
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <Stat label="서울 값 대체 비율" value={`${pct(s.fallbackBefore)} → ${pct(s.fallbackAfter)}`} note={`구별 값이 있는 구·월 ${fmt.int(s.districtRowsBefore)}행 → ${fmt.int(s.districtRowsAfter)}행 (전체 ${fmt.int(dm.seoul_fallback_share.rows)}행)`} />
+        <Stat label="구가 배정된 기사" value={`${fmt.int(s.articlesBefore)} → ${fmt.int(s.articlesAfter)}건`} note={`전체 ${fmt.int(dm.match.articles)}건 중 · 동 이름만으로 ${fmt.int(dm.match.gained_district)}건 추가`} />
+        <Stat label="오매칭 점검 (무작위 30건)" value={`${s.fpCount} / ${s.fpSample}건`} note={`${dm.false_positive_review.false_positive_names.join("·")} 등 · 단일 검토자, 블라인드 아님`} />
+      </div>
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Panel title="가장 많이 잡힌 동 이름" description="동 이름 때문에 구가 새로 배정된 기사 수 상위 10개입니다.">
+          <ul className="space-y-1.5 text-sm">
+            {dm.match.top_dongs.slice(0, 10).map((d) => (
+              <li key={d.dong} className="flex items-center justify-between gap-3">
+                <span className={s.droppedNames.includes(d.dong) ? "font-semibold text-caution" : "text-ink-2"}>
+                  {d.dong}
+                  {s.droppedNames.includes(d.dong) && <span className="ml-2 text-xs font-normal">오매칭 다수</span>}
+                </span>
+                <span className="tnum text-ink">{fmt.int(d.articles)}건</span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+        <div className="space-y-3">
+          <Caveat title="대부분 오매칭인 이름도 규칙대로 남겼습니다">
+            {s.droppedNames.join("·")}은 중동 지역·합동 훈련·인명(정동영)처럼 장소가 아닌 뜻으로 자주 쓰여, 이 이름이 든 기사 약 {fmt.int(s.droppedArticles)}건은 대부분 오매칭입니다(정동길·정동극장 같은 실제 지명도 일부 포함). 사전 설정에 따라 그대로 두었고, 뺀 사후 진단에서는 서울 값 대체 비율이 {pct(s.fallbackWithoutDropped)}였습니다.
+          </Caveat>
+          <Caveat tone="info" title="여전히 대부분 서울 값입니다">
+            개선했어도 구·월의 {pct(s.fallbackAfter)}는 서울 공통 값입니다. 방향 점수는 사람 검증 전의 LLM 라벨이고, 시험 기간을 본 뒤의 분석입니다.
+          </Caveat>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ================= weakness follow-up: dong matching, models (Step 6) ================= */
+
+export function DongMatchingModelPanel() {
+  const { bundle } = useWorkbench();
+  const s = dongMatchingSummary(bundle.dong_matching, bundle);
+  const dm = bundle.dong_matching;
+  if (!s || !dm || !s.h6) return null;
+  const h = s.h6;
+  const order = (c: { model: string; feature_group: string }) => (c.feature_group === "B1" ? 0 : 10) + MODELS.indexOf(c.model);
+  const rows: IntervalRow[] = [...s.vsB0].sort((a, b) => order(a) - order(b)).map((c) => ({
+    label: `${c.feature_group} ${c.model}`,
+    sub: `vs 같은 모델 B0 · 블록 ${c.effective_nonoverlap_blocks}개`,
+    value: c.mean_error_difference_pp,
+    ci: c.ci_95 ?? null,
+    pending: ciPendingText(c),
+    tone: toneOf(c.ci_95),
+  }));
+  const f = s.first;
+  return (
+    <section className="mt-10" aria-labelledby="dongm-title">
+      <h2 id="dongm-title" className={H2}>
+        동 이름 지수로 다시 본 뉴스 이득 <Badge tone="caution">탐색적 · 6개월</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        동 이름으로 구를 더 찾은 LLM 지수로 6개월 예측을 다시 평가했습니다(시험 {monthLabel(h.test_start)}–{monthLabel(h.test_end)}, {fmt.int(h.n_test)}행). 오차 차이는 같은 모델의 B − B0이며 음수면 뉴스가 도움이 된 것입니다.
+      </p>
+      <Takeaways
+        items={[
+          {
+            figure: f ? `${f.model} ${f.feature_group} ${fmt.pp3(f.mean_error_difference_pp)}` : "구간이 0을 벗어난 비교 없음",
+            text: f
+              ? `구간 ${ciText(f.ci_95, 2)}로 처음 0을 벗어난 뉴스 이득입니다. 나머지 ${s.includingZero}개는 0을 포함했습니다.`
+              : `6개 비교 모두 구간이 0을 포함했습니다.`,
+            source: "동 이름 LLM 지수 · B1/B2 − B0 (6개월)",
+          },
+          {
+            figure: f ? `그래도 MAE ${fmt.d2(s.firstMae)}` : "과거 평균과 비교",
+            text: f ? `그 모델의 MAE는 과거 평균(${fmt.d2(s.meanMae)})보다 여전히 크게 나쁩니다. 보정하지 않은 여러 비교 중 하나라 쓸 만한 예측 이득이 아니라 탐색적 신호입니다.` : "",
+            source: "동 이름 LLM 지수 · MAE",
+          },
+          {
+            figure: `RQ1 ${fmt.pp2(s.rq1?.difference_pp)}`,
+            text: `6개월 RQ1 구간 ${fmt.ci(s.rq1?.block_ci_95)}은 여전히 0을 포함합니다.${s.rq3 ? ` RQ3 주 분석(24개월)은 Wald p = ${fmt.d3(s.rq3.joint_wald.p_value)}로 유형별 차이의 근거가 더 약해졌습니다.` : ""}`,
+            source: "동 이름 LLM 지수 · RQ1·RQ3",
+          },
+        ]}
+      />
+      <Panel className="mt-6" title="B − B0 오차 차이와 95% 블록 구간 (동 이름 LLM 지수)">
+        <IntervalPlot ariaLabel="동 이름 LLM 지수, 6개월 뉴스 변수군과 B0의 오차 차이" negativeLabel="뉴스가 도움" positiveLabel="B0가 나음" digits={3} rows={rows} />
+        <Disclosure title="구 이름만 쓴 지수와 MAE 비교 보기" className="mt-4">
+          <DataTable
+            caption="6개월 MAE: 구 이름만 쓴 LLM 지수와 동 이름 확장 LLM 지수"
+            rows={[...h.news_mae].sort((a, b) => order(a) - order(b)).map((r) => ({ 설정: `${r.feature_group} ${r.model}`, 구이름: r.mae_pp_llm_gu_name, 동이름: r.mae_pp_llm_dong }))}
+            columns={[
+              { key: "설정", label: "설정", className: "whitespace-nowrap" },
+              { key: "구이름", label: "구 이름만 MAE(%p)", align: "right", render: (r) => fmt.d3(r["구이름"] as number) },
+              { key: "동이름", label: "동 이름 확장 MAE(%p)", align: "right", render: (r) => fmt.d3(r["동이름"] as number) },
+            ]}
+          />
+        </Disclosure>
+      </Panel>
+      <p className="mt-3 text-xs text-muted">{dm.notice} 12·24개월은 블록 수가 적어 구간을 보류했고, 다중 비교를 보정하지 않았습니다.</p>
     </section>
   );
 }

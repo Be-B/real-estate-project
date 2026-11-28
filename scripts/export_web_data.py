@@ -361,6 +361,8 @@ OPTIONAL_BLOCKS = {
     "plan_tests": "plan_tests.json",
     "eda_extras": "eda_extras.json",
     "feature_groups": "feature_groups.json",
+    "effect_bounds": "effect_bounds.json",
+    "dong_matching": "dong_matching.json",
 }
 
 

@@ -14,7 +14,7 @@ import { GROUP_LABELS, type Comparison, type HistoryExtension, type HorizonRun, 
 import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, newsMeasureRuns, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 import { useFilters, useParam } from "@/lib/state";
-import { FeatureGroupsPanel, ShapPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
+import { DongMatchingModelPanel, EffectBoundsPanel, FeatureGroupsPanel, ShapPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
 
 const MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
 const GROUPS = ["S0", "B0", "B1", "B2"];
@@ -78,6 +78,10 @@ export function Step6Models() {
 
       <ClassifierModelPanel months={Number(horizon)} />
 
+      <EffectBoundsPanel />
+
+      <DongMatchingModelPanel />
+
       <YoutubeExperimentPanel />
 
       <YoutubeLlmModelPanel />
@@ -89,7 +93,7 @@ export function Step6Models() {
       <Caveat className="mt-6" title="RQ2를 읽는 법">
         뉴스(사전 지수·한국어 분류 모델 지수{bundle.llm_tone ? "·LLM 지수" : ""} 모두)·토픽·댓글 변수의 이득은 어느 예측 기간에서도 신뢰구간으로 확인되지 않았습니다. 6개월 S0 트리 모델이 과거 평균보다 나았다는 결과는 사후에 추가한 변수군과 보정 없는 다중
         비교에서 나온 탐색적 신호였고,{" "}
-        {bundle.history_extension ? "학습 이력을 2011년부터로 늘리자 2022년 이후 시험에서 사라져 견고하지 않았습니다. " : "다음 독립 검증에서 확인할 가설입니다. "}모든 결과는 회고 분석이며 매수 권고가 아닙니다.
+        {bundle.history_extension ? "학습 이력을 2011년부터로 늘리자 2022년 이후 시험에서 사라져 견고하지 않았습니다. " : "다음 독립 검증에서 확인할 가설입니다. "}{bundle.effect_bounds && `뉴스 효과가 있더라도 6개월 최대 ${fmt.d2(bundle.effect_bounds.news.largest_compatible_improvement_pp)}%p이고, 그만큼 좋아져도 XGBoost MAE는 과거 평균보다 나쁩니다. `}{bundle.dong_matching && "동 이름으로 구를 더 찾은 LLM 지수의 6개월 랜덤포레스트 B1만 구간이 0을 벗어났지만 MAE는 과거 평균보다 크게 나빠 탐색적 신호로만 둡니다. "}모든 결과는 회고 분석이며 매수 권고가 아닙니다.
       </Caveat>
     </>
   );

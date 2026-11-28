@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { PanelData, WorkbenchBundle } from "./data";
-import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, findLlmHorizon, newsMeasureRuns, toneMeasures, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary, rq3Summary, kpiSummary, featureGroupSummary, seasonalitySummary, shapSummary, youtubeLlmSummary } from "./derived";
+import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, findLlmHorizon, newsMeasureRuns, toneMeasures, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary, rq3Summary, kpiSummary, featureGroupSummary, seasonalitySummary, shapSummary, youtubeLlmSummary, effectBoundsSummary, dongMatchingSummary } from "./derived";
 
 // Checks the derived figures against the numbers published in docs/research-results.md.
 const dataDir = fileURLToPath(new URL("../../public/data/", import.meta.url));
@@ -390,5 +390,40 @@ describe("unfulfilled plan items match docs/research-results.md (기획안 미�
     expect(ci(y.xgb6?.ci_95)).toEqual(["0.003", "0.346"]);
     expect(y.anyWorse6).toBe(true);
     expect(y.h12Pending).toBe(true);
+  });
+});
+
+describe("weakness follow-up blocks match research-results.md", () => {
+  it("effect bounds: 18 news comparisons, none improving, max 1.74%p at LLM XGBoost B2", () => {
+    const e = effectBoundsSummary(bundle.effect_bounds, bundle)!;
+    expect(e.news.comparisons).toBe(18);
+    expect(e.news.ci_excluding_zero_below).toBe(0);
+    expect(e.news.largest_compatible_improvement_pp.toFixed(2)).toBe("1.74");
+    expect(e.news.median_compatible_improvement_pp.toFixed(2)).toBe("1.00");
+    expect(`${e.news.at.measure} ${e.news.at.model} ${e.news.at.feature_group}`).toBe("LLM 지수 XGBoost B2");
+    expect(Math.round(e.news.largest_compatible_improvement_share * 100)).toBe(11);
+    expect(e.newsRow?.reference_mae_pp.toFixed(2)).toBe("15.24");
+    expect(e.meanMae?.toFixed(2)).toBe("10.90");
+    expect(e.maxCaseMae).toBeCloseTo(13.5, 1);
+    expect(e.maxCaseStillWorse).toBe(true);
+    expect(e.youtube.largest_compatible_improvement_pp.toFixed(2)).toBe("0.31");
+    expect((e.youtube.largest_compatible_improvement_share * 100).toFixed(1)).toBe("3.5");
+    expect(e.newsRows.length + e.ytRows.length).toBe(24);
+  });
+  it("dong matching: fallback 96.4% -> 89.6%, RF B1 is the only CI below 0", () => {
+    const d = dongMatchingSummary(bundle.dong_matching, bundle)!;
+    expect((d.fallbackBefore * 100).toFixed(1)).toBe("96.4");
+    expect((d.fallbackAfter * 100).toFixed(1)).toBe("89.6");
+    expect([d.districtRowsBefore, d.districtRowsAfter]).toEqual([140, 400]);
+    expect([d.fpCount, d.fpSample]).toEqual([2, 30]);
+    expect(d.droppedArticles).toBe(660);
+    expect(d.excluding).toHaveLength(1);
+    expect(d.first?.model).toBe("랜덤포레스트");
+    expect(d.first?.feature_group).toBe("B1");
+    expect(d.first?.mean_error_difference_pp.toFixed(3)).toBe("-0.512");
+    expect(d.firstMae?.toFixed(2)).toBe("14.36");
+    expect(d.includingZero).toBe(5);
+    expect(d.rq1?.difference_pp.toFixed(2)).toBe("-3.09");
+    expect(d.rq3?.joint_wald.p_value.toFixed(3)).toBe("0.296");
   });
 });

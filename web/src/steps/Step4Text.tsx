@@ -7,7 +7,7 @@ import { useChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
 import { classifierVsLexicon, seoulNewsSeries, toneMeasures, youtubeSummary } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
-import { YoutubeLlmMeasurePanel } from "@/sections/PlanExtras";
+import { DongMatchingMeasurePanel, YoutubeLlmMeasurePanel } from "@/sections/PlanExtras";
 
 /** Exploratory topic names from docs/research-results.md, in topic order. */
 const TOPIC_NAMES = ["가격·전세·대출", "분양·공급·임대", "대책·시장·투자"];
@@ -99,6 +99,8 @@ export function Step4Text() {
       <ClassifierPanel />
 
       <LlmPanel />
+
+      <DongMatchingMeasurePanel />
 
       <Panel className="mt-6">
         <ChartBlock
@@ -454,7 +456,7 @@ function LlmPanel() {
             LLM은 학습 시점 이후의 가격 흐름을 알고 있을 수 있습니다. 제목만 주고 사후 판단을 금지했지만 이를 확인할 수는 없어, 시험 기간 결과에 낙관 편향이 섞였을 수 있습니다.
           </Caveat>
           <Caveat title="구별 측정은 그대로입니다">
-            서울 대체 구·월 비율은 {fmt.share2(llm.seoul_fallback_share)}로 다른 두 지수와 같습니다. 개선된 것은 방향 판단 방식뿐입니다.
+            서울 대체 구·월 비율은 {fmt.share2(llm.seoul_fallback_share)}로 다른 두 지수와 같습니다. 개선된 것은 방향 판단 방식뿐입니다.{bundle.dong_matching && " 구 찾기 개선은 아래 동 이름 분석에서 따로 다룹니다."}
           </Caveat>
         </div>
       </div>

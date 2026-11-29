@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { HBarChart, TimeSeriesChart } from "@/components/charts";
 import { Caveat, ChartBlock, DataTable, DownloadCsv, Legend, Panel, Takeaways } from "@/components/common";
 import { IntervalPlot } from "@/components/IntervalPlot";
+import { ReadingGuide, Term } from "@/components/easy";
 import { StepHeader } from "@/components/Shell";
 import { SplitTimeline } from "@/components/SplitTimeline";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +15,7 @@ import { GROUP_LABELS, type Comparison, type HistoryExtension, type HorizonRun, 
 import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, newsMeasureRuns, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 import { useFilters, useParam } from "@/lib/state";
-import { DongMatchingModelPanel, EffectBoundsPanel, FeatureGroupsPanel, ShapPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
+import { DongMatchingModelPanel, EffectBoundsPanel, FeatureGroupsPanel, LocationMatchingModelPanel, OpinionOnlyPanel, ShapPanel, SopmiModelPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
 
 const MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
 const GROUPS = ["S0", "B0", "B1", "B2"];
@@ -69,7 +70,9 @@ export function Step6Models() {
       {available.length > 1 && (
         <div className="-mt-2 mb-6 flex flex-wrap items-end gap-x-4 gap-y-2">
           <Segmented label="예측 기간" value={horizon} onValueChange={(v) => setRaw(v === "24" ? null : v)} options={available} className="w-full sm:w-[30rem]" />
-          <p className="max-w-[46ch] text-xs text-muted">24개월은 사전 설계한 주 결과입니다. 6·12개월은 시험 기간을 본 뒤 예측 기간만 바꾼 탐색적 재분석입니다.</p>
+          <p className="max-w-[46ch] text-xs text-muted">
+            24개월은 사전 설계한 주 결과입니다. 6·12개월은 시험 기간을 본 뒤 예측 기간만 바꾼 <Term id="exploratory">탐색적</Term> 재분석입니다.
+          </p>
         </div>
       )}
       {run ? <HorizonView run={run} /> : <MainHorizon />}
@@ -82,6 +85,12 @@ export function Step6Models() {
 
       <DongMatchingModelPanel />
 
+      <LocationMatchingModelPanel />
+
+      <SopmiModelPanel />
+
+      <OpinionOnlyPanel />
+
       <YoutubeExperimentPanel />
 
       <YoutubeLlmModelPanel />
@@ -93,7 +102,7 @@ export function Step6Models() {
       <Caveat className="mt-6" title="RQ2를 읽는 법">
         뉴스(사전 지수·한국어 분류 모델 지수{bundle.llm_tone ? "·LLM 지수" : ""} 모두)·토픽·댓글 변수의 이득은 어느 예측 기간에서도 신뢰구간으로 확인되지 않았습니다. 6개월 S0 트리 모델이 과거 평균보다 나았다는 결과는 사후에 추가한 변수군과 보정 없는 다중
         비교에서 나온 탐색적 신호였고,{" "}
-        {bundle.history_extension ? "학습 이력을 2011년부터로 늘리자 2022년 이후 시험에서 사라져 견고하지 않았습니다. " : "다음 독립 검증에서 확인할 가설입니다. "}{bundle.effect_bounds && `뉴스 효과가 있더라도 6개월 최대 ${fmt.d2(bundle.effect_bounds.news.largest_compatible_improvement_pp)}%p이고, 그만큼 좋아져도 XGBoost MAE는 과거 평균보다 나쁩니다. `}{bundle.dong_matching && "동 이름으로 구를 더 찾은 LLM 지수의 6개월 랜덤포레스트 B1만 구간이 0을 벗어났지만 MAE는 과거 평균보다 크게 나빠 탐색적 신호로만 둡니다. "}모든 결과는 회고 분석이며 매수 권고가 아닙니다.
+        {bundle.history_extension ? "학습 이력을 2011년부터로 늘리자 2022년 이후 시험에서 사라져 견고하지 않았습니다. " : "다음 독립 검증에서 확인할 가설입니다. "}{bundle.effect_bounds && `뉴스 효과가 있더라도 6개월 최대 ${fmt.d2(bundle.effect_bounds.news.largest_compatible_improvement_pp)}%p이고, 그만큼 좋아져도 XGBoost MAE는 과거 평균보다 나쁩니다. `}{bundle.dong_matching && "동 이름으로 구를 더 찾은 LLM 지수의 6개월 랜덤포레스트 B1만 구간이 0을 벗어났지만 MAE는 과거 평균보다 크게 나빠 탐색적 신호로만 둡니다. "}{bundle.location_matching && `빅카인즈 위치 개체명으로 구 배정을 거의 완성해도(서울 값 대체 ${fmt.share1(bundle.location_matching.seoul_fallback_share.primary)}) 6개월 비교가 모두 B0와 구별되지 않았고, 결론은 측정이 서울 값에 묻혀서 생긴 것이 아닙니다. `}{bundle.sopmi && "LLM 없이 자동으로 만든 감성 사전은 점수가 긍정 쪽으로 쏠려 측정이 작동하지 않았고, 비교 결과도 방향이 엇갈렸습니다. "}{bundle.opinion_only && "뉴스만·유튜브만 모델도 구만 아는 G0이나 과거 평균보다 나은 경우가 없었고, 유튜브만 모델은 일부에서 유의하게 나빴습니다. "}모든 결과는 회고 분석이며 매수 권고가 아닙니다.
       </Caveat>
     </>
   );
@@ -159,17 +168,30 @@ function MainHorizon() {
         items={[
           {
             figure: `${fmt.d3(best.mae_pp)}%p`,
-            text: `가장 낮은 holdout MAE는 ${best.feature_group} ${best.model}이었습니다(과거 평균 ${fmt.d3(mean?.mae_pp)}%p). S0는 holdout을 본 뒤 추가한 변수군이라 최종 모델 확증이 아닙니다.`,
+            text: (
+              <>
+                가장 낮은 <Term id="holdout" /> <Term id="mae" />는 {best.feature_group} {best.model}이었습니다(<Term id="baseline">과거 평균</Term> {fmt.d3(mean?.mae_pp)}%p). <Term id="s0" />는 holdout을 본 뒤 추가한 변수군이라 최종 모델 확증이 아닙니다.
+              </>
+            ),
             source: "모델 평가 지표",
           },
           {
             figure: `${fmt.pp3(xgbB1?.mean_error_difference_pp)} / ${fmt.pp3(xgbB2?.mean_error_difference_pp)}`,
-            text: `holdout에서 같은 XGBoost B0 대비 B1·B2의 월 가중 paired 오차 차이. 24개월 비중첩 블록이 ${xgbB1?.effective_nonoverlap_blocks ?? 1}개라 신뢰구간은 보류했습니다.`,
+            text: (
+              <>
+                holdout에서 같은 <Term id="xgboost" /> <Term id="b0" /> 대비 <Term id="b1" />·<Term id="b2" />의 월 가중 paired 오차 차이. 24개월 비중첩 블록이 {xgbB1?.effective_nonoverlap_blocks ?? 1}개라{" "}
+                <Term id="ciWithheld">신뢰구간은 보류</Term>했습니다.
+              </>
+            ),
             source: "연구 진단 · 뉴스 추가 효과",
           },
           {
             figure: `${fmt.pp3(rB1)} / ${fmt.pp3(rB2)}`,
-            text: "반복 검증에서 XGBoost B1·B2의 B0 대비 MAE 차이. 뉴스는 조금 낮췄지만 토픽을 더하면 오히려 높아져, 기간에 걸친 일관된 개선 근거가 없습니다.",
+            text: (
+              <>
+                <Term id="rolling" />에서 XGBoost B1·B2의 B0 대비 MAE 차이. 뉴스는 조금 낮췄지만 토픽을 더하면 오히려 높아져, 기간에 걸친 일관된 개선 근거가 없습니다.
+              </>
+            ),
             source: "실험 기록 · 반복 검증",
           },
           {
@@ -183,6 +205,18 @@ function MainHorizon() {
       />
 
       <Panel className="mt-8" title="시간 분할과 누수 방지" description="예측 기준월이 학습 구간이면 그 24개월 뒤 정답이 시험 시작 전에 확정되도록 간격을 두었습니다. 막대에 포인터를 올리면 기간이 나옵니다.">
+        <ReadingGuide
+          className="mb-4"
+          items={[
+            "가로 = 시간(2014~2026년)입니다. 한 줄이 실험 하나이고, 막대마다 이름(학습·정답 성숙 대기·시험)이 붙어 있습니다.",
+            <>
+              ‘학습’ 기간으로 배우고, ‘정답 성숙 대기’는 일부러 비워 두고(<Term id="purge" />), 그 뒤 ‘시험’ 기간으로만 채점합니다. 시험 기간 정보는 학습에 전혀 쓰지 않았습니다.
+            </>,
+            <>
+              ‘반복 검증’ 줄의 막대들은 학습 기간 안에서 미리 해 본 작은 시험들입니다(<Term id="rolling" />).
+            </>,
+          ]}
+        />
         <SplitTimeline first="2014-01" last="2026-10" rows={timelineRows} />
         <p className="mt-3 text-sm text-ink-2">
           공표 지연 {exp.reporting_lag_months_assumed ?? 1}개월 가정. 시험 기간 {coverage?.requested_month_count}개월의 요청 {fmt.int(coverage?.requested_window_rows)}개 구·월 중 정답과 공통
@@ -193,8 +227,21 @@ function MainHorizon() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Panel>
           <ChartBlock
-            title={`holdout MAE (${exp.horizon_months}개월 변동률, %p)`}
+            title={
+              <>
+                <Term id="holdout" /> <Term id="mae" /> ({exp.horizon_months}개월 변동률, <Term id="pp">%p</Term>)
+              </>
+            }
             description="세로선은 과거 평균 기준선입니다. 선의 왼쪽일수록 기준선보다 낫습니다."
+            howToRead={[
+              "막대 길이 = 시험 기간의 평균 오차(MAE)입니다. 짧을수록 잘 맞힌 것입니다.",
+              <>
+                세로선 = <Term id="baseline" />입니다. 막대가 이 선을 넘어 길면, ‘과거 평균을 그대로 찍는’ 단순 규칙보다 더 많이 틀렸다는 뜻입니다.
+              </>,
+              <>
+                색은 모델 종류(<Term id="linearRegression" />·<Term id="randomForest" />·<Term id="xgboost" />), 앞의 글자는 <Term id="featureGroups" />입니다.
+              </>,
+            ]}
             legend={<ModelLegend />}
             footnote="단일 holdout 결과만으로 최종 모델을 채택하지 않습니다. 튜닝은 하지 않았습니다."
             table={
@@ -251,6 +298,16 @@ function MainHorizon() {
       </div>
 
       <Panel className="mt-6" title="뉴스 변수를 더하기 전후: 같은 모델의 오차 차이" description="B1(기사 수·방향 점수) 또는 B2(+토픽)의 절대오차 − 같은 모델 B0의 절대오차를 월별로 평균. 음수면 뉴스가 오차를 줄였습니다.">
+        <ReadingGuide
+          className="mb-3"
+          items={[
+            "점 = (뉴스를 더한 모델의 오차) − (같은 모델, 뉴스 없는 B0의 오차)입니다.",
+            "0보다 왼쪽(음수)이면 뉴스를 더해 덜 틀렸다는 뜻, 오른쪽(양수)이면 더 틀렸다는 뜻입니다.",
+            <>
+              모든 점이 비어 있는 것은 <Term id="ciWithheld" /> 때문입니다. 겹치지 않는 24개월 조각이 너무 적어 구간을 만들지 않았고, 점의 위치만으로는 우열을 말하지 않습니다.
+            </>,
+          ]}
+        />
         <IntervalPlot
           ariaLabel="뉴스 추가 전후 오차 차이. 모든 행의 신뢰구간이 보류됨"
           negativeLabel="뉴스 추가가 나음"
@@ -393,6 +450,18 @@ function HorizonView({ run }: { run: HorizonRun }) {
             { label: "그 밖의 설정", color: t.neutral, kind: "box" },
           ]}
         />
+        <ReadingGuide
+          className="mt-3"
+          items={[
+            "점 = (모델의 오차) − (과거 평균 규칙의 오차)입니다. 왼쪽(음수)이면 모델이 덜 틀렸고, 오른쪽이면 과거 평균이 덜 틀렸습니다.",
+            <>
+              가로선 = <Term id="ci">95% 구간</Term>(<Term id="blockBootstrap" />)입니다. 가로선 전체가 0의 한쪽에만 있으면 95% 수준에서 차이를 구별할 수 있고, 0을 가로지르면 구별할 수 없습니다.
+            </>,
+            <>
+              비교가 많아 일부는 우연히 0을 벗어날 수 있습니다(<Term id="multipleComparisons" />). 그래서 강조된 줄 하나를 결론으로 쓰지 않습니다.
+            </>,
+          ]}
+        />
         <div className="mt-3">
           <IntervalPlot
             ariaLabel={`${run.horizon_months}개월 예측의 모델별 과거 평균 대비 오차 차이`}
@@ -413,6 +482,10 @@ function HorizonView({ run }: { run: HorizonRun }) {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <Panel title="뉴스 변수를 더하기 전후 (B1·B2 − B0)" description="같은 모델의 오차 차이. 음수면 뉴스 추가가 나았습니다.">
+          <ReadingGuide
+            className="mb-3"
+            items={["점이 0보다 왼쪽이면 뉴스를 더해 덜 틀렸다는 뜻입니다. 가로선이 0을 가로지르면 뉴스를 더한 효과를 0과 구별할 수 없습니다."]}
+          />
           <IntervalPlot
             ariaLabel={`${run.horizon_months}개월 뉴스 추가 전후 오차 차이`}
             negativeLabel="뉴스 추가가 나음"
@@ -432,6 +505,7 @@ function HorizonView({ run }: { run: HorizonRun }) {
           <ChartBlock
             title={`${run.horizon_months}개월 MAE (%p)`}
             description="세로선은 과거 평균 기준선입니다."
+            howToRead={["막대가 짧을수록 덜 틀린 것입니다. 세로선(과거 평균)보다 긴 막대는 단순 규칙보다 많이 틀린 설정입니다."]}
             legend={<ModelLegend />}
             table={
               <DataTable
@@ -806,7 +880,11 @@ function HistoryExtensionPanel({ ext }: { ext: HistoryExtension }) {
   return (
     <Panel
       className="mt-6"
-      title="학습 이력 확장 (2011~, 탐색적)"
+      title={
+        <>
+          학습 이력 확장 (2011~, <Term id="exploratory">탐색적</Term>)
+        </>
+      }
       description={`국토부 CSV로 학습 패널을 ${monthLabel(h.panelStart)}부터 늘려 6개월 예측을 다시 계산했습니다. 같은 모델·같은 과거 평균 기준선이며, 뉴스 자료가 없는 기간이라 기준선·S0·B0만 평가했습니다.`}
     >
       <Takeaways

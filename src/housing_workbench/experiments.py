@@ -69,6 +69,7 @@ def run_holdout(
     youtube_features: bool = False,
     cluster_feature: bool = False,
     policy_events: pd.DataFrame | None = None,
+    opinion_only: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     # Optional analysis packages are loaded only by the offline command.
     try:
@@ -239,6 +240,14 @@ def run_holdout(
             "train_rows_before_first_event": int(train.policy_gap.isna().sum()),
             "evaluation_rows_before_first_event": int(test.policy_gap.isna().sum()),
         }
+    if opinion_only:
+        # Opinion-only groups: district one-hot alone (G0) plus news (N) or YouTube (Yo)
+        # columns, under the same coverage rules as B1 and Y1.
+        groups["G0"] = []
+        if "B1" in groups:
+            groups["N"] = ["news_tone", "news_count"]
+        if "Y1" in groups:
+            groups["Yo"] = ["yt_tone", "yt_comment_count", "yt_available"]
     estimators = {
         "선형회귀": lambda: LinearRegression(),
         "랜덤포레스트": lambda: RandomForestRegressor(
@@ -293,18 +302,22 @@ def run_holdout(
     for group, numeric in groups.items():
         features = [*numeric, "gu_code"]
         for name, factory in estimators.items():
+            numeric_steps = [
+                (
+                    "num",
+                    make_pipeline(
+                        SimpleImputer(
+                            strategy="median", add_indicator=True, keep_empty_features=True
+                        ),
+                        StandardScaler(),
+                    ),
+                    numeric,
+                )
+            ]
             transform = ColumnTransformer(
                 [
-                    (
-                        "num",
-                        make_pipeline(
-                            SimpleImputer(
-                                strategy="median", add_indicator=True, keep_empty_features=True
-                            ),
-                            StandardScaler(),
-                        ),
-                        numeric,
-                    ),
+                    # G0 has no numeric columns; only the district one-hot remains.
+                    *(numeric_steps if numeric else []),
                     (
                         "gu",
                         OneHotEncoder(handle_unknown="ignore", sparse_output=False),
@@ -430,6 +443,7 @@ def run_rolling_validation(
     topic_tokenizer: str = "regex",
     cluster_feature: bool = False,
     policy_events: pd.DataFrame | None = None,
+    opinion_only: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Refit fixed models in expanding windows; never tune on the final holdout."""
     plan = expanding_window_plan(
@@ -460,6 +474,7 @@ def run_rolling_validation(
             topic_tokenizer=topic_tokenizer,
             cluster_feature=cluster_feature,
             policy_events=policy_events,
+            opinion_only=opinion_only,
         )
         metrics["fold"], predictions["fold"] = window["fold"], window["fold"]
         all_metrics.append(metrics)

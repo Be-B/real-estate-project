@@ -697,6 +697,9 @@ export interface WorkbenchBundle {
   youtube_llm?: YoutubeLlm;
   effect_bounds?: EffectBounds;
   dong_matching?: DongMatching;
+  opinion_only?: OpinionOnly;
+  sopmi?: Sopmi;
+  location_matching?: LocationMatching;
 }
 
 
@@ -764,6 +767,127 @@ export interface DongMatching {
   seoul_fallback_share: { before: number; after: number; district_rows_before: number; district_rows_after: number; rows: number };
   post_hoc_diagnostic: { dropped_names: string[]; articles_matching_dropped_names: number; index_without_dropped_names: { seoul_fallback_share: number } };
   horizons: DongMatchingHorizon[];
+  rq3_primary_rerun: { runs: { measure: string; role: string; horizon_months: number; joint_wald: { statistic: number; df: number; p_value: number; reject_null: boolean } }[] };
+  limitations?: string[];
+}
+
+/* ---------- news-only / YouTube-only models (opinion_only.v1, appendix E) ---------- */
+
+export interface OpinionOnlyMae {
+  model: string;
+  feature_group: string;
+  mae_pp: number;
+  rmse_pp?: number;
+  r2?: number;
+}
+
+export interface OpinionOnlyHorizon {
+  horizon_months: number;
+  run_id: string;
+  train_end: string;
+  test_start: string;
+  test_end: string;
+  test_months: number;
+  n_test: number;
+  status: string;
+  features?: Record<string, string[]>;
+  mae: OpinionOnlyMae[];
+  /** opinion group − G0 (district dummies only); news rows use N_, YouTube rows Yo_ */
+  N_minus_G0?: Comparison[];
+  N_minus_mean?: Comparison[];
+  N_minus_B0?: Comparison[];
+  Yo_minus_G0?: Comparison[];
+  Yo_minus_mean?: Comparison[];
+  Yo_minus_B0?: Comparison[];
+  G0_minus_mean_supplementary?: Comparison[];
+}
+
+export interface OpinionOnlyMeasure {
+  measure: string;
+  label: string;
+  opinion_group: "N" | "Yo";
+  horizons: OpinionOnlyHorizon[];
+}
+
+export interface OpinionOnly {
+  schema?: string;
+  protocol?: string;
+  status?: string;
+  notice: string;
+  settings?: Record<string, string>;
+  deviations?: unknown[];
+  measures: OpinionOnlyMeasure[];
+}
+
+/* ---------- LLM-free SO-PMI lexicon (sopmi.v1, appendix G) and BigKinds location entities (location_matching.v1, appendix F) ---------- */
+
+export interface SopmiWord {
+  word: string;
+  so: number;
+  df: number;
+}
+
+export interface SopmiHorizon {
+  horizon_months: number;
+  rq1: { horizon_months: number; positive_months: number; negative_months: number; status: string };
+  news_mae: { model: string; feature_group: string; mae_pp_llm: number; mae_pp_sopmi: number }[];
+  sopmi_vs_b0: Comparison[];
+  sopmi_vs_llm: Comparison[];
+  sopmi_vs_mean_baseline: Comparison[];
+}
+
+export interface Sopmi {
+  schema?: string;
+  status?: string;
+  notice: string;
+  seeds: { positive: string[]; negative: string[] };
+  lexicon: { training_titles: number; positive_words: number; negative_words: number; positive: SopmiWord[]; negative: SopmiWord[] };
+  articles: { in_coverage_months: number; nonzero_share_articles: number; sign_counts: { 낙관: number; 중립: number; 비관: number } };
+  llm_agreement: {
+    title_level: { all: { agreement: number; cohen_kappa: number } };
+    district_month_spearman: { all_rows: { n: number; rho: number } };
+  };
+  seoul_monthly: { month: string; seoul_articles: number; seoul_tone: number }[];
+  horizons: SopmiHorizon[];
+  deviations?: { item: string; actual: string }[];
+  limitations?: string[];
+}
+
+export interface LocationHorizon {
+  horizon_months: number;
+  test_start: string;
+  test_end: string;
+  n_test: number;
+  news_mae: { model: string; feature_group: string; mae_pp_llm_title: number; mae_pp_llm_location: number }[];
+  rq1: { difference_pp: number; block_ci_95?: [number, number] | null; effective_nonoverlap_blocks?: number };
+  location_vs_b0: Comparison[];
+  location_vs_llm_title: Comparison[];
+  location_vs_mean_baseline: Comparison[];
+}
+
+export interface LocationRule {
+  match: { articles: number; with_district_title_only: number; with_district_location_only: number; with_district_after: number };
+  seoul_fallback_share: number;
+  district_rows: number;
+}
+
+export interface LocationMatching {
+  schema?: string;
+  status?: string;
+  notice: string;
+  source: { location_files: number; articles: number };
+  seoul_fallback_share: { llm_title_gu_name: number; llm_title_gu_or_dong: number; primary: number; secondary: number; rows: number };
+  primary: LocationRule;
+  secondary: LocationRule;
+  false_positive_review: {
+    sample_size: number;
+    false_positives: number;
+    uncertain: number;
+    seoul_entity_but_subject_elsewhere: number;
+    post_hoc_descriptive: { location_only_articles: number; location_only_articles_whose_sole_matched_entity_is: Record<string, number> };
+  };
+  horizons: LocationHorizon[];
+  secondary_h6_vs_b0: { comparisons: Comparison[] };
   rq3_primary_rerun: { runs: { measure: string; role: string; horizon_months: number; joint_wald: { statistic: number; df: number; p_value: number; reject_null: boolean } }[] };
   limitations?: string[];
 }

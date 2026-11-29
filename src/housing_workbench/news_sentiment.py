@@ -29,6 +29,8 @@ LICENSE_NOTE = (
 MEASUREMENT = "unvalidated_korean_finnews_sentiment_proxy"
 # LLM title labels (housing_workbench.llm_tone) share the import path below.
 LLM_MEASUREMENT = "llm_housing_direction_label_not_human_validated"
+# LLM-free SO-PMI auto lexicon (housing_workbench.sopmi_lexicon, appendix G).
+SOPMI_MEASUREMENT = "sopmi_auto_lexicon_housing_direction_not_validated"
 NOTICE = (
     "기업 뉴스 호재·악재·중립 감성으로 학습된 한국어 모델을 주택 뉴스 제목에 적용한 미검증 대리 "
     "지표입니다. 주택가격 방향의 검증된 측정이 아니며, 사람 라벨 검증 전에는 정확도를 주장하지 않습니다."
@@ -732,7 +734,7 @@ def _import(args: argparse.Namespace) -> None:
         raise ValueError("뉴스 점수 summary.json 형식이 유효하지 않습니다.") from error
     if _sha256(args.index) != expected:
         raise ValueError("구·월 지수 파일 checksum이 summary와 다릅니다.")
-    if summary.get("measurement") not in (MEASUREMENT, LLM_MEASUREMENT):
+    if summary.get("measurement") not in (MEASUREMENT, LLM_MEASUREMENT, SOPMI_MEASUREMENT):
         raise ValueError("뉴스 측정 이름이 사전 설정과 다릅니다.")
     supplied = {item["name"]: item["sha256"] for item in summary.get("inputs", [])}
     if supplied != {item["name"]: item["sha256"] for item in previous["inputs"]}:

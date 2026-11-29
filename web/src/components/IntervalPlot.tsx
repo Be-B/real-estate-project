@@ -67,12 +67,12 @@ export function IntervalPlot({
     <div ref={wrap} className="w-full overflow-x-auto">
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block max-w-none" role="img" aria-label={ariaLabel}>
         {negativeLabel && (
-          <text x={x(0) - 8} y={14} textAnchor="end" fontSize={12} fill={t.muted}>
+          <text x={x(0) - 10} y={14} textAnchor="end" fontSize={12.5} fontWeight={600} fill={t.ink2}>
             ← {negativeLabel}
           </text>
         )}
         {positiveLabel && (
-          <text x={x(0) + 8} y={14} fontSize={12} fill={t.muted}>
+          <text x={x(0) + 10} y={14} fontSize={12.5} fontWeight={600} fill={t.ink2}>
             {positiveLabel} →
           </text>
         )}
@@ -90,7 +90,7 @@ export function IntervalPlot({
           const strong = r.tone === "emphasis" || r.tone === "worse";
           return (
             <g key={r.label}>
-              {strong && <rect x={0} y={cy - rowH / 2 + 3} width={W} height={rowH - 6} rx={8} fill={color} fillOpacity={0.1} />}
+              {strong && <rect x={0} y={cy - rowH / 2 + 3} width={W} height={rowH - 6} rx={3} fill={color} fillOpacity={0.1} />}
               <text x={10} y={cy - (r.sub ? 4 : -4)} fontSize={13.5} fontWeight={strong ? 700 : 600} fill={t.ink}>
                 {r.label}
               </text>

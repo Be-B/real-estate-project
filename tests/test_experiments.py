@@ -237,3 +237,45 @@ def test_youtube_gate_counts_unique_available_months_instead_of_district_rows():
     assert coverage["status"] == "insufficient"
     assert "Y1" not in context["features"]
     assert "Y1" not in set(metrics.feature_group)
+
+
+def test_opinion_only_groups_are_added_only_when_requested_and_keep_existing_outputs():
+    panel = youtube_panel()
+    options = dict(
+        test_start="2020-01", test_end="2020-06", include_xgboost=False, youtube_features=True
+    )
+    default_metrics, default_predictions, default_context = run_holdout(panel, **options)
+    metrics, predictions, context = run_holdout(panel, **options, opinion_only=True)
+    assert set(default_context["features"]) == {"B0", "B1", "Y1"}
+    assert list(context["features"]) == ["B0", "B1", "Y1", "G0", "N", "Yo"]
+    assert context["features"]["G0"] == []
+    assert context["features"]["N"] == ["news_tone", "news_count"]
+    assert context["features"]["Yo"] == ["yt_tone", "yt_comment_count", "yt_available"]
+    existing = predictions.feature_group.isin(["baseline", "B0", "B1", "Y1"])
+    pd.testing.assert_frame_equal(
+        default_predictions, predictions.loc[existing].reset_index(drop=True)
+    )
+    pd.testing.assert_frame_equal(
+        default_metrics,
+        metrics.loc[metrics.feature_group.isin(["baseline", "B0", "B1", "Y1"])].reset_index(
+            drop=True
+        ),
+    )
+    for _, rows in predictions.groupby(["model", "feature_group"]):
+        assert len(rows) == 12
+
+
+def test_g0_fits_with_district_one_hot_only_and_opinion_groups_follow_coverage_rules():
+    metrics, predictions, context = run_holdout(
+        historical_panel(),
+        test_start="2020-01",
+        test_end="2020-06",
+        include_xgboost=False,
+        opinion_only=True,
+    )
+    # Without news or YouTube columns only G0 is added.
+    assert set(context["features"]) == {"B0", "G0"}
+    g0 = predictions.loc[predictions.feature_group.eq("G0") & predictions.model.eq("선형회귀")]
+    # District one-hot alone predicts one constant per district.
+    assert g0.groupby("gu_code").y_pred.nunique().eq(1).all()
+    assert metrics.loc[metrics.feature_group.eq("G0"), "mae_pp"].notna().all()

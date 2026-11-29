@@ -264,6 +264,7 @@ def _train(args: argparse.Namespace) -> None:
             topic_tokenizer=args.topic_tokenizer,
             cluster_feature=args.cluster_feature,
             policy_events=policy_events,
+            opinion_only=args.opinion_only,
         )
     metrics, predictions, context = run_holdout(
         bundle.panel,
@@ -279,6 +280,7 @@ def _train(args: argparse.Namespace) -> None:
         youtube_features=args.youtube_features,
         cluster_feature=args.cluster_feature,
         policy_events=policy_events,
+        opinion_only=args.opinion_only,
     )
     if policy_events is not None:
         context["policy_feature"]["source_file"] = args.policy_events.name
@@ -914,6 +916,11 @@ def main(argv: list[str] | None = None) -> int:
         "--policy-events",
         type=Path,
         help="공식 출처 정책 이벤트 CSV; policy_gap·최근 방향을 B0에 더한 B0p 탐색 비교",
+    )
+    train.add_argument(
+        "--opinion-only",
+        action="store_true",
+        help="구 더미만 G0, 뉴스만 N, YouTube만 Yo 변수군을 더한 탐색 비교",
     )
     analyze = commands.add_parser("analyze", help="저장된 실험의 EDA·회귀 진단·블록 CI·구 군집")
     analyze.add_argument("--bundle", type=Path, required=True)

@@ -59,11 +59,11 @@ export function SplitTimeline({ first, last, rows }: { first: string; last: stri
                 const w = Math.max(2, x2 - x1);
                 return (
                   <g key={b.label + b.start}>
-                    <rect x={x1} y={y + 4} width={w} height={rowH - 12} rx={4} fill={fill(b.kind)} opacity={b.kind === "gap" ? 1 : 0.9}>
+                    <rect x={x1 + 0.75} y={y + 4.75} width={Math.max(1, w - 1.5)} height={rowH - 13.5} rx={3} fill={fill(b.kind)} fillOpacity={b.kind === "gap" ? 1 : 0.26} stroke={b.kind === "gap" ? "none" : fill(b.kind)} strokeWidth={1.5}>
                       <title>{`${b.label}: ${monthLabel(b.start)}–${monthLabel(b.end)}${b.note ? ` · ${b.note}` : ""}`}</title>
                     </rect>
                     {w > 70 && (
-                      <text x={x1 + 8} y={y + 19} fontSize={11.5} fill={b.kind === "gap" ? t.ink2 : "#ffffff"} fontWeight={600}>
+                      <text x={x1 + 8} y={y + 19} fontSize={11.5} fill={b.kind === "gap" ? t.ink2 : t.ink} fontWeight={600}>
                         {b.label}
                       </text>
                     )}

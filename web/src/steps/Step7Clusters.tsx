@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { HBarChart, ScatterPlot } from "@/components/charts";
 import { Caveat, ChartBlock, DataTable, Legend, Panel, Takeaways } from "@/components/common";
+import { ReadingGuide, Term } from "@/components/easy";
 import { StepHeader } from "@/components/Shell";
 import { MapLegend, SeoulMap, type MapDatum } from "@/components/SeoulMap";
 import { Select } from "@/components/ui/select";
@@ -60,7 +61,11 @@ export function Step7Clusters() {
         items={[
           {
             figure: `K = ${c.selected_k}`,
-            text: `seed ${c.stability_repeats}회 평균 ARI ${fmt.d3(c.selected_mean_pairwise_ari)}, silhouette ${fmt.d3(c.selected_silhouette)}. ARI 0.7 이상 후보 중 silhouette이 가장 큰 K입니다.`,
+            text: (
+              <>
+                <Term id="kmeans" />, seed {c.stability_repeats}회 평균 <Term id="ari">ARI</Term> {fmt.d3(c.selected_mean_pairwise_ari)}, silhouette {fmt.d3(c.selected_silhouette)}. ARI 0.7 이상 후보 중 silhouette이 가장 큰 K입니다.
+              </>
+            ),
             source: "연구 진단 · 군집 안정성",
           },
           {
@@ -83,6 +88,7 @@ export function Step7Clusters() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <Panel title="구 유형 지도" description="구를 누르면 오른쪽 PCA 그림과 다른 단계의 선택 구가 함께 바뀝니다.">
+          <ReadingGuide className="mb-3" items={["색 = 구 유형입니다. 같은 색 구끼리 학습 기간의 가격·전세가율·거래량·변동성이 비슷했습니다.", "색의 순서나 진하기는 순위가 아닙니다. ‘좋은 구·나쁜 구’ 구분이 아닙니다."]} />
           <SeoulMap geo={geo} data={mapData} selectedGu={gu} onSelect={setGu} unit="" compact ariaLabel="학습 기간 특성으로 나눈 서울 25개 구 유형 지도" />
           <div className="mt-3 space-y-2">
             <MapLegend data={mapData} unit="" categorical={profiles.map((p) => ({ name: `${p.cluster_name} (${p.district_count}개 구)`, color: colorOf(p.cluster) }))} />
@@ -91,7 +97,15 @@ export function Step7Clusters() {
         </Panel>
         <Panel>
           <ChartBlock
-            title="PCA 두 축 위의 25개 구"
+            title={
+              <>
+                <Term id="pca" /> 두 축 위의 25개 구
+              </>
+            }
+            howToRead={[
+              "점 하나 = 구 하나입니다. 가까이 있는 점일수록 학습 기간 특성이 비슷합니다. 색은 지도와 같은 유형입니다.",
+              "두 축은 네 가지 특성을 정보가 많은 두 방향으로 줄인 것이고, 괄호 안 비율은 그 축이 담은 정보의 몫입니다. 축 자체의 단위는 해석하지 않습니다.",
+            ]}
             description={selected ? `선택한 ${gu}는 ${selected.cluster_name}입니다.` : undefined}
             legend={<Legend items={profiles.map((p) => ({ label: p.cluster_name, color: colorOf(p.cluster), kind: "dot" }))} />}
           >
@@ -155,6 +169,7 @@ export function Step7Clusters() {
           <ChartBlock
             title={`${group === "baseline" ? model : `${group} ${model}`}의 구 유형별 MAE (%p)`}
             footnote="유형은 기술 통계와 세그먼트 오차에만 쓰고 예측 피처나 지역 순위로 쓰지 않았습니다."
+            howToRead={["막대 = 그 유형에 속한 구·월에서의 평균 오차(MAE, %p)입니다. 짧을수록 그 유형에서 덜 틀렸습니다. 괄호 안은 평가한 행 수입니다."]}
             table={
               <DataTable
                 caption="세그먼트 오차 전체"
@@ -184,7 +199,14 @@ export function Step7Clusters() {
             />
           </ChartBlock>
         </Panel>
-        <Panel title="K 선택 근거" description="안정성(ARI ≥ 0.7)을 먼저 요구하고, 그중 silhouette이 큰 K를 골랐습니다.">
+        <Panel
+          title="K 선택 근거"
+          description={
+            <>
+              안정성(<Term id="ari">ARI</Term> ≥ 0.7)을 먼저 요구하고, 그중 silhouette이 큰 K를 골랐습니다.
+            </>
+          }
+        >
           <DataTable
             caption="K 후보"
             rows={c.candidates.map((k) => ({ K: k.k, silhouette: k.silhouette, ARI: k.mean_pairwise_ari, 안정: k.stable ? "통과" : "미달" }))}

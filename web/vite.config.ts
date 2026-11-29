@@ -3,6 +3,9 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
+// Blind labeling API (python -m housing_workbench.labeling_server serve); sheets never enter the bundle.
+const api = { "/api": { target: "http://127.0.0.1:5174", changeOrigin: false } };
+
 export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
@@ -20,6 +23,7 @@ export default defineConfig({
       },
     },
   },
-  preview: { port: 5173 },
+  server: { proxy: api },
+  preview: { port: 5173, proxy: api },
   test: { environment: "node", include: ["src/**/*.test.ts"] },
 });

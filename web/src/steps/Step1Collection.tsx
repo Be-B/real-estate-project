@@ -1,5 +1,6 @@
 import { ColumnChart } from "@/components/charts";
 import { Caveat, ChartBlock, DataTable, Panel, Takeaways } from "@/components/common";
+import { Term } from "@/components/easy";
 import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { useWorkbench } from "@/lib/context";
@@ -106,6 +107,11 @@ export function Step1Collection() {
             title={`뉴스 export ${news.acquisition.export_files}개 파일의 행 수`}
             description={`검색식 “${news.acquisition.query}”. 제공자 기본 전체 필드 검색으로 받고 피처에는 제목만 썼습니다.`}
             footnote="막대 하나가 export 파일 하나(대개 3개월)입니다. 파일마다 기간 길이가 달라 행 수를 기사량 추세로 직접 비교하지 않습니다."
+            howToRead={[
+              "막대 하나 = 내려받은 뉴스 파일 하나, 높이 = 그 파일에 든 기사 행 수입니다.",
+              "이 그림의 목적은 ‘빠진 기간 없이 이어졌나’ 확인입니다. 막대가 빈틈없이 이어지면 수집이 끊기지 않았다는 뜻입니다.",
+              "파일마다 기간 길이가 달라, 막대 높이를 ‘기사가 늘었다·줄었다’로 읽지 않습니다.",
+            ]}
             table={
               <DataTable
                 caption="뉴스 export"
@@ -182,9 +188,9 @@ export function Step1Collection() {
 
       <div className="mt-6 grid gap-3 md:grid-cols-2">
         <Caveat title="현재 snapshot의 한계">
-          2026년에 받은 현재 자료입니다. 과거 당시의 신고·해제·정정 상태를 복원한 point-in-time 자료가 아니므로 ‘그때 알 수 있었던 정보’와 다를 수 있습니다.
+          2026년에 받은 <Term id="snapshot">현재 자료</Term>입니다. 과거 당시의 신고·해제·정정 상태를 복원한 point-in-time 자료가 아니므로 ‘그때 알 수 있었던 정보’와 다를 수 있습니다.
         </Caveat>
-        <Caveat title="유튜브 표본의 성격">
+        <Caveat title={<>유튜브 표본의 성격 · <Term id="y1">보조 분석</Term></>}>
           ‘부동산 전망’ 분기별 관련도 상위 검색에서 뉴스 방송사를 제외하고 고른 채널·영상입니다. 관련도 순 검색 결과는 편향된 snapshot이며, 삭제·비공개 댓글은 관측할 수
           없습니다. 전체 여론이 아닙니다.
         </Caveat>

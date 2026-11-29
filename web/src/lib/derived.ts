@@ -2,7 +2,7 @@
  * Every number a takeaway shows is computed here from the exported JSON, so the
  * slides cannot drift from public_artifacts/current. Covered by derived.test.ts.
  */
-import type { ClassifierHorizon, Comparison, DongMatching, EdaExtras, EffectBounds, FeatureGroups, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux, YoutubeLlm } from "./data";
+import type { ClassifierHorizon, Comparison, DongMatching, LocationMatching, OpinionOnly, Sopmi, OpinionOnlyHorizon, EdaExtras, EffectBounds, FeatureGroups, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux, YoutubeLlm } from "./data";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -643,5 +643,172 @@ export function dongMatchingSummary(dm: DongMatching | undefined, bundle: Workbe
     droppedNames: dm.post_hoc_diagnostic.dropped_names,
     droppedArticles: dm.post_hoc_diagnostic.articles_matching_dropped_names,
     fallbackWithoutDropped: dm.post_hoc_diagnostic.index_without_dropped_names.seoul_fallback_share,
+  };
+}
+
+/* ---------- news-only / YouTube-only models (opinion_only.v1) ---------- */
+
+const OPINION_MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
+const byModel = (rows: Comparison[] | undefined) =>
+  OPINION_MODELS.map((m) => rows?.find((r) => r.model === m)).filter((r): r is Comparison => r !== undefined);
+
+function opinionRows(h: OpinionOnlyHorizon, group: "N" | "Yo") {
+  return {
+    vsG0: byModel(group === "N" ? h.N_minus_G0 : h.Yo_minus_G0),
+    vsMean: byModel(group === "N" ? h.N_minus_mean : h.Yo_minus_mean),
+    vsB0: byModel(group === "N" ? h.N_minus_B0 : h.Yo_minus_B0),
+  };
+}
+
+/**
+ * Summary of the exploratory news-only (N = G0 + news) and YouTube-only (Yo = G0 + comments)
+ * models. Negative differences favour N·Yo. Numbers mirror docs/research-results.md
+ * "뉴스만·유튜브만 모델 (탐색적)".
+ */
+export function opinionOnlySummary(oo: OpinionOnly | undefined) {
+  if (!oo) return null;
+  const six = oo.measures.flatMap((m) => {
+    const h = m.horizons.find((x) => x.horizon_months === 6);
+    if (!h) return [];
+    const maeOf = (group: string, model: string) => h.mae.find((r) => r.feature_group === group && r.model === model)?.mae_pp ?? null;
+    const rows = opinionRows(h, m.opinion_group);
+    return [
+      {
+        measure: m.measure,
+        label: m.label,
+        group: m.opinion_group,
+        h,
+        ...rows,
+        mae: OPINION_MODELS.map((model) => ({ model, own: maeOf(m.opinion_group, model), g0: maeOf("G0", model), b0: maeOf("B0", model) })),
+        meanMae: maeOf("baseline", MEAN_BASELINE),
+        blocks: rows.vsG0[0]?.effective_nonoverlap_blocks ?? null,
+      },
+    ];
+  });
+  const news = six.filter((r) => r.group === "N");
+  const yt = six.filter((r) => r.group === "Yo");
+  const all = six.flatMap((r) => [...r.vsG0, ...r.vsMean]);
+  const significantlyWorse = six.flatMap((r) => r.vsG0.filter((c) => ciAboveZero(c.ci_95)).map((c) => ({ label: r.label, group: r.group, c })));
+  const range = (xs: (number | null)[]) => {
+    const v = xs.filter(isNum);
+    return v.length ? ([Math.min(...v), Math.max(...v)] as [number, number]) : null;
+  };
+  const treeModels = ["랜덤포레스트", "XGBoost"];
+  const longPoint = (months: number) =>
+    range(
+      oo.measures
+        .filter((m) => m.opinion_group === "N")
+        .flatMap((m) => m.horizons.find((h) => h.horizon_months === months)?.N_minus_G0 ?? [])
+        .map((c) => c.mean_error_difference_pp),
+    );
+  return {
+    notice: oo.notice,
+    six,
+    news,
+    yt,
+    comparisons: all.length,
+    betterThanG0OrMean: all.filter((c) => ciBelowZero(c.ci_95)).length,
+    significantlyWorse,
+    ytWorse: significantlyWorse.filter((w) => w.group === "Yo"),
+    newsMaeRange: range(news.flatMap((r) => r.mae.map((m) => m.own))),
+    newsMeanMae: news[0]?.meanMae ?? null,
+    ytMeanMae: yt[0]?.meanMae ?? null,
+    newsG0Range: range(news.flatMap((r) => r.mae.map((m) => m.g0))),
+    ytG0Range: range(yt.flatMap((r) => r.mae.map((m) => m.g0))),
+    /** news-only vs tree B0: lower only because tree B0 itself failed after 2022 */
+    newsVsTreeB0: news.flatMap((r) => r.vsB0.filter((c) => treeModels.includes(c.model))),
+    treeB0MaeRange: range(news.flatMap((r) => r.mae.filter((m) => treeModels.includes(m.model)).map((m) => m.b0))),
+    linearB0Mae: news[0]?.mae.find((m) => m.model === "선형회귀")?.b0 ?? null,
+    newsVsLinearB0: news.map((r) => ({ label: r.label, c: r.vsB0.find((c) => c.model === "선형회귀") })),
+    h12NewsVsG0: longPoint(12),
+    h24NewsVsG0: longPoint(24),
+  };
+}
+
+/* ---------- LLM-free SO-PMI lexicon (sopmi.v1, appendix G) ---------- */
+
+const SIX_MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
+const byOrder = <T extends { model: string; feature_group?: string }>(rows: T[] | undefined) =>
+  [...(rows ?? [])].sort((a, b) => (a.feature_group === "B2" ? 10 : 0) + SIX_MODELS.indexOf(a.model) - ((b.feature_group === "B2" ? 10 : 0) + SIX_MODELS.indexOf(b.model)));
+
+/** Exploratory LLM-free lexicon: the measure failed (skewed positive, RQ1 not computable). Mirrors "LLM 없이 자동 구축한 감성 사전 (탐색적)". */
+export function sopmiSummary(sp: Sopmi | undefined) {
+  if (!sp) return null;
+  const h6 = sp.horizons.find((h) => h.horizon_months === 6);
+  const vsB0 = byOrder(h6?.sopmi_vs_b0);
+  const vsLlm = byOrder(h6?.sopmi_vs_llm);
+  const generic = ["아파트", "정부", "규제", "매매"];
+  const posWords = sp.lexicon.positive.map((w) => w.word);
+  return {
+    h6,
+    vsB0,
+    vsLlm,
+    trainingTitles: sp.lexicon.training_titles,
+    posWords: sp.lexicon.positive_words,
+    negWords: sp.lexicon.negative_words,
+    topPositive: sp.lexicon.positive.slice(0, 10),
+    topNegative: sp.lexicon.negative.slice(0, 10),
+    genericInPositive: generic.filter((g) => posWords.includes(g)),
+    nonzeroShare: sp.articles.nonzero_share_articles,
+    positiveArticles: sp.articles.sign_counts.낙관,
+    negativeArticles: sp.articles.sign_counts.비관,
+    neutralArticles: sp.articles.sign_counts.중립,
+    seoulMonths: sp.seoul_monthly.length,
+    seoulPositiveMonths: sp.seoul_monthly.filter((m) => m.seoul_tone > 0).length,
+    rq1Status: h6?.rq1.status ?? null,
+    rq1NegativeMonths: h6?.rq1.negative_months ?? null,
+    kappa: sp.llm_agreement.title_level.all.cohen_kappa,
+    agreement: sp.llm_agreement.title_level.all.agreement,
+    spearmanDistrictMonth: sp.llm_agreement.district_month_spearman.all_rows.rho,
+    improves: vsB0.filter((c) => ciBelowZero(c.ci_95)),
+    worsens: vsB0.filter((c) => ciAboveZero(c.ci_95)),
+    includingZero: vsB0.filter((c) => ciIncludesZero(c.ci_95)).length,
+    llmIncludingZero: vsLlm.filter((c) => ciIncludesZero(c.ci_95)).length,
+    maeOf: (model: string, group: string) => h6?.news_mae.find((m) => m.model === model && m.feature_group === group),
+  };
+}
+
+/* ---------- BigKinds location entities (location_matching.v1, appendix F) ---------- */
+
+/** Location-entity district assignment: fallback 89.6% -> 0.3% and the 6-month rerun. Mirrors "빅카인즈 위치 개체명으로 구 배정 (탐색적)". */
+export function locationMatchingSummary(lm: LocationMatching | undefined, bundle: WorkbenchBundle) {
+  if (!lm) return null;
+  const h6 = lm.horizons.find((h) => h.horizon_months === 6);
+  const meanMae = findHorizon(bundle, 6)?.metrics.find((m) => m.model === MEAN_BASELINE)?.mae_pp ?? null;
+  const vsB0 = byOrder(h6?.location_vs_b0);
+  const vsTitle = byOrder(h6?.location_vs_llm_title);
+  const secondary = byOrder(lm.secondary_h6_vs_b0.comparisons);
+  const rq3 = lm.rq3_primary_rerun.runs.find((r) => r.role === "rerun");
+  const fp = lm.false_positive_review;
+  const rows = lm.seoul_fallback_share.rows;
+  return {
+    h6,
+    meanMae,
+    vsB0,
+    vsTitle,
+    secondary,
+    rq1: h6?.rq1,
+    rq3,
+    rows,
+    fallbackTitleGu: lm.seoul_fallback_share.llm_title_gu_name,
+    fallbackBefore: lm.seoul_fallback_share.llm_title_gu_or_dong,
+    fallbackAfter: lm.seoul_fallback_share.primary,
+    fallbackSecondary: lm.seoul_fallback_share.secondary,
+    fallbackRowsAfter: rows - lm.primary.district_rows,
+    districtRowsAfter: lm.primary.district_rows,
+    articles: lm.source.articles,
+    articlesBefore: lm.primary.match.with_district_title_only,
+    articlesAfter: lm.primary.match.with_district_after,
+    locationOnly: lm.primary.match.with_district_location_only,
+    articlesSecondary: lm.secondary.match.with_district_after,
+    fpSample: fp.sample_size,
+    fpCount: fp.false_positives,
+    fpUncertain: fp.uncertain,
+    fpElsewhere: fp.seoul_entity_but_subject_elsewhere,
+    soleEntity: Object.entries(fp.post_hoc_descriptive.location_only_articles_whose_sole_matched_entity_is),
+    includingZeroB0: vsB0.filter((c) => ciIncludesZero(c.ci_95)).length,
+    secondaryBelow: secondary.filter((c) => ciBelowZero(c.ci_95)),
+    worseVsTitle: vsTitle.filter((c) => ciAboveZero(c.ci_95)),
+    maeOf: (model: string, group: string) => h6?.news_mae.find((m) => m.model === model && m.feature_group === group),
   };
 }

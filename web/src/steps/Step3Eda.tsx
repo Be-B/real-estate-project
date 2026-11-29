@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { ColumnChart, HBarChart, TimeSeriesChart } from "@/components/charts";
 import { ChartBlock, DataTable, Legend, Panel, Takeaways } from "@/components/common";
+import { ReadingGuide, Term } from "@/components/easy";
 import { StepHeader } from "@/components/Shell";
 import { useChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
@@ -63,6 +64,14 @@ export function Step3Eda() {
       />
 
       <Panel className="mt-8" title="서울 25개 구 지도" description="지표와 월을 바꾸고 구를 누르면 오른쪽 순위와 아래 시계열이 같은 구로 바뀝니다. 선택은 주소에 저장됩니다.">
+        <ReadingGuide
+          className="mb-4"
+          items={[
+            <>색이 진할수록 고른 지표(면적당 가격, <Term id="jeonseRatio" /> 등)의 값이 큽니다. 아래 범례에서 색과 값의 대응을 확인하세요.</>,
+            "빗금이나 회색 구는 그 달 거래가 5건 미만이거나 자료가 없어 값을 표시하지 않은 곳입니다. ‘0’이 아닙니다.",
+            "오른쪽 목록은 같은 값을 큰 순서로 줄 세운 것입니다. 지도는 실제 관측값만 보여 주며 ‘좋은 구·나쁜 구’ 순위가 아닙니다.",
+          ]}
+        />
         <MapExplorer />
       </Panel>
 
@@ -79,6 +88,10 @@ export function Step3Eda() {
             title="목표 변수: 24개월 변동률의 분포"
             description="정답이 성숙한 구·월 전체. 오른쪽 꼬리가 길고, 하락(0% 미만)도 일부 있습니다."
             footnote={eda.note}
+            howToRead={[
+              "가로 = 2년(24개월) 변동률 구간, 세로 = 그 구간에 든 구·월 수입니다. 막대가 높을수록 그런 경우가 많았습니다.",
+              "0%보다 왼쪽은 2년 뒤 가격이 내린 경우입니다. 오른쪽으로 길게 늘어진 꼬리는 크게 오른 경우가 일부 있었다는 뜻입니다.",
+            ]}
             table={
               <DataTable
                 caption="히스토그램"
@@ -98,6 +111,11 @@ export function Step3Eda() {
           <ChartBlock
             title="예측 기준 연도별 변동률 (중앙값과 사분위)"
             description="연도마다 이후 24개월 변동률의 중심과 폭이 크게 달랐습니다."
+            howToRead={[
+              "가로 = 예측을 시작한 해, 실선 = 그 해에 시작한 구·월들의 2년 변동률 중앙값(가운데 값)입니다.",
+              "두 점선 사이에 가운데 절반(1·3사분위)이 들어갑니다. 폭이 넓을수록 구마다 결과가 크게 갈렸습니다.",
+              "실선이 0선 아래로 내려간 해에 시작했다면 2년 뒤 대체로 가격이 내렸다는 뜻입니다.",
+            ]}
             legend={
               <Legend
                 items={[
@@ -141,9 +159,17 @@ export function Step3Eda() {
 
       <Panel className="mt-6">
         <ChartBlock
-          title="변수와 이후 24개월 변동률의 Spearman 순위상관"
+          title={
+            <>
+              변수와 이후 24개월 변동률의 <Term id="spearman" />
+            </>
+          }
           description="전세가율·거래량은 양(+), 가격 수준·금리 변화는 음(−)의 관계를 보였습니다."
           footnote="구·월 패널과 겹치는 목표 기간 때문에 독립 관측이 아닙니다. 상관은 인과 효과가 아닙니다."
+          howToRead={[
+            "막대가 오른쪽(+)이면 그 변수가 클수록 이후 2년 변동률도 큰 경향, 왼쪽(−)이면 반대 경향입니다.",
+            "막대가 짧을수록(0에 가까울수록) 관계가 약합니다. 함께 움직인다는 뜻일 뿐 원인이라는 뜻은 아닙니다.",
+          ]}
         >
           <HBarChart
             data={spear}

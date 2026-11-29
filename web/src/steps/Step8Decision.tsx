@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { TimeSeriesChart } from "@/components/charts";
 import { Caveat, ChartBlock, DataTable, Panel, Stat, Takeaways } from "@/components/common";
+import { Term } from "@/components/easy";
 import { StepHeader } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
@@ -138,7 +139,11 @@ export function Step8Decision() {
           },
           {
             figure: `${fmt.d2(example.break_even_pct)}%`,
-            text: "그 이자 차이를 매수가로 나눈 값. 24개월 가격이 이보다 더 올라야 이자 기준으로 매수 쪽이 메워집니다.",
+            text: (
+              <>
+                그 이자 차이를 매수가로 나눈 값(<Term id="breakEven" />). 24개월 가격이 이보다 더 올라야 이자 기준으로 매수 쪽이 메워집니다.
+              </>
+            ),
             source: "비용 계산 모듈",
           },
           {
@@ -150,7 +155,12 @@ export function Step8Decision() {
             ? [
                 {
                   figure: "KPI 미충족",
-                  text: `사후 검증에서 학습한 모델 ${kpi.trainedCount}개 중 ${kpi.nearAllBuy}개가 거의 모든 행에 ‘매수’를 내 정밀도 ${fmt.d3(kpi.primary?.precision)}가 기저 비율 ${fmt.d3(kpi.baseRate)}과 같았습니다.`,
+                  text: (
+                    <>
+                      사후 검증에서 학습한 모델 {kpi.trainedCount}개 중 {kpi.nearAllBuy}개가 거의 모든 행에 ‘매수’를 내 <Term id="precision" /> {fmt.d3(kpi.primary?.precision)}가 <Term id="baseRate" />{" "}
+                      {fmt.d3(kpi.baseRate)}과 같았습니다.
+                    </>
+                  ),
                   source: "기획안 KPI 사후 검증 · holdout",
                 },
               ]
@@ -210,7 +220,9 @@ export function Step8Decision() {
                 <Stat label="이자 차이" value={man(interest.extra_cost)} note={`매수가의 ${fmt.d2(interest.break_even_pct)}%`} />
               </div>
               <div className="rounded-2xl bg-surface-2 p-4">
-                <p className="text-sm text-ink-2">입력 가정의 비용 손익분기율</p>
+                <p className="text-sm text-ink-2">
+                  입력 가정의 비용 <Term id="breakEven">손익분기율</Term>
+                </p>
                 <p className="mt-1 text-3xl font-bold tracking-[-0.02em] text-ink tnum">{fmt.d2(scenario.break_even_pct)}%</p>
                 <p className="mt-1 text-sm text-ink-2">
                   24개월 가격 변동률 가정 {fmt.d1(v.assumed)}%에서 지금 매수의 금액 차이는{" "}
@@ -242,6 +254,11 @@ export function Step8Decision() {
           <ChartBlock
             title="가격 변동 가정에 따른 지금 매수의 금액 차이"
             description="가로축은 24개월 가격 변동률 가정, 0선 위쪽이면 그 가정에서 지금 매수의 명목 비용 차이가 작습니다. 가격 예측이 아닙니다."
+            howToRead={[
+              "가로 = ‘2년 동안 집값이 이만큼 변한다면’이라는 가정, 세로 = 그때 지금 매수가 전세보다 아끼는 금액(억원)입니다.",
+              "선이 0선 위에 있으면 그 가정에서는 지금 매수 쪽이 명목상 덜 들고, 아래면 전세 쪽이 덜 듭니다.",
+              "선이 0선과 만나는 지점이 위 결과의 손익분기율입니다(그림의 가로 범위 안에 있을 때). 집값이 실제로 얼마나 오를지는 이 그림이 알려 주지 않습니다.",
+            ]}
             table={
               <DataTable
                 caption="민감도"

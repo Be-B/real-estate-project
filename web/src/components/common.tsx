@@ -1,5 +1,6 @@
 import { AlertTriangle, Download, Info } from "lucide-react";
 import type { ReactNode } from "react";
+import { ReadingGuide } from "@/components/easy";
 import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useWorkbench } from "@/lib/context";
@@ -23,11 +24,11 @@ export function Panel({
   id?: string;
 }) {
   return (
-    <section id={id} className={cn("min-w-0 rounded-2xl border border-line bg-surface p-4 sm:p-6", className)}>
+    <section id={id} className={cn("min-w-0 rounded-2xl border border-line-strong bg-surface p-4 sm:p-6", className)}>
       {(title || actions) && (
-        <header className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <header className="-mx-4 mb-5 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-line px-4 pb-3.5 sm:-mx-6 sm:px-6">
           <div className="min-w-0 max-w-[68ch]">
-            {title && <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">{title}</h3>}
+            {title && <h3 className="text-lg font-semibold text-ink">{title}</h3>}
             {description && <p className="mt-1 text-sm text-ink-2">{description}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -55,8 +56,8 @@ export function Caveat({
     <div
       role="note"
       className={cn(
-        "flex gap-3 rounded-xl border px-4 py-3 text-sm",
-        tone === "caution" ? "border-caution-line bg-caution-bg text-caution" : "border-info-line bg-info-bg text-info",
+        "flex gap-3 rounded-r-md border-l-[3px] px-4 py-3 text-sm",
+        tone === "caution" ? "border-caution bg-caution-bg text-caution" : "border-info bg-info-bg text-info",
         className,
       )}
     >
@@ -81,16 +82,18 @@ export function Takeaways({ items }: { items: TakeawayItem[] }) {
     <ol
       aria-label="이 단계의 핵심 관찰"
       className={cn(
-        "grid gap-px overflow-hidden rounded-2xl border border-line bg-line",
+        "grid gap-px overflow-hidden rounded-2xl border border-line-strong bg-line",
         items.length >= 6 ? "sm:grid-cols-2 xl:grid-cols-3" : items.length >= 4 ? "sm:grid-cols-2 xl:grid-cols-4" : items.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2",
       )}
     >
       {items.map((item, i) => (
         <li key={i} className="flex min-w-0 flex-col gap-2 bg-surface p-5">
-          <span className="block h-[3px] w-7 rounded-full bg-accent" aria-hidden />
-          <p className="text-xl font-semibold leading-tight tracking-[-0.02em] text-ink text-balance xl:text-[1.55rem]">{item.figure}</p>
+          <p className="tnum font-serif text-xl font-semibold leading-tight tracking-[-0.015em] text-ink text-balance xl:text-[1.5rem]">{item.figure}</p>
           <p className="text-sm leading-relaxed text-ink-2">{item.text}</p>
-          <p className="mt-auto pt-1 text-2xs text-muted">근거 · {item.source}</p>
+          <p className="mt-auto flex gap-1.5 border-t border-line pt-2 text-2xs text-muted">
+            <span className="shrink-0 font-semibold">근거</span>
+            <span className="min-w-0">{item.source}</span>
+          </p>
         </li>
       ))}
     </ol>
@@ -100,9 +103,9 @@ export function Takeaways({ items }: { items: TakeawayItem[] }) {
 /* ---------- Stat tile (proportional figures) ---------- */
 export function Stat({ label, value, note }: { label: ReactNode; value: ReactNode; note?: ReactNode }) {
   return (
-    <div className="min-w-0 rounded-xl border border-line bg-surface-2 px-4 py-3">
+    <div className="min-w-0 rounded-md border border-line-strong bg-surface px-4 py-3">
       <p className="text-xs text-muted">{label}</p>
-      <p className="mt-1 text-xl font-semibold tracking-[-0.01em] text-ink">{value}</p>
+      <p className="tnum mt-1 font-serif text-xl font-semibold text-ink">{value}</p>
       {note && <p className="mt-0.5 text-2xs text-muted">{note}</p>}
     </div>
   );
@@ -132,7 +135,7 @@ export function DataTable<T extends Record<string, unknown>>({
 }) {
   return (
     <div
-      className="max-w-full overflow-auto rounded-xl border border-line"
+      className="max-w-full overflow-auto rounded-md border border-line-strong bg-surface"
       style={maxHeight ? { maxHeight } : undefined}
       tabIndex={0}
       role="region"
@@ -147,7 +150,7 @@ export function DataTable<T extends Record<string, unknown>>({
                 key={c.key}
                 scope="col"
                 className={cn(
-                  "whitespace-nowrap border-b border-line px-3 py-2 text-xs font-semibold text-ink-2",
+                  "whitespace-nowrap border-b border-r border-line-strong px-3 py-2 text-xs font-semibold text-ink-2 last:border-r-0",
                   c.align === "right" ? "text-right" : "text-left",
                 )}
               >
@@ -166,7 +169,7 @@ export function DataTable<T extends Record<string, unknown>>({
                   <td
                     key={c.key}
                     className={cn(
-                      "px-3 py-2 align-top text-ink",
+                      "border-r border-line px-3 py-2 align-top text-ink last:border-r-0",
                       (c.align ?? (typeof raw === "number" ? "right" : "left")) === "right" && "text-right tnum whitespace-nowrap",
                       c.className,
                     )}
@@ -204,6 +207,7 @@ export function ChartBlock({
   table,
   tableLabel = "데이터 표 보기",
   footnote,
+  howToRead,
 }: {
   title: ReactNode;
   description?: ReactNode;
@@ -212,13 +216,16 @@ export function ChartBlock({
   table?: ReactNode;
   tableLabel?: string;
   footnote?: ReactNode;
+  /** beginner notes: what the axes, marks and reference lines mean */
+  howToRead?: ReactNode[];
 }) {
   return (
     <figure className="min-w-0">
       <figcaption className="mb-3">
-        <p className="text-base font-semibold text-ink">{title}</p>
+        <p className="font-serif text-[1.0625rem] font-semibold text-ink">{title}</p>
         {description && <p className="mt-0.5 text-sm text-ink-2">{description}</p>}
       </figcaption>
+      {howToRead && howToRead.length > 0 && <ReadingGuide items={howToRead} className="mb-3" />}
       {legend && <div className="mb-2">{legend}</div>}
       {children}
       {footnote && <p className="mt-2 text-xs text-muted">{footnote}</p>}
@@ -316,7 +323,7 @@ export function KeyValueList({ items }: { items: [ReactNode, ReactNode][] }) {
 
 export function JsonBlock({ value }: { value: unknown }) {
   return (
-    <pre className="max-h-96 overflow-auto rounded-xl border border-line bg-surface-2 p-3 text-xs leading-relaxed text-ink-2">
+    <pre className="max-h-96 overflow-auto rounded-md border border-line bg-surface-2 p-3 text-xs leading-relaxed text-ink-2">
       {JSON.stringify(value, null, 2)}
     </pre>
   );
@@ -324,7 +331,7 @@ export function JsonBlock({ value }: { value: unknown }) {
 
 export function SectionTitle({ children, id }: { children: ReactNode; id?: string }) {
   return (
-    <h3 id={id} className="mt-2 text-xl font-semibold tracking-[-0.015em] text-ink">
+    <h3 id={id} className="mt-2 text-xl font-semibold text-ink">
       {children}
     </h3>
   );

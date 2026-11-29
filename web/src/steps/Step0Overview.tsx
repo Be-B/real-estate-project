@@ -1,31 +1,51 @@
+import type { ReactNode } from "react";
 import { Caveat, Panel, Takeaways } from "@/components/common";
+import { Term } from "@/components/easy";
+import { SeoulCover } from "@/components/SeoulCover";
 import { StepHeader } from "@/components/Shell";
+import { FirstVisitGuide } from "@/sections/FirstVisitGuide";
 import { useWorkbench } from "@/lib/context";
 import { panelQuality } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 
-const RQS = [
+const RQS: { id: string; question: string; hypothesis: string; method: ReactNode; criterion: ReactNode; step: number }[] = [
   {
     id: "RQ1",
     question: "뉴스 논조가 낙관적이던 시점과 비관적이던 시점에 매수한 경우, 이후 2년 가격 변동률이 다른가?",
     hypothesis: "두 집단의 평균 2년 변동률이 다르다.",
-    method: "Welch t-검정, 평균 차이 95% 신뢰구간",
-    criterion: "α = 0.05, 효과크기 d ≥ 0.2",
+    method: (
+      <>
+        <Term id="welch" />, 평균 차이 <Term id="ci">95% 신뢰구간</Term>
+      </>
+    ),
+    criterion: (
+      <>
+        α = 0.05, <Term id="cohensD">효과크기 d</Term> ≥ 0.2
+      </>
+    ),
     step: 5,
   },
   {
     id: "RQ2",
     question: "가격·전세가율·금리만 쓴 예측에 뉴스·유튜브 여론 변수를 더하면 오차가 줄어드는가?",
     hypothesis: "여론 변수를 추가한 모델의 MAE가 더 낮다.",
-    method: "추가 전후 MAE 차이의 블록 부트스트랩 95% 신뢰구간",
-    criterion: "신뢰구간 상한 < 0",
+    method: (
+      <>
+        추가 전후 <Term id="mae" /> 차이의 <Term id="blockBootstrap" /> 95% 신뢰구간
+      </>
+    ),
+    criterion: "신뢰구간 상한 < 0 (구간 전체가 ‘오차 감소’ 쪽)",
     step: 6,
   },
   {
     id: "RQ3",
     question: "뉴스와 가격의 관계는 구 유형마다 다른가?",
     hypothesis: "구 유형에 따라 뉴스 변수의 계수와 예측 오차가 다르다.",
-    method: "유형별 회귀계수 비교, 유형 × 뉴스 상호작용항 검정",
+    method: (
+      <>
+        유형별 회귀계수 비교, 유형 × 뉴스 <Term id="interaction" /> 검정
+      </>
+    ),
     criterion: "α = 0.05",
     step: 7,
   },
@@ -36,12 +56,14 @@ export function Step0Overview() {
   const q = panelQuality(panel);
   return (
     <>
-      <StepHeader n={0}>
+      <StepHeader n={0} aside={<SeoulCover />}>
         <p className="mt-6 max-w-[64ch] text-base text-ink-2">
           서울에서 집을 구하는 신혼부부가 관심 구의 아파트를 지금 매수할지, 전세로 2년 거주한 뒤 매수할지 정하도록 실거래가·금리·부동산 뉴스·유튜브 댓글로
           구별 2년 뒤 매매가격 변동률을 예측할 수 있는지 과거 자료로 검증했습니다.
         </p>
       </StepHeader>
+
+      <FirstVisitGuide />
 
       <Takeaways
         items={[
@@ -95,7 +117,9 @@ export function Step0Overview() {
             </div>
             <div>
               <dt className="text-xs text-muted">분석 지표</dt>
-              <dd className="mt-0.5 text-ink">2년 변동률 예측 MAE, 매수 유리 판정 정밀도</dd>
+              <dd className="mt-0.5 text-ink">
+                2년 변동률 예측 <Term id="mae" />, 매수 유리 판정 <Term id="precision" />
+              </dd>
             </div>
             <div>
               <dt className="text-xs text-muted">문제 유형</dt>
@@ -103,7 +127,9 @@ export function Step0Overview() {
             </div>
             <div className="sm:col-span-2">
               <dt className="text-xs text-muted">성공 기준</dt>
-              <dd className="mt-0.5 text-ink">앙상블 MAE가 선형회귀보다 낮고, 여론 변수를 더했을 때 MAE 차이의 95% 신뢰구간이 0을 포함하지 않는다.</dd>
+              <dd className="mt-0.5 text-ink">
+                <Term id="ensemble" /> MAE가 <Term id="linearRegression" />보다 낮고, 여론 변수를 더했을 때 MAE 차이의 95% 신뢰구간이 0을 포함하지 않는다.
+              </dd>
             </div>
           </dl>
         </Panel>
@@ -113,12 +139,14 @@ export function Step0Overview() {
         <h2 id="rq-title" className="text-xl font-semibold tracking-[-0.015em] text-ink">
           연구 질문과 사전 가설
         </h2>
-        <p className="mt-1 text-sm text-ink-2">결과를 보기 전에 기획안에 고정한 판단 기준입니다. 결론 단계에서 이 기준으로 되돌아옵니다.</p>
+        <p className="mt-1 text-sm text-ink-2">
+          결과를 보기 전에 기획안에 고정한 판단 기준입니다(<Term id="preregistration" />). 결론 단계에서 이 기준으로 되돌아옵니다.
+        </p>
         <ol className="mt-4 grid gap-4 lg:grid-cols-3">
           {RQS.map((rq) => (
-            <li key={rq.id} className="flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-5">
+            <li key={rq.id} className="flex min-w-0 flex-col rounded-2xl border border-line-strong bg-surface p-5">
               <p className="flex items-baseline justify-between gap-2">
-                <span className="text-lg font-bold text-accent">{rq.id}</span>
+                <span className="font-serif text-xl font-bold text-accent">{rq.id}</span>
                 <a href={`#/step/${rq.step}`} className="text-xs text-muted underline-offset-2 hover:text-ink hover:underline">
                   {rq.step}단계에서 검증
                 </a>

@@ -1,7 +1,9 @@
 import { Check, Minus, X } from "lucide-react";
+import type { ReactNode } from "react";
 import { HBarChart, ScatterPlot } from "@/components/charts";
 import { Caveat, ChartBlock, DataTable, Legend, Panel, Takeaways } from "@/components/common";
 import { IntervalPlot } from "@/components/IntervalPlot";
+import { ReadingGuide, Term } from "@/components/easy";
 import { StepHeader } from "@/components/Shell";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useChartTheme } from "@/lib/chartTheme";
@@ -13,13 +15,13 @@ import { cn } from "@/lib/utils";
 
 type Verdict = "pass" | "fail" | "na";
 
-function CriterionRow({ label, value, verdict, note }: { label: string; value: string; verdict: Verdict; note: string }) {
+function CriterionRow({ label, value, verdict, note }: { label: ReactNode; value: string; verdict: Verdict; note: string }) {
   const Icon = verdict === "pass" ? Check : verdict === "fail" ? X : Minus;
   return (
     <li className="flex gap-3 border-b border-line py-3 last:border-0">
       <span
         className={cn(
-          "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full",
+          "mt-0.5 grid size-6 shrink-0 place-items-center rounded-sm",
           verdict === "pass" ? "bg-accent-soft text-accent" : verdict === "fail" ? "bg-caution-bg text-caution" : "bg-surface-2 text-muted",
         )}
         aria-hidden
@@ -85,12 +87,21 @@ export function Step5Rq1() {
           },
           {
             figure: `${fmt.pp2(h.difference_pp)} · d = ${fmt.d2(h.cohens_d)}`,
-            text: "평균 차이(양 − 음)와 Cohen's d. 크기만 보면 기획안의 d ≥ 0.2를 넘습니다.",
+            text: (
+              <>
+                평균 차이(양 − 음, <Term id="pp">%p</Term>)와 <Term id="cohensD" />. 크기만 보면 기획안의 d ≥ 0.2를 넘습니다.
+              </>
+            ),
             source: "연구 진단 · RQ1 검정",
           },
           {
             figure: `p = ${fmt.d3(h.welch_p_naive)}`,
-            text: `Welch 검정의 단순 p값과 24개월 블록 95% 구간 ${fmt.ci(h.block_ci_95)}. 구간이 0을 ${blockZero ? "포함합니다" : "포함하지 않습니다"}.`,
+            text: (
+              <>
+                <Term id="welch">Welch 검정</Term>의 단순 <Term id="pValue">p값</Term>과 24개월 <Term id="blockBootstrap">블록</Term> <Term id="ci">95% 구간</Term> {fmt.ci(h.block_ci_95)}. 구간이 0을{" "}
+                {blockZero ? "포함합니다" : "포함하지 않습니다"}.
+              </>
+            ),
             source: "연구 진단 · RQ1 검정",
           },
           {
@@ -103,6 +114,14 @@ export function Step5Rq1() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <Panel title="평균 차이와 두 가지 95% 구간" description="점은 양(+) 집단 평균 − 음(−) 집단 평균. 0의 왼쪽이면 비관적 달의 이후 상승이 더 컸다는 뜻입니다.">
+          <ReadingGuide
+            className="mb-3"
+            items={[
+              "점 = ‘오른다’ 쪽 달의 평균 − ‘내린다’ 쪽 달의 평균(%p)입니다. 두 줄의 점 위치는 같고, 구간(가로선) 폭만 다릅니다.",
+              <>가로선 = 95% 구간입니다. 가로선이 세로 0선을 가로지르면(0을 포함하면) ‘두 무리가 다르다’고 말할 근거가 없습니다.</>,
+              "위 줄(Welch)은 매달을 독립으로 봐서 좁게 나옵니다. 판정은 기간이 겹치는 것을 반영한 아래 줄(블록 구간)로 합니다.",
+            ]}
+          />
           <IntervalPlot
             ariaLabel={`평균 차이 ${h.difference_pp.toFixed(2)}%p, Welch 단순 구간 ${fmt.ci(h.welch_ci_95_naive)}, 블록 구간 ${fmt.ci(h.block_ci_95)}`}
             negativeLabel="음(−) 달이 더 상승"
@@ -122,20 +141,36 @@ export function Step5Rq1() {
         </Panel>
         <Panel title="기획안 판단 기준과 대조">
           <ul>
-            <CriterionRow label="유의수준 α = 0.05" value={`Welch p = ${fmt.d3(h.welch_p_naive)}`} verdict={h.welch_p_naive < 0.05 ? "pass" : "fail"} note="단순 p값도 기준을 넘지 못했습니다." />
+            <CriterionRow label={<>유의수준 α = 0.05 (<Term id="pValue">p값</Term> 기준)</>} value={`Welch p = ${fmt.d3(h.welch_p_naive)}`} verdict={h.welch_p_naive < 0.05 ? "pass" : "fail"} note="단순 p값도 기준을 넘지 못했습니다." />
             <CriterionRow label="효과크기 |d| ≥ 0.2" value={`d = ${fmt.d2(h.cohens_d)}`} verdict={Math.abs(h.cohens_d ?? 0) >= 0.2 ? "pass" : "fail"} note="크기는 기준 이상이지만 방향이 가설의 직관(낙관 → 상승)과 반대입니다." />
             <CriterionRow label="95% 구간이 0 제외" value={fmt.ci(h.block_ci_95)} verdict={blockZero ? "fail" : "pass"} note="시계열 의존성을 반영한 블록 구간이 0을 포함합니다." />
           </ul>
-          <p className="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-base font-semibold text-ink">판정: 두 집단이 다르다는 H1을 지지할 근거가 없습니다.</p>
+          <p className="mt-4">
+            <span className="seal-inline text-base!">판정: 두 집단이 다르다는 H1을 지지할 근거가 없습니다.</span>
+          </p>
         </Panel>
       </div>
 
       {(horizonRuns.length > 0 || classifierRuns.length > 0 || llmRuns.length > 0) && (
         <Panel
           className="mt-6"
-          title="예측 기간과 측정을 바꿔도 같은가? (탐색적)"
+          title={
+            <>
+              예측 기간과 측정을 바꿔도 같은가? (<Term id="exploratory">탐색적</Term>)
+            </>
+          }
           description="같은 분류 규칙(지수 > 0이면 양, < 0이면 음)으로 이후 6·12·24개월 변동률을 비교했습니다. 블록 길이는 예측 기간과 같습니다. 강조한 행은 구간이 0을 포함하지 않습니다."
         >
+          <ReadingGuide
+            className="mb-3"
+            items={[
+              "한 줄 = 뉴스 측정 방법 × 예측 기간 하나입니다. 읽는 법은 위 그림과 같습니다.",
+              "강조된(색 띠가 깔린) 줄만 구간이 0을 포함하지 않습니다. 여러 줄 중 한두 줄만 강조되면 우연일 수도 있어 결론으로 쓰지 않습니다.",
+              <>
+                빈 점은 겹치지 않는 조각이 5개 미만이라 <Term id="ciWithheld">구간을 보류</Term>하고 점추정만 보여 준 줄입니다.
+              </>,
+            ]}
+          />
           <IntervalPlot
             ariaLabel="예측 기간과 뉴스 측정별 RQ1 평균 차이와 블록 구간"
             negativeLabel="음(−) 달이 더 상승"
@@ -185,7 +220,12 @@ export function Step5Rq1() {
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Panel>
           <ChartBlock
-            title="정규성 점검: 집단별 Q-Q 그림"
+            title={
+              <>
+                정규성 점검: 집단별 <Term id="qq" />
+              </>
+            }
+            howToRead={["점 하나 = 한 달입니다. 점들이 한 직선을 따라 늘어서면 종 모양(정규분포)에 가깝다는 뜻이고, 끝에서 크게 휘면 극단값이 있다는 뜻입니다."]}
             description={`Shapiro 단순 p값: 양 ${fmt.d3(h.shapiro_positive_p_naive)}, 음 ${fmt.d3(h.shapiro_negative_p_naive)}. 점이 직선에 가까울수록 정규분포에 가깝습니다.`}
             legend={
               <Legend
@@ -237,9 +277,23 @@ export function Step5Rq1() {
         </Panel>
       </div>
 
-      <Panel className="mt-6" title="보조: 설명용 선형회귀 (분석 영역 4)" description={`학습 표본 ${fmt.int(lr.rows)}행. 표준화 1단위(1 SD) 변화당 이후 24개월 변동률 %p. R² ${fmt.d3(lr.r_squared)}.`}>
+      <Panel
+        className="mt-6"
+        title={
+          <>
+            보조: 설명용 <Term id="linearRegression" /> (분석 영역 4)
+          </>
+        } description={`학습 표본 ${fmt.int(lr.rows)}행. 표준화 1단위(1 SD) 변화당 이후 24개월 변동률 %p. R² ${fmt.d3(lr.r_squared)}.`}>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <ChartBlock title="표준화 계수 (%p / SD)" description="금리 변화(+)와 직전 12개월 변동률(−)의 계수가 컸습니다." footnote={lr.note}>
+          <ChartBlock
+            title="표준화 계수 (%p / SD)"
+            description="금리 변화(+)와 직전 12개월 변동률(−)의 계수가 컸습니다."
+            footnote={lr.note}
+            howToRead={[
+              "막대 = 그 변수가 ‘보통 차이’(표준편차 1)만큼 클 때, 다른 변수가 같다면 이후 24개월 변동률이 몇 %p 다른지입니다.",
+              "오른쪽(+)은 클수록 더 오른 경향, 왼쪽(−)은 덜 오른 경향입니다. 설명용 관계이며 원인이라는 뜻은 아닙니다.",
+            ]}
+          >
             <HBarChart
               data={coef}
               categoryKey="label"

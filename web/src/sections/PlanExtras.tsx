@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { ColumnChart, HBarChart, TimeSeriesChart } from "@/components/charts";
 import { Caveat, ChartBlock, DataTable, KeyValueList, Legend, Panel, Stat, Takeaways } from "@/components/common";
 import { IntervalPlot, type IntervalRow } from "@/components/IntervalPlot";
+import { ReadingGuide, Term } from "@/components/easy";
 import { Badge } from "@/components/ui/badge";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useChartTheme } from "@/lib/chartTheme";
@@ -20,10 +21,13 @@ import {
   effectBoundsSummary,
   featureGroupSummary,
   kpiSummary,
+  locationMatchingSummary,
   MEASURE_LABELS,
+  opinionOnlySummary,
   rq3Summary,
   seasonalitySummary,
   shapSummary,
+  sopmiSummary,
   youtubeLlmSummary,
   youtubeLlmVsProxy,
 } from "@/lib/derived";
@@ -51,7 +55,7 @@ export function SeasonalityPanel() {
         계절성: 가격은 약하고 거래는 뚜렷 <Badge tone="caution">탐색적 · 서술용</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
-        {monthLabel(range.start)}~{monthLabel(range.end)} 서울 월별 가격 중앙값(25개 구의 면적당 가격 중앙값)과 월별 거래 수 합계를 STL(주기 12, robust)로 추세·계절·잔차로 나눴습니다. 예측 피처로 쓰지 않은 설명용 분석입니다.
+        {monthLabel(range.start)}~{monthLabel(range.end)} 서울 월별 가격 중앙값(25개 구의 면적당 가격 중앙값)과 월별 거래 수 합계를 <Term id="stl">STL</Term>(주기 12, robust)로 추세·계절·잔차로 나눴습니다. 예측 피처로 쓰지 않은 설명용 분석입니다.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="가격 · 추세 강도" value={fmt.d3(s.priceTrend)} note="1에 가까울수록 추세가 변동 대부분을 설명" />
@@ -65,6 +69,10 @@ export function SeasonalityPanel() {
             title="달별 가격 계절 성분 (평균 가격 대비 %)"
             description={`계절 강도 ${fmt.d3(s.priceSeasonal)}로 약합니다. 가격 수준은 계절보다 추세로 움직였습니다(추세 강도 ${fmt.d3(s.priceTrend)}).`}
             footnote="막대는 STL 계절 성분을 달별로 평균해 평균 가격 대비 %로 바꾼 값입니다."
+            howToRead={[
+              "막대 하나 = 한 달(1월~12월). 위로 솟으면 그 달 가격이 한 해 흐름보다 조금 높고, 아래면 조금 낮다는 뜻입니다.",
+              "막대가 모두 0 근처로 아주 짧으면 계절 영향이 거의 없다는 뜻입니다.",
+            ]}
             table={
               <DataTable
                 caption="가격 계절 성분"
@@ -84,6 +92,10 @@ export function SeasonalityPanel() {
             title="달별 거래 수 계절 성분 (근사 %)"
             description={`거래는 ${s.tradeLowest.month}월에 가장 적고(${fmt.pct1(s.tradeLowest.pct)}) ${s.tradeHighest.month}월에 가장 많았습니다(+${fmt.pct1(s.tradeHighest.pct)}). 겨울에 적고 6~7월에 많았습니다.`}
             footnote="로그 거래 수의 계절 성분을 %로 근사한 값입니다. 최근 월 거래 수는 신고 기한 때문에 덜 집계됐을 수 있습니다."
+            howToRead={[
+              "막대 하나 = 한 달. 아래로 긴 달은 거래가 평소보다 적고, 위로 긴 달은 많았던 달입니다.",
+              "가격 그림보다 막대가 훨씬 길면, 거래 수는 가격과 달리 계절을 탄다는 뜻입니다.",
+            ]}
             table={
               <DataTable
                 caption="거래 수 계절 성분"
@@ -249,7 +261,7 @@ export function YoutubeLlmModelPanel() {
   return (
     <section className="mt-10" aria-labelledby="y1llm-title">
       <h2 id="y1llm-title" className={H2}>
-        보조 실험 Y1: 댓글 LLM 라벨 지수 <Badge tone="caution">탐색적</Badge>
+        보조 실험 <Term id="y1" />: 댓글 LLM 라벨 지수 <Badge tone="caution">탐색적</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
         위 보조 실험과 같은 설계(시험 시작 {monthLabel(y.h6?.test_start ?? "")}, 공표 지연 1개월)에서 댓글 지수만 LLM 라벨 지수로 바꿨습니다. 오차 차이는 Y1 − B1이며 음수면 Y1이 낫습니다.
@@ -344,7 +356,7 @@ export function FeatureGroupsPanel({ months }: { months: number }) {
   return (
     <section className="mt-10" aria-labelledby="fg-title">
       <h2 id="fg-title" className={H2}>
-        군집 번호·정책 이벤트 피처 (B0c, B0p) <Badge tone="caution">탐색적 · {months}개월 예측</Badge>
+        군집 번호·정책 이벤트 피처 (<Term id="b0c" />, <Term id="b0p" />) <Badge tone="caution">탐색적 · {months}개월 예측</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
         B0에 피처를 하나씩 더해 같은 모델끼리 비교했습니다. B0c는 마지막 학습 정답 공표 월(시험 시작 직전)까지로만 적합한 구 유형, B0p는 직전 정책 대책 이후 경과 개월과 대책 방향입니다. 오차 차이는 (B0c 또는 B0p) − B0이며 음수면 새 피처가 낫습니다.
@@ -422,7 +434,7 @@ export function ShapPanel() {
   return (
     <section className="mt-10" aria-labelledby="shap-title">
       <h2 id="shap-title" className={H2}>
-        SHAP: 모델은 무엇에 기댔나 <Badge tone="caution">설명용 · 인과 아님</Badge>
+        <Term id="shap" />: 모델은 무엇에 기댔나 <Badge tone="caution">설명용 · 인과 아님</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
         {sh.horizon_months}개월 주 실행의 {sh.model} {sh.feature_group}를 같은 설정으로 다시 학습했고 holdout 예측이 저장된 예측과 {sh.refit_check.max_abs_difference === 0 ? "정확히 같았습니다(최대 차이 0)" : `최대 ${sh.refit_check.max_abs_difference}%p 달랐습니다`}. 값은 holdout {fmt.int(sh.holdout.rows)}행의 평균 |SHAP|, 단위는 24개월 변동률 예측에 대한 기여({`%p`})입니다.
@@ -454,6 +466,10 @@ export function ShapPanel() {
             title="변수별 평균 |SHAP| (%p)"
             description="뉴스 변수는 강조색입니다."
             footnote={sh.limitations[1]}
+            howToRead={[
+              "막대 길이 = 그 변수가 예측값을 평균적으로 얼마나 움직였는지(%p, 올렸는지 내렸는지는 무시)입니다. 길수록 모델이 많이 기댄 변수입니다.",
+              "‘많이 기댔다’는 ‘예측이 맞았다’나 ‘원인이다’와 다릅니다. 이 모델 자체가 과거 평균보다 많이 틀렸습니다.",
+            ]}
             table={
               <DataTable
                 caption="SHAP 순위"
@@ -510,7 +526,7 @@ export function Rq3Panel() {
         구 유형 × 뉴스 상호작용 검정 <Badge tone="caution">탐색적 · 2022+ 시험을 본 뒤</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
-        {bundle.plan_tests?.rq3.clustering.training_end}까지로 적합한 K-means {bundle.plan_tests?.rq3.clustering.selected_k}유형({Object.entries(r.districtsPerType).map(([n, d]) => `${n} ${d}개 구`).join(", ")})을 써서, 24개월 변동률을 뉴스 논조·유형·둘의 곱과 통제변수에 회귀하고 상호작용항 두 개가 함께 0인지 결합 Wald 검정을 했습니다. 표준오차는 Driscoll–Kraay(최대 시차 = 예측 기간)입니다. 직전 12개월 변동률 통제 때문에 표본은 {monthLabel(p.sample.first_month)}부터입니다.
+        {bundle.plan_tests?.rq3.clustering.training_end}까지로 적합한 <Term id="kmeans" /> {bundle.plan_tests?.rq3.clustering.selected_k}유형({Object.entries(r.districtsPerType).map(([n, d]) => `${n} ${d}개 구`).join(", ")})을 써서, 24개월 변동률을 뉴스 논조·유형·둘의 곱과 통제변수에 회귀하고 <Term id="interaction" /> 두 개가 함께 0인지 <Term id="wald" />을 했습니다. 표준오차는 <Term id="driscollKraay">Driscoll–Kraay</Term>(최대 시차 = 예측 기간)입니다. 직전 12개월 변동률 통제 때문에 표본은 {monthLabel(p.sample.first_month)}부터입니다.
       </p>
       <Caveat className="mt-4" tone="info" title="위 지도의 유형과 다른 유형입니다">
         이 검정의 유형은 학습 구간을 {bundle.plan_tests?.rq3.clustering.training_end}까지로 늘려 다시 적합한 것이고(유형 {r.primary.news_tone_slopes.map((x) => `${x.cluster_name} ${x.districts}개 구`).join(", ")}), 위 지도·프로파일의 유형(학습 {bundle.research.clustering.training_end_actual}까지)과 번호와 구성이 다릅니다.
@@ -535,6 +551,16 @@ export function Rq3Panel() {
         ]}
       />
       <Panel className="mt-6" title={`${r.tests}개 검정의 결합 Wald 결과`} description="주 분석은 강조 행입니다. 나머지는 사후에 추가한 민감도 분석이며 다중 비교를 보정하지 않았습니다.">
+        <ReadingGuide
+          className="mb-3"
+          title="이 표 읽는 법"
+          items={[
+            "한 줄 = 검정 하나입니다. 색이 깔린 줄이 미리 정한 주 분석이고, 나머지는 결과를 본 뒤 추가한 민감도 분석입니다.",
+            <>
+              p가 0.05보다 크면 ‘기각 못 함’, 즉 유형마다 뉴스와 집값의 관계가 다르다는 근거가 없다는 뜻입니다. 검정이 여러 개라 일부는 우연히 기각될 수 있습니다(<Term id="multipleComparisons" />).
+            </>,
+          ]}
+        />
         <DataTable
           caption="구 유형 × 뉴스 상호작용 결합 검정"
           rows={runs.map((x) => ({
@@ -560,6 +586,13 @@ export function Rq3Panel() {
       </Panel>
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Panel title={`유형별 뉴스 논조 기울기 · ${MEASURE_LABELS[p.measure]} ${p.horizon_months}개월`} description="뉴스 논조가 1 오를 때의 24개월 변동률 차이(%p)와 95% 구간입니다. 0을 가로지르는 유형은 회색입니다.">
+          <ReadingGuide
+            className="mb-3"
+            items={[
+              "점 = 뉴스 논조가 1만큼 높았던 달에 그 유형의 이후 24개월 변동률이 몇 %p 달랐는지(기울기)입니다.",
+              "가로선이 0을 가로지르는 유형(회색)은 관계를 0과 구별할 수 없습니다. 유형끼리 점 위치가 달라도 구간이 겹치면 ‘다르다’고 말하지 않습니다.",
+            ]}
+          />
           <IntervalPlot ariaLabel="유형별 뉴스 논조 기울기와 95% 구간" unit="" digits={1} negativeLabel="논조↑ 변동률↓" positiveLabel="논조↑ 변동률↑" rows={slopeRows} />
         </Panel>
         <Caveat title="이 검정으로 말할 수 없는 것" className="self-start">
@@ -629,8 +662,8 @@ export function KpiPanel() {
         </p>
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="매수가 실제로 유리했던 비율" value={fmt.share1(k.baseRate)} note="기저 비율 · holdout" />
-        <Stat label="모델 정밀도 (XGBoost B1)" value={fmt.d3(primary?.precision)} note={`매수 신호 ${fmt.share1(k.primaryBuyShare)} · 기저 비율과 같음`} />
+        <Stat label={<>매수가 실제로 유리했던 비율 (<Term id="baseRate" />)</>} value={fmt.share1(k.baseRate)} note="기저 비율 · holdout" />
+        <Stat label={<>모델 <Term id="precision" /> (XGBoost B1)</>} value={fmt.d3(primary?.precision)} note={`매수 신호 ${fmt.share1(k.primaryBuyShare)} · 기저 비율과 같음`} />
         <Stat label="통념 규칙 정밀도" value={fmt.d3(conv.precision)} note={`매수 ${conv.buy_signals}행뿐 · 재현율 ${fmt.d3(conv.recall)}`} />
         <Stat label="평균 실현 이익 차이 (모델 − 통념)" value={fmt.pp2(pc.mean_advantage_difference_pp)} note={`신뢰구간 보류 (비중첩 블록 ${pc.effective_nonoverlap_blocks}개)`} />
       </div>
@@ -638,6 +671,11 @@ export function KpiPanel() {
         <Panel>
           <ChartBlock
             title="‘매수’ 신호를 낸 비율 (%)"
+            howToRead={[
+              "막대 = 각 판단 방식이 holdout 구·월 가운데 ‘매수’라고 답한 비율입니다.",
+              "모델 막대가 100% 끝까지 차 있으면 ‘언제나 매수’라고 답했다는 뜻입니다. 그러면 가려내는 힘이 없어 정밀도가 기저 비율과 같아집니다.",
+              "통념 규칙 막대가 아주 짧으면 거의 ‘매수’를 내지 않았다는 뜻입니다. 둘 다 좋은 판단이라고 보기 어렵습니다.",
+            ]}
             description={`기준: 매수가 실제로 유리했던 행은 ${fmt.share1(k.baseRate)}. 모델은 전부 ‘매수’, 통념 규칙은 거의 ‘매수’를 내지 않았습니다.`}
             footnote={`모델 ${scope.models.length}개 전체의 결과는 아래 표에 있습니다. 반복 검증 구간을 합친 ${fmt.int(pooled.district_months)}행에서도 통념 대비 차이(${fmt.pp2(pooled.primary_comparison.mean_advantage_difference_pp)})는 같은 이유로 커 보입니다.`}
             table={
@@ -703,7 +741,7 @@ export function EffectBoundsPanel() {
   return (
     <section className="mt-10" aria-labelledby="eb-title">
       <h2 id="eb-title" className={H2}>
-        효과 상한: 있더라도 얼마나 클 수 있나 <Badge tone="caution">탐색적 · {eb.horizon_months}개월</Badge>
+        <Term id="effectBound" />: 있더라도 얼마나 클 수 있나 <Badge tone="caution">탐색적 · {eb.horizon_months}개월</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
         &ldquo;이득 없음&rdquo;을 크기로 말하기 위해, 같은 모델 B0(댓글은 B1) 대비 오차 차이의 95% 블록 구간 하한을 자료와 양립하는 최대 개선 폭으로 읽었습니다. 막대가 짧을수록 효과가 있어도 작다는 뜻입니다.
@@ -728,6 +766,14 @@ export function EffectBoundsPanel() {
         ]}
       />
       <Panel className="mt-6" title="비교별 자료와 양립하는 최대 개선 폭 (%p)" description={`막대 길이는 95% 구간 하한의 부호를 바꾼 값입니다. 0%p는 개선 근거가 없다는 뜻이고, 눈금은 0~${fmt.d1(axis)}%p입니다. 강조한 막대가 각 묶음의 최댓값입니다.`}>
+        <ReadingGuide
+          className="mb-4"
+          items={[
+            "막대 하나 = 비교 하나(뉴스나 댓글을 더한 모델 vs 같은 모델의 기준 변수군). 막대 길이 = 자료와 어긋나지 않는 가장 큰 개선 폭(%p)입니다.",
+            "막대가 짧을수록 ‘효과가 있더라도 작다’는 뜻이고, 0%p에 가까우면 자료가 개선을 거의 허용하지 않는다는 뜻입니다. ‘악화 쪽’은 구간 전체가 오히려 더 틀리는 쪽이라는 뜻입니다.",
+            "가장 낙관적으로 읽은 값이라 실제 효과는 이보다 작을 수 있습니다. 효과가 0이라는 증명(동등성 검정)은 아닙니다.",
+          ]}
+        />
         <div className="space-y-6">
           {groups.map((g) => (
             <div key={g.measure}>
@@ -788,7 +834,7 @@ export function DongMatchingMeasurePanel() {
   return (
     <section className="mt-10" aria-labelledby="dong-title">
       <h2 id="dong-title" className={H2}>
-        측정 개선: 동 이름으로 구 찾기 <Badge tone="caution">탐색적</Badge>
+        측정 개선: <Term id="dongMatching">동 이름으로 구 찾기</Term> <Badge tone="caution">탐색적</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
         제목에 구 이름이 없어도 법정동 이름(예: 목동, 대치동)이 나오면 그 구의 기사로 셌습니다. 사전은 2014년 이후 국토부 거래 원본의 법정동 이름 중 한 구에만 속하는 {s.dictNames}개이고, 두 구 이상에 나오는 {s.dictAmbiguous}개(길동·봉천동·신정동 등)는 뺐습니다.
@@ -887,6 +933,371 @@ export function DongMatchingModelPanel() {
         </Disclosure>
       </Panel>
       <p className="mt-3 text-xs text-muted">{dm.notice} 12·24개월은 블록 수가 적어 구간을 보류했고, 다중 비교를 보정하지 않았습니다.</p>
+    </section>
+  );
+}
+
+/* ---------- news-only / YouTube-only models (opinion_only.v1, appendix E) ---------- */
+
+export function OpinionOnlyPanel() {
+  const { bundle } = useWorkbench();
+  const o = opinionOnlySummary(bundle.opinion_only);
+  if (!o || !o.six.length) return null;
+  const short = (label: string) => label.replace("YouTube", "유튜브");
+  const rows: IntervalRow[] = o.six.flatMap((r) =>
+    r.vsG0.map((c) => ({
+      label: `${r.group === "N" ? "뉴스만" : "유튜브만"} ${c.model}`,
+      sub: `${short(r.label)} · 블록 ${c.effective_nonoverlap_blocks}개`,
+      value: c.mean_error_difference_pp,
+      ci: c.ci_95 ?? null,
+      pending: ciPendingText(c),
+      tone: toneOf(c.ci_95),
+    })),
+  );
+  const lin = o.newsVsLinearB0;
+  const tree = o.newsVsTreeB0.map((c) => -c.mean_error_difference_pp);
+  const n0 = o.news[0]?.h;
+  return (
+    <section className="mt-10" aria-labelledby="oponly-title">
+      <h2 id="oponly-title" className={H2}>
+        뉴스만·유튜브만 모델 <Badge tone="caution">탐색적 · 6개월</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        모든 모델에 구 더미가 들어가므로, 어느 구인지만 아는 G0을 기준으로 뉴스만(N = G0 + 뉴스 논조·기사 수)과 유튜브만(Yo = G0 + 댓글 논조·수·관측 여부) 모델을 비교했습니다.
+        {n0 && ` 뉴스 시험 ${monthLabel(n0.test_start)}–${monthLabel(n0.test_end)}.`} 오차 차이는 같은 모델의 N·Yo − G0이며 음수면 N·Yo 쪽이 나은 것입니다.
+      </p>
+      <Takeaways
+        items={[
+          {
+            figure: `G0·과거 평균보다 나은 경우 ${o.betterThanG0OrMean}개`,
+            text: `6개월 ${o.comparisons}개 비교(− G0, − 과거 평균) 어디에서도 구간이 0보다 작지 않았습니다. 뉴스만 모델 MAE ${fmt.d2(o.newsMaeRange?.[0])}–${fmt.d2(o.newsMaeRange?.[1])}는 과거 평균(${fmt.d2(o.newsMeanMae)})과 거의 같았습니다.`,
+            source: "opinion_only · N·Yo − G0, N·Yo − 과거 평균",
+          },
+          {
+            figure: `유튜브만 ${o.ytWorse.length}곳 유의하게 악화`,
+            text: `${o.ytWorse.map((w) => `${short(w.label)} ${w.c.model} ${fmt.pp2(w.c.mean_error_difference_pp)} ${ciText(w.c.ci_95, 2)}`).join(", ")}로 구간 전체가 G0보다 나쁜 쪽이었습니다. 유튜브 기간 과거 평균 MAE는 ${fmt.d2(o.ytMeanMae)}입니다.`,
+            source: "opinion_only · Yo − G0 (블록 5개)",
+          },
+          {
+            figure: "트리 B0보다 낮은 건 착시",
+            text: `뉴스만 모델이 같은 트리 모델 B0보다 ${Math.round(Math.min(...tree))}~${Math.round(Math.max(...tree))}%p 낮게 나온 것은 뉴스가 좋아서가 아니라 트리 B0 자체가 2022년 이후 크게 실패했기 때문입니다(B0 MAE ${fmt.d1(o.treeB0MaeRange?.[0])}~${fmt.d1(o.treeB0MaeRange?.[1])}). 선형회귀 B0(${fmt.d2(o.linearB0Mae)})보다는 유의하게 나빴습니다(${lin.map((r) => `${short(r.label)} ${fmt.pp2(r.c?.mean_error_difference_pp)} ${ciText(r.c?.ci_95, 2)}`).join(", ")}).`,
+            source: "opinion_only · N − B0",
+          },
+        ]}
+      />
+      <Panel className="mt-6" title="N·Yo − G0 오차 차이와 95% 블록 구간 (6개월)">
+        <ReadingGuide
+          className="mb-4"
+          items={[
+            <>
+              0보다 왼쪽이면 뉴스·댓글만 더한 모델이 ‘어느 구인지만 아는’ G0보다 덜 틀린 것이고, 오른쪽이면 더 틀린 것입니다. 가로 막대는 <Term id="blockBootstrap" /> 95% 구간입니다.
+            </>,
+            <>진하게 표시한 줄은 구간 전체가 0보다 오른쪽, 즉 유의하게 나빠진 경우입니다. 왼쪽으로 구간 전체가 넘어간 줄은 없습니다.</>,
+          ]}
+        />
+        <IntervalPlot ariaLabel="뉴스만·유튜브만 모델과 G0의 6개월 오차 차이" negativeLabel="N·Yo가 나음" positiveLabel="G0(구만)가 나음" rows={rows} />
+        <Disclosure title="MAE와 과거 평균 대비 차이 표 보기" className="mt-4">
+          <DataTable
+            caption="6개월 MAE: N·Yo, G0, 과거 평균, N·Yo − 과거 평균"
+            rows={o.six.flatMap((r) =>
+              r.mae.map((m, i) => ({
+                측정: short(r.label),
+                모델: m.model,
+                own: m.own,
+                g0: m.g0,
+                mean: r.meanMae,
+                diff: r.vsMean[i]?.mean_error_difference_pp ?? null,
+                ci: ciText(r.vsMean[i]?.ci_95, 2),
+              })),
+            )}
+            columns={[
+              { key: "측정", label: "측정", className: "whitespace-nowrap" },
+              { key: "모델", label: "모델", className: "whitespace-nowrap" },
+              { key: "own", label: "N·Yo MAE", align: "right", render: (r) => fmt.d2(r.own as number) },
+              { key: "g0", label: "G0 MAE", align: "right", render: (r) => fmt.d2(r.g0 as number) },
+              { key: "mean", label: "과거 평균 MAE", align: "right", render: (r) => fmt.d2(r.mean as number) },
+              { key: "diff", label: "− 과거 평균(%p)", align: "right", render: (r) => `${fmt.pp2(r.diff as number)} ${r.ci}` },
+            ]}
+          />
+        </Disclosure>
+      </Panel>
+      <p className="mt-3 text-xs text-muted">
+        {o.notice} 12·24개월은 블록 수가 적어 구간을 보류했고, 점추정은 뉴스만 모델이 G0보다 모두 나빴습니다(12개월 {fmt.pp2(o.h12NewsVsG0?.[0])}~{fmt.pp2(o.h12NewsVsG0?.[1])}, 24개월 {fmt.pp2(o.h24NewsVsG0?.[0])}~{fmt.pp2(o.h24NewsVsG0?.[1])}).
+      </p>
+    </section>
+  );
+}
+
+/* ================= BigKinds location entities, measurement (Step 4) ================= */
+
+export function LocationMatchingMeasurePanel() {
+  const { bundle } = useWorkbench();
+  const s = locationMatchingSummary(bundle.location_matching, bundle);
+  if (!s) return null;
+  const pct = (v: number) => `${(100 * v).toFixed(1)}%`;
+  const bars = [
+    { label: "제목 구 이름만", share: s.fallbackTitleGu },
+    { label: "+ 법정동 이름", share: s.fallbackBefore },
+    { label: "+ 위치 개체명", share: s.fallbackAfter },
+  ];
+  return (
+    <section className="mt-10" aria-labelledby="loc-title">
+      <h2 id="loc-title" className={H2}>
+        측정 개선: <Term id="locationEntity">빅카인즈 위치 개체명</Term>으로 구 찾기 <Badge tone="caution">탐색적</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        같은 검색식·기간 54개를 로그인한 공식 화면에서 다시 내려받아 기사 식별자와 위치(장소 개체명) 열만 남기고 본문·기자·URL 등은 즉시 삭제했습니다. 위치 개체명에 서울 자치구 정식 이름이나 법정동 이름이 있으면 그 구의 기사로 셌습니다(주 규칙).
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <Stat label="서울 값 대체 비율" value={`${pct(s.fallbackBefore)} → ${pct(s.fallbackAfter)}`} note={`구·월 ${fmt.int(s.rows)}행 중 ${fmt.int(s.fallbackRowsAfter)}행만 서울 공통 값`} />
+        <Stat label="구가 배정된 기사" value={`${fmt.int(s.articlesBefore)} → ${fmt.int(s.articlesAfter)}건`} note={`전체 ${fmt.int(s.articles)}건 중 · 위치 개체명으로만 ${fmt.int(s.locationOnly)}건 추가`} />
+        <Stat label="오배정 점검 (무작위 30건)" value={`명백한 오배정 ${s.fpCount}건`} note={`애매 ${s.fpUncertain}건 · 서울 지명이지만 주 대상은 다른 곳 ${s.fpElsewhere}건 (${s.fpSample}건 중, 단독 검토자)`} />
+      </div>
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Panel title="서울 값 대체 비율, 규칙을 더할 때마다" description="구·월 중 구별 기사가 10건 미만이라 서울 공통 값을 쓴 비율입니다.">
+          <ul className="space-y-3 text-sm" aria-label="서울 값 대체 비율 막대">
+            {bars.map((b) => (
+              <li key={b.label}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-ink-2">{b.label}</span>
+                  <span className="tnum font-semibold text-ink">{pct(b.share)}</span>
+                </div>
+                <div className="mt-1 h-2 overflow-hidden rounded-sm bg-surface-2" role="presentation">
+                  <div className="h-full rounded-sm bg-accent" style={{ width: `${Math.max(b.share * 100, 0.6)}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-muted">
+            약칭(예: ‘강남’)까지 인정하는 보조 규칙에서는 {pct(s.fallbackSecondary)}이고 구가 배정된 기사는 {fmt.int(s.articlesSecondary)}건입니다.
+          </p>
+        </Panel>
+        <div className="space-y-3">
+          <Caveat title="구별 측정 한계가 사실상 해소됐지만 배정이 정확하다는 뜻은 아닙니다">
+            위치 개체명은 빅카인즈가 본문에서 자동 추출한 값이라, 기사 주제가 그 구가 아니어도 기자회견 장소·비교 지역처럼 본문에 나온 장소면 배정됩니다. 정확도는 30건 단일 검토자 점검뿐입니다.
+          </Caveat>
+          <Caveat tone="info" title="다른 지역과 이름이 겹치는 경우">
+            {s.soleEntity.map(([name, n]) => `${name} ${fmt.int(n)}건`).join(" · ")}은 그 이름만으로 새로 배정된 기사 수입니다(사후 서술값). 중구·강서구는 다른 시도에도 있고, 중동은 중동 지역 뜻으로도 쓰입니다.
+          </Caveat>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-muted">{bundle.location_matching?.notice}</p>
+    </section>
+  );
+}
+
+/* ================= BigKinds location entities, models (Step 6) ================= */
+
+export function LocationMatchingModelPanel() {
+  const { bundle } = useWorkbench();
+  const s = locationMatchingSummary(bundle.location_matching, bundle);
+  const lm = bundle.location_matching;
+  if (!s || !lm || !s.h6) return null;
+  const h = s.h6;
+  const order = (c: { model: string; feature_group: string }) => (c.feature_group === "B1" ? 0 : 10) + MODELS.indexOf(c.model);
+  const toRows = (cs: typeof s.vsB0, sub: string): IntervalRow[] =>
+    cs.map((c) => ({
+      label: `${c.feature_group} ${c.model}`,
+      sub: `${sub} · 블록 ${c.effective_nonoverlap_blocks}개`,
+      value: c.mean_error_difference_pp,
+      ci: c.ci_95 ?? null,
+      pending: ciPendingText(c),
+      tone: toneOf(c.ci_95),
+    }));
+  const w = s.worseVsTitle[0];
+  return (
+    <section className="mt-10" aria-labelledby="locm-title">
+      <h2 id="locm-title" className={H2}>
+        위치 개체명 지수로 다시 본 뉴스 이득 <Badge tone="caution">탐색적 · 6개월</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        구 배정을 거의 완성한 LLM 지수(서울 값 대체 {fmt.share1(s.fallbackAfter)})로 6개월 예측을 다시 평가했습니다(시험 {monthLabel(h.test_start)}–{monthLabel(h.test_end)}, {fmt.int(h.n_test)}행). 오차 차이는 같은 모델의 B − B0이며 음수면 뉴스가 도움이 된 것입니다. 기준선·S0·B0 예측은 기존 실행과 완전히 같았습니다.
+      </p>
+      <Takeaways
+        items={[
+          {
+            figure: `B0 대비 ${s.includingZeroB0}/${s.vsB0.length}개가 0 포함`,
+            text: `6개 비교 모두 구간이 0을 포함했습니다. 예: ${s.vsB0
+              .filter((c) => c.feature_group === "B1" && c.model !== "선형회귀")
+              .map((c) => `${c.model} B1 ${fmt.pp3(c.mean_error_difference_pp)} ${ciText(c.ci_95)}`)
+              .join(", ")}.${s.secondaryBelow[0] ? ` 약칭까지 인정한 보조 규칙에서는 ${s.secondaryBelow[0].model} ${s.secondaryBelow[0].feature_group}만 ${fmt.pp3(s.secondaryBelow[0].mean_error_difference_pp)} ${ciText(s.secondaryBelow[0].ci_95)}로 유의했지만 보정하지 않은 여러 비교 중 하나입니다.` : ""}`,
+            source: "location_matching · B1/B2 − B0 (6개월)",
+          },
+          {
+            figure: w ? `제목만 쓴 지수보다 ${w.model} ${w.feature_group}가 나쁨` : "제목만 쓴 지수와 차이 없음",
+            text: w ? `구 이름만 쓴 LLM 지수 대비로는 ${w.model} ${w.feature_group}가 ${fmt.pp3(w.mean_error_difference_pp)} ${ciText(w.ci_95)}로 오히려 유의하게 나빴고 나머지는 0을 포함했습니다. 구별 기사를 늘려도 더 나아지지 않았습니다.` : "6개 비교 모두 구간이 0을 포함했습니다.",
+            source: "location_matching · 위치 지수 − 제목 지수",
+          },
+          {
+            figure: `RQ1 ${fmt.pp2(s.rq1?.difference_pp)}`,
+            text: `6개월 RQ1 구간 ${fmt.ci(s.rq1?.block_ci_95, 3)}은 상한이 0에 거의 닿았지만 0을 포함했습니다(단순 Welch p는 작지만 블록 구간으로 판정).${s.rq3 ? ` RQ3 주 분석(24개월)은 Wald p = ${fmt.d3(s.rq3.joint_wald.p_value)}로 유형별 차이의 근거가 없었습니다.` : ""}`,
+            source: "location_matching · RQ1·RQ3",
+          },
+        ]}
+      />
+      <Caveat className="mt-4" tone="info" title="결론은 측정이 서울 값에 묻혀서 생긴 것이 아닙니다">
+        구별 측정 한계를 해소해도 결론은 같았습니다. 뉴스 논조가 구별 집값 예측에 도움이 된다는 근거가 없다는 결론은 측정이 서울 값에 묻혀서 생긴 것이 아닙니다.
+      </Caveat>
+      <Panel className="mt-6" title="B − B0 오차 차이와 95% 블록 구간 (위치 개체명 LLM 지수)">
+        <IntervalPlot ariaLabel="위치 개체명 LLM 지수, 6개월 뉴스 변수군과 B0의 오차 차이" negativeLabel="뉴스가 도움" positiveLabel="B0가 나음" digits={3} rows={toRows([...s.vsB0].sort((a, b) => order(a) - order(b)), "vs 같은 모델 B0")} />
+        <Disclosure title="제목만 쓴 LLM 지수와 비교 보기" className="mt-4">
+          <IntervalPlot ariaLabel="위치 개체명 LLM 지수와 제목만 쓴 LLM 지수의 6개월 오차 차이" negativeLabel="위치 지수가 나음" positiveLabel="제목 지수가 나음" digits={3} rows={toRows([...s.vsTitle].sort((a, b) => order(a) - order(b)), "vs 제목 구 이름만")} />
+          <div className="mt-4">
+          <DataTable
+            caption="6개월 MAE: 제목만 쓴 LLM 지수와 위치 개체명 LLM 지수"
+            rows={[...h.news_mae].sort((a, b) => order(a) - order(b)).map((r) => ({ 설정: `${r.feature_group} ${r.model}`, 제목: r.mae_pp_llm_title, 위치: r.mae_pp_llm_location }))}
+            columns={[
+              { key: "설정", label: "설정", className: "whitespace-nowrap" },
+              { key: "제목", label: "제목만 MAE(%p)", align: "right", render: (r) => fmt.d3(r["제목"] as number) },
+              { key: "위치", label: "위치 개체명 MAE(%p)", align: "right", render: (r) => fmt.d3(r["위치"] as number) },
+            ]}
+          />
+          </div>
+        </Disclosure>
+      </Panel>
+      <p className="mt-3 text-xs text-muted">{lm.notice} 12·24개월은 블록 수가 적어 구간을 보류했습니다. 과거 평균 MAE는 {fmt.d2(s.meanMae)}입니다.</p>
+    </section>
+  );
+}
+
+/* ================= LLM-free SO-PMI lexicon, measurement (Step 4) ================= */
+
+export function SopmiMeasurePanel() {
+  const { bundle } = useWorkbench();
+  const s = sopmiSummary(bundle.sopmi);
+  const sp = bundle.sopmi;
+  if (!s || !sp) return null;
+  const total = s.positiveArticles + s.negativeArticles + s.neutralArticles;
+  const segs = [
+    { label: "긍정(낙관)", n: s.positiveArticles, cls: "bg-accent" },
+    { label: "중립", n: s.neutralArticles, cls: "bg-line-strong" },
+    { label: "부정(비관)", n: s.negativeArticles, cls: "bg-caution" },
+  ];
+  const WordList = ({ title, words, flagged }: { title: string; words: { word: string; so: number }[]; flagged?: string[] }) => (
+    <div>
+      <p className="text-xs font-semibold text-ink">{title}</p>
+      <ul className="mt-1.5 flex flex-wrap gap-1.5">
+        {words.map((w) => (
+          <li key={w.word} className={`rounded-sm border px-2 py-0.5 text-xs ${flagged?.includes(w.word) ? "border-caution-line bg-caution-bg text-caution" : "border-line bg-surface-2 text-ink-2"}`}>
+            {w.word} <span className="tnum text-muted">{fmt.d1(w.so)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+  return (
+    <section className="mt-10" aria-labelledby="sopmi-title">
+      <h2 id="sopmi-title" className={H2}>
+        LLM 없이 자동 구축한 감성 사전 (<Term id="sopmi" />) <Badge tone="caution">탐색적 · 작동하지 않음</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        LLM이나 외부 모델 없이, 2014~2021년 제목 {fmt.int(s.trainingTitles)}건에서 형태소 분석과 씨앗 단어(긍정 {sp.seeds.positive.length}개·부정 {sp.seeds.negative.length}개)의 공출현으로 긍정 {s.posWords}개·부정 {s.negWords}개 단어 사전을 자동으로 만들었습니다.
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <Stat label="점수가 붙은 기사의 쏠림" value={`긍정 ${fmt.int(s.positiveArticles)} : 부정 ${fmt.int(s.negativeArticles)}`} note={`점수가 0이 아닌 기사 ${fmt.share1(s.nonzeroShare)}`} />
+        <Stat label="서울 월 지수가 양수인 달" value={`${s.seoulPositiveMonths} / ${s.seoulMonths}개월`} note="음의 달이 없어 RQ1을 계산할 수 없었습니다" />
+        <Stat label="LLM 라벨과의 일치 (κ)" value={fmt.d3(s.kappa)} note={`일치율 ${fmt.d3(s.agreement)} · 구·월 지수 Spearman ${fmt.d3(s.spearmanDistrictMonth)} (LLM 라벨도 참값은 아님)`} />
+      </div>
+      <Panel className="mt-6" title="기사 점수의 방향 분포" description="사전 점수의 부호로 나눈 기사 수입니다. 모든 기사가 같은 방향으로 쏠려 있으면 방향을 가려내는 측정이 아닙니다.">
+        <div className="flex h-3 overflow-hidden rounded-sm" role="img" aria-label={segs.map((g) => `${g.label} ${fmt.int(g.n)}건`).join(", ")}>
+          {segs.map((g) => (
+            <div key={g.label} className={g.cls} style={{ width: `${(100 * g.n) / total}%` }} />
+          ))}
+        </div>
+        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-2">
+          {segs.map((g) => (
+            <li key={g.label} className="flex items-center gap-1.5">
+              <span className={`inline-block size-2.5 rounded-sm ${g.cls}`} aria-hidden />
+              {g.label} <span className="tnum font-semibold text-ink">{fmt.int(g.n)}건 ({fmt.share1(g.n / total)})</span>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Panel title="사전 상위 단어" description="숫자는 SO 점수(클수록 씨앗 긍정 단어와, 작을수록 부정 단어와 함께 나옴)입니다. 일반어는 붉게 표시했습니다.">
+          <div className="space-y-4">
+            <WordList title="긍정 쪽 상위" words={s.topPositive} flagged={s.genericInPositive} />
+            <WordList title="부정 쪽 상위" words={s.topNegative} />
+          </div>
+          <p className="mt-3 text-xs text-muted">부정 쪽 상위어는 그럴듯했지만, 긍정 사전에는 {s.genericInPositive.join("·")} 같은 일반어가 들어갔습니다.</p>
+        </Panel>
+        <div className="space-y-3">
+          <Caveat title="왜 한쪽으로 쏠렸나">
+            공출현 횟수에만 +1 평활을 하자, 드문 부정 씨앗과 한 번도 같이 나오지 않은 드물거나 중간 빈도의 단어가 양의 PMI를 얻어 후보 대부분이 부정 쪽으로 밀렸습니다. 그 부풀림을 피한 {s.genericInPositive.join("·")} 같은 일반어가 긍정 사전에 들어갔고 대부분의 제목 점수가 양수가 됐습니다.
+          </Caveat>
+          <Caveat tone="info" title="결과를 본 뒤 고치지 않았습니다">
+            사전을 결과를 본 뒤 고치면 결과에 맞춘 조정이 되므로 고치지 않고 그대로 보고합니다. 측정 품질 면에서는 LLM 라벨이나 사람이 만든 사전이 나았습니다.
+          </Caveat>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-muted">{sp.notice}</p>
+    </section>
+  );
+}
+
+/* ================= LLM-free SO-PMI lexicon, models (Step 6) ================= */
+
+export function SopmiModelPanel() {
+  const { bundle } = useWorkbench();
+  const s = sopmiSummary(bundle.sopmi);
+  const sp = bundle.sopmi;
+  if (!s || !sp || !s.h6) return null;
+  const toRows = (cs: typeof s.vsB0, sub: string): IntervalRow[] =>
+    cs.map((c) => ({
+      label: `${c.feature_group} ${c.model}`,
+      sub: `${sub} · 블록 ${c.effective_nonoverlap_blocks}개`,
+      value: c.mean_error_difference_pp,
+      ci: c.ci_95 ?? null,
+      pending: ciPendingText(c),
+      tone: toneOf(c.ci_95),
+    }));
+  const imp = s.improves[0];
+  const wor = s.worsens[0];
+  return (
+    <section className="mt-10" aria-labelledby="sopmim-title">
+      <h2 id="sopmim-title" className={H2}>
+        자동 사전 지수로 본 뉴스 이득 <Badge tone="caution">탐색적 · 6개월</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        측정이 작동하지 않았다는 점을 전제로, 자동 사전 지수를 같은 방식으로 6개월 예측에 넣어 봤습니다. 오차 차이는 같은 모델의 B − B0이며 음수면 뉴스가 도움이 된 것입니다. 서울 월 지수가 모두 양수라 RQ1은 계산하지 못했습니다.
+      </p>
+      <Takeaways
+        items={[
+          {
+            figure: "방향이 서로 반대",
+            text: `${imp ? `${imp.model} ${imp.feature_group} ${fmt.pp3(imp.mean_error_difference_pp)} ${ciText(imp.ci_95)}는 개선이지만, ` : ""}${wor ? `${wor.model} ${wor.feature_group} ${fmt.pp3(wor.mean_error_difference_pp)} ${ciText(wor.ci_95)}는 악화였습니다. ` : ""}나머지 ${s.includingZero}개는 0을 포함했습니다.`,
+            source: "sopmi · B1/B2 − B0 (6개월)",
+          },
+          {
+            figure: `LLM 지수 대비 ${s.llmIncludingZero}/${s.vsLlm.length}개가 0 포함`,
+            text: "같은 변수군의 LLM 지수와 비교하면 6개 모두 구간이 0을 포함해, 자동 사전이 LLM 지수보다 낫거나 못하다고 말할 근거가 없었습니다.",
+            source: "sopmi · 자동 사전 − LLM 지수",
+          },
+          {
+            figure: "쓸 만한 측정이 아니었음",
+            text: `점수가 한쪽으로 쏠리고(κ ${fmt.d3(s.kappa)}) RQ1도 계산하지 못했으므로, 이 비교의 방향이 엇갈린 것을 뉴스 효과로 읽을 수 없습니다.`,
+            source: "sopmi · 측정 진단",
+          },
+        ]}
+      />
+      <Panel className="mt-6" title="B − B0 오차 차이와 95% 블록 구간 (자동 사전 지수)">
+        <IntervalPlot ariaLabel="자동 사전 지수, 6개월 뉴스 변수군과 B0의 오차 차이" negativeLabel="뉴스가 도움" positiveLabel="B0가 나음" digits={3} rows={toRows(s.vsB0, "vs 같은 모델 B0")} />
+        <Disclosure title="LLM 지수와 비교 보기" className="mt-4">
+          <IntervalPlot ariaLabel="자동 사전 지수와 LLM 지수의 6개월 오차 차이" negativeLabel="자동 사전이 나음" positiveLabel="LLM 지수가 나음" digits={3} rows={toRows(s.vsLlm, "vs LLM 지수")} />
+          <div className="mt-4">
+          <DataTable
+            caption="6개월 MAE: LLM 지수와 자동 사전 지수"
+            rows={s.h6.news_mae.map((r) => ({ 설정: `${r.feature_group} ${r.model}`, llm: r.mae_pp_llm, sopmi: r.mae_pp_sopmi }))}
+            columns={[
+              { key: "설정", label: "설정", className: "whitespace-nowrap" },
+              { key: "llm", label: "LLM 지수 MAE(%p)", align: "right", render: (r) => fmt.d3(r.llm as number) },
+              { key: "sopmi", label: "자동 사전 MAE(%p)", align: "right", render: (r) => fmt.d3(r.sopmi as number) },
+            ]}
+          />
+          </div>
+        </Disclosure>
+      </Panel>
+      <p className="mt-3 text-xs text-muted">{sp.notice} 12·24개월은 블록 수가 적어 구간을 보류했고, 사전을 결과를 본 뒤 고치지 않았으며, 다중 비교를 보정하지 않았습니다.</p>
     </section>
   );
 }

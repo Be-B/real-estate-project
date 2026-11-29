@@ -25,13 +25,13 @@ export function Segmented({
         value={value}
         aria-labelledby={`seg-${label}`}
         onValueChange={(v) => v && onValueChange(v)}
-        className="inline-flex min-h-11 w-full rounded-lg border border-line-strong bg-surface-2 p-1"
+        className="inline-flex min-h-11 w-full overflow-hidden rounded-md border border-line-strong bg-surface"
       >
         {options.map((o) => (
           <ToggleGroup.Item
             key={o.value}
             value={o.value}
-            className="flex-1 cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-sm leading-tight max-sm:whitespace-normal max-sm:px-2 text-ink-2 hover:text-ink data-[state=on]:bg-surface data-[state=on]:font-semibold data-[state=on]:text-ink data-[state=on]:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
+            className="flex-1 cursor-pointer whitespace-nowrap border-r border-line px-3 py-1.5 text-sm leading-tight last:border-r-0 max-sm:whitespace-normal max-sm:px-2 text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:-outline-offset-2 data-[state=on]:bg-accent-soft data-[state=on]:font-semibold data-[state=on]:text-ink data-[state=on]:shadow-[inset_0_-3px_0_var(--accent)]"
           >
             {o.label}
           </ToggleGroup.Item>

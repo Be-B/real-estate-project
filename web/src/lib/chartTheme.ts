@@ -1,38 +1,44 @@
 import { useTheme } from "./theme";
 
-/* Validated with dataviz/scripts/validate_palette.js against #ffffff (light) and #141c25 (dark). */
+/*
+ * Record-paper chart theme. Han-river teal leads (data, "better" side), ochre is the
+ * contrasting/"worse" side, never red: 인주 red is reserved for verdict seals.
+ * Categorical slots validated with dataviz/scripts/validate_palette.js
+ * (light vs #ffffff, dark vs #182026: lightness band, chroma floor, CVD ΔE ≥ 13.7, contrast ≥ 3:1).
+ */
 const LIGHT = {
   surface: "#ffffff",
-  ink: "#0e1a2b",
-  ink2: "#44505f",
-  muted: "#626d7d",
-  grid: "#e6eaee",
-  axis: "#c5cdd6",
-  series: ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"],
-  neutral: "#8a95a3",
-  ramp: ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"],
-  noData: "#eef1f4",
-  missing: "#b5bec8",
-  lowTrade: "#7d8794",
-  selection: "#0e1a2b",
-  diverge: { neg: "#2a78d6", mid: "#e6eaee", pos: "#e34948" },
+  ink: "#1f2a33",
+  ink2: "#3f4b54",
+  muted: "#5b6770",
+  grid: "#e5e9e7",
+  axis: "#b3bcb9",
+  /* teal, ochre, indigo, olive, plum — fixed order, never cycled by rank */
+  series: ["#00839c", "#c8741a", "#5a5fb8", "#6c8f22", "#a8558f"],
+  neutral: "#86918e",
+  ramp: ["#d5ecef", "#a7d6de", "#74bccb", "#3f9fb3", "#1a8198", "#0f6378", "#0a4656"],
+  noData: "#eef1f0",
+  missing: "#b3bcb9",
+  lowTrade: "#7b8784",
+  selection: "#1f2a33",
+  diverge: { neg: "#00839c", mid: "#e3e7e6", pos: "#c8741a" },
 };
 
 const DARK: typeof LIGHT = {
-  surface: "#141c25",
-  ink: "#e7ecf1",
-  ink2: "#a8b3bf",
-  muted: "#8693a1",
-  grid: "#222c37",
-  axis: "#3a4653",
-  series: ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181"],
-  neutral: "#6c7886",
-  ramp: ["#1b324f", "#1c4677", "#225da0", "#3077cc", "#5598e7", "#86b6ef", "#cde2fb"],
-  noData: "#1b242e",
-  missing: "#465260",
-  lowTrade: "#6a7684",
-  selection: "#f4f7fa",
-  diverge: { neg: "#3987e5", mid: "#2c3743", pos: "#e66767" },
+  surface: "#182026",
+  ink: "#e6ebe9",
+  ink2: "#b9c3c0",
+  muted: "#93a09d",
+  grid: "#26313a",
+  axis: "#3d4a52",
+  series: ["#1f9db3", "#cc8126", "#7b83d9", "#80a03c", "#c477ad"],
+  neutral: "#6f7c79",
+  ramp: ["#163a44", "#1a5161", "#1f6a7e", "#2a879c", "#4aa6b9", "#82c4d1", "#c6e6ec"],
+  noData: "#1f2930",
+  missing: "#4a5860",
+  lowTrade: "#6c7976",
+  selection: "#f3f6f5",
+  diverge: { neg: "#1f9db3", mid: "#2b353c", pos: "#cc8126" },
 };
 
 export type ChartTheme = typeof LIGHT;

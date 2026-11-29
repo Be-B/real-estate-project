@@ -349,7 +349,12 @@ def _review(args) -> None:
         print(f"{k:02d}\t{'|'.join(row.dong_mentions)}\t{'|'.join(row.gu_mentions)}\t{row.title}")
 
 
-def build_panel(bundle_dir: Path, index_dir: Path, run_id: str, output: Path) -> pd.DataFrame:
+PANEL_LABEL = "실거래·금리·뉴스(LLM 지수, 구·법정동 이름 매칭) 집계 패널 (재학습 필요)"
+
+
+def build_panel(
+    bundle_dir: Path, index_dir: Path, run_id: str, output: Path, label: str = PANEL_LABEL
+) -> pd.DataFrame:
     """Replace the panel news columns with the dong-expanded index; record provenance."""
     from housing_workbench.artifacts import load_bundle, validate_panel
 
@@ -435,7 +440,7 @@ def build_panel(bundle_dir: Path, index_dir: Path, run_id: str, output: Path) ->
         {
             "run_id": run_id,
             "parent_run_id": bundle.manifest["run_id"],
-            "label": "실거래·금리·뉴스(LLM 지수, 구·법정동 이름 매칭) 집계 패널 (재학습 필요)",
+            "label": label,
             "created_at": datetime.now(UTC).isoformat(),
             "panel_sha256": _sha256(output / "district_month.csv"),
             "news": news,

@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { HBarChart } from "@/components/charts";
 import { Caveat, ChartBlock, DataTable, Panel, Takeaways } from "@/components/common";
+import { ReadingGuide, Term } from "@/components/easy";
 import { QualityMatrix, type MatrixClass } from "@/components/QualityMatrix";
 import { StepHeader } from "@/components/Shell";
 import { Segmented } from "@/components/ui/segmented";
@@ -109,7 +110,11 @@ export function Step2Quality() {
           },
           {
             figure: `서울 대체 ${fmt.pct2((100 * q.seoulFallback) / q.rows)}`,
-            text: `구별 기사 10건 미만이라 서울 월 방향 지수를 쓴 구·월 비율입니다. 방향 지수가 없는 구·월은 ${fmt.pct2((100 * q.newsMissing) / q.rows)}입니다.`,
+            text: (
+              <>
+                구별 기사 10건 미만이라 <Term id="seoulFallback">서울 월 방향 지수</Term>를 쓴 구·월 비율입니다. 방향 지수가 없는 구·월은 {fmt.pct2((100 * q.newsMissing) / q.rows)}입니다.
+              </>
+            ),
             source: "구·월 패널 · 방향 지수 출처",
           },
         ]}
@@ -132,6 +137,16 @@ export function Step2Quality() {
           />
         }
       >
+        <ReadingGuide
+          className="mb-4"
+          items={[
+            "작은 칸 하나 = 한 구의 한 달입니다. 한 줄이 한 구이고, 왼쪽에서 오른쪽으로 시간이 흐릅니다.",
+            view === "price"
+              ? "‘가격 결측’ 색 칸은 그 달 매매가 5건 미만이라 가격을 일부러 비워 둔 곳입니다. 특정 시기에 몰려 있는지 보세요."
+              : "‘서울 지수로 대체’ 색이 대부분이면, 그 구·월의 뉴스 값은 구 자체가 아니라 서울 전체 값이라는 뜻입니다.",
+            "위의 단추로 ‘가격 결측’과 ‘뉴스 방향 지수 출처’를 바꿔 볼 수 있습니다.",
+          ]}
+        />
         {view === "price" ? (
           <QualityMatrix panel={panel} classify={classifyPrice} classes={priceClasses} selectedGu={gu} ariaLabel="구·월별 가격 산출 상태 격자" />
         ) : (
@@ -145,6 +160,10 @@ export function Step2Quality() {
             title="금리 국면별 가격 결측 비율"
             description={`기준금리 ${cut[0]}% 미만 저금리, ${cut[0]}–${cut[1]}% 중금리, ${cut[1]}% 이상 고금리.`}
             footnote={bundle.research.diagnostics.quality.note}
+            howToRead={[
+              "막대 길이 = 그 금리 시기의 구·월 가운데 가격이 빈칸인 비율입니다. 길수록 빈칸이 많습니다.",
+              "고금리 막대가 길면 ‘거래가 끊긴 시기’에 자료가 더 비어 있다는 신호입니다. 원인을 증명하지는 않습니다.",
+            ]}
             table={
               <DataTable
                 caption="금리 국면별 결측"
@@ -166,7 +185,12 @@ export function Step2Quality() {
             caption="전처리 계획과 실제"
             rows={PLAN_VS_ACTUAL}
             columns={[
-              { key: "항목", label: "항목", className: "font-medium whitespace-nowrap" },
+              {
+              key: "항목",
+              label: "항목",
+              className: "font-medium whitespace-nowrap",
+              render: (r) => (r.항목 === "데이터 누수" ? <Term id="leakage" /> : r.항목 === "뉴스 희소 구" ? <Term id="seoulFallback">뉴스 희소 구</Term> : r.항목),
+            },
               { key: "기획", label: "기획안" },
               { key: "실제", label: "실제 처리" },
             ]}

@@ -1,13 +1,14 @@
 import { useMemo } from "react";
 import { TimeSeriesChart } from "@/components/charts";
 import { Caveat, ChartBlock, DataTable, KeyValueList, Legend, Panel, Stat, Takeaways } from "@/components/common";
+import { ReadingGuide, Term } from "@/components/easy";
 import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { useChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
 import { classifierVsLexicon, seoulNewsSeries, toneMeasures, youtubeSummary } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
-import { DongMatchingMeasurePanel, YoutubeLlmMeasurePanel } from "@/sections/PlanExtras";
+import { DongMatchingMeasurePanel, LocationMatchingMeasurePanel, SopmiMeasurePanel, YoutubeLlmMeasurePanel } from "@/sections/PlanExtras";
 
 /** Exploratory topic names from docs/research-results.md, in topic order. */
 const TOPIC_NAMES = ["가격·전세·대출", "분양·공급·임대", "대책·시장·투자"];
@@ -71,7 +72,7 @@ export function Step4Text() {
       />
 
       <Caveat className="mt-6" title="두 텍스트 지표 모두 ‘감정’이나 ‘여론’을 잰 것이 아닙니다">
-        뉴스 지수는 {news.notice} 댓글 지수는 다음 공지를 그대로 따릅니다: {aux?.notice ?? "보조 분석이 패키지에 없습니다."}
+        둘 다 사람 정답과 비교하지 않은 <Term id="proxy" />입니다. 뉴스 지수는 {news.notice} 댓글 지수는 다음 공지를 그대로 따릅니다: {aux?.notice ?? "보조 분석이 패키지에 없습니다."}
       </Caveat>
 
       <h2 className="mt-10 text-xl font-semibold tracking-[-0.015em] text-ink">뉴스 제목</h2>
@@ -81,6 +82,7 @@ export function Step4Text() {
             title="서울 월별 기사 수"
             description={`제목·날짜·매체만 쓴 정규화 기사 ${fmt.int(news.articles)}건의 월별 합계.`}
             footnote="구 기사 수는 제목에 구 이름이 나온 기사만 세며, 서울 기사 수로 대체하지 않습니다."
+            howToRead={["막대 하나 = 한 달, 높이 = 그 달 서울 부동산 기사 수입니다. 막대가 솟은 달은 부동산 뉴스가 많이 쏟아진 달입니다."]}
           >
             <TimeSeriesChart data={seoul} series={[{ key: "seoul_count", label: "기사 수(건)", kind: "bar", color: t.series[0] }]} height={220} yUnit="건" ariaLabel="서울 월별 부동산 기사 수" />
           </ChartBlock>
@@ -88,7 +90,15 @@ export function Step4Text() {
         <Panel>
           <ChartBlock
             title="서울 월 가격 방향 지수 (미검증)"
-            description="방향 점수가 있는 제목의 평균(−1~1). 구별 기사가 부족한 구·월에 대신 쓰인 값입니다."
+            description={
+              <>
+                <Term id="lexicon" />으로 방향 점수가 붙은 제목의 평균(−1~1). 구별 기사가 부족한 구·월에 <Term id="seoulFallback">대신 쓰인 값</Term>입니다.
+              </>
+            }
+            howToRead={[
+              "선이 0보다 위면 그 달 제목에 ‘상승’ 쪽 표현이 ‘하락’ 쪽보다 많았고, 아래면 반대입니다.",
+              "+1에 가까울수록 상승 표현 일색, −1에 가까울수록 하락 표현 일색입니다. 사람들의 기분을 잰 값은 아닙니다.",
+            ]}
             footnote="0보다 크면 ‘상승’ 표현이 많았다는 뜻일 뿐, 낙관·비관 정서를 측정한 값이 아닙니다."
           >
             <TimeSeriesChart data={seoul} series={[{ key: "seoul_tone", label: "방향 지수", color: t.series[0] }]} height={220} refY={0} yDomain={[-1, 1]} yTicks={[-1, -0.5, 0, 0.5, 1]} ariaLabel="서울 월별 가격 방향 지수" />
@@ -102,9 +112,21 @@ export function Step4Text() {
 
       <DongMatchingMeasurePanel />
 
+      <LocationMatchingMeasurePanel />
+
+      <SopmiMeasurePanel />
+
       <Panel className="mt-6">
         <ChartBlock
-          title="세 토픽의 월별 비중"
+          title={
+            <>
+              세 토픽의 월별 비중 · <Term id="lda">토픽 모델</Term>
+            </>
+          }
+          howToRead={[
+            "색 띠 하나 = 토픽(주제) 하나. 띠가 두꺼운 달일수록 그 주제 기사의 비중이 컸습니다. 세 띠를 합치면 늘 100%입니다.",
+            "토픽 이름은 대표 단어를 보고 사람이 붙인 요약이라, 띠의 이름보다 ‘비중이 언제 바뀌었나’를 보세요.",
+          ]}
           description={`2014-01~${topics.training_end_actual} 제목으로만 적합한 LDA를 전체 ${fmt.int(topics.total_articles_transformed)}건에 적용했습니다. 토픽 이름은 대표 단어를 보고 붙인 탐색적 요약입니다.`}
           legend={<Legend items={topicSeries.map((s) => ({ label: s.label, color: s.color, kind: "box" }))} />}
           footnote={topics.notice}
@@ -138,6 +160,9 @@ export function Step4Text() {
 
       <h2 className="mt-10 flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.015em] text-ink">
         유튜브 댓글 <Badge tone="caution">보조 분석 · 미검증 대리 지표</Badge>
+        <span className="text-sm font-normal text-ink-2">
+          · 모델 변수군 <Term id="y1" />
+        </span>
       </h2>
       {yt && aux ? (
         <>
@@ -167,6 +192,13 @@ export function Step4Text() {
                   />
                 }
               >
+                <ReadingGuide
+                  className="mb-3"
+                  items={[
+                    "선이 0보다 위면 그 달 댓글이 ‘긍정’으로 분류될 확률이 ‘부정’보다 높았다는 뜻입니다.",
+                    "선이 끊긴 곳은 댓글이 기준보다 적어 값을 만들지 않은 달입니다. 0이 아닙니다. 아래 막대는 그 달 쓴 댓글 수입니다.",
+                  ]}
+                />
                 <TimeSeriesChart data={ytRows} series={[{ key: "yt_tone", label: "댓글 지수", color: t.series[1] }]} height={230} refY={0} ariaLabel="월별 유튜브 댓글 지수, 결측 달은 끊김" />
                 <p className="mb-1 mt-4 text-xs font-medium text-ink-2">사용 댓글 수 · 건</p>
                 <TimeSeriesChart data={ytRows} series={[{ key: "yt_comment_count", label: "사용 댓글 수(건)", kind: "bar", color: t.neutral }]} height={130} ariaLabel="월별 사용 댓글 수" />
@@ -219,7 +251,7 @@ function ClassifierPanel() {
   return (
     <section className="mt-10" aria-labelledby="nc-title">
       <h2 id="nc-title" className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.015em] text-ink">
-        측정 개선: 한국어 뉴스 분류 모델 <Badge tone="caution">탐색적 · 미검증</Badge>
+        측정 개선: <Term id="classifier" /> <Badge tone="caution">탐색적 · 미검증</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
         사전 설정(docs/improvement-protocol.md)에 따라 제목 사전 대신 공개 한국어 금융뉴스 감성 모델로 모든 제목을 점수화했습니다. 제목은 로컬에서만 처리했습니다.
@@ -243,6 +275,10 @@ function ClassifierPanel() {
           <ChartBlock
             title="서울 월 지수: 분류 모델 vs 기존 사전"
             description="두 지수 모두 −1~1 범위의 제목 평균입니다. 같은 축에 그렸습니다."
+            howToRead={[
+              "실선 = 분류 모델 지수, 점선 = 기존 사전 지수입니다. 둘이 함께 오르내리면 두 방법이 비슷한 흐름을 잡았다는 뜻입니다.",
+              "두 선의 높이가 달라도 괜찮습니다. 측정 방식이 달라 기준점이 다르고, 여기서는 ‘같이 움직이나’를 봅니다.",
+            ]}
             legend={
               <Legend
                 items={[
@@ -342,7 +378,7 @@ function LlmPanel() {
   return (
     <section className="mt-10" aria-labelledby="llm-title">
       <h2 id="llm-title" className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.015em] text-ink">
-        측정 개선: LLM 논조 라벨 <Badge tone="caution">탐색적 · 사람 검증 전</Badge>
+        측정 개선: <Term id="llm" /> 논조 라벨 <Badge tone="caution">탐색적 · 사람 검증 전</Badge>
       </h2>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
         기획안이 계획했던 방식입니다. {llm.model.id}가 뉴스 제목만 보고 주택가격 방향을 낙관·중립·비관으로 분류했고, 이후 가격을 아는 것처럼 판단하지 말라고 지시했습니다. 월 지수는 낙관 − 비관 비율의 평균입니다.
@@ -357,7 +393,7 @@ function LlmPanel() {
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         <Stat label="라벨을 붙인 제목" value={`${fmt.int(llm.articles.labeled)}건`} note={`분석 구간 ${fmt.int(llm.articles.in_coverage_months)}건 중 · 라벨 없음 ${fmt.int(llm.articles.unlabeled)}건`} />
-        <Stat label="LLM 간 일치도 (κ)" value={fmt.d2(ag.cohen_kappa)} note={`일치율 ${fmt.share1(ag.agreement)} · ${ag.n_pairs}건 · LLM 간 일치도이며 사람 검증 아님`} />
+        <Stat label={<>LLM 간 일치도 (<Term id="kappa">κ</Term>)</>} value={fmt.d2(ag.cohen_kappa)} note={`일치율 ${fmt.share1(ag.agreement)} · ${ag.n_pairs}건 · LLM 간 일치도이며 사람 검증 아님`} />
         <Stat label="서울 대체 구·월 비율" value={fmt.share2(llm.seoul_fallback_share)} note="다른 두 지수와 같음 (구별 기사 부족)" />
       </div>
 
@@ -366,6 +402,10 @@ function LlmPanel() {
           <ChartBlock
             title="서울 월 지수: 세 가지 뉴스 측정"
             description={`모두 −1~1 범위의 제목 평균입니다. LLM 지수는 사전과 r = ${fmt.d2(m.rVsLexicon)}, 분류 모델과 r = ${fmt.d2(m.rVsClassifier)}.`}
+            howToRead={[
+              "선 세 개 = 같은 뉴스 제목을 세 가지 방법으로 잰 결과입니다. 0보다 위면 그 달 제목이 집값 상승(낙관) 쪽이었다는 뜻입니다.",
+              "r은 두 선이 함께 움직이는 정도(1이면 완전히 같이 움직임)입니다. 세 선이 비슷하게 움직이면 측정 방법이 달라도 큰 흐름은 같다는 뜻입니다.",
+            ]}
             legend={
               <Legend
                 items={[
@@ -439,6 +479,11 @@ function LlmPanel() {
           title="LLM 간 일치도: Sonnet 5.5 vs Opus 5.5"
           description={`블라인드 ${ag.n_pairs}건 표본. 일치율 ${fmt.share1(ag.agreement)}, Cohen's κ ${fmt.d2(ag.cohen_kappa)} (사전 기준 ${fmt.d1(ag.threshold)} 이상). 낙관↔비관이 정반대로 갈린 것은 ${opposite}건입니다.`}
         >
+          <ReadingGuide
+            className="mb-3"
+            title="이 표 읽는 법"
+            items={["왼쪽 위에서 오른쪽 아래로 내려가는 대각선 칸이 두 LLM이 같은 라벨을 붙인 건수입니다.", "‘낙관’ 줄의 ‘비관’ 칸처럼 모서리 칸은 정반대로 갈린 경우입니다. 이 칸이 작을수록 크게 흔들리지 않은 것입니다."]}
+          />
           <DataTable
             caption="Sonnet 라벨(행) 대 Opus 라벨(열) 건수"
             rows={LLM_LABELS.map((r) => ({ Sonnet: r, 낙관: cm[r]?.["낙관"] ?? 0, 중립: cm[r]?.["중립"] ?? 0, 비관: cm[r]?.["비관"] ?? 0 }))}
@@ -452,11 +497,11 @@ function LlmPanel() {
           <p className="mt-3 text-xs text-muted">같은 회사의 두 모델이 서로 일치한다는 뜻이지 라벨이 맞다는 증거가 아닙니다. 사람 라벨과의 비교가 필요합니다.</p>
         </Panel>
         <div className="space-y-3">
-          <Caveat title="사후 지식 누설 가능성">
+          <Caveat title={<><Term id="hindsight" /> 가능성</>}>
             LLM은 학습 시점 이후의 가격 흐름을 알고 있을 수 있습니다. 제목만 주고 사후 판단을 금지했지만 이를 확인할 수는 없어, 시험 기간 결과에 낙관 편향이 섞였을 수 있습니다.
           </Caveat>
           <Caveat title="구별 측정은 그대로입니다">
-            서울 대체 구·월 비율은 {fmt.share2(llm.seoul_fallback_share)}로 다른 두 지수와 같습니다. 개선된 것은 방향 판단 방식뿐입니다.{bundle.dong_matching && " 구 찾기 개선은 아래 동 이름 분석에서 따로 다룹니다."}
+            서울 대체 구·월 비율은 {fmt.share2(llm.seoul_fallback_share)}로 다른 두 지수와 같습니다. 개선된 것은 방향 판단 방식뿐입니다.{bundle.dong_matching && " 구 찾기 개선은 아래 동 이름·위치 개체명 분석에서 따로 다룹니다."}
           </Caveat>
         </div>
       </div>

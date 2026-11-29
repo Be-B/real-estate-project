@@ -42,6 +42,9 @@ export function Explore() {
           <p className="mt-1 max-w-[68ch] text-sm text-ink-2">
             질의응답용 화면입니다. 관심 구와 기간을 바꾸면 모든 탭이 함께 바뀌고 주소에 저장됩니다. 내려받는 CSV에는 실행 ID·예시 여부·단위가 열로 함께 들어갑니다.
           </p>
+          <a href="#/label" className="mt-1 inline-block text-xs text-muted underline underline-offset-4 hover:text-ink">
+            평가자용 라벨링 화면(개인 링크 필요)
+          </a>
         </header>
         <FilterBar />
         <nav aria-label="탐색 화면" className="scrollbar-none -mx-1 mt-5 flex gap-1 overflow-x-auto border-b border-line px-1">

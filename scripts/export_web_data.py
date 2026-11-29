@@ -363,6 +363,9 @@ OPTIONAL_BLOCKS = {
     "feature_groups": "feature_groups.json",
     "effect_bounds": "effect_bounds.json",
     "dong_matching": "dong_matching.json",
+    "opinion_only": "opinion_only.json",
+    "sopmi": "sopmi.json",
+    "location_matching": "location_matching.json",
 }
 
 

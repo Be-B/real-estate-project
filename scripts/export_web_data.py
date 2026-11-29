@@ -368,6 +368,7 @@ OPTIONAL_BLOCKS = {
     "location_matching": "location_matching.json",
     "appendix_h_core": "appendix_h_core.json",
     "appendix_h_ts": "appendix_h_ts.json",
+    "signal_search": "signal_search.json",
 }
 
 

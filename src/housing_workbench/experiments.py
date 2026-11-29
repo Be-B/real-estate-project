@@ -3,6 +3,7 @@
 import hashlib
 import re
 
+import numpy as np
 import pandas as pd
 
 from housing_workbench.validation import expanding_window_plan, holdout_masks, price_labels
@@ -10,6 +11,8 @@ from housing_workbench.validation import expanding_window_plan, holdout_masks, p
 POLICY_DIRECTIONS = ("tighten", "ease", "supply")
 POLICY_COLUMNS = ["policy_gap", *(f"policy_dir_{name}" for name in POLICY_DIRECTIONS)]
 _POLICY_EVENT_COLUMNS = ["announced_date", "name_ko", "direction", "issuer", "source_url", "note"]
+GANGNAM_CODES = ("11680", "11650", "11710")  # 강남구·서초구·송파구
+GANGNAM_COLUMNS = ["gangnam3_ret_6m", "gangnam3_ret_12m"]
 
 
 def validate_policy_events(events: pd.DataFrame) -> pd.DataFrame:
@@ -53,6 +56,49 @@ def policy_features(months: pd.Series, events: pd.DataFrame) -> pd.DataFrame:
     return table.reindex(months.to_numpy()).set_axis(months.index)
 
 
+def news_attention_shock(frame: pd.DataFrame) -> pd.Series:
+    """log(news_count / mean news_count of the 12 previous months) per district.
+
+    The current month is excluded from the trailing mean. Missing unless all 12 earlier
+    months are present and both counts are positive.
+    """
+    counts = pd.to_numeric(frame.news_count, errors="coerce").astype(float)
+    codes = frame.gu_code.astype(str)
+    periods = pd.PeriodIndex(frame.month, freq="M")
+    table = pd.Series(
+        counts.to_numpy(), index=pd.MultiIndex.from_arrays([codes, periods.astype(str)])
+    )
+    prior = np.column_stack(
+        [
+            table.reindex(
+                pd.MultiIndex.from_arrays([codes, (periods - lag).astype(str)])
+            ).to_numpy()
+            for lag in range(1, 13)
+        ]
+    )
+    trailing = prior.mean(axis=1)
+    current = counts.to_numpy()
+    valid = (current > 0) & (trailing > 0)
+    shock = np.full(len(frame), np.nan)
+    shock[valid] = np.log(current[valid] / trailing[valid])
+    return pd.Series(shock, index=frame.index)
+
+
+def gangnam_spillover(frame: pd.DataFrame) -> pd.DataFrame:
+    """Same-month mean of the 강남·서초·송파 ret_6m and ret_12m (available districts only)."""
+    rows = frame.loc[frame.gu_code.astype(str).isin(GANGNAM_CODES)]
+    if rows.empty:
+        raise ValueError("강남 파급(B0g)에는 강남구·서초구·송파구 행이 필요합니다.")
+    means = rows.groupby("month")[["ret_6m", "ret_12m"]].mean()
+    return pd.DataFrame(
+        {
+            column: frame.month.map(means[source])
+            for column, source in zip(GANGNAM_COLUMNS, ("ret_6m", "ret_12m"), strict=True)
+        },
+        index=frame.index,
+    )
+
+
 def run_holdout(
     panel: pd.DataFrame,
     *,
@@ -70,6 +116,10 @@ def run_holdout(
     cluster_feature: bool = False,
     policy_events: pd.DataFrame | None = None,
     opinion_only: bool = False,
+    news_attention_feature: bool = False,
+    gangnam_spillover_feature: bool = False,
+    target: str = "price",
+    topic_tone: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     # Optional analysis packages are loaded only by the offline command.
     try:
@@ -85,7 +135,15 @@ def run_holdout(
             "모델링 환경이 없습니다. uv sync --extra analysis를 실행하세요."
         ) from error
 
-    frame = price_labels(panel, horizon, reporting_lag)
+    frame = price_labels(panel, horizon, reporting_lag, target)
+    # Optional derived columns use the full panel (like the lag features) and only months at
+    # or before each row's origin month, under the same origin-month information convention.
+    if news_attention_feature:
+        if "news_count" not in frame:
+            raise ValueError("뉴스 관심도 충격(B0v)에는 news_count 열이 필요합니다.")
+        frame["news_attention"] = news_attention_shock(frame)
+    if gangnam_spillover_feature:
+        frame[GANGNAM_COLUMNS] = gangnam_spillover(frame)
     normalized_origin_start = None
     if origin_start is not None:
         if (
@@ -239,6 +297,56 @@ def run_holdout(
             ),
             "train_rows_before_first_event": int(train.policy_gap.isna().sum()),
             "evaluation_rows_before_first_event": int(test.policy_gap.isna().sum()),
+        }
+    if news_attention_feature:
+        groups["B0v"] = [*base, "news_attention"]
+        extra_context["news_attention_feature"] = {
+            "definition": (
+                "news_attention = log(news_count / mean news_count of the 12 previous months) "
+                "per district; the origin month is excluded from the trailing mean; missing "
+                "unless all 12 earlier months exist and both counts are positive; missing rows "
+                "are imputed by the training-median imputer with a missing indicator"
+            ),
+            "train_missing_rows": int(train.news_attention.isna().sum()),
+            "evaluation_missing_rows": int(test.news_attention.isna().sum()),
+        }
+    if gangnam_spillover_feature:
+        groups["B0g"] = [*base, *GANGNAM_COLUMNS]
+        extra_context["gangnam_spillover_feature"] = {
+            "districts": list(GANGNAM_CODES),
+            "definition": (
+                "gangnam3_ret_6m/12m = mean over 강남구·서초구·송파구 (available rows) of the "
+                "origin-month ret_6m/ret_12m, i.e. prices observed by the origin month under "
+                "the same convention as the B0 lag features"
+            ),
+            "train_missing_rows": int(train[GANGNAM_COLUMNS].isna().any(axis=1).sum()),
+            "evaluation_missing_rows": int(test[GANGNAM_COLUMNS].isna().any(axis=1).sum()),
+        }
+    if topic_tone is not None:
+        # Seoul-level monthly topic tones (protocol appendix I item 4), keyed by the news
+        # month and joined at the origin month like news_tone; the topic model must have been
+        # fitted on titles up to the last training origin month only.
+        topic_end = topic_tone.attrs.get("training_end")
+        if topic_end is None or str(topic_end) > str(train.month.max()):
+            raise ValueError("주제 논조의 토픽 학습 종료 월이 학습 구간 마지막 월보다 늦습니다.")
+        topic_columns = list(topic_tone.columns)
+        for rows in (train, test):
+            for column in topic_columns:
+                rows[column] = rows.month.map(topic_tone[column])
+        groups["B0topic"] = [*base, *topic_columns]
+        extra_context["topic_tone_feature"] = {
+            "training_end": str(topic_end),
+            "columns": topic_columns,
+            "train_missing_rows": int(train[topic_columns].isna().any(axis=1).sum()),
+            "evaluation_missing_rows": int(test[topic_columns].isna().any(axis=1).sum()),
+        }
+    if target != "price":
+        extra_context["target"] = {
+            "name": target,
+            "definition": "100 x log change of trade_cnt"
+            if target == "trade"
+            else "% change of jeonse_per_m2",
+            "persistence_baseline": "same change over the preceding horizon months",
         }
     if opinion_only:
         # Opinion-only groups: district one-hot alone (G0) plus news (N) or YouTube (Yo)
@@ -421,7 +529,7 @@ def run_holdout(
             "고정 설정 단일 holdout; rolling CV·튜닝·블록 CI는 후속 단계",
             "과거 신고 이력 미복원; 진정한 당시 정보 기반 검증이 아님",
             "정책·군집 예측 피처와 검증된 감성 라벨·미래 예측 구간은 포함하지 않음"
-            if not extra_context
+            if not {"cluster_feature", "policy_feature"} & set(extra_context)
             else "검증된 감성 라벨·미래 예측 구간은 포함하지 않음; 정책·군집 피처는 탐색적 B0p·B0c 비교로만 포함",
         ],
     }
@@ -444,6 +552,8 @@ def run_rolling_validation(
     cluster_feature: bool = False,
     policy_events: pd.DataFrame | None = None,
     opinion_only: bool = False,
+    news_attention_feature: bool = False,
+    gangnam_spillover_feature: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Refit fixed models in expanding windows; never tune on the final holdout."""
     plan = expanding_window_plan(
@@ -475,6 +585,8 @@ def run_rolling_validation(
             cluster_feature=cluster_feature,
             policy_events=policy_events,
             opinion_only=opinion_only,
+            news_attention_feature=news_attention_feature,
+            gangnam_spillover_feature=gangnam_spillover_feature,
         )
         metrics["fold"], predictions["fold"] = window["fold"], window["fold"]
         all_metrics.append(metrics)

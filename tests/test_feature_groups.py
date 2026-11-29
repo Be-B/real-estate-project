@@ -1,5 +1,6 @@
 import math
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -9,6 +10,8 @@ from test_clustering import panel_for_clustering
 
 from housing_workbench.clustering import cluster_districts
 from housing_workbench.experiments import (
+    gangnam_spillover,
+    news_attention_shock,
     policy_features,
     run_holdout,
     run_rolling_validation,
@@ -217,3 +220,93 @@ def test_train_cli_records_cluster_and_policy_groups(tmp_path):
     assert experiment["policy_feature"]["source_file"] == "policy.csv"
     assert len(experiment["policy_feature"]["source_sha256"]) == 64
     assert "토픽 피처" in manifest["not_implemented"]
+
+
+def panel_with_news(months=120, districts=25):
+    panel = panel_for_clustering(months=months, districts=districts)
+    t = (
+        pd.PeriodIndex(panel.month, freq="M").year * 12
+        + pd.PeriodIndex(panel.month, freq="M").month
+    )
+    panel["news_count"] = (20 + (t % 7) * 3 + panel.gu_code.astype(int) % 5).astype(float)
+    panel["news_tone"] = ((t % 5) - 2) / 4
+    return panel
+
+
+def test_b0v_b0g_off_by_default_and_on_leave_existing_groups_untouched():
+    panel = panel_with_news()
+    off = holdout(panel)
+    explicit = holdout(panel, news_attention_feature=False, gangnam_spillover_feature=False)
+    pd.testing.assert_frame_equal(off[0], explicit[0])
+    pd.testing.assert_frame_equal(off[1], explicit[1])
+    assert off[2] == explicit[2]
+    assert "news_attention_feature" not in off[2] and "gangnam_spillover_feature" not in off[2]
+
+    on_metrics, on_predictions, on_context = holdout(
+        panel, news_attention_feature=True, gangnam_spillover_feature=True
+    )
+    assert list(on_context["features"]) == ["B0", "B1", "B0v", "B0g"]
+    old = on_predictions.feature_group.isin(["baseline", "B0", "B1"])
+    pd.testing.assert_frame_equal(on_predictions.loc[old].reset_index(drop=True), off[1])
+    pd.testing.assert_frame_equal(
+        on_metrics.loc[on_metrics.feature_group.isin(["baseline", "B0", "B1"])].reset_index(
+            drop=True
+        ),
+        off[0],
+    )
+    for group in ("B0", "B1"):
+        assert on_context["feature_train_digests"][group] == off[2]["feature_train_digests"][group]
+
+
+def test_news_attention_uses_only_the_previous_twelve_months():
+    panel = panel_with_news(months=40, districts=2)
+    shock = news_attention_shock(panel)
+    one = panel.gu_code.eq(panel.gu_code.iloc[0])
+    counts = panel.loc[one, "news_count"].to_numpy()
+    values = shock[one].to_numpy()
+    assert np.isnan(values[:12]).all()
+    for t in (12, 20, 39):
+        assert values[t] == pytest.approx(math.log(counts[t] / counts[t - 12 : t].mean()))
+    changed = panel.copy()
+    changed.loc[changed.month.ge("2015-09"), "news_count"] *= 10
+    revised = news_attention_shock(changed)
+    early = panel.month.lt("2015-09")
+    pd.testing.assert_series_equal(revised[early], shock[early])
+
+
+def test_gangnam_spillover_is_the_origin_month_mean_of_three_districts():
+    from housing_workbench.validation import price_labels
+
+    panel = panel_with_news(months=60)
+    frame = price_labels(panel, 6, 1)
+    spill = gangnam_spillover(frame)
+    month = "2017-03"
+    rows = frame.loc[frame.month.eq(month) & frame.gu_code.isin(["11680", "11650", "11710"])]
+    target = spill.loc[frame.month.eq(month)]
+    assert (target.gangnam3_ret_6m == rows.ret_6m.mean()).all()
+    assert (target.gangnam3_ret_12m == rows.ret_12m.mean()).all()
+    changed = panel.copy()
+    changed.loc[changed.month.gt(month), "price_per_m2"] *= 3
+    revised = gangnam_spillover(price_labels(changed, 6, 1))
+    early = frame.month.le(month)
+    pd.testing.assert_frame_equal(revised[early], spill[early])
+    with pytest.raises(ValueError, match="강남구·서초구·송파구"):
+        gangnam_spillover(frame.loc[~frame.gu_code.isin(["11680", "11650", "11710"])])
+
+
+def test_train_cli_records_news_attention_and_gangnam_groups(tmp_path):
+    from housing_workbench.artifacts import load_bundle
+    from housing_workbench.cli import main
+
+    pytest.importorskip("xgboost")
+    csv, parent, output = tmp_path / "panel.csv", tmp_path / "parent", tmp_path / "trained"
+    panel_with_news().to_csv(csv, index=False)
+    importing = ["import-panel", "--csv", str(csv), "--source", "독립 합성 테스트 fixture"]
+    assert main([*importing, "--run-id", "test-only-parent", "--output", str(parent)]) == 0
+    arguments = ["train", "--bundle", str(parent), "--test-start", "2020-01"]
+    arguments += ["--test-end", "2020-06", "--run-id", "test-only-models", "--output", str(output)]
+    assert main([*arguments, "--news-attention-feature", "--gangnam-spillover-feature"]) == 0
+    experiment = load_bundle(output).manifest["experiment"]
+    assert {"B0v", "B0g"} <= set(experiment["features"])
+    assert experiment["gangnam_spillover_feature"]["districts"] == ["11680", "11650", "11710"]
+    assert "news_attention_feature" in experiment

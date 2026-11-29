@@ -265,6 +265,8 @@ def _train(args: argparse.Namespace) -> None:
             cluster_feature=args.cluster_feature,
             policy_events=policy_events,
             opinion_only=args.opinion_only,
+            news_attention_feature=args.news_attention_feature,
+            gangnam_spillover_feature=args.gangnam_spillover_feature,
         )
     metrics, predictions, context = run_holdout(
         bundle.panel,
@@ -281,6 +283,8 @@ def _train(args: argparse.Namespace) -> None:
         cluster_feature=args.cluster_feature,
         policy_events=policy_events,
         opinion_only=args.opinion_only,
+        news_attention_feature=args.news_attention_feature,
+        gangnam_spillover_feature=args.gangnam_spillover_feature,
     )
     if policy_events is not None:
         context["policy_feature"]["source_file"] = args.policy_events.name
@@ -921,6 +925,16 @@ def main(argv: list[str] | None = None) -> int:
         "--opinion-only",
         action="store_true",
         help="구 더미만 G0, 뉴스만 N, YouTube만 Yo 변수군을 더한 탐색 비교",
+    )
+    train.add_argument(
+        "--news-attention-feature",
+        action="store_true",
+        help="구 기사 수의 직전 12개월 평균 대비 로그 비율을 B0에 더한 B0v 탐색 비교",
+    )
+    train.add_argument(
+        "--gangnam-spillover-feature",
+        action="store_true",
+        help="강남·서초·송파 평균 6·12개월 변동률을 B0에 더한 B0g 탐색 비교",
     )
     analyze = commands.add_parser("analyze", help="저장된 실험의 EDA·회귀 진단·블록 CI·구 군집")
     analyze.add_argument("--bundle", type=Path, required=True)

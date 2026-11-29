@@ -1,13 +1,27 @@
 """월 단위 라벨과 학습/시험 분리. 패널 행 수를 개월 수로 취급하지 않는다."""
 
+import numpy as np
 import pandas as pd
 
 from housing_workbench.artifacts import validate_panel
 
+TARGETS = ("price", "trade", "jeonse")
 
-def price_labels(panel: pd.DataFrame, horizon: int = 24, reporting_lag: int = 1) -> pd.DataFrame:
-    if horizon not in (6, 12, 24):
-        raise ValueError("예측 기간은 6, 12, 24개월이어야 합니다.")
+
+def price_labels(
+    panel: pd.DataFrame, horizon: int = 24, reporting_lag: int = 1, target: str = "price"
+) -> pd.DataFrame:
+    """Labels at origin month m from values at m + horizon; features use months <= m.
+
+    ``target`` "price" (default) is the % change of price_per_m2. The exploratory
+    alternatives (protocol appendix I) are "trade", 100 x log change of trade_cnt (missing
+    when either count is not positive), and "jeonse", the % change of jeonse_per_m2.
+    ``past_return`` is the same quantity over the preceding ``horizon`` months.
+    """
+    if horizon not in (1, 3, 6, 12, 24):
+        raise ValueError("예측 기간은 1, 3, 6, 12, 24개월이어야 합니다.")
+    if target not in TARGETS:
+        raise ValueError("목표는 price, trade, jeonse 중 하나여야 합니다.")
     if isinstance(reporting_lag, bool) or not isinstance(reporting_lag, int) or reporting_lag < 0:
         raise ValueError("공표 지연은 0 이상의 정수 개월이어야 합니다.")
     frame = validate_panel(panel)
@@ -18,8 +32,28 @@ def price_labels(panel: pd.DataFrame, horizon: int = 24, reporting_lag: int = 1)
         index = pd.MultiIndex.from_arrays([frame.gu_code, (periods + offset).astype(str)])
         return pd.Series(prices.reindex(index).to_numpy(), index=frame.index)
 
-    frame["target"] = 100 * (lookup(horizon) / frame.price_per_m2 - 1)
-    frame["past_return"] = 100 * (frame.price_per_m2 / lookup(-horizon) - 1)
+    if target == "price":
+        frame["target"] = 100 * (lookup(horizon) / frame.price_per_m2 - 1)
+        frame["past_return"] = 100 * (frame.price_per_m2 / lookup(-horizon) - 1)
+    else:
+        column = "trade_cnt" if target == "trade" else "jeonse_per_m2"
+        if column not in frame:
+            raise ValueError(f"{target} 목표에는 {column} 열이 필요합니다.")
+        values = frame.set_index(["gu_code", "month"])[column].astype(float)
+        current = frame[column].astype(float)
+
+        def shifted(offset: int) -> pd.Series:
+            index = pd.MultiIndex.from_arrays([frame.gu_code, (periods + offset).astype(str)])
+            return pd.Series(values.reindex(index).to_numpy(), index=frame.index)
+
+        def change(later: pd.Series, earlier: pd.Series) -> pd.Series:
+            if target == "jeonse":
+                return 100 * (later / earlier - 1)
+            positive = later.gt(0) & earlier.gt(0)
+            return (100 * np.log(later.where(positive) / earlier.where(positive))).astype(float)
+
+        frame["target"] = change(shifted(horizon), current)
+        frame["past_return"] = change(current, shifted(-horizon))
     for lag in (6, 12):
         frame[f"ret_{lag}m"] = 100 * (frame.price_per_m2 / lookup(-lag) - 1)
     rates = frame.set_index(["gu_code", "month"]).base_rate

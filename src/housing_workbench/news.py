@@ -350,8 +350,13 @@ def fit_news_topics(
     n_topics: int = 3,
     max_training_articles: int = 20000,
     tokenizer: str = "regex",
+    return_article_topics: bool = False,
 ) -> dict:
-    """Fit TF-IDF keywords and count-based LDA on training titles only."""
+    """Fit TF-IDF keywords and count-based LDA on training titles only.
+
+    With ``return_article_topics`` the result also holds ``article_topics``, the argmax
+    topic number (1-based) of every input title in input order.
+    """
     if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", str(training_end)):
         raise ValueError("토픽 학습 종료 월은 YYYY-MM 형식이어야 합니다.")
     if tokenizer not in ("regex", "kiwi"):
@@ -450,6 +455,9 @@ def fit_news_topics(
     monthly = pd.DataFrame(shares, columns=[f"topic_{i}_share" for i in range(1, n_topics + 1)])
     monthly["month"] = articles.month.to_numpy()
     monthly_rows = monthly.groupby("month", as_index=False).mean().to_dict(orient="records")
+    extra = (
+        {"article_topics": (shares.argmax(axis=1) + 1).tolist()} if return_article_topics else {}
+    )
     return {
         "status": "ok",
         "training_end": training_end,
@@ -473,4 +481,5 @@ def fit_news_topics(
         "topics": topic_terms,
         "monthly_topic_shares": monthly_rows,
         "notice": "제목 원문은 결과에 포함하지 않으며 토픽은 학습 종료 월까지의 제목으로만 적합했습니다.",
+        **extra,
     }

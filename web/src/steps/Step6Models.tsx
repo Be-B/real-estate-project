@@ -15,7 +15,7 @@ import { GROUP_LABELS, type Comparison, type HistoryExtension, type HorizonRun, 
 import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, newsMeasureRuns, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 import { useFilters, useParam } from "@/lib/state";
-import { DongMatchingModelPanel, EffectBoundsPanel, FeatureGroupsPanel, LocationMatchingModelPanel, OpinionOnlyPanel, ShapPanel, SopmiModelPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
+import { AddedFeaturesPanel, DirectionPanel, DongMatchingModelPanel, FormalTestsPanel, EffectBoundsPanel, FeatureGroupsPanel, LocationMatchingModelPanel, OpinionOnlyPanel, ShapPanel, SopmiModelPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
 
 const MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
 const GROUPS = ["S0", "B0", "B1", "B2"];
@@ -90,6 +90,12 @@ export function Step6Models() {
       <SopmiModelPanel />
 
       <OpinionOnlyPanel />
+
+      <FormalTestsPanel />
+
+      <DirectionPanel />
+
+      <AddedFeaturesPanel />
 
       <YoutubeExperimentPanel />
 

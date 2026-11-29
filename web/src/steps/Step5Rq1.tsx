@@ -12,6 +12,7 @@ import { FEATURE_LABELS, type HorizonRq1 } from "@/lib/data";
 import { ciIncludesZero, ciPendingText } from "@/lib/derived";
 import { fmt } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { EventStudyPanel, SeoulTimeSeriesPanel } from "@/sections/PlanExtras";
 
 type Verdict = "pass" | "fail" | "na";
 
@@ -217,7 +218,11 @@ export function Step5Rq1() {
         </Panel>
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <SeoulTimeSeriesPanel />
+
+      <EventStudyPanel />
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <Panel>
           <ChartBlock
             title={

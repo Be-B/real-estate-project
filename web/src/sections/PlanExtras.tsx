@@ -17,17 +17,28 @@ import {
   ciAboveZero,
   ciBelowZero,
   ciPendingText,
+  directionSummary,
   dongMatchingSummary,
   effectBoundsSummary,
+  eventStudySummary,
+  EVENT_LABELS,
+  featureAdditionsSummary,
   featureGroupSummary,
+  formalTestsSummary,
   kpiSummary,
   locationMatchingSummary,
   MEASURE_LABELS,
+  newsOnlyLocationSummary,
   opinionOnlySummary,
   rq3Summary,
+  searchTrendsSummary,
   seasonalitySummary,
+  seoulTimeSeriesSummary,
   shapSummary,
   sopmiSummary,
+  TS_PERIOD_LABELS,
+  type TsMeasure,
+  type TsPeriod,
   youtubeLlmSummary,
   youtubeLlmVsProxy,
 } from "@/lib/derived";
@@ -1298,6 +1309,390 @@ export function SopmiModelPanel() {
         </Disclosure>
       </Panel>
       <p className="mt-3 text-xs text-muted">{sp.notice} 12·24개월은 블록 수가 적어 구간을 보류했고, 사전을 결과를 본 뒤 고치지 않았으며, 다중 비교를 보정하지 않았습니다.</p>
+    </section>
+  );
+}
+
+/* ================= Appendix H (literature-based additions) ================= */
+
+const H_MEASURES: Record<string, string> = { news_lexicon: "사전 지수", news_classifier: "분류 모델 지수", news_llm: "LLM 지수", news_location: "위치 개체명 LLM 지수" };
+const range2 = (r: [number, number] | null | undefined) => (r ? `${r[0].toFixed(2)}~${r[1].toFixed(2)}` : "—");
+const sigP = (p: number | null | undefined, note?: string) => {
+  const hit = typeof p === "number" && p < 0.05;
+  return (
+    <span className={hit ? "font-semibold text-ink" : "text-ink-2"}>
+      {fmt.p(p)}
+      {hit && note ? <span className="ml-1 text-2xs font-normal text-caution">{note}</span> : null}
+    </span>
+  );
+};
+
+/* ---------- Step 5: Seoul monthly VAR / Granger / local projections ---------- */
+
+export function SeoulTimeSeriesPanel() {
+  const { bundle } = useWorkbench();
+  const t = useChartTheme();
+  const s = seoulTimeSeriesSummary(bundle.appendix_h_ts);
+  if (!s) return null;
+  const pathData = Array.from({ length: 12 }, (_, i) => {
+    const h = i + 1;
+    const at = (p: TsPeriod, m: TsMeasure) => s.get(p, m).lpTone.path.find((x) => x.h === h)?.coef_pp ?? null;
+    return { h: String(h), preLlm: at("pre_test_2014_2021", "llm"), preLoc: at("pre_test_2014_2021", "location"), fullLlm: at("full", "llm"), fullLoc: at("full", "location") };
+  });
+  const peakRows: IntervalRow[] = s.cells.map((c) => ({
+    label: `${TS_PERIOD_LABELS[c.period]} · ${c.measure === "llm" ? "제목 지수" : "위치 지수"}`,
+    sub: `최대 반응 ${c.lpTone.peak_abs.h}개월 뒤 · VAR 관측 ${c.observations}개월`,
+    value: c.lpTone.peak_abs.coef_pp,
+    ci: c.lpTone.peak_abs.ci_95,
+    tone: c.period === "full" ? "worse" : "emphasis",
+  }));
+  const gRows = s.cells.map((c) => ({
+    구분: `${TS_PERIOD_LABELS[c.period]} · ${c.measure === "llm" ? "제목 지수" : "위치 지수"}`,
+    a: c.toneToPrice.p_value,
+    b: c.countToPrice.p_value,
+    c: c.priceToTone.p_value,
+    d: c.priceToCount.p_value,
+  }));
+  const pre = s.get("pre_test_2014_2021", "llm");
+  const preLoc = s.get("pre_test_2014_2021", "location");
+  return (
+    <section className="mt-10" aria-labelledby="ts-title">
+      <h2 id="ts-title" className={H2}>
+        서울 월 단위 시계열: 표본 안에서는 뉴스가 앞섰나 <Badge tone="caution">탐색적 · 표본 내</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        해외 문헌(<Term id="granger">그레인저 인과</Term>를 쓴 연구 등)처럼 서울 전체를 월 하나의 점으로 놓고 집값 변동률·뉴스 논조·기사 수를 <Term id="var">VAR</Term>로 묶었습니다. 표본 안에서 설명되는 관계이며 시험 기간 예측과는 다른 질문입니다.
+      </p>
+      <Takeaways
+        items={[
+          {
+            figure: `2022년 이전 p = ${fmt.d3(pre.toneToPrice.p_value)} · ${fmt.d3(preLoc.toneToPrice.p_value)}`,
+            text: `${pre.start}~${pre.end}에는 뉴스 논조가 집값을 그레인저 인과하는 결과가 나왔습니다(제목 지수 · 위치 지수). 기사 수는 제목 지수 모형에서 집값과 양방향 모두 유의했고, 위치 지수 모형에서는 기사 수 → 집값만 유의했습니다.`,
+            source: "appendix_h_ts · VAR 그레인저 F 검정",
+          },
+          {
+            figure: `전체 기간 p ${range2(s.fullToneCountPRange)}`,
+            text: `전체 기간(~${s.get("full", "llm").end})으로 넓히면 논조·기사 수 모두 집값을 앞서지 못했습니다(유의하지 않음).`,
+            source: "appendix_h_ts · 전체 기간 VAR",
+          },
+          {
+            figure: "3개월 뒤 반응: 유의 → 유의하지 않음",
+            text: `논조 1 SD 충격 3개월 뒤 반응은 2022년 이전 ${fmt.pp2(s.preAt3?.[0])}~${fmt.pp2(s.preAt3?.[1])}로 ${s.preAt3Significant ? "유의했지만" : "유의하지 않았고"}, 전체 기간의 같은 시차 반응은 ${fmt.pp2(s.fullAt3?.[0])}·${fmt.pp2(s.fullAt3?.[1])}로 ${s.fullAt3Zero ? "유의하지 않았습니다" : "일부 유의했습니다"}. 전체 기간의 최대 반응(${fmt.pp2(s.fullPeak?.[0])}~${fmt.pp2(s.fullPeak?.[1])})은 다른 시점에 나타납니다.`,
+            source: "appendix_h_ts · 국소 투영",
+          },
+        ]}
+      />
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <Panel title="그레인저 인과 p값 (VAR 시차 AIC)" description={`p < 0.05는 굵게 표시합니다. VAR 시차 ${s.cells[0].lags}, 관측 ${s.cells[0].observations}개월(2022년 이전)·${s.cells[2].observations}개월(전체).`}>
+          <ReadingGuide
+            className="mb-3"
+            items={[
+              "‘뉴스 → 집값’ 열은 뉴스의 과거 값이 집값 변동률의 미래를 예측하는 데 도움이 되는지의 p값입니다. 작을수록 도움이 된다는 뜻입니다.",
+              "‘집값 → 뉴스’ 열이 함께 작으면 뉴스가 집값을 앞선 것이 아니라 서로 따라간 것일 수 있습니다.",
+            ]}
+          />
+          <DataTable
+            caption="그레인저 인과 검정 p값"
+            rows={gRows}
+            columns={[
+              { key: "구분", label: "기간 · 측정", className: "whitespace-nowrap" },
+              { key: "a", label: "논조→집값", align: "right", render: (r) => sigP(r.a) },
+              { key: "b", label: "기사수→집값", align: "right", render: (r) => sigP(r.b) },
+              { key: "c", label: "집값→논조", align: "right", render: (r) => sigP(r.c) },
+              { key: "d", label: "집값→기사수", align: "right", render: (r) => sigP(r.d) },
+            ]}
+          />
+        </Panel>
+        <Panel title="논조 충격 뒤 집값 변동률 반응" description="논조가 1 SD 높아진 뒤 시차별 월 변동률 반응(%p)입니다. 선은 12개월까지의 경로입니다.">
+          <ChartBlock
+            title={<><Term id="localProjection" /> 반응 경로</>}
+            howToRead={["선이 0 위면 논조가 평소보다 낙관적일 때 집값이 더 올랐다는 뜻입니다. 실선(2022년 이전)은 3개월 뒤 크게 내려가고, 점선(전체)은 같은 시점에 0 근처이며 최대 반응은 다른 시점에 나타납니다."]}
+            legend={
+              <Legend
+                items={[
+                  { label: "2022년 이전 · 제목", color: t.series[0], kind: "line" },
+                  { label: "2022년 이전 · 위치", color: t.series[2], kind: "line" },
+                  { label: "전체 · 제목", color: t.series[1], kind: "dash" },
+                  { label: "전체 · 위치", color: t.series[4], kind: "dash" },
+                ]}
+              />
+            }
+          >
+            <TimeSeriesChart
+              data={pathData}
+              xKey="h"
+              xFormatter={(v) => `${v}개월`}
+              series={[
+                { key: "preLlm", label: "2022년 이전 · 제목", color: t.series[0] },
+                { key: "preLoc", label: "2022년 이전 · 위치", color: t.series[2] },
+                { key: "fullLlm", label: "전체 · 제목", color: t.series[1], dash: true },
+                { key: "fullLoc", label: "전체 · 위치", color: t.series[4], dash: true },
+              ]}
+              yUnit="%p"
+              refY={0}
+              height={250}
+              yTickFormatter={(v) => v.toFixed(1)}
+              ariaLabel="논조 충격 후 집값 변동률 국소 투영 반응, 2022년 이전과 전체 기간"
+            />
+          </ChartBlock>
+        </Panel>
+      </div>
+      <Panel className="mt-6" title="최대 반응과 95% 구간 (Newey–West)" description="시차 1~12개월 중 절댓값이 가장 큰 반응입니다. 시차를 고르면 다중 비교가 생겨 구간이 좁게 읽힐 수 있습니다.">
+        <IntervalPlot ariaLabel="논조 충격의 최대 반응과 95% 구간, 기간별" negativeLabel="집값 변동률 낮아짐" positiveLabel="집값 변동률 높아짐" rows={peakRows} />
+        <p className="mt-3 text-sm text-ink-2">
+          같은 3개월 뒤로 맞춰 보면 2022년 이전은 {s.cells.filter((c) => c.period !== "full").map((c) => `${fmt.pp2(c.lpAt3.coef_pp)} ${fmt.ci(c.lpAt3.ci_95)}`).join(", ")}, 전체 기간은 {s.cells.filter((c) => c.period === "full").map((c) => `${fmt.pp2(c.lpAt3.coef_pp)} ${fmt.ci(c.lpAt3.ci_95)}`).join(", ")}로 {s.fullAt3Zero ? "구간이 0을 포함합니다" : "일부는 0을 포함하지 않습니다"}.
+        </p>
+      </Panel>
+      <Caveat className="mt-4" tone="info" title="표본 안의 관계는 2022년 이후 이어지지 않았고 예측 이득으로도 이어지지 않았습니다">
+        해외 문헌처럼 표본 내에서는 뉴스가 집값을 앞서는 관계가 보이지만, 그 관계는 2022년 이후 유지되지 않았고 표본 외 예측 이득으로 이어지지 않았습니다(6단계). 그레인저 인과는 인과가 아닌 시간상 선행이며, 월 단위로 합친 서울 시계열이라 구별 효과를 보지 않습니다.
+      </Caveat>
+      <p className="mt-3 text-xs text-muted">{bundle.appendix_h_ts?.notice}</p>
+    </section>
+  );
+}
+
+/* ---------- Step 5: policy event study ---------- */
+
+export function EventStudyPanel() {
+  const { bundle } = useWorkbench();
+  const t = useChartTheme();
+  const e = eventStudySummary(bundle.appendix_h_ts);
+  if (!e) return null;
+  const rows: IntervalRow[] = e.rows.map((r) => ({
+    label: `${EVENT_LABELS[r.direction]} ${r.events}건`,
+    sub: `연도 블록 ${r.year_blocks}개 · 발표 전 ${fmt.pp2(r.pre_mean_pp)} → 후 ${fmt.pp2(r.post_mean_pp)}`,
+    value: r.post_minus_pre_pp,
+    ci: r.ci_95,
+    pending: r.ci_95 ? null : "신뢰구간 보류",
+  }));
+  return (
+    <section className="mt-10" aria-labelledby="ev-title">
+      <h2 id="ev-title" className={H2}>
+        정책 <Term id="eventStudy">사건 연구</Term>: 발표 전후 서울 변동률 <Badge tone="caution">탐색적</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        부동산 대책 {e.totalEvents}건 중 발표 전후 창(−3~+6개월)이 온전한 {e.eventsUsed}건으로, 발표 후 6개월 평균에서 발표 전 3개월 평균을 뺐습니다. 신뢰구간은 발표 연도를 통째로 다시 뽑는 블록 부트스트랩입니다.
+      </p>
+      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <Panel title="발표 후 − 발표 전 평균 변동률과 95% 구간" description="모든 구간이 0을 포함했습니다.">
+          <IntervalPlot ariaLabel="정책 유형별 발표 후 6개월 − 발표 전 3개월 서울 월 변동률 차이와 95% 구간" negativeLabel="발표 후 둔화" positiveLabel="발표 후 가속" rows={rows} />
+        </Panel>
+        <Panel title="발표 전후 평균 경로" description="0 = 발표월. 월 변동률(%p)의 유형별 평균입니다.">
+          <TimeSeriesChart
+            data={e.path}
+            xKey="k"
+            xFormatter={(v) => (v === "0" ? "발표월" : `${v}개월`)}
+            series={e.rows.map((r, i) => ({ key: r.direction, label: EVENT_LABELS[r.direction], color: t.series[i === 0 ? 0 : i === 1 ? 1 : 2] }))}
+            yUnit="%p"
+            refY={0}
+            height={230}
+            yTickFormatter={(v) => v.toFixed(1)}
+            ariaLabel="정책 유형별 발표 전후 서울 월 변동률 평균 경로"
+          />
+        </Panel>
+      </div>
+      <Caveat className="mt-4" title="대책이 겹쳐 개별 효과를 떼어 볼 수 없습니다">
+        {e.totalEvents}건 중 {e.overlapped}건의 창에 다른 대책이 겹치고 {e.sameDirection}건은 같은 방향의 대책이 겹칩니다. 평균 경로에는 다른 대책의 영향이 섞이며, 사건이 독립이 아닙니다. 완화(+) 쪽이 커 보여도 구간은 0을 포함합니다.
+      </Caveat>
+    </section>
+  );
+}
+
+/* ---------- Step 6: formal predictive-accuracy tests ---------- */
+
+export function FormalTestsPanel() {
+  const { bundle } = useWorkbench();
+  const f = formalTestsSummary(bundle.appendix_h_core);
+  if (!f) return null;
+  const against = f.dmAbsAgainstNews[0];
+  const pair = (a: number, b: number) => `${a} / ${b}`;
+  const six = f.six.map((x) => ({
+    측정: H_MEASURES[x.measure] ?? x.measure,
+    설정: `${x.group} ${x.model}`,
+    sq: x.dm_squared,
+    ab: x.dm_absolute,
+    cw: x.cw_squared,
+  }));
+  return (
+    <section className="mt-10" aria-labelledby="ft-title">
+      <h2 id="ft-title" className={H2}>
+        정식 예측력 검정: <Term id="dieboldMariano">DM</Term>과 <Term id="clarkWest">Clark–West</Term> <Badge tone="caution">탐색적</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        뉴스 변수군(B1·B2)과 같은 모델 B0의 비교 {f.all.tests}쌍(측정 4 × 변수군 2 × 모델 3 × 예측 기간 3)을 저장된 시험 예측에 적용했습니다. 월별 구 평균 오차 차이를 쓰며 Newey–West 분산과 소표본 보정(HLN)을 썼습니다.
+      </p>
+      <Takeaways
+        items={[
+          {
+            figure: `DM ${f.h6.dmSqNews}/${f.h6.tests}`,
+            text: `6개월 제곱오차 기준으로 뉴스가 유의하게 나은 경우는 ${f.h6.dmSqNews}/${f.h6.tests}입니다. 절대오차 기준의 유일한 기각(${f.h6.dmAbsRef}/${f.h6.tests})은 ${against ? `${H_MEASURES[against.measure]} ${against.group} ${against.model}로 ` : ""}뉴스가 더 나쁜 쪽이었습니다.`,
+            source: "appendix_h_core · DM(HLN) 양측 5%",
+          },
+          {
+            figure: `CW ${f.h6.cw}/${f.h6.tests} · ${f.all.cw}/${f.all.tests}`,
+            text: `중첩 모델용 Clark–West는 6개월 ${f.h6.cw}/${f.h6.tests}, 전체 ${f.all.cw}/${f.all.tests}를 기각했습니다. 하지만 이는 ‘뉴스 계수가 0이 아닐 수 있다’는 뜻이지 실제 오차가 줄었다는 뜻이 아닙니다.`,
+            source: "appendix_h_core · Clark–West 단측 5%",
+          },
+          {
+            figure: `기각의 ${f.h24.cw}/${f.all.cw}가 24개월`,
+            text: `기각 대부분은 비중첩 블록이 1개뿐이고 HAC 추정이 불안정한 24개월에서 나왔습니다. 12·24개월 DM에서 뉴스가 나은 경우는 제곱오차 ${f.longDmSq}/${f.longTests}, 절대오차 ${f.longDmAbs}/${f.longTests}이었습니다. 유튜브 Y1은 B1보다 나은 경우가 ${f.y1?.favorsY1 ?? 0}건이고 제곱오차 ${f.y1?.worseSq ?? 0}/${f.y1?.tests ?? 12}는 오히려 유의하게 나빴습니다.`,
+            source: "appendix_h_core · 예측 기간별 집계",
+          },
+        ]}
+      />
+      <Panel className="mt-6" title="예측 기간별 기각 수" description="‘뉴스 / 기준’은 뉴스 모델이 유의하게 나은 수 / B0가 유의하게 나은 수입니다(양측 5%).">
+        <ReadingGuide
+          className="mb-3"
+          items={[
+            "DM은 ‘두 모델의 오차가 같다’를 검정합니다. 뉴스가 나은 쪽으로 기각돼야 ‘오차를 줄였다’고 말할 수 있습니다.",
+            "Clark–West는 ‘뉴스 변수에 예측 정보가 있을 수 있다’를 봅니다. 큰 모델이 추정 잡음 때문에 불리해지는 것을 보정한 단측 검정이라 DM보다 쉽게 기각됩니다.",
+          ]}
+        />
+        <DataTable
+          caption="DM과 Clark–West 기각 수, 예측 기간별"
+          rows={f.rows}
+          highlight={(r) => r.key === "all"}
+          columns={[
+            { key: "label", label: "예측 기간", className: "whitespace-nowrap font-semibold" },
+            { key: "tests", label: "비교 수", align: "right" },
+            { key: "dmSq", label: "DM 제곱오차 (뉴스 / 기준)", align: "right", render: (r) => pair(r.dmSqNews, r.dmSqRef) },
+            { key: "dmAbs", label: "DM 절대오차 (뉴스 / 기준)", align: "right", render: (r) => pair(r.dmAbsNews, r.dmAbsRef) },
+            { key: "cw", label: "Clark–West 기각", align: "right", render: (r) => `${r.cw} / ${r.tests}` },
+          ]}
+        />
+        <p className="mt-4">
+          <span className="seal-inline text-base!">판정: DM으로도 뉴스의 오차 감소 근거 없음</span>
+        </p>
+      </Panel>
+      <Caveat className="mt-4" tone="info" title="Clark–West 기각을 ‘뉴스가 도움이 된다’로 읽지 마세요">
+        Clark–West는 제곱오차에만 정의되고 ‘추가한 변수가 예측 정보를 가질 수 있는가’를 묻습니다. 6개월에서 일부 기각돼도 같은 비교의 DM은 기각되지 않았습니다. 24개월은 비중첩 블록이 1개뿐이라 이 검정들의 추정이 불안정합니다.
+      </Caveat>
+      <Disclosure title="6개월 24개 비교의 p값 전체 보기" className="mt-4">
+        <DataTable
+          caption="6개월 뉴스 변수군 − B0 비교의 DM·Clark–West p값"
+          rows={six}
+          maxHeight={420}
+          columns={[
+            { key: "측정", label: "뉴스 측정", className: "whitespace-nowrap" },
+            { key: "설정", label: "설정", className: "whitespace-nowrap" },
+            { key: "sq", label: "DM 제곱 p", align: "right", render: (r) => sigP(r.sq.p_value, (r.sq.statistic ?? 0) > 0 ? "뉴스 나쁨" : "뉴스 나음") },
+            { key: "ab", label: "DM 절대 p", align: "right", render: (r) => sigP(r.ab.p_value, (r.ab.statistic ?? 0) > 0 ? "뉴스 나쁨" : "뉴스 나음") },
+            { key: "cw", label: "Clark–West p", align: "right", render: (r) => sigP(r.cw.p_value, "기각") },
+          ]}
+        />
+      </Disclosure>
+      <p className="mt-3 text-xs text-muted">{f.notice}</p>
+    </section>
+  );
+}
+
+/* ---------- Step 6: direction hit rates ---------- */
+
+export function DirectionPanel() {
+  const { bundle } = useWorkbench();
+  const d = directionSummary(bundle.appendix_h_core);
+  if (!d) return null;
+  const rows = d.rows.map((r) => ({
+    h: `${r.horizon}개월`,
+    always: r.alwaysUp ? fmt.d2(r.alwaysUp[0]) : "—",
+    b0: range2(r.b0),
+    news: range2(r.newsHit),
+    up: r.predictedUpShare ? `${fmt.share1(r.predictedUpShare[0])}~${fmt.share1(r.predictedUpShare[1])}` : "—",
+    constant: r.allConstantUp,
+  }));
+  return (
+    <section className="mt-10" aria-labelledby="dir-title">
+      <h2 id="dir-title" className={H2}>
+        <Term id="directionHit">방향 예측</Term>: 오를지 내릴지는 맞혔나 <Badge tone="caution">탐색적</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        오차 크기가 아니라 상승(&gt; 0)·하락만 맞히는지 봤습니다. 상승기가 많아 ‘항상 상승’ 기준선의 적중률이 이미 높으므로 반드시 그 값과 비교합니다.
+      </p>
+      <Panel className="mt-4" title="적중률 범위: 뉴스 모델 vs 뉴스 없는 B0 vs ‘항상 상승’" description="뉴스 4가지 측정 × 모델 3가지의 최소~최대입니다.">
+        <DataTable
+          caption="방향 적중률, 예측 기간별"
+          rows={rows}
+          columns={[
+            { key: "h", label: "예측 기간", className: "whitespace-nowrap font-semibold" },
+            { key: "always", label: "‘항상 상승’", align: "right" },
+            { key: "b0", label: "B0 (뉴스 없음)", align: "right" },
+            { key: "news", label: "B1·B2 (뉴스)", align: "right" },
+            { key: "up", label: "‘상승’ 예측 비율", align: "right" },
+          ]}
+        />
+        <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-ink-2 marker:text-muted">
+          <li>
+            6개월 뉴스 모델의 적중률({range2(d.h6.newsHit)})은 ‘항상 상승’({d.h6.alwaysUp ? fmt.d2(d.h6.alwaysUp[0]) : "—"})보다 조금 높지만, 뉴스 없는 B0({range2(d.h6.b0)})도 같은 수준이라 뉴스가 더한 것은 없었습니다.
+          </li>
+          <li>{d.h24.allConstantUp ? "24개월은 모든 모델이 모든 경우 ‘상승’을 예측해 적중률이 ‘항상 상승’과 같았습니다." : "24개월 결과는 표를 참고하세요."}</li>
+          <li>Pesaran–Timmermann 검정은 구·월 행이 서로 독립이라고 가정해 p값이 과하게 작게 나옵니다. 그래서 p값은 결론에 쓰지 않았습니다.</li>
+        </ul>
+      </Panel>
+    </section>
+  );
+}
+
+/* ---------- Step 6: news-only (location) and added features B0v / B0g / B0t ---------- */
+
+export function AddedFeaturesPanel() {
+  const { bundle } = useWorkbench();
+  const n = newsOnlyLocationSummary(bundle.appendix_h_core);
+  const a = featureAdditionsSummary(bundle.appendix_h_core);
+  const g = searchTrendsSummary(bundle.appendix_h_ts);
+  if (!n || !a) return null;
+  const rows = (cs: typeof a.b0v, sub: string): IntervalRow[] =>
+    cs.map((c) => ({ label: c.model, sub: `${sub} · 블록 ${c.effective_nonoverlap_blocks}개`, value: c.mean_error_difference_pp, ci: c.ci_95 ?? null, pending: ciPendingText(c), tone: toneOf(c.ci_95) }));
+  const worse = n.worse[0];
+  const better = a.b0vBetter[0];
+  return (
+    <section className="mt-10" aria-labelledby="add-title">
+      <h2 id="add-title" className={H2}>
+        변수를 바꿔 다시: 뉴스만·관심도·강남 파급·검색량 <Badge tone="caution">탐색적 · 6개월</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        문헌이 제안한 변수를 하나씩 더해 같은 모델의 오차 차이(변형 − 기준)를 봤습니다. 음수면 변형이 나은 것이고, 12·24개월은 블록이 부족해 구간을 보류했습니다.
+      </p>
+      <Takeaways
+        items={[
+          {
+            figure: worse ? `뉴스만 ${worse.model} ${fmt.pp2(worse.mean_error_difference_pp)}` : "뉴스만: 이득 없음",
+            text: `위치 지수로 만든 뉴스만 모델은 구만 아는 모델(G0)보다 나은 경우가 ${n.better.length}건이었고, ${worse ? `${worse.model}은 ${fmt.ci(worse.ci_95)}로 유의하게 나빴습니다.` : "모두 0을 포함했습니다."}`,
+            source: "appendix_h_core · 뉴스만 − G0 (6개월)",
+          },
+          {
+            figure: better ? `B0v ${better.model} ${fmt.pp3(better.mean_error_difference_pp)}` : "B0v: 이득 없음",
+            text: `기사 수가 평소보다 늘었는지(관심도 충격)를 더한 B0v는 ${better ? `${better.model}만 ${fmt.ci(better.ci_95, 3)}로 작게 나아졌고` : "구간이 모두 0을 포함했고"}, 강남3구 상승률(강남 파급)을 더한 B0g는 ${a.b0gIncludingZero}/${a.b0g.length}가 0을 포함했습니다.`,
+            source: "appendix_h_core · B0v/B0g − B0 (6개월)",
+          },
+          {
+            figure: g ? `B0t 0 포함 ${g.holdoutIncludingZero}/${g.holdout.length}` : "검색량 없음",
+            text: g ? `Google Trends 검색량을 더한 B0t는 6개월 holdout에서 모두 0을 포함했습니다. 앞의 두 검색어는 값이 거의 0이었습니다.` : "",
+            source: "appendix_h_ts · B0t − B0 (6개월 holdout)",
+          },
+        ]}
+      />
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Panel title="뉴스만 모델 − 구만 아는 모델 (G0)" description="뉴스 논조·기사 수만 쓴 모델이 구 이름만 아는 모델을 이기는지입니다. 양수면 뉴스만 모델이 나쁩니다.">
+          <IntervalPlot ariaLabel="위치 개체명 지수 뉴스만 모델과 G0의 6개월 오차 차이" negativeLabel="뉴스만이 나음" positiveLabel="G0가 나음" rows={rows(n.vsG0, "뉴스만 − G0")} />
+        </Panel>
+        <Panel title="B0v (관심도 충격) − B0" description="log(기사 수 / 직전 12개월 평균 기사 수)를 더했습니다.">
+          <IntervalPlot ariaLabel="B0v와 B0의 6개월 오차 차이" negativeLabel="B0v가 나음" positiveLabel="B0가 나음" digits={3} rows={rows(a.b0v, "B0v − B0")} />
+        </Panel>
+        <Panel title="B0g (강남 파급) − B0" description="강남·서초·송파의 기준 월 직전 6·12개월 변동률 평균을 더했습니다.">
+          <IntervalPlot ariaLabel="B0g와 B0의 6개월 오차 차이" negativeLabel="B0g가 나음" positiveLabel="B0가 나음" digits={3} rows={rows(a.b0g, "B0g − B0")} />
+        </Panel>
+        {g && (
+          <Panel title={<>B0t (<Term id="googleTrends" />) − B0</>} description={`검색어 ${g.terms.length}개, ${g.first}~${g.last} 월별. B0 재현 확인 ${g.replicated ? "통과" : "실패"}.`}>
+            <IntervalPlot ariaLabel="B0t와 B0의 6개월 holdout 오차 차이" negativeLabel="B0t가 나음" positiveLabel="B0가 나음" digits={3} rows={rows(g.holdout, "B0t − B0")} />
+            <p className="mt-3 text-xs text-muted">
+              {g.terms.map((x) => `${x.label} 평균 ${fmt.d1(x.mean)}(값 2 이하 ${fmt.share1(x.share_le_2)})`).join(" · ")}. 시험 이전 반복 검증을 합친 값에서는 {g.rollingBetter.map((c) => `${c.model} ${fmt.pp3(c.mean_error_difference_pp)} ${fmt.ci(c.ci_95, 3)}`).join(", ") || "개선 없음"}만 구간이 0을 벗어났지만 보정하지 않은 여러 비교 중 하나입니다.
+            </p>
+          </Panel>
+        )}
+      </div>
+      <p className="mt-3 text-xs text-muted">
+        B0v·B0g는 같은 실행의 B0 예측을 그대로 재현했습니다({a.identical ? "확인" : "불일치"}). {bundle.appendix_h_core?.notice}
+      </p>
     </section>
   );
 }

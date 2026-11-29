@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { Comparison, PanelData, WorkbenchBundle } from "./data";
-import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, findLlmHorizon, newsMeasureRuns, toneMeasures, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary, rq3Summary, kpiSummary, featureGroupSummary, seasonalitySummary, shapSummary, youtubeLlmSummary, effectBoundsSummary, dongMatchingSummary, opinionOnlySummary, sopmiSummary, locationMatchingSummary } from "./derived";
+import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, findLlmHorizon, newsMeasureRuns, toneMeasures, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary, rq3Summary, kpiSummary, featureGroupSummary, seasonalitySummary, shapSummary, youtubeLlmSummary, effectBoundsSummary, dongMatchingSummary, opinionOnlySummary, sopmiSummary, locationMatchingSummary, formalTestsSummary, directionSummary, newsOnlyLocationSummary, featureAdditionsSummary, seoulTimeSeriesSummary, eventStudySummary, searchTrendsSummary } from "./derived";
 
 // Checks the derived figures against the numbers published in docs/research-results.md.
 const dataDir = fileURLToPath(new URL("../../public/data/", import.meta.url));
@@ -583,5 +583,91 @@ describe("BigKinds location entities match research-results.md (빅카인즈 위
   });
   it("post-hoc sole-entity counts", () => {
     expect(Object.fromEntries(l.soleEntity)).toEqual({ 중동: 2051, 중구: 7372, 강서구: 2469, 목동: 1349 });
+  });
+});
+
+describe("literature-based additions match research-results.md (문헌 기반 추가 방법)", () => {
+  const f = formalTestsSummary(bundle.appendix_h_core)!;
+  it("DM: 0/24 squared at 6 months, one absolute rejection and it goes against news", () => {
+    expect(bundle.appendix_h_core?.schema).toBe("appendix_h_core.v1");
+    expect([f.h6.tests, f.h6.dmSqNews, f.h6.dmSqRef]).toEqual([24, 0, 0]);
+    expect([f.h6.dmAbsNews, f.h6.dmAbsRef]).toEqual([0, 1]);
+    expect(f.dmAbsAgainstNews).toHaveLength(1);
+  });
+  it("Clark–West: 6/24 at 6 months, 32/72 overall, 19 of those at 24 months", () => {
+    expect([f.h6.cw, f.all.cw, f.all.tests]).toEqual([6, 32, 72]);
+    expect(f.h24.cw).toBe(19);
+    expect(f.cwSix).toHaveLength(6);
+  });
+  it("12+24 months: news better in squared 5/48, absolute 7/48", () => {
+    expect([f.longDmSq, f.longDmAbs, f.longTests]).toEqual([5, 7, 48]);
+  });
+  it("YouTube Y1 is never significantly better than B1 by DM", () => {
+    expect(f.y1?.tests).toBe(12);
+    expect(f.y1?.favorsY1).toBe(0);
+    expect(f.y1?.worseSq).toBe(2);
+  });
+  const d = directionSummary(bundle.appendix_h_core)!;
+  it("direction: news 0.60-0.67, B0 0.61-0.66, always-up 0.59; 24 months is always-up", () => {
+    const r = (v: [number, number] | null) => v?.map((x) => x.toFixed(2));
+    expect(r(d.h6.newsHit)).toEqual(["0.60", "0.67"]);
+    expect(r(d.h6.b0)).toEqual(["0.61", "0.65"]);
+    expect(r(d.h6.alwaysUp)).toEqual(["0.59", "0.59"]);
+    expect(d.h24.allConstantUp).toBe(true);
+  });
+  it("news-only (location): never better than district-only, XGBoost significantly worse (+1.08)", () => {
+    const n = newsOnlyLocationSummary(bundle.appendix_h_core)!;
+    expect(n.better).toHaveLength(0);
+    expect(n.worse.map((c) => c.model)).toEqual(["XGBoost"]);
+    expect(n.worse[0].mean_error_difference_pp.toFixed(2)).toBe("1.08");
+    expect(n.worse[0].ci_95?.map((v) => v.toFixed(2))).toEqual(["0.04", "2.10"]);
+  });
+  it("B0v: only RF is better (-0.187); B0g: all include 0", () => {
+    const a = featureAdditionsSummary(bundle.appendix_h_core)!;
+    expect(a.b0vBetter.map((c) => c.model)).toEqual(["랜덤포레스트"]);
+    expect(a.b0vBetter[0].mean_error_difference_pp.toFixed(3)).toBe("-0.187");
+    expect(a.b0vBetter[0].ci_95?.map((v) => v.toFixed(3))).toEqual(["-0.408", "-0.055"]);
+    expect(a.b0gIncludingZero).toBe(3);
+    expect(a.identical).toBe(true);
+  });
+  it("Google Trends B0t: all three include 0 at 6 months holdout; only pooled-rolling linear is better (-0.965)", () => {
+    const g = searchTrendsSummary(bundle.appendix_h_ts)!;
+    expect(g.holdoutIncludingZero).toBe(3);
+    expect(g.rollingBetter.map((c) => c.model)).toEqual(["선형회귀"]);
+    expect(g.rollingBetter[0].mean_error_difference_pp.toFixed(3)).toBe("-0.965");
+    expect(g.rollingBetter[0].ci_95?.map((v) => v.toFixed(3))).toEqual(["-2.244", "-0.294"]);
+    expect(g.replicated).toBe(true);
+  });
+});
+
+describe("Seoul monthly time series and event study match research-results.md", () => {
+  const t = seoulTimeSeriesSummary(bundle.appendix_h_ts)!;
+  it("before 2022 tone Granger-causes price (p 0.043 LLM, 0.011 location); not over the full period (0.14-0.32)", () => {
+    expect(bundle.appendix_h_ts?.schema).toBe("appendix_h_ts.v1");
+    expect(t.get("pre_test_2014_2021", "llm").toneToPrice.p_value.toFixed(3)).toBe("0.043");
+    expect(t.get("pre_test_2014_2021", "location").toneToPrice.p_value.toFixed(3)).toBe("0.011");
+    expect(t.fullToneCountPRange?.map((v) => v.toFixed(2))).toEqual(["0.14", "0.32"]);
+    expect(t.get("pre_test_2014_2021", "llm").countToPrice.p_value).toBeLessThan(0.05);
+    expect(t.get("pre_test_2014_2021", "llm").priceToCount.p_value).toBeLessThan(0.05);
+  });
+  it("local projection: 3-month response -0.9..-1.1 significant before 2022; full period -0.36/-0.14 not significant; full peaks +0.83/+0.93 at other horizons", () => {
+    expect(t.preAt3?.map((v) => v.toFixed(1))).toEqual(["-1.1", "-0.9"]);
+    expect(t.preAt3Significant).toBe(true);
+    expect(t.fullAt3?.map((v) => v.toFixed(2))).toEqual(["-0.36", "-0.14"]);
+    expect(t.fullAt3Zero).toBe(true);
+    expect(t.fullPeak?.map((v) => v.toFixed(2))).toEqual(["0.83", "0.93"]);
+    expect([t.get("full", "llm").lpTone.peak_abs.h, t.get("full", "location").lpTone.peak_abs.h]).toEqual([9, 1]);
+  });
+  it("article count: bidirectional in the LLM VAR, only count->price in the location VAR (price->count p 0.085)", () => {
+    expect(t.get("pre_test_2014_2021", "location").countToPrice.p_value).toBeLessThan(0.05);
+    expect(t.get("pre_test_2014_2021", "location").priceToCount.p_value.toFixed(3)).toBe("0.085");
+  });
+  it("event study: 48 of 52 events, 50 overlapped, every post-pre CI includes 0", () => {
+    const e = eventStudySummary(bundle.appendix_h_ts)!;
+    expect([e.eventsUsed, e.totalEvents, e.overlapped]).toEqual([48, 52, 50]);
+    expect(e.allIncludeZero).toBe(true);
+    const r = Object.fromEntries(e.rows.map((x) => [x.direction, [x.post_minus_pre_pp.toFixed(2), ...(x.ci_95 ?? []).map((v) => v.toFixed(2))]]));
+    expect(r).toEqual({ tighten: ["-0.48", "-1.42", "0.59"], ease: ["1.45", "-0.43", "2.90"], supply: ["-0.43", "-1.25", "0.24"] });
+    expect(e.path).toHaveLength(10);
   });
 });

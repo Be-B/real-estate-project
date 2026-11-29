@@ -2,7 +2,7 @@
  * Every number a takeaway shows is computed here from the exported JSON, so the
  * slides cannot drift from public_artifacts/current. Covered by derived.test.ts.
  */
-import type { ClassifierHorizon, Comparison, DongMatching, LocationMatching, OpinionOnly, Sopmi, OpinionOnlyHorizon, EdaExtras, EffectBounds, FeatureGroups, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux, YoutubeLlm } from "./data";
+import type { AppendixHCore, AppendixHTs, EventDirection, FormalSummaryKey, FormalTest, TsPeriodMeasure, ClassifierHorizon, Comparison, DongMatching, LocationMatching, OpinionOnly, Sopmi, OpinionOnlyHorizon, EdaExtras, EffectBounds, FeatureGroups, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux, YoutubeLlm } from "./data";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -810,5 +810,196 @@ export function locationMatchingSummary(lm: LocationMatching | undefined, bundle
     secondaryBelow: secondary.filter((c) => ciBelowZero(c.ci_95)),
     worseVsTitle: vsTitle.filter((c) => ciAboveZero(c.ci_95)),
     maeOf: (model: string, group: string) => h6?.news_mae.find((m) => m.model === model && m.feature_group === group),
+  };
+}
+
+/* ---------- literature-based additions (appendix H): formal tests, direction, added features ---------- */
+
+export const FORMAL_HORIZON_ROWS: { key: FormalSummaryKey; label: string }[] = [
+  { key: "h6", label: "6개월" },
+  { key: "h12", label: "12개월" },
+  { key: "h24", label: "24개월" },
+  { key: "all", label: "전체" },
+];
+
+const hSix = (tests: FormalTest[]) => tests.filter((t) => t.horizon_months === 6);
+
+/** Diebold–Mariano (HLN) and Clark–West on the saved holdout predictions. Mirrors "정식 예측력 검정". */
+export function formalTestsSummary(core: AppendixHCore | undefined) {
+  if (!core) return null;
+  const nb = core.formal_tests.news_vs_b0;
+  const rows = FORMAL_HORIZON_ROWS.map(({ key, label }) => {
+    const c = nb.summary[key];
+    return {
+      key,
+      label,
+      tests: c.dm_squared.tests,
+      dmSqNews: c.dm_squared.reject_favoring_model,
+      dmSqRef: c.dm_squared.reject_favoring_reference,
+      dmAbsNews: c.dm_absolute.reject_favoring_model,
+      dmAbsRef: c.dm_absolute.reject_favoring_reference,
+      cw: c.cw_squared.reject_favoring_larger_model,
+    };
+  });
+  const by = (k: FormalSummaryKey) => rows.find((r) => r.key === k)!;
+  const six = hSix(nb.tests);
+  /** positive statistic = the news model has the larger absolute loss */
+  const dmAbsAgainstNews = six.filter((t) => t.dm_absolute.reject_5pct && (t.dm_absolute.statistic ?? 0) > 0);
+  const y1 = core.formal_tests.y1_vs_b1.summary.all;
+  return {
+    rows,
+    h6: by("h6"),
+    h12: by("h12"),
+    h24: by("h24"),
+    all: by("all"),
+    six,
+    dmAbsAgainstNews,
+    cwSix: six.filter((t) => t.cw_squared.reject_5pct),
+    cwH24Share: by("h24").cw / by("all").cw,
+    longDmSq: by("h12").dmSqNews + by("h24").dmSqNews,
+    longDmAbs: by("h12").dmAbsNews + by("h24").dmAbsNews,
+    longTests: by("h12").tests + by("h24").tests,
+    y1: y1 ? { tests: y1.dm_squared.tests, favorsY1: y1.dm_squared.reject_favoring_model + y1.dm_absolute.reject_favoring_model, worseSq: y1.dm_squared.reject_favoring_reference, cw: y1.cw_squared.reject_favoring_larger_model } : null,
+    notice: core.notice,
+    deviations: core.deviations ?? [],
+  };
+}
+
+const span = (xs: number[]): [number, number] | null => (xs.length ? [Math.min(...xs), Math.max(...xs)] : null);
+
+/** Up/down hit rates against "always up", news-built measures only. Mirrors "방향 예측". */
+export function directionSummary(core: AppendixHCore | undefined) {
+  if (!core) return null;
+  const news = core.direction.filter((d) => d.measure.startsWith("news_"));
+  const row = (h: number) => {
+    const at = (g: string) => news.filter((d) => d.horizon_months === h && d.group === g);
+    const hit = (g: string) => span(at(g).map((d) => d.hit_rate));
+    const newsRows = [...at("B1"), ...at("B2")];
+    return {
+      horizon: h,
+      alwaysUp: span(at("B0").map((d) => d.always_up_hit_rate)),
+      b0: hit("B0"),
+      b1: hit("B1"),
+      b2: hit("B2"),
+      newsHit: span(newsRows.map((d) => d.hit_rate)),
+      predictedUpShare: span([...at("B0"), ...newsRows].map((d) => d.predicted_up_share)),
+      allConstantUp: [...at("B0"), ...newsRows].every((d) => d.status === "undefined_constant_direction" && d.hit_rate === d.always_up_hit_rate),
+    };
+  };
+  const rows = [6, 12, 24].map(row);
+  return { rows, h6: rows[0], h24: rows[2] };
+}
+
+/** News-only (location index) vs district-only G0, 6 months. */
+export function newsOnlyLocationSummary(core: AppendixHCore | undefined) {
+  const h6 = core?.opinion_only_location.horizons.find((h) => h.horizon_months === 6);
+  if (!h6) return null;
+  const vsG0 = byOrder(h6.N_minus_G0);
+  const mae = (group: string, model: string) => h6.mae.find((m) => m.feature_group === group && m.model === model)?.mae_pp ?? null;
+  return { vsG0, better: vsG0.filter((c) => ciBelowZero(c.ci_95)), worse: vsG0.filter((c) => ciAboveZero(c.ci_95)), mae };
+}
+
+/** B0v (attention shock) and B0g (Gangnam spillover) minus B0, 6 months. */
+export function featureAdditionsSummary(core: AppendixHCore | undefined) {
+  const h6 = core?.feature_additions.horizons.find((h) => h.horizon_months === 6);
+  if (!h6) return null;
+  const b0v = byOrder(h6.B0v_minus_B0);
+  const b0g = byOrder(h6.B0g_minus_B0);
+  return {
+    b0v,
+    b0g,
+    b0vBetter: b0v.filter((c) => ciBelowZero(c.ci_95)),
+    b0gBetter: b0g.filter((c) => ciBelowZero(c.ci_95)),
+    b0gIncludingZero: b0g.filter((c) => ciIncludesZero(c.ci_95)).length,
+    identical: h6.identity_check.holdout.identical && h6.identity_check.rolling_audit.identical,
+  };
+}
+
+/* ---------- appendix H time series: Seoul monthly VAR / Granger / local projections, event study, Google Trends ---------- */
+
+export type TsMeasure = "llm" | "location";
+export type TsPeriod = "pre_test_2014_2021" | "full";
+export const TS_PERIOD_LABELS: Record<TsPeriod, string> = { pre_test_2014_2021: "2022년 이전", full: "전체 기간" };
+export const TS_MEASURE_LABELS: Record<TsMeasure, string> = { llm: "LLM 지수(제목 구 이름)", location: "LLM 지수(위치 개체명)" };
+export const EVENT_LABELS: Record<EventDirection["direction"], string> = { tighten: "규제 강화", ease: "규제 완화", supply: "공급 대책" };
+
+function tsCell(pm: TsPeriodMeasure) {
+  const p = (causing: (v: string) => boolean, caused: (v: string) => boolean) => pm.var.granger.find((g) => causing(g.causing) && caused(g.caused));
+  const tone = (v: string) => v.startsWith("tone");
+  const lpTone = pm.local_projections.find((l) => l.shock.startsWith("tone"))!;
+  return {
+    start: pm.var.start,
+    end: pm.var.end,
+    observations: pm.var.observations,
+    lags: pm.var.lag_order_aic,
+    toneToPrice: p(tone, (v) => v === "price_chg")!,
+    countToPrice: p((v) => v === "news_count", (v) => v === "price_chg")!,
+    priceToTone: p((v) => v === "price_chg", tone)!,
+    priceToCount: p((v) => v === "price_chg", (v) => v === "news_count")!,
+    lpTone,
+    lpAt3: lpTone.path.find((x) => x.h === 3)!,
+  };
+}
+
+export function seoulTimeSeriesSummary(ts: AppendixHTs | undefined) {
+  if (!ts) return null;
+  const periods = Object.keys(TS_PERIOD_LABELS) as TsPeriod[];
+  const measures = Object.keys(TS_MEASURE_LABELS) as TsMeasure[];
+  const cells = periods.flatMap((period) =>
+    measures.map((measure) => ({ period, measure, ...tsCell(ts.seoul_timeseries.periods[period][measure]) })),
+  );
+  const get = (period: TsPeriod, measure: TsMeasure) => cells.find((c) => c.period === period && c.measure === measure)!;
+  const pre = cells.filter((c) => c.period === "pre_test_2014_2021");
+  const full = cells.filter((c) => c.period === "full");
+  return {
+    cells,
+    get,
+    preTonePRange: span(pre.map((c) => c.toneToPrice.p_value)),
+    fullToneCountPRange: span(full.flatMap((c) => [c.toneToPrice.p_value, c.countToPrice.p_value])),
+    prePeak: span(pre.map((c) => c.lpTone.peak_abs.coef_pp)),
+    fullPeak: span(full.map((c) => c.lpTone.peak_abs.coef_pp)),
+    preAt3: span(pre.map((c) => c.lpAt3.coef_pp)),
+    fullAt3: span(full.map((c) => c.lpAt3.coef_pp)),
+    preAt3Significant: pre.every((c) => !ciIncludesZero(c.lpAt3.ci_95)),
+    fullAt3Zero: full.every((c) => ciIncludesZero(c.lpAt3.ci_95)),
+  };
+}
+
+export function eventStudySummary(ts: AppendixHTs | undefined) {
+  if (!ts) return null;
+  const es = ts.event_study;
+  const rows = es.by_direction;
+  return {
+    rows,
+    eventsUsed: es.events_used,
+    totalEvents: es.overlap.events,
+    dropped: es.dropped_incomplete_window.length,
+    overlapped: es.overlap.events_with_other_event_in_window,
+    sameDirection: es.overlap.events_with_same_direction_event_in_window,
+    allIncludeZero: rows.every((r) => ciIncludesZero(r.ci_95)),
+    path: Array.from({ length: 10 }, (_, i) => {
+      const k = String(i - 3);
+      return Object.fromEntries([["k", k], ...rows.map((r) => [r.direction, r.mean_path_pp[k]])]) as Record<string, number | string>;
+    }),
+  };
+}
+
+export function searchTrendsSummary(ts: AppendixHTs | undefined) {
+  if (!ts) return null;
+  const c = ts.search_trends.collection;
+  const h6 = ts.search_trends.b0t.find((b) => b.horizon_months === 6);
+  const holdout = byOrder(h6?.holdout_b0t_minus_b0);
+  const rolling = byOrder(h6?.rolling.pooled_b0t_minus_b0);
+  return {
+    months: c.months,
+    first: c.first_month,
+    last: c.last_month,
+    terms: Object.entries(c.terms).map(([key, label]) => ({ key, label, ...c.summary[key] })),
+    holdout,
+    rolling,
+    holdoutIncludingZero: holdout.filter((x) => ciIncludesZero(x.ci_95)).length,
+    holdoutBetter: holdout.filter((x) => ciBelowZero(x.ci_95)),
+    rollingBetter: rolling.filter((x) => ciBelowZero(x.ci_95)),
+    replicated: h6?.b0_replication_check === "passed",
   };
 }

@@ -366,6 +366,8 @@ OPTIONAL_BLOCKS = {
     "opinion_only": "opinion_only.json",
     "sopmi": "sopmi.json",
     "location_matching": "location_matching.json",
+    "appendix_h_core": "appendix_h_core.json",
+    "appendix_h_ts": "appendix_h_ts.json",
 }
 
 

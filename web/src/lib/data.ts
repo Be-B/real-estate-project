@@ -700,6 +700,8 @@ export interface WorkbenchBundle {
   opinion_only?: OpinionOnly;
   sopmi?: Sopmi;
   location_matching?: LocationMatching;
+  appendix_h_core?: AppendixHCore;
+  appendix_h_ts?: AppendixHTs;
 }
 
 
@@ -890,6 +892,152 @@ export interface LocationMatching {
   secondary_h6_vs_b0: { comparisons: Comparison[] };
   rq3_primary_rerun: { runs: { measure: string; role: string; horizon_months: number; joint_wald: { statistic: number; df: number; p_value: number; reject_null: boolean } }[] };
   limitations?: string[];
+}
+
+/* ---------- literature-based additions (appendix_h_core.v1, appendix_h_ts.v1, appendix H) ---------- */
+
+export interface HTestStat {
+  months: number;
+  mean_loss_differential?: number;
+  mean_adjusted_differential?: number;
+  hac_lags: number;
+  statistic: number | null;
+  p_value: number | null;
+  reject_5pct: boolean | null;
+  status: string;
+}
+
+export interface FormalTest {
+  measure: string;
+  horizon_months: number;
+  model: string;
+  group: string;
+  reference_group?: string;
+  nested: boolean;
+  months: number;
+  mse: { model: number; reference: number };
+  mae: { model: number; reference: number };
+  dm_squared: HTestStat;
+  dm_absolute: HTestStat;
+  cw_squared: HTestStat;
+}
+
+export interface FormalCell {
+  dm_squared: { tests: number; computed: number; reject_favoring_model: number; reject_favoring_reference: number };
+  dm_absolute: { tests: number; computed: number; reject_favoring_model: number; reject_favoring_reference: number };
+  cw_squared: { tests: number; computed: number; reject_favoring_larger_model: number };
+}
+
+export type FormalSummaryKey = "all" | "h6" | "h12" | "h24";
+
+export interface DirectionRow {
+  measure: string;
+  horizon_months: number;
+  model: string;
+  group: string;
+  n: number;
+  hit_rate: number;
+  always_up_hit_rate: number;
+  predicted_up_share: number;
+  pt_statistic: number | null;
+  pt_p_value: number | null;
+  status: string;
+}
+
+export interface AppendixHCore {
+  schema?: string;
+  status?: string;
+  notice: string;
+  deviations?: string[];
+  formal_tests: {
+    news_vs_b0: { summary: Record<FormalSummaryKey, FormalCell>; tests: FormalTest[] };
+    y1_vs_b1: { summary: Partial<Record<FormalSummaryKey, FormalCell>>; tests: FormalTest[] };
+  };
+  direction: DirectionRow[];
+  opinion_only_location: {
+    horizons: {
+      horizon_months: number;
+      status: string;
+      mae: { model: string; feature_group: string; mae_pp: number }[];
+      N_minus_G0: Comparison[];
+    }[];
+  };
+  feature_additions: {
+    horizons: {
+      horizon_months: number;
+      status: string;
+      mae: { model: string; feature_group: string; mae_pp: number }[];
+      B0v_minus_B0: Comparison[];
+      B0g_minus_B0: Comparison[];
+      identity_check: { holdout: { identical: boolean }; rolling_audit: { identical: boolean } };
+    }[];
+  };
+}
+
+export interface LpPoint {
+  h: number;
+  coef_pp: number;
+  ci_95: [number, number];
+  p_value: number;
+}
+
+export interface LpResult {
+  shock: string;
+  response: string;
+  shock_scale_sd: number;
+  path: LpPoint[];
+  peak_abs: LpPoint;
+}
+
+export interface GrangerRow {
+  causing: string;
+  caused: string;
+  f_stat: number;
+  p_value: number;
+}
+
+export interface TsPeriodMeasure {
+  var: { start: string; end: string; observations: number; lag_order_aic: number; stable: boolean; granger: GrangerRow[] };
+  local_projections: LpResult[];
+}
+
+export interface EventDirection {
+  direction: "tighten" | "ease" | "supply";
+  events: number;
+  mean_path_pp: Record<string, number>;
+  pre_mean_pp: number;
+  post_mean_pp: number;
+  post_minus_pre_pp: number;
+  year_blocks: number;
+  ci_95: [number, number] | null;
+  status: string;
+}
+
+export interface AppendixHTs {
+  schema?: string;
+  status?: string;
+  notice: string;
+  deviations?: string[];
+  search_trends: {
+    collection: {
+      status: string;
+      terms: Record<string, string>;
+      months: number;
+      first_month: string;
+      last_month: string;
+      summary: Record<string, { mean: number; max: number; min: number; share_le_2: number }>;
+    };
+    b0t: { horizon_months: number; b0_replication_check: string; holdout_b0t_minus_b0: Comparison[]; rolling: { pooled_b0t_minus_b0: Comparison[] } }[];
+  };
+  seoul_timeseries: {
+    periods: Record<"pre_test_2014_2021" | "full", Record<"llm" | "location", TsPeriodMeasure>>;
+  };
+  event_study: {
+    events_used: number;
+    dropped_incomplete_window: string[];
+    by_direction: EventDirection[];
+    overlap: { events: number; events_with_other_event_in_window: number; events_with_same_direction_event_in_window: number };
+  };
 }
 
 export type SeoulGeo = FeatureCollection<Polygon | MultiPolygon, { gu_code: string; gu: string }>;

@@ -4,7 +4,7 @@ import { StepHeader } from "@/components/Shell";
 import { Badge } from "@/components/ui/badge";
 import { Disclosure } from "@/components/ui/disclosure";
 import { useWorkbench } from "@/lib/context";
-import { ciIncludesZero, dongMatchingSummary, effectBoundsSummary, locationMatchingSummary, sopmiSummary, findClassifierHorizon, findHorizon, findLlmHorizon, featureGroupSummary, historyExtensionSummary, horizonSummary, kpiSummary, MEASURE_LABELS, opinionOnlySummary, pick, rq3Summary, seasonalitySummary, shapSummary, youtubeLlmSummary, youtubeSummary } from "@/lib/derived";
+import { ciIncludesZero, directionSummary, eventStudySummary, formalTestsSummary, seoulTimeSeriesSummary, dongMatchingSummary, effectBoundsSummary, locationMatchingSummary, sopmiSummary, findClassifierHorizon, findHorizon, findLlmHorizon, featureGroupSummary, historyExtensionSummary, horizonSummary, kpiSummary, MEASURE_LABELS, opinionOnlySummary, pick, rq3Summary, seasonalitySummary, shapSummary, youtubeLlmSummary, youtubeSummary } from "@/lib/derived";
 import { fmt } from "@/lib/format";
 
 export function Step9Conclusion() {
@@ -49,6 +49,10 @@ export function Step9Conclusion() {
   const oo = opinionOnlySummary(bundle.opinion_only);
   const lc = locationMatchingSummary(bundle.location_matching, bundle);
   const sm = sopmiSummary(bundle.sopmi);
+  const ft = formalTestsSummary(bundle.appendix_h_core);
+  const dr = directionSummary(bundle.appendix_h_core);
+  const ts = seoulTimeSeriesSummary(bundle.appendix_h_ts);
+  const ev = eventStudySummary(bundle.appendix_h_ts);
   const treesWorseThanMean =
     !!fg6 && fg6.meanMae !== null && fg6.b0pTreeMae.xgb !== null && fg6.b0pTreeMae.rf !== null && Math.min(fg6.b0pTreeMae.xgb, fg6.b0pTreeMae.rf) > fg6.meanMae;
   const llmSix = yl?.six ?? [];
@@ -108,6 +112,17 @@ export function Step9Conclusion() {
       판정: (yl ? (yl.anyWorse6 ? "개선 근거 없음 · LLM 라벨 XGBoost 6개월은 유의하게 악화" : "개선 근거 없음") : "개선 근거 없음") + (oo?.ytWorse.length ? ` · 유튜브만 모델은 ${oo.ytWorse.length}곳에서 G0보다 유의하게 악화` : ""),
       tone: "caution" as const,
     },
+    ...(ft
+      ? [
+          {
+            RQ: "RQ2 (정식 검정, 탐색)",
+            기준: "DM(HLN) 양측 5%: 뉴스가 B0보다 유의하게 낮은 오차",
+            결과: `6개월 제곱오차 ${ft.h6.dmSqNews}/${ft.h6.tests}, 절대오차 ${ft.h6.dmAbsNews}/${ft.h6.tests}(유일한 기각 ${ft.h6.dmAbsRef}건은 뉴스가 나쁜 쪽) · Clark–West ${ft.h6.cw}/${ft.h6.tests}(전체 ${ft.all.cw}/${ft.all.tests}, 그중 ${ft.h24.cw}건이 24개월)${dr ? ` · 방향 적중률 6개월 뉴스 ${dr.h6.newsHit?.[0].toFixed(2)}~${dr.h6.newsHit?.[1].toFixed(2)} vs B0 ${dr.h6.b0?.[0].toFixed(2)}~${dr.h6.b0?.[1].toFixed(2)}` : ""}`,
+            판정: "DM으로도 뉴스의 오차 감소 없음 · Clark–West 기각은 ‘0이 아닌 예측 정보’일 뿐",
+            tone: "caution" as const,
+          },
+        ]
+      : []),
     ...(fg6
       ? [
           {
@@ -162,6 +177,33 @@ export function Step9Conclusion() {
             text: `24개월은 구간을 만들 블록이 부족했고 반복 검증에서 토픽은 오히려 악화시켰습니다.${s6 ? ` 블록 ${s6.blocks}개인 6개월 탐색에서도 뉴스 추가 ${s6.newsComparisons}개 비교의 구간이 모두 0을 포함했습니다.` : ""}${c6 && c6NewsZero ? " 한국어 분류 모델로 측정을 바꿔도 같았습니다." : ""}${l6 && l6NewsZero ? " LLM 논조 지수(6개월 새 B1 − B0 세 모델 모두 구간이 0 포함)도 마찬가지여서, 세 가지 뉴스 측정 어디에서도 예측 이득을 찾지 못했습니다." : ""}${eb ? ` 효과가 있더라도 6개월 최대 ${fmt.d2(eb.news.largest_compatible_improvement_pp)}%p이고 그만큼 좋아져도 과거 평균(${fmt.d2(eb.meanMae)})을 못 이깁니다.` : ""}${dgSignal && dg?.first ? ` 구 찾기를 개선한 지수에서는 ${dg.first.model} ${dg.first.feature_group}만 ${fmt.ci(dg.first.ci_95, 2)}로 0을 벗어났지만 보정 없는 여러 비교 중 하나이고 MAE ${fmt.d2(dg.firstMae)}는 여전히 과거 평균보다 나빠 탐색적 신호일 뿐입니다.` : ""}${lc ? ` 빅카인즈 위치 개체명으로 구 배정을 거의 완성한 지수(서울 대체 ${fmt.share1(lc.fallbackBefore)} → ${fmt.share1(lc.fallbackAfter)})로도 6개 비교가 모두 0을 포함해, 이득이 없다는 결론은 측정이 서울 값에 묻혀서 생긴 것이 아닙니다.` : ""}${sm ? ` LLM 없이 자동으로 만든 사전은 점수가 긍정으로 쏠려(κ ${fmt.d3(sm.kappa)}) 쓸 만한 측정이 아니었습니다.` : ""}`,
             source: "6단계 · holdout·반복 검증·효과 상한·위치 개체명·자동 사전",
           },
+          ...(ft
+            ? [
+                {
+                  figure: `정식 검정(DM) · ${ft.h6.dmSqNews}/${ft.h6.tests}`,
+                  text: (
+                    <>
+                      <Term id="dieboldMariano">Diebold–Mariano</Term>으로도 뉴스의 오차 감소는 없었습니다(6개월 제곱오차 {ft.h6.dmSqNews}/{ft.h6.tests}). <Term id="clarkWest">Clark–West</Term>는 {ft.h6.cw}/{ft.h6.tests}(전체 {ft.all.cw}/{ft.all.tests})를 기각했지만 ‘0이 아닌 예측 정보’일 뿐 오차가 줄었다는 뜻이 아니며, 대부분({ft.h24.cw}건)이 불안정한 24개월에서 나왔습니다.
+                      {dr ? <> <Term id="directionHit">방향 적중률</Term>은 6개월 뉴스 모델이 ‘항상 상승’보다 조금 높았지만 B0도 같았습니다.</> : null}
+                    </>
+                  ),
+                  source: "6단계 · 정식 예측력 검정·방향 예측",
+                },
+              ]
+            : []),
+          ...(ts && ev
+            ? [
+                {
+                  figure: "문헌과의 비교",
+                  text: (
+                    <>
+                      해외 문헌처럼 2022년 이전엔 뉴스가 집값을 앞서는 표본 내 관계가 보였지만, 전체 기간으로는 유의하지 않았고 표본 외 예측 이득으로 이어지지 않았습니다. 2022년 이전 뉴스 논조의 <Term id="granger">그레인저 인과</Term> p = {fmt.d3(ts.get("pre_test_2014_2021", "llm").toneToPrice.p_value)}·{fmt.d3(ts.get("pre_test_2014_2021", "location").toneToPrice.p_value)}, 전체 기간은 p {ts.fullToneCountPRange?.[0].toFixed(2)}~{ts.fullToneCountPRange?.[1].toFixed(2)}이고 <Term id="localProjection" />의 3개월 반응도 유의하지 않았습니다. <Term id="eventStudy">정책 사건 연구</Term>의 전후 차이는 모두 구간이 0을 포함했습니다.
+                    </>
+                  ),
+                  source: "5단계 · 서울 월 시계열·사건 연구, 문헌 조사",
+                },
+              ]
+            : []),
           {
             figure: "댓글 지수 · 개선 없음",
             text: `6개월은 세 모델 모두 Y1 − B1 구간이 0을 포함했고, 12개월은 구간을 보류했습니다. 사람 라벨 검증도 ${yt?.labeled ? "완료" : "아직"}입니다.`,
@@ -272,6 +314,11 @@ export function Step9Conclusion() {
             {eb && (
               <li>
                 효과 상한은 95% 블록 구간 하한을 읽은 서술이며 동등성 검정이 아니고, 블록 {eb.newsRow?.blocks ?? "8"}개의 6개월 비교를 보정 없이 나열했습니다.
+              </li>
+            )}
+            {ft && (
+              <li>
+                문헌 기반 추가 방법(DM·Clark–West·방향 예측·B0v/B0g/B0t·시계열·사건 연구)은 시험 기간을 본 뒤의 탐색적 분석이며 다중 비교를 보정하지 않았습니다. Clark–West는 제곱오차에만 정의되고 24개월 HAC 추정은 불안정하며, Pesaran–Timmermann은 구·월 행의 독립을 가정해 p값이 작게 나옵니다. VAR·국소 투영은 서울 월 합계의 표본 내 분석이고 사건 연구는 대책 {ev?.totalEvents}건 중 {ev?.overlapped}건의 창이 겹쳐 개별 효과를 분리하지 못했습니다.
               </li>
             )}
             {hx && (

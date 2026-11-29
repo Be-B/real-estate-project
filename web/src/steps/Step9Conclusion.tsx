@@ -6,6 +6,7 @@ import { Disclosure } from "@/components/ui/disclosure";
 import { useWorkbench } from "@/lib/context";
 import { ciIncludesZero, directionSummary, eventStudySummary, formalTestsSummary, seoulTimeSeriesSummary, dongMatchingSummary, effectBoundsSummary, locationMatchingSummary, sopmiSummary, findClassifierHorizon, findHorizon, findLlmHorizon, featureGroupSummary, historyExtensionSummary, horizonSummary, kpiSummary, MEASURE_LABELS, opinionOnlySummary, pick, rq3Summary, seasonalitySummary, shapSummary, youtubeLlmSummary, youtubeSummary } from "@/lib/derived";
 import { fmt } from "@/lib/format";
+import { SIGNAL_CAVEATS, signalSearchSummary } from "@/lib/signalSearch";
 
 export function Step9Conclusion() {
   const { bundle } = useWorkbench();
@@ -76,6 +77,7 @@ export function Step9Conclusion() {
       : []),
   ];
 
+  const ss = signalSearchSummary(bundle.signal_search);
   const verdicts = [
     {
       RQ: "RQ1",
@@ -120,6 +122,17 @@ export function Step9Conclusion() {
             결과: `6개월 제곱오차 ${ft.h6.dmSqNews}/${ft.h6.tests}, 절대오차 ${ft.h6.dmAbsNews}/${ft.h6.tests}(유일한 기각 ${ft.h6.dmAbsRef}건은 뉴스가 나쁜 쪽) · Clark–West ${ft.h6.cw}/${ft.h6.tests}(전체 ${ft.all.cw}/${ft.all.tests}, 그중 ${ft.h24.cw}건이 24개월)${dr ? ` · 방향 적중률 6개월 뉴스 ${dr.h6.newsHit?.[0].toFixed(2)}~${dr.h6.newsHit?.[1].toFixed(2)} vs B0 ${dr.h6.b0?.[0].toFixed(2)}~${dr.h6.b0?.[1].toFixed(2)}` : ""}`,
             판정: "DM으로도 뉴스의 오차 감소 없음 · Clark–West 기각은 ‘0이 아닌 예측 정보’일 뿐",
             tone: "caution" as const,
+          },
+        ]
+      : []),
+    ...(ss
+      ? [
+          {
+            RQ: "신호 탐색(가설)",
+            기준: `${ss.family}개 검정 한 묶음, 거짓 발견률(BH) ${ss.fdrPct}%`,
+            결과: `원래 p<0.05 ${ss.rawP}개 → 보정 후 ${ss.survive}개(뉴스 쪽 ${ss.survivorsOnNews}, B0 쪽 ${ss.survivorsOnB0}) · 1개월은 B0 ${fmt.d2(ss.m1B0Mae[0])}~${fmt.d2(ss.m1B0Mae[1])}, B1 ${fmt.d2(ss.m1B1Mae[0])}~${fmt.d2(ss.m1B1Mae[1])}로 모두 과거 평균(MAE ${SIGNAL_CAVEATS.meanMae1m})보다 나쁨 · 트리 모델 개선은 가짜 변수로 재현, 선형·위치 지수 ${SIGNAL_CAVEATS.placeboPassGain}만 통과(LLM 측정) · 3개월 선형은 반대 방향 · 거래량 선형 이득은 서울 공통 논조 주도, 6개월 B1은 평균보다 나쁨`,
+            판정: "장기 가격 신호 없음 · 단기·거래량의 약한 흔적은 나우캐스팅 문헌과 같은 방향의 가설일 뿐",
+            tone: "info" as const,
           },
         ]
       : []),
@@ -371,6 +384,7 @@ export function Step9Conclusion() {
               s0Fragile
                 ? ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 2022년 이후에도 어떤 모델이 과거 평균을 이기는지(예: B0 트리)를 학습 시작 시점과 기준선 정의를 사전 등록해 확인한다. 6개월 S0 신호는 학습 이력에 따라 사라졌으므로 가설로도 약하다."]
                 : ["독립 시험", "새로 쌓이는 월로 미열람 시험 구간을 만들어, 6개월 S0 트리 모델이 과거 평균보다 낫다는 탐색적 신호를 사전 등록한 기준으로 다시 확인한다."],
+              ...(ss ? [["단기·거래량 신호를 새 자료로 확인", "신호 탐색에서 남은 1개월 선형·위치 지수 집값 신호와 3·6개월 거래량 신호를, 새로 쌓이는 월과 사전 등록한 기준으로만 다시 확인한다. 가짜 변수 검사와 1개월 지연 검사를 함께 하고, LLM 사후 지식 가능성은 사람 라벨 검증 뒤에 따진다."]] : []),
               ["블록 수 확보", "예측 기간을 줄이거나 시험 기간을 늘려 비중첩 블록 5개 이상을 확보한 뒤 신뢰구간을 계산한다."],
               rq3
                 ? ["RQ3 재검정", lc?.rq3

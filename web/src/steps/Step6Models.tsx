@@ -15,7 +15,7 @@ import { GROUP_LABELS, type Comparison, type HistoryExtension, type HorizonRun, 
 import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, newsMeasureRuns, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 import { useFilters, useParam } from "@/lib/state";
-import { AddedFeaturesPanel, DirectionPanel, DongMatchingModelPanel, FormalTestsPanel, EffectBoundsPanel, FeatureGroupsPanel, LocationMatchingModelPanel, OpinionOnlyPanel, ShapPanel, SopmiModelPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
+import { AddedFeaturesPanel, DirectionPanel, DongMatchingModelPanel, FormalTestsPanel, EffectBoundsPanel, FeatureGroupsPanel, LocationMatchingModelPanel, OpinionOnlyPanel, ShapPanel, SignalSearchPanel, SopmiModelPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
 
 const MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
 const GROUPS = ["S0", "B0", "B1", "B2"];
@@ -104,6 +104,8 @@ export function Step6Models() {
       <FeatureGroupsPanel months={Number(horizon)} />
 
       <ShapPanel />
+
+      <SignalSearchPanel />
 
       <Caveat className="mt-6" title="RQ2를 읽는 법">
         뉴스(사전 지수·한국어 분류 모델 지수{bundle.llm_tone ? "·LLM 지수" : ""} 모두)·토픽·댓글 변수의 이득은 어느 예측 기간에서도 신뢰구간으로 확인되지 않았습니다. 6개월 S0 트리 모델이 과거 평균보다 나았다는 결과는 사후에 추가한 변수군과 보정 없는 다중

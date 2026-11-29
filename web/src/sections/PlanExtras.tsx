@@ -43,6 +43,7 @@ import {
   youtubeLlmVsProxy,
 } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
+import { SIGNAL_CAVEATS, signalSearchSummary, SS_FAVORS, SS_MEASURES, SS_SUBGROUPS, SS_TARGETS, survivorVerdict } from "@/lib/signalSearch";
 
 const MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
 const H2 = "flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.015em] text-ink";
@@ -1693,6 +1694,111 @@ export function AddedFeaturesPanel() {
       <p className="mt-3 text-xs text-muted">
         B0v·B0g는 같은 실행의 B0 예측을 그대로 재현했습니다({a.identical ? "확인" : "불일치"}). {bundle.appendix_h_core?.notice}
       </p>
+    </section>
+  );
+}
+
+/* ---------- Step 6: signal search (appendix I, hypothesis generation) ---------- */
+
+const pLabel = (v: number | null | undefined) => (v === null || v === undefined ? "—" : fmt.p(v));
+const tl = (t: { measure: string; horizon_months: number; target: string; subgroup: string }) =>
+  `${SS_TARGETS[t.target] ?? t.target} · ${t.horizon_months}개월${t.subgroup !== "all" ? ` · ${SS_SUBGROUPS[t.subgroup] ?? t.subgroup}` : ""}`;
+
+export function SignalSearchPanel() {
+  const { bundle } = useWorkbench();
+  const s = signalSearchSummary(bundle.signal_search);
+  if (!s) return null;
+  const c = SIGNAL_CAVEATS;
+  const rows = s.survivors.map((t) => {
+    const v = survivorVerdict(t);
+    return {
+      영역: tl(t),
+      측정: SS_MEASURES[t.measure] ?? t.measure,
+      모델: t.model,
+      diff: t.diff,
+      ci: t.ci_95,
+      q: t.bh_q,
+      favors: SS_FAVORS[t.favors] ?? t.favors,
+      verdict: v.text,
+      tone: v.tone,
+    };
+  });
+  const all = (bundle.signal_search?.tests ?? []).map((t) => ({
+    영역: tl(t),
+    측정: SS_MEASURES[t.measure] ?? t.measure,
+    모델: t.model,
+    group: `${t.group} − ${t.reference_group}`,
+    diff: t.diff,
+    ci: t.ci_95,
+    p: t.dm_p,
+    q: t.bh_q,
+    survives: t.survives_fdr_10pct,
+    favors: SS_FAVORS[t.favors] ?? t.favors,
+  }));
+  return (
+    <section className="mt-10" aria-labelledby="ss-title">
+      <h2 id="ss-title" className={H2}>
+        신호 탐색(가설 발굴) <Badge tone="caution">탐색적</Badge>
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+        시험 기간을 이미 본 뒤, 사전 설정한 {s.family}개 검정을 한 묶음으로 <Term id="fdr" /> {s.fdrPct}%에 맞춰 보정했습니다. 목적은 결론이 아니라 다음에 새 자료로 확인할 <Term id="exploratory">가설</Term>을 고르는 것입니다.
+      </p>
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <Stat label="검정 묶음" value={`${s.family}개`} note="시도한 비교를 모두 공개" />
+        <Stat label="원래 p < 0.05" value={`${s.rawP}개`} note="보정 전" />
+        <Stat label={`보정 후 남은 것(FDR ${s.fdrPct}%)`} value={`${s.survive}개`} note={`뉴스 쪽 ${s.survivorsOnNews}, B0 쪽 ${s.survivorsOnB0}`} />
+      </div>
+      <Caveat className="mt-4" title="보정을 통과했다고 뉴스 정보가 있다는 뜻은 아닙니다">
+        1개월 예측에서는 B0와 B1 모두 과거 평균(MAE {c.meanMae1m})보다 나빴습니다(B0 {fmt.d2(s.m1B0Mae[0])}~{fmt.d2(s.m1B0Mae[1])}, B1 {fmt.d2(s.m1B1Mae[0])}~{fmt.d2(s.m1B1Mae[1])}). 즉 ‘뉴스가 B0보다 낫다’는 것은 모두가 상수 예측보다 못한 모델들 사이의 차이입니다. 랜덤포레스트·XGBoost의 1개월 개선은 뉴스를 무작위로 섞은 <Term id="placebo" />로도 같은 크기로 재현됐고, 유일하게 검사를 통과한 선형회귀·위치 지수({c.placeboPassGain})는 LLM 측정에서만 나와 사후 지식 가능성이 남습니다.
+      </Caveat>
+      <Panel className="mt-6" title={`보정 후 남은 ${s.survive}개와 독립 검증 뒤 판단`} description="차이 = 같은 모델의 (뉴스 변수군 − B0) 절대오차. 음수면 뉴스 쪽이 낫습니다(거래량은 로그 변화 × 100 기준). 95% 구간은 블록 부트스트랩입니다.">
+        <DataTable
+          caption="FDR 10%를 통과한 신호와 검증 뒤 판단"
+          rows={rows}
+          columns={[
+            { key: "영역", label: "대상 · 기간", className: "whitespace-nowrap" },
+            { key: "측정", label: "측정", className: "whitespace-nowrap" },
+            { key: "모델", label: "모델", className: "whitespace-nowrap" },
+            { key: "diff", label: "차이(%p)", align: "right", className: "tnum whitespace-nowrap", render: (r) => fmt.signed2(r.diff) },
+            { key: "ci", label: "95% 구간", align: "right", className: "tnum whitespace-nowrap", render: (r) => fmt.ci(r.ci) },
+            { key: "q", label: "BH q", align: "right", className: "tnum", render: (r) => pLabel(r.q) },
+            { key: "favors", label: "유리한 쪽", className: "whitespace-nowrap" },
+            {
+              key: "verdict",
+              label: "검증 뒤 판단",
+              className: "min-w-[16rem]",
+              render: (r) => <span className="seal-inline">{r.verdict}</span>,
+            },
+          ]}
+        />
+        <p className="mt-3 text-xs text-muted">
+          3개월 집값 선형회귀 2건은 뉴스가 오히려 나빴고(B0 쪽), 주제별 논조 1건(랜덤포레스트 6개월)은 q가 0.1 아래이지만 단일 검정입니다. 전세가·구 묶음·상승·하락기 부분집단은 보정 뒤 남은 것이 없습니다.
+        </p>
+      </Panel>
+      <Caveat className="mt-4" tone="info" title="해석">
+        <strong>{c.conclusion}.</strong> 뉴스가 현재 시장 상황을 빨리 전하는 <Term id="nowcasting" /> 문헌과 같은 방향이지만, {c.hypothesisOnly}.
+      </Caveat>
+      <Disclosure title={`시도한 ${s.family}개 검정 전부 보기`} className="mt-4">
+        <p className="mb-3 text-xs text-muted">{bundle.signal_search?.notice}</p>
+        <DataTable
+          caption="신호 탐색 전체 검정"
+          maxHeight={480}
+          rows={all}
+          highlight={(r) => r.survives}
+          columns={[
+            { key: "영역", label: "대상 · 기간 · 부분집단", className: "whitespace-nowrap" },
+            { key: "측정", label: "측정", className: "whitespace-nowrap" },
+            { key: "모델", label: "모델", className: "whitespace-nowrap" },
+            { key: "group", label: "비교", className: "whitespace-nowrap" },
+            { key: "diff", label: "차이", align: "right", className: "tnum whitespace-nowrap", render: (r) => fmt.signed2(r.diff) },
+            { key: "ci", label: "95% 구간", align: "right", className: "tnum whitespace-nowrap", render: (r) => fmt.ci(r.ci) },
+            { key: "p", label: "DM p", align: "right", className: "tnum", render: (r) => pLabel(r.p) },
+            { key: "q", label: "BH q", align: "right", className: "tnum", render: (r) => pLabel(r.q) },
+            { key: "survives", label: "보정 후", className: "whitespace-nowrap", render: (r) => (r.survives ? <Badge tone="caution">남음</Badge> : <span className="text-muted">탈락</span>) },
+            { key: "favors", label: "유리한 쪽", className: "whitespace-nowrap" },
+          ]}
+        />
+      </Disclosure>
     </section>
   );
 }

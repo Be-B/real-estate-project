@@ -702,6 +702,7 @@ export interface WorkbenchBundle {
   location_matching?: LocationMatching;
   appendix_h_core?: AppendixHCore;
   appendix_h_ts?: AppendixHTs;
+  signal_search?: SignalSearch;
 }
 
 
@@ -1038,6 +1039,38 @@ export interface AppendixHTs {
     by_direction: EventDirection[];
     overlap: { events: number; events_with_other_event_in_window: number; events_with_same_direction_event_in_window: number };
   };
+}
+
+/* ---------- signal_search.v1 (appendix I, exploratory hypothesis search) ---------- */
+export interface SignalSearchTest {
+  item: number;
+  measure: string;
+  horizon_months: number;
+  target: string;
+  subgroup: string;
+  model: string;
+  group: string;
+  reference_group: string;
+  mae_reference: number;
+  mae_model: number;
+  diff: number;
+  ci_95: [number, number] | null;
+  dm_p: number | null;
+  bh_q: number | null;
+  survives_fdr_10pct: boolean;
+  favors: string;
+}
+
+export interface SignalSearch {
+  schema: string;
+  status?: string;
+  notice: string;
+  family_size: number;
+  fdr_level: number;
+  raw_p_below_0_05: { count: number; favoring_news: number; favoring_b0: number };
+  surviving_fdr_10pct: number;
+  limitations?: string[];
+  tests: SignalSearchTest[];
 }
 
 export type SeoulGeo = FeatureCollection<Polygon | MultiPolygon, { gu_code: string; gu: string }>;

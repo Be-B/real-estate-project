@@ -369,6 +369,7 @@ OPTIONAL_BLOCKS = {
     "signal_search": "signal_search.json",
     "appendix_j": "appendix_j.json",
     "district_effects": "district_effects.json",
+    "study_v2": "study_v2.json",
 }
 
 

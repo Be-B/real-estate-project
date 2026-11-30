@@ -168,7 +168,7 @@ def _run(args) -> None:
     frame = pd.read_csv(args.labels, dtype=str)
     labels = dict(zip(frame.title_id, frame.label, strict=True))
     train, holdout = split_labeled(titles, labels)
-    cv = cross_validate(train)
+    cv = cross_validate(train, grid=args.c_grid)
     best = max(cv, key=lambda row: row["mean_macro_f1"])["C"]
     vectorizer, model = fit(train.title, train.label, best)
     holdout_metrics = metrics(holdout.label, model.predict(vectorizer.transform(holdout.title)))
@@ -194,7 +194,7 @@ def _run(args) -> None:
         "hyperparameters": {
             "vectorizer": {**VECTORIZER, "ngram_range": list(VECTORIZER["ngram_range"])},
             "logistic_regression": {"C": best, "max_iter": 2000, "class_weight": None},
-            "c_grid": C_GRID,
+            "c_grid": args.c_grid,
             "cv": "TimeSeriesSplit(n_splits=5) over training titles sorted by month, macro-F1",
             "random_state": SEED,
         },
@@ -242,6 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--labels", type=Path, required=True)
     p.add_argument("--dictionary", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--c-grid", type=float, nargs="+", default=C_GRID)
     args = parser.parse_args(argv)
     try:
         _run(args)

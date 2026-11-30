@@ -13,6 +13,7 @@ dependencies = [
   "requests>=2.32,<3",
   "python-dotenv>=1,<2",
   "streamlit>=1.67,<2",
+  "youtube-transcript-api==1.2.5",
 ]
 
 [project.optional-dependencies]

@@ -80,6 +80,161 @@ def _classifier() -> dict:
     }
 
 
+def _replication() -> dict | None:
+    """§9 Seoul replication (C2, strong placebo, wide-α recomputes); see the sibling script."""
+    from package_study_v2_replication import replication
+
+    return replication()
+
+
+def _youtube() -> dict | None:
+    """§10 YouTube supplementary analysis (Q4); see the sibling script."""
+    from package_study_v2_youtube import youtube
+
+    return youtube()
+
+
+EXTENSIONS = Path("data/processed/study-v2/dl_extensions.json")
+
+
+def _holdout(block):
+    keys = ("n", "accuracy", "macro_f1", "cohen_kappa", "confusion_matrix", "per_class")
+    return None if block is None else {k: block[k] for k in keys}
+
+
+def _extensions() -> dict | None:
+    """§9.4 extensions (DL classifier, wide C, Q2 reruns, weekly timing); aggregates only."""
+    if not EXTENSIONS.exists():
+        return None
+    data = json.loads(EXTENSIONS.read_text())
+    summary, wide_c, q2, weekly = (data[k] for k in ("classifier", "wide_c", "q2", "weekly_timing"))
+    training = summary["training"]
+    bh = {row["test"]: row for row in data["bh_fdr_10pct"]}
+
+    def tagged(name, row):
+        item = _comparison(row)
+        label = f"{name} {row['b']} − {row['a']} h={row['horizon']}"
+        if label in bh:
+            item["bh_q"] = bh[label]["bh_q"]
+            item["significant_fdr_10pct"] = bh[label]["significant_fdr_10pct"]
+        return item
+
+    def weekly_row(variant, row):
+        item = {
+            "question": row["question"],
+            "b": row["b"],
+            "a": row["a"],
+            "weeks": row["weeks"],
+            "mae_a_pp": row["mae_a"],
+            "mae_b_pp": row["mae_b"],
+            "diff_b_minus_a_pp": row["diff_b_minus_a"],
+            "ci_95": row["ci_95"],
+            "dm_absolute": _test(row["dm_absolute"]),
+            "clark_west": _test(row["clark_west"]),
+        }
+        label = f"weekly {variant.removesuffix('_wide')} {row['question']}"
+        if variant.endswith("_wide") and label in bh:
+            item["bh_q"] = bh[label]["bh_q"]
+            item["significant_fdr_10pct"] = bh[label]["significant_fdr_10pct"]
+        return item
+
+    wide = None
+    if wide_c is not None:
+        wide = {
+            "c_grid": wide_c["hyperparameters"]["c_grid"],
+            "cv_mean_macro_f1": {str(r["C"]): r["mean_macro_f1"] for r in wide_c["cv"]},
+            "chosen_C": wide_c["chosen_C"],
+            "holdout": _holdout(wide_c["holdout_metrics"]),
+            "index_rerun": "wide-C 지수로 Q2를 다시 계산"
+            if "tfidf_wide_c" in q2["indexes"]
+            else "C가 4로 같아 지수가 direction-v1과 같으므로 Q2를 다시 계산하지 않음",
+        }
+    return {
+        "label": data["label"],
+        "protocol": "docs/study-v2-protocol.md#94-학습-개선-보조-탐색적",
+        "notice": (
+            "§9.4(재현 결과 계산 전 고정)의 보조·탐색적 분석입니다. 딥러닝 분류기는 §3과 같은 "
+            "학습 제목(2014–2019)과 같은 주석 라벨로 학습했고, 2020+ 보류 표본은 TF-IDF와 "
+            "같습니다. 모델 비교는 모두 넓힌 α 격자 logspace(-3,6,19)이며, TF-IDF(direction-v1) "
+            "지수를 같은 격자로 다시 계산한 값을 비교 기준으로 함께 싣습니다. 외부 API·LLM 호출은 "
+            "없었고 공개 모델 가중치만 내려받았습니다."
+        ),
+        "classifier": {
+            "dl": {
+                "base_model": training["base_model"],
+                "hyperparameters": training["hyperparameters"],
+                "counts": {
+                    k: training["counts"][k] for k in ("fit", "validation", "labeled_holdout")
+                },
+                "training_curve": [
+                    {
+                        k: row[k]
+                        for k in (
+                            "step",
+                            "epoch",
+                            "valid_macro_f1",
+                            "valid_accuracy",
+                            "train_loss_since_last_eval",
+                        )
+                    }
+                    for row in training["history"]
+                ],
+                "best_step": training["best_step"],
+                "train_minutes": round(training["train_seconds"] / 60, 1),
+                "score_minutes": round(summary["score_runtime_seconds"] / 60, 1),
+                "holdout": _holdout(summary["holdout_metrics"]),
+            },
+            "tfidf": _holdout(summary["tfidf_holdout_metrics"]),
+            "tfidf_wide_c": wide,
+            "holdout_majority_share": summary["baseline"]["holdout_majority_share"],
+            "title_polarity_corr_dl_tfidf": summary["title_polarity_corr_with_tfidf"],
+            "seoul_monthly_tone_corr_dl_tfidf": summary["seoul_monthly_tone_corr_with_tfidf"],
+            "dl_index_seoul_fallback_share": summary["index_stats"]["seoul_fallback_share"],
+            "note": "정답은 부록 B 주석 라벨이며, 사람 판단 기준의 타당도는 아닙니다.",
+        },
+        "q2": {
+            "alphas_grid": "logspace(-3, 6, 19)",
+            "complete_rows": q2["complete_rows"],
+            "reference_index": q2["reference_index"],
+            "narrow_grid_reproduces_primary_q2": q2["q2_narrow_grid_reproduced_diff"],
+            "indexes": {
+                name: {
+                    "comparisons": [tagged(name, row) for row in block["comparisons"]],
+                    "alphas": block["alphas"],
+                }
+                for name, block in q2["indexes"].items()
+            },
+        },
+        "weekly_timing": {
+            "reference_day": weekly["reference_day"],
+            "rule": weekly["rule"],
+            "r1_analog": weekly["r1_analog"],
+            "articles_on_reference_day_share": weekly["articles_on_reference_day_share"],
+            "seoul_fallback_share": weekly["seoul_fallback_share"],
+            "variants": {
+                key: [weekly_row(key, row) for row in block["comparisons"]]
+                for key, block in weekly["variants"].items()
+            },
+        },
+        "bh_fdr_10pct": data["bh_fdr_10pct"],
+        "bh_family_note": data["bh_family_note"],
+        "deviations": [
+            "넓힌 α 격자는 study_v2의 choose_alpha를 실행 중에만 바꿔 끼우는 방식으로 "
+            "적용했습니다(주 결과 코드는 그대로). 좁은 격자로 Q2(N − F, h=1)를 다시 계산해 "
+            "주 결과와 같음을 확인했습니다.",
+            "딥러닝 분류기 최적화: AdamW(weight decay 0.01, bias·LayerNorm 제외), 기울기 "
+            "노름 1.0 자르기, 드롭아웃 기본값 0.1은 계획서에 없어 일반적인 기본값으로 정했습니다. "
+            "MPS 연산은 비트 단위로 결정적이지 않습니다.",
+            "검증 표본(2019 제목 10%)은 numpy default_rng(42)로 뽑았고, 학습은 §3 학습 "
+            "제목에서 검증 표본을 뺀 나머지로 했습니다.",
+            "§9.4 결과에는 §9.2 강한 가짜 변수 검사와 20회 섞기를 적용하지 않았습니다(계획서가 "
+            "§9.2 적용 대상으로 정하지 않음).",
+            "주간 시점 검사는 같은 7일 창을 하루 앞당겨 조사기준일 당일 기사를 다음 주로 "
+            "넘겼습니다. 주간 뉴스 점수는 주 분석과 같은 direction-v1(TF-IDF) 점수입니다.",
+        ],
+    }
+
+
 def main() -> None:
     data = json.loads(SOURCE.read_text())
     coverage = json.loads(KB_VALIDATION.read_text())
@@ -227,6 +382,7 @@ def main() -> None:
         "districts": districts,
         "alphas_chosen": data["alphas_chosen"],
         "robustness": robustness,
+        "replication": _replication(),
         "deviations": [
             "기준금리 변화와 거래 건수 변화의 기간을 계획서가 정하지 않아 v1과 같은 12개월 "
             "변화로 정했습니다(거래 건수는 log(1+건수), 1개월 지연). 2014년 행의 12개월 변화를 "
@@ -257,6 +413,8 @@ def main() -> None:
             "2022-01 이후 구간은 v1에서 이미 본 기간이라 탐색적입니다(subperiods 참고).",
         ],
     }
+    payload["extensions"] = _extensions()
+    payload["youtube"] = _youtube()
     OUTPUT.write_text(json.dumps(_round(payload), ensure_ascii=False, indent=2) + "\n")
     print(f"wrote {OUTPUT}")
 

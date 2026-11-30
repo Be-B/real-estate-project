@@ -3662,6 +3662,771 @@
       }
     ]
   },
+  "replication": {
+    "label": "§9 재현(결과 계산 전 고정, 2026-11-30); 확증 검정은 C2 하나",
+    "protocol": "docs/study-v2-protocol.md#9-재현확장-2026-11-30-재현-결과-계산-전-고정",
+    "scope_note": "서울 기준: 2026-11-30 범위 결정으로 C1(서울 외 지역)과 C3(지역 뉴스)는 실행하지 않았습니다.",
+    "notice": "C2는 2020년대와 겹치지 않는 서울 2016-01~2019-12 원점에서 §8의 3개월 설문 이득(S+ − F+)을 다시 검정했습니다. 학습은 원점까지 목표가 확정된 2014-01 이후 행만 쓰고, 릿지 α는 logspace(-3,6,19)에서 고릅니다. 검정은 DM-HLN 단측(개선 방향), 이동 블록 부트스트랩 95% CI(블록 3개월, seed 42)이며, 홀름 가족은 C2 하나입니다. 강한 가짜 변수 검사(§9.2)는 추가 변수마다 실제 계열과 AR(1) 계수·혁신 분산이 같은 가짜 계열을 같은 집계 수준(권역·구·서울)에 넣어 200번(seed 1–200) 다시 학습합니다.",
+    "alphas": {
+      "narrow": "logspace(-3,3,13)",
+      "wide": "logspace(-3,6,19)"
+    },
+    "c2_sample": {
+      "train_from": "2014-01",
+      "origins": "2016-01~2019-12",
+      "rows": 1800,
+      "groups": {
+        "F+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret"
+        ],
+        "S+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret",
+          "buyer_superiority",
+          "price_outlook",
+          "trade_activity"
+        ]
+      }
+    },
+    "confirmatory": {
+      "C2": {
+        "model": "ridge",
+        "horizon": 3,
+        "b": "S+",
+        "a": "F+",
+        "months": 48,
+        "mae_a_pp": 1.191002,
+        "mae_b_pp": 1.123962,
+        "diff_b_minus_a_pp": -0.06704,
+        "ci_95": [
+          -0.112658,
+          -0.020362
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": -2.654016,
+          "p_value": 0.010819,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": 2.234441,
+          "p_value": 0.012727,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.9025,
+          "always_up_hit_rate": 0.9025,
+          "pt_p_value": null
+        },
+        "direction_b": {
+          "hit_rate": 0.9025,
+          "always_up_hit_rate": 0.9025,
+          "pt_p_value": null
+        },
+        "holm_p": 0.00541,
+        "reject_5pct_holm": true,
+        "name": "C2",
+        "grid": "wide",
+        "dm_one_sided_p": 0.00541,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 0,
+          "empirical_p": 0.004975,
+          "placebo_median": 0.005868,
+          "placebo_q05": -0.018836
+        }
+      }
+    },
+    "recomputes": [
+      {
+        "name": "Q1",
+        "label": "v2 Q1 설문 S − F (h=1)",
+        "stored_narrow_grid": {
+          "diff_b_minus_a_pp": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "dm_p_two_sided": 0.031756,
+          "shuffle_placebo_p_20": 0.047619
+        },
+        "narrow_grid_reproduces_stored": true,
+        "narrow_grid": {
+          "model": "ridge",
+          "horizon": 1,
+          "b": "S",
+          "a": "F",
+          "months": 82,
+          "mae_a_pp": 0.38714,
+          "mae_b_pp": 0.361529,
+          "diff_b_minus_a_pp": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -2.185293,
+            "p_value": 0.031756,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 3.392607,
+            "p_value": 0.000346,
+            "status": "computed"
+          },
+          "subperiods": {
+            "clean_2020_2021": -0.037232,
+            "exploratory_2022_on": -0.020802
+          },
+          "direction_a": {
+            "hit_rate": 0.887805,
+            "always_up_hit_rate": 0.736585,
+            "pt_p_value": 2.16e-220
+          },
+          "direction_b": {
+            "hit_rate": 0.901951,
+            "always_up_hit_rate": 0.736585,
+            "pt_p_value": 3.73e-260
+          },
+          "name": "Q1",
+          "grid": "original",
+          "dm_one_sided_p": 0.015878,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 0,
+            "empirical_p": 0.004975,
+            "placebo_median": 0.003456,
+            "placebo_q05": -0.002597
+          }
+        },
+        "wide_grid": {
+          "model": "ridge",
+          "horizon": 1,
+          "b": "S",
+          "a": "F",
+          "months": 82,
+          "mae_a_pp": 0.38894,
+          "mae_b_pp": 0.364889,
+          "diff_b_minus_a_pp": -0.024051,
+          "ci_95": [
+            -0.04904,
+            -0.001461
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -2.014447,
+            "p_value": 0.047281,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 3.174279,
+            "p_value": 0.000751,
+            "status": "computed"
+          },
+          "subperiods": {
+            "clean_2020_2021": -0.039647,
+            "exploratory_2022_on": -0.017597
+          },
+          "direction_a": {
+            "hit_rate": 0.887805,
+            "always_up_hit_rate": 0.736585,
+            "pt_p_value": 2.16e-220
+          },
+          "direction_b": {
+            "hit_rate": 0.901951,
+            "always_up_hit_rate": 0.736585,
+            "pt_p_value": 3.73e-260
+          },
+          "bh_q": 0.031521,
+          "significant_fdr_10pct": true,
+          "name": "Q1",
+          "grid": "wide",
+          "dm_one_sided_p": 0.023641,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 0,
+            "empirical_p": 0.004975,
+            "placebo_median": 0.004237,
+            "placebo_q05": -0.002114
+          }
+        }
+      },
+      {
+        "name": "Q2",
+        "label": "v2 Q2 뉴스 N − F (h=1)",
+        "stored_narrow_grid": {
+          "diff_b_minus_a_pp": -0.023126,
+          "ci_95": [
+            -0.039923,
+            -0.006704
+          ],
+          "dm_p_two_sided": 0.008929,
+          "shuffle_placebo_p_20": 0.047619
+        },
+        "narrow_grid_reproduces_stored": true,
+        "narrow_grid": {
+          "model": "ridge",
+          "horizon": 1,
+          "b": "N",
+          "a": "F",
+          "months": 82,
+          "mae_a_pp": 0.38714,
+          "mae_b_pp": 0.364014,
+          "diff_b_minus_a_pp": -0.023126,
+          "ci_95": [
+            -0.039923,
+            -0.006704
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -2.679476,
+            "p_value": 0.008929,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 4.929424,
+            "p_value": 4.12e-07,
+            "status": "computed"
+          },
+          "subperiods": {
+            "clean_2020_2021": -0.021181,
+            "exploratory_2022_on": -0.023931
+          },
+          "direction_a": {
+            "hit_rate": 0.887805,
+            "always_up_hit_rate": 0.736585,
+            "pt_p_value": 2.16e-220
+          },
+          "direction_b": {
+            "hit_rate": 0.897073,
+            "always_up_hit_rate": 0.736585,
+            "pt_p_value": 3.31e-238
+          },
+          "name": "Q2",
+          "grid": "original",
+          "dm_one_sided_p": 0.004464,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 0,
+            "empirical_p": 0.004975,
+            "placebo_median": 0.002495,
+            "placebo_q05": -0.003715
+          }
+        },
+        "wide_grid": {
+          "model": "ridge",
+          "horizon": 1,
+          "b": "N",
+          "a": "F",
+          "months": 82,
+          "mae_a_pp": 0.38894,
+          "mae_b_pp": 0.364712,
+          "diff_b_minus_a_pp": -0.024227,
+          "ci_95": [
+            -0.041257,
+            -0.007665
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -2.781523,
+            "p_value": 0.006728,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 4.965708,
+            "p_value": 3.42e-07,
+            "status": "computed"
+          },
+          "subperiods": {
+            "clean_2020_2021": -0.024943,
+            "exploratory_2022_on": -0.023931
+          },
+          "direction_a": {
+            "hit_rate": 0.887805,
+            "always_up_hit_rate": 0.736585,
+            "pt_p_value": 2.16e-220
+          },
+          "direction_b": {
+            "hit_rate": 0.897073,
+            "always_up_hit_rate": 0.736585,
+            "pt_p_value": 3.31e-238
+          },
+          "bh_q": 0.013456,
+          "significant_fdr_10pct": true,
+          "name": "Q2",
+          "grid": "wide",
+          "dm_one_sided_p": 0.003364,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 0,
+            "empirical_p": 0.004975,
+            "placebo_median": 0.003426,
+            "placebo_q05": -0.00366
+          }
+        }
+      },
+      {
+        "name": "R8_S+",
+        "label": "§8 설문 S+ − F+ (h=3)",
+        "stored_narrow_grid": {
+          "diff_b_minus_a_pp": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "dm_p_two_sided": 0.006331,
+          "shuffle_placebo_p_20": 0.047619
+        },
+        "narrow_grid_reproduces_stored": true,
+        "narrow_grid": {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "S+",
+          "a": "F+",
+          "months": 80,
+          "mae_a_pp": 1.200999,
+          "mae_b_pp": 1.122133,
+          "diff_b_minus_a_pp": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -2.805037,
+            "p_value": 0.006331,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 4.094597,
+            "p_value": 2.11e-05,
+            "status": "computed"
+          },
+          "subperiods": {
+            "clean_2020_2021": -0.04497,
+            "exploratory_2022_on": -0.093393
+          },
+          "direction_a": {
+            "hit_rate": 0.88,
+            "always_up_hit_rate": 0.747,
+            "pt_p_value": 1.37e-194
+          },
+          "direction_b": {
+            "hit_rate": 0.915,
+            "always_up_hit_rate": 0.747,
+            "pt_p_value": 1.96e-260
+          },
+          "name": "R8_S+",
+          "grid": "original",
+          "dm_one_sided_p": 0.003165,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 0,
+            "empirical_p": 0.004975,
+            "placebo_median": 0.003361,
+            "placebo_q05": -0.022473
+          }
+        },
+        "wide_grid": {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "S+",
+          "a": "F+",
+          "months": 80,
+          "mae_a_pp": 1.21691,
+          "mae_b_pp": 1.157534,
+          "diff_b_minus_a_pp": -0.059376,
+          "ci_95": [
+            -0.116738,
+            -0.013905
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -2.162032,
+            "p_value": 0.033642,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 3.600474,
+            "p_value": 0.000159,
+            "status": "computed"
+          },
+          "subperiods": {
+            "clean_2020_2021": -0.024036,
+            "exploratory_2022_on": -0.074521
+          },
+          "direction_a": {
+            "hit_rate": 0.88,
+            "always_up_hit_rate": 0.747,
+            "pt_p_value": 1.37e-194
+          },
+          "direction_b": {
+            "hit_rate": 0.901,
+            "always_up_hit_rate": 0.747,
+            "pt_p_value": 1.2e-233
+          },
+          "bh_q": 0.031521,
+          "significant_fdr_10pct": true,
+          "name": "R8_S+",
+          "grid": "wide",
+          "dm_one_sided_p": 0.016821,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 0,
+            "empirical_p": 0.004975,
+            "placebo_median": 0.012533,
+            "placebo_q05": -0.01773
+          }
+        }
+      },
+      {
+        "name": "R8_N+",
+        "label": "§8 뉴스 N+ − F+ (h=3)",
+        "stored_narrow_grid": {
+          "diff_b_minus_a_pp": -0.078402,
+          "ci_95": [
+            -0.129338,
+            -0.035722
+          ],
+          "dm_p_two_sided": 0.001429,
+          "shuffle_placebo_p_20": 0.047619
+        },
+        "narrow_grid_reproduces_stored": true,
+        "narrow_grid": {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "N+",
+          "a": "F+",
+          "months": 80,
+          "mae_a_pp": 1.200999,
+          "mae_b_pp": 1.122597,
+          "diff_b_minus_a_pp": -0.078402,
+          "ci_95": [
+            -0.129338,
+            -0.035722
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -3.305057,
+            "p_value": 0.001429,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 3.816127,
+            "p_value": 6.78e-05,
+            "status": "computed"
+          },
+          "subperiods": {
+            "clean_2020_2021": -0.05408,
+            "exploratory_2022_on": -0.088826
+          },
+          "direction_a": {
+            "hit_rate": 0.88,
+            "always_up_hit_rate": 0.747,
+            "pt_p_value": 1.37e-194
+          },
+          "direction_b": {
+            "hit_rate": 0.8915,
+            "always_up_hit_rate": 0.747,
+            "pt_p_value": 7.11e-216
+          },
+          "name": "R8_N+",
+          "grid": "original",
+          "dm_one_sided_p": 0.000715,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 0,
+            "empirical_p": 0.004975,
+            "placebo_median": 0.001821,
+            "placebo_q05": -0.031618
+          }
+        },
+        "wide_grid": {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "N+",
+          "a": "F+",
+          "months": 80,
+          "mae_a_pp": 1.21691,
+          "mae_b_pp": 1.170475,
+          "diff_b_minus_a_pp": -0.046435,
+          "ci_95": [
+            -0.099136,
+            0.000532
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -1.84931,
+            "p_value": 0.068153,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 2.658283,
+            "p_value": 0.003927,
+            "status": "computed"
+          },
+          "subperiods": {
+            "clean_2020_2021": 0.013878,
+            "exploratory_2022_on": -0.072284
+          },
+          "direction_a": {
+            "hit_rate": 0.88,
+            "always_up_hit_rate": 0.747,
+            "pt_p_value": 1.37e-194
+          },
+          "direction_b": {
+            "hit_rate": 0.8785,
+            "always_up_hit_rate": 0.747,
+            "pt_p_value": 1.29e-192
+          },
+          "bh_q": 0.034077,
+          "significant_fdr_10pct": true,
+          "name": "R8_N+",
+          "grid": "wide",
+          "dm_one_sided_p": 0.034077,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 1,
+            "empirical_p": 0.00995,
+            "placebo_median": 0.013822,
+            "placebo_q05": -0.028238
+          }
+        }
+      }
+    ],
+    "secondary_family": [
+      "Q1 (wide α)",
+      "Q2 (wide α)",
+      "R8_S+ (wide α)",
+      "R8_N+ (wide α)"
+    ],
+    "alpha_choice": [
+      {
+        "comparison": "C2",
+        "grid": "wide",
+        "group": "F+",
+        "origins": 48,
+        "min": 316.227766,
+        "median": 3162.27766,
+        "max": 31622.776602,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "C2",
+        "grid": "wide",
+        "group": "S+",
+        "origins": 48,
+        "min": 1000.0,
+        "median": 3162.27766,
+        "max": 10000.0,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "Q1",
+        "grid": "original",
+        "group": "F",
+        "origins": 82,
+        "min": 100.0,
+        "median": 316.227766,
+        "max": 1000.0,
+        "share_at_upper_bound": 0.268293,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "Q1",
+        "grid": "original",
+        "group": "S",
+        "origins": 82,
+        "min": 31.622777,
+        "median": 1000.0,
+        "max": 1000.0,
+        "share_at_upper_bound": 0.743902,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "Q1",
+        "grid": "wide",
+        "group": "F",
+        "origins": 82,
+        "min": 100.0,
+        "median": 316.227766,
+        "max": 3162.27766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "Q1",
+        "grid": "wide",
+        "group": "S",
+        "origins": 82,
+        "min": 31.622777,
+        "median": 1000.0,
+        "max": 3162.27766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "Q2",
+        "grid": "original",
+        "group": "F",
+        "origins": 82,
+        "min": 100.0,
+        "median": 316.227766,
+        "max": 1000.0,
+        "share_at_upper_bound": 0.268293,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "Q2",
+        "grid": "original",
+        "group": "N",
+        "origins": 82,
+        "min": 316.227766,
+        "median": 1000.0,
+        "max": 1000.0,
+        "share_at_upper_bound": 0.914634,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "Q2",
+        "grid": "wide",
+        "group": "F",
+        "origins": 82,
+        "min": 100.0,
+        "median": 316.227766,
+        "max": 3162.27766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "Q2",
+        "grid": "wide",
+        "group": "N",
+        "origins": 82,
+        "min": 316.227766,
+        "median": 1000.0,
+        "max": 3162.27766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "R8_N+",
+        "grid": "original",
+        "group": "F+",
+        "origins": 80,
+        "min": 316.227766,
+        "median": 1000.0,
+        "max": 1000.0,
+        "share_at_upper_bound": 0.9125,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "R8_N+",
+        "grid": "original",
+        "group": "N+",
+        "origins": 80,
+        "min": 316.227766,
+        "median": 1000.0,
+        "max": 1000.0,
+        "share_at_upper_bound": 0.975,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "R8_N+",
+        "grid": "wide",
+        "group": "F+",
+        "origins": 80,
+        "min": 316.227766,
+        "median": 1000.0,
+        "max": 3162.27766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "R8_N+",
+        "grid": "wide",
+        "group": "N+",
+        "origins": 80,
+        "min": 316.227766,
+        "median": 1000.0,
+        "max": 3162.27766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "R8_S+",
+        "grid": "original",
+        "group": "F+",
+        "origins": 80,
+        "min": 316.227766,
+        "median": 1000.0,
+        "max": 1000.0,
+        "share_at_upper_bound": 0.9125,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "R8_S+",
+        "grid": "original",
+        "group": "S+",
+        "origins": 80,
+        "min": 10.0,
+        "median": 1000.0,
+        "max": 1000.0,
+        "share_at_upper_bound": 0.725,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "R8_S+",
+        "grid": "wide",
+        "group": "F+",
+        "origins": 80,
+        "min": 316.227766,
+        "median": 1000.0,
+        "max": 3162.27766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "comparison": "R8_S+",
+        "grid": "wide",
+        "group": "S+",
+        "origins": 80,
+        "min": 10.0,
+        "median": 1000.0,
+        "max": 3162.27766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      }
+    ],
+    "deviations": [
+      "범위: 2026-11-30 팀 결정(서울 기준)으로 C1(서울 외 시도)과 C3(지역 뉴스)는 실행하지 않았습니다. 확증 가족은 C2 하나이므로 홀름 보정 p는 단측 p와 같습니다.",
+      "C2의 F+는 §8과 같은 서울 정의입니다: G0(구 1·3·6·12개월 수익률 + 서울 1개월 수익률) + 기준금리 12개월 변화 + 구 매매전세비 + 국토부 거래 건수 12개월 로그 변화(1개월 지연) + 조사일 이후 월말까지의 KB 주간 구 지수 변화(월말 − 4일 공표 규칙). §9.1의 '거래 건수 제외'는 서울 외 자료가 없는 C1에만 해당합니다.",
+      "C2 표본은 특성이 모두 있는 2014-01~2019-12 행이며 뉴스는 쓰지 않습니다. 원점 2016-01 학습은 목표가 확정된 2014-01~2015-10 행(구당 22개월)으로 시작합니다.",
+      "강한 가짜 변수 검사의 AR(1)은 비교의 모델링 행(C2 2014-01~2019-12, Q1·Q2 2014-01 이후 전체, §8 h=3 비교는 §8 표본)에 있는 연속 월 쌍으로 절편 포함 OLS 적합했고, 혁신 분산은 잔차제곱합/(n−2)입니다. |φ|<1이면 정상분포에서 시작값을 뽑고, 변수·계열마다 독립 정규 충격으로 만듭니다(같은 seed의 rng를 변수·계열 순서대로 사용). 설문은 KB 권역 2계열(구에 같은 값), 구 뉴스 점수·기사 수는 구 25계열, 서울 뉴스 점수는 1계열입니다.",
+      "강한 가짜 변수 검사에서 작은 모델(F, F+)은 추가 변수가 없어 실제 예측을 그대로 쓰고 큰 모델만 다시 학습했습니다(§5 섞기 검사와 같은 방식).",
+      "v2 Q1·Q2(h=1)와 §8 h=3 비교의 강한 가짜 변수 검사는 저장된 결과와 같은 좁은 격자(logspace(-3,3,13))와 넓힌 격자 둘 다로 했습니다. 좁은 격자 재계산은 저장된 예측을 정확히 재현했습니다. C2는 넓힌 격자만 씁니다.",
+      "단측 p는 HLN 보정 DM 통계량의 t(T−1) 아래쪽 꼬리입니다. §9.5 보조 가족은 이 실행에서 넓힌 α 재계산 4개(Q1, Q2, §8 S+·N+)에 단측 p로 BH-FDR 10%를 적용했습니다. 같은 §9.4의 딥러닝 분류기·넓힌 C 결과는 이 BH 가족에 넣지 않았습니다(별도 실행).",
+      "h=1 재계산의 부트스트랩 블록은 v2 주 결과와 같이 1개월(블록 = h), h=3은 3개월입니다."
+    ]
+  },
   "deviations": [
     "기준금리 변화와 거래 건수 변화의 기간을 계획서가 정하지 않아 v1과 같은 12개월 변화로 정했습니다(거래 건수는 log(1+건수), 1개월 지연). 2014년 행의 12개월 변화를 만들려고 같은 국토부·ECOS v1 패널의 2011–2013년 행을 썼습니다(겹치는 달 값 동일).",
     "구 기사 수는 log(1+건수)로 넣었습니다.",
@@ -3678,5 +4443,1562 @@
     "설문 변수는 구 단위가 없어 권역(강북14·강남11) 값을 구에 붙였습니다.",
     "KB 시계열 안내문에 주요 통계개편 시점('22.11월, '26.4월, 연동표본체계 개편)이 적혀 있습니다. 자료에서 뚜렷한 수준 단절은 보이지 않았지만 개편 전후 비교에는 주의가 필요합니다.",
     "2022-01 이후 구간은 v1에서 이미 본 기간이라 탐색적입니다(subperiods 참고)."
-  ]
+  ],
+  "extensions": {
+    "label": "보조·탐색적 (§9.4, 재현 결과 계산 전 고정)",
+    "protocol": "docs/study-v2-protocol.md#94-학습-개선-보조-탐색적",
+    "notice": "§9.4(재현 결과 계산 전 고정)의 보조·탐색적 분석입니다. 딥러닝 분류기는 §3과 같은 학습 제목(2014–2019)과 같은 주석 라벨로 학습했고, 2020+ 보류 표본은 TF-IDF와 같습니다. 모델 비교는 모두 넓힌 α 격자 logspace(-3,6,19)이며, TF-IDF(direction-v1) 지수를 같은 격자로 다시 계산한 값을 비교 기준으로 함께 싣습니다. 외부 API·LLM 호출은 없었고 공개 모델 가중치만 내려받았습니다.",
+    "classifier": {
+      "dl": {
+        "base_model": {
+          "id": "klue/roberta-base",
+          "revision": "02f94ba5e3fcb7e2a58a390b8639b0fac974a8da",
+          "safetensors_sha256_verified": "0833ea5b78f6d45cc713d097ebd8206d30c892ddbb46ae6c6122aae2efcb7c59",
+          "license": "Hugging Face model card declares no license; KLUE project materials are CC BY-SA 4.0. Weights and the fine-tuned model are used locally and never redistributed."
+        },
+        "hyperparameters": {
+          "max_length": 64,
+          "epochs": 2,
+          "learning_rate": 2e-05,
+          "batch_size": 32,
+          "optimizer": "torch AdamW (betas 0.9/0.999, eps 1e-8, weight_decay 0.01 except bias/LayerNorm)",
+          "schedule": "linear warmup 6% then linear decay to 0",
+          "max_grad_norm": 1.0,
+          "dropout": "model default 0.1",
+          "seed": 42,
+          "dtype": "float32",
+          "device": "mps",
+          "eval_every": "half epoch; keep best validation macro-F1 checkpoint",
+          "validation": "10% of 2019 training titles, numpy default_rng(42).choice without replacement",
+          "torch_threads": 2
+        },
+        "counts": {
+          "fit": 146022,
+          "validation": 2754,
+          "labeled_holdout": 260228
+        },
+        "training_curve": [
+          {
+            "step": 2282,
+            "epoch": 0.5,
+            "valid_macro_f1": 0.815736,
+            "valid_accuracy": 0.818809,
+            "train_loss_since_last_eval": 0.508319
+          },
+          {
+            "step": 4564,
+            "epoch": 1.0,
+            "valid_macro_f1": 0.821181,
+            "valid_accuracy": 0.822803,
+            "train_loss_since_last_eval": 0.396273
+          },
+          {
+            "step": 6846,
+            "epoch": 1.5,
+            "valid_macro_f1": 0.831796,
+            "valid_accuracy": 0.833333,
+            "train_loss_since_last_eval": 0.313635
+          },
+          {
+            "step": 9128,
+            "epoch": 2.0,
+            "valid_macro_f1": 0.835887,
+            "valid_accuracy": 0.838054,
+            "train_loss_since_last_eval": 0.296097
+          }
+        ],
+        "best_step": 9128,
+        "train_minutes": 55.0,
+        "score_minutes": 25.9,
+        "holdout": {
+          "n": 260228,
+          "accuracy": 0.800971,
+          "macro_f1": 0.794157,
+          "cohen_kappa": 0.689763,
+          "confusion_matrix": {
+            "labels": [
+              "낙관",
+              "중립",
+              "비관"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                70015,
+                12934,
+                5625
+              ],
+              [
+                10816,
+                94843,
+                9263
+              ],
+              [
+                3782,
+                9373,
+                43577
+              ]
+            ]
+          },
+          "per_class": {
+            "낙관": {
+              "precision": 0.827473,
+              "recall": 0.790469,
+              "f1": 0.808548,
+              "support": 88574
+            },
+            "중립": {
+              "precision": 0.809586,
+              "recall": 0.825281,
+              "f1": 0.817358,
+              "support": 114922
+            },
+            "비관": {
+              "precision": 0.745352,
+              "recall": 0.76812,
+              "f1": 0.756565,
+              "support": 56732
+            }
+          }
+        }
+      },
+      "tfidf": {
+        "n": 260228,
+        "accuracy": 0.716168,
+        "macro_f1": 0.694683,
+        "cohen_kappa": 0.550983,
+        "confusion_matrix": {
+          "labels": [
+            "낙관",
+            "중립",
+            "비관"
+          ],
+          "rows_true_cols_predicted": [
+            [
+              59593,
+              19992,
+              8989
+            ],
+            [
+              12221,
+              94478,
+              8223
+            ],
+            [
+              8368,
+              16068,
+              32296
+            ]
+          ]
+        },
+        "per_class": {
+          "낙관": {
+            "precision": 0.743222,
+            "recall": 0.672805,
+            "f1": 0.706262,
+            "support": 88574
+          },
+          "중립": {
+            "precision": 0.723759,
+            "recall": 0.822105,
+            "f1": 0.769804,
+            "support": 114922
+          },
+          "비관": {
+            "precision": 0.652339,
+            "recall": 0.569273,
+            "f1": 0.607982,
+            "support": 56732
+          }
+        }
+      },
+      "tfidf_wide_c": {
+        "c_grid": [
+          0.25,
+          0.5,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0,
+          64.0
+        ],
+        "cv_mean_macro_f1": {
+          "0.25": 0.642937,
+          "0.5": 0.672889,
+          "1.0": 0.691557,
+          "2.0": 0.701328,
+          "4.0": 0.703036,
+          "8.0": 0.700351,
+          "16.0": 0.696571,
+          "32.0": 0.688315,
+          "64.0": 0.681758
+        },
+        "chosen_C": 4.0,
+        "holdout": {
+          "n": 260228,
+          "accuracy": 0.716168,
+          "macro_f1": 0.694683,
+          "cohen_kappa": 0.550983,
+          "confusion_matrix": {
+            "labels": [
+              "낙관",
+              "중립",
+              "비관"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                59593,
+                19992,
+                8989
+              ],
+              [
+                12221,
+                94478,
+                8223
+              ],
+              [
+                8368,
+                16068,
+                32296
+              ]
+            ]
+          },
+          "per_class": {
+            "낙관": {
+              "precision": 0.743222,
+              "recall": 0.672805,
+              "f1": 0.706262,
+              "support": 88574
+            },
+            "중립": {
+              "precision": 0.723759,
+              "recall": 0.822105,
+              "f1": 0.769804,
+              "support": 114922
+            },
+            "비관": {
+              "precision": 0.652339,
+              "recall": 0.569273,
+              "f1": 0.607982,
+              "support": 56732
+            }
+          }
+        },
+        "index_rerun": "C가 4로 같아 지수가 direction-v1과 같으므로 Q2를 다시 계산하지 않음"
+      },
+      "holdout_majority_share": 0.44162,
+      "title_polarity_corr_dl_tfidf": 0.77242,
+      "seoul_monthly_tone_corr_dl_tfidf": 0.988431,
+      "dl_index_seoul_fallback_share": 0.00026,
+      "note": "정답은 부록 B 주석 라벨이며, 사람 판단 기준의 타당도는 아닙니다."
+    },
+    "q2": {
+      "alphas_grid": "logspace(-3, 6, 19)",
+      "complete_rows": 3850,
+      "reference_index": "tfidf_v1",
+      "narrow_grid_reproduces_primary_q2": -0.023126,
+      "indexes": {
+        "tfidf_v1": {
+          "comparisons": [
+            {
+              "model": "ridge",
+              "horizon": 1,
+              "b": "N",
+              "a": "F",
+              "months": 82,
+              "mae_a_pp": 0.38894,
+              "mae_b_pp": 0.364712,
+              "diff_b_minus_a_pp": -0.024227,
+              "ci_95": [
+                -0.041257,
+                -0.007665
+              ],
+              "bootstrap_status": "computed",
+              "dm_absolute": {
+                "statistic": -2.781523,
+                "p_value": 0.006728,
+                "status": "computed"
+              },
+              "clark_west": {
+                "statistic": 4.965708,
+                "p_value": 3.42e-07,
+                "status": "computed"
+              },
+              "subperiods": {
+                "clean_2020_2021": -0.024943,
+                "exploratory_2022_on": -0.023931
+              },
+              "direction_a": {
+                "hit_rate": 0.887805,
+                "always_up_hit_rate": 0.736585,
+                "pt_p_value": 2.16e-220
+              },
+              "direction_b": {
+                "hit_rate": 0.897073,
+                "always_up_hit_rate": 0.736585,
+                "pt_p_value": 3.31e-238
+              }
+            },
+            {
+              "model": "ridge",
+              "horizon": 1,
+              "b": "N+",
+              "a": "F+",
+              "months": 82,
+              "mae_a_pp": 0.258472,
+              "mae_b_pp": 0.251466,
+              "diff_b_minus_a_pp": -0.007006,
+              "ci_95": [
+                -0.017599,
+                0.003154
+              ],
+              "bootstrap_status": "computed",
+              "dm_absolute": {
+                "statistic": -1.321863,
+                "p_value": 0.189935,
+                "status": "computed"
+              },
+              "clark_west": {
+                "statistic": 3.996392,
+                "p_value": 3.22e-05,
+                "status": "computed"
+              },
+              "subperiods": {
+                "clean_2020_2021": -0.008977,
+                "exploratory_2022_on": -0.006191
+              },
+              "direction_a": {
+                "hit_rate": 0.923415,
+                "always_up_hit_rate": 0.736585,
+                "pt_p_value": 1.89e-286
+              },
+              "direction_b": {
+                "hit_rate": 0.925854,
+                "always_up_hit_rate": 0.736585,
+                "pt_p_value": 3.35e-293
+              }
+            },
+            {
+              "model": "ridge",
+              "horizon": 3,
+              "b": "N+",
+              "a": "F+",
+              "months": 80,
+              "mae_a_pp": 1.21691,
+              "mae_b_pp": 1.170475,
+              "diff_b_minus_a_pp": -0.046435,
+              "ci_95": [
+                -0.099136,
+                0.000532
+              ],
+              "bootstrap_status": "computed",
+              "dm_absolute": {
+                "statistic": -1.84931,
+                "p_value": 0.068153,
+                "status": "computed"
+              },
+              "clark_west": {
+                "statistic": 2.658283,
+                "p_value": 0.003927,
+                "status": "computed"
+              },
+              "subperiods": {
+                "clean_2020_2021": 0.013878,
+                "exploratory_2022_on": -0.072284
+              },
+              "direction_a": {
+                "hit_rate": 0.88,
+                "always_up_hit_rate": 0.747,
+                "pt_p_value": 1.37e-194
+              },
+              "direction_b": {
+                "hit_rate": 0.8785,
+                "always_up_hit_rate": 0.747,
+                "pt_p_value": 1.29e-192
+              }
+            }
+          ],
+          "alphas": {
+            "F h=1": {
+              "min": 100.0,
+              "median": 316.227766,
+              "max": 3162.27766,
+              "share_above_narrow_max": 0.02439,
+              "share_at_wide_max": 0.0
+            },
+            "F+ h=1": {
+              "min": 10.0,
+              "median": 100.0,
+              "max": 316.227766,
+              "share_above_narrow_max": 0.0,
+              "share_at_wide_max": 0.0
+            },
+            "F+ h=3": {
+              "min": 316.227766,
+              "median": 1000.0,
+              "max": 3162.27766,
+              "share_above_narrow_max": 0.15,
+              "share_at_wide_max": 0.0
+            },
+            "N h=1": {
+              "min": 316.227766,
+              "median": 1000.0,
+              "max": 3162.27766,
+              "share_above_narrow_max": 0.012195,
+              "share_at_wide_max": 0.0
+            },
+            "N+ h=1": {
+              "min": 1.0,
+              "median": 100.0,
+              "max": 316.227766,
+              "share_above_narrow_max": 0.0,
+              "share_at_wide_max": 0.0
+            },
+            "N+ h=3": {
+              "min": 316.227766,
+              "median": 1000.0,
+              "max": 3162.27766,
+              "share_above_narrow_max": 0.1625,
+              "share_at_wide_max": 0.0
+            }
+          }
+        },
+        "dl": {
+          "comparisons": [
+            {
+              "model": "ridge",
+              "horizon": 1,
+              "b": "N",
+              "a": "F",
+              "months": 82,
+              "mae_a_pp": 0.38894,
+              "mae_b_pp": 0.359631,
+              "diff_b_minus_a_pp": -0.029309,
+              "ci_95": [
+                -0.048955,
+                -0.00973
+              ],
+              "bootstrap_status": "computed",
+              "dm_absolute": {
+                "statistic": -2.933584,
+                "p_value": 0.004357,
+                "status": "computed"
+              },
+              "clark_west": {
+                "statistic": 5.265867,
+                "p_value": 6.98e-08,
+                "status": "computed"
+              },
+              "subperiods": {
+                "clean_2020_2021": -0.028373,
+                "exploratory_2022_on": -0.029696
+              },
+              "direction_a": {
+                "hit_rate": 0.887805,
+                "always_up_hit_rate": 0.736585,
+                "pt_p_value": 2.16e-220
+              },
+              "direction_b": {
+                "hit_rate": 0.897073,
+                "always_up_hit_rate": 0.736585,
+                "pt_p_value": 1.86e-238
+              },
+              "bh_q": 0.01348,
+              "significant_fdr_10pct": true
+            },
+            {
+              "model": "ridge",
+              "horizon": 1,
+              "b": "N+",
+              "a": "F+",
+              "months": 82,
+              "mae_a_pp": 0.258472,
+              "mae_b_pp": 0.248434,
+              "diff_b_minus_a_pp": -0.010038,
+              "ci_95": [
+                -0.021486,
+                0.00158
+              ],
+              "bootstrap_status": "computed",
+              "dm_absolute": {
+                "statistic": -1.734412,
+                "p_value": 0.086649,
+                "status": "computed"
+              },
+              "clark_west": {
+                "statistic": 4.527731,
+                "p_value": 2.98e-06,
+                "status": "computed"
+              },
+              "subperiods": {
+                "clean_2020_2021": -0.009522,
+                "exploratory_2022_on": -0.010252
+              },
+              "direction_a": {
+                "hit_rate": 0.923415,
+                "always_up_hit_rate": 0.736585,
+                "pt_p_value": 1.89e-286
+              },
+              "direction_b": {
+                "hit_rate": 0.925366,
+                "always_up_hit_rate": 0.736585,
+                "pt_p_value": 8.13e-293
+              },
+              "bh_q": 0.086649,
+              "significant_fdr_10pct": true
+            },
+            {
+              "model": "ridge",
+              "horizon": 3,
+              "b": "N+",
+              "a": "F+",
+              "months": 80,
+              "mae_a_pp": 1.21691,
+              "mae_b_pp": 1.136244,
+              "diff_b_minus_a_pp": -0.080666,
+              "ci_95": [
+                -0.143367,
+                -0.023455
+              ],
+              "bootstrap_status": "computed",
+              "dm_absolute": {
+                "statistic": -2.667926,
+                "p_value": 0.009257,
+                "status": "computed"
+              },
+              "clark_west": {
+                "statistic": 3.668782,
+                "p_value": 0.000122,
+                "status": "computed"
+              },
+              "subperiods": {
+                "clean_2020_2021": 0.000535,
+                "exploratory_2022_on": -0.115466
+              },
+              "direction_a": {
+                "hit_rate": 0.88,
+                "always_up_hit_rate": 0.747,
+                "pt_p_value": 1.37e-194
+              },
+              "direction_b": {
+                "hit_rate": 0.8925,
+                "always_up_hit_rate": 0.747,
+                "pt_p_value": 5.29e-218
+              },
+              "bh_q": 0.015429,
+              "significant_fdr_10pct": true
+            }
+          ],
+          "alphas": {
+            "F h=1": {
+              "min": 100.0,
+              "median": 316.227766,
+              "max": 3162.27766,
+              "share_above_narrow_max": 0.02439,
+              "share_at_wide_max": 0.0
+            },
+            "F+ h=1": {
+              "min": 10.0,
+              "median": 100.0,
+              "max": 316.227766,
+              "share_above_narrow_max": 0.0,
+              "share_at_wide_max": 0.0
+            },
+            "F+ h=3": {
+              "min": 316.227766,
+              "median": 1000.0,
+              "max": 3162.27766,
+              "share_above_narrow_max": 0.15,
+              "share_at_wide_max": 0.0
+            },
+            "N h=1": {
+              "min": 316.227766,
+              "median": 1000.0,
+              "max": 3162.27766,
+              "share_above_narrow_max": 0.012195,
+              "share_at_wide_max": 0.0
+            },
+            "N+ h=1": {
+              "min": 1.0,
+              "median": 100.0,
+              "max": 316.227766,
+              "share_above_narrow_max": 0.0,
+              "share_at_wide_max": 0.0
+            },
+            "N+ h=3": {
+              "min": 316.227766,
+              "median": 1000.0,
+              "max": 3162.27766,
+              "share_above_narrow_max": 0.15,
+              "share_at_wide_max": 0.0
+            }
+          }
+        }
+      }
+    },
+    "weekly_timing": {
+      "reference_day": "KB 주간 조사기준일 = 주간 시계열의 주 날짜(대개 월요일, 공휴일 주는 화요일). 20261123-주간시계열.xlsx '요약' 시트의 매매·전세 '조사기준일'이 최신 주 날짜 2026-11-23과 같고, '작업장' 시트의 '금주' 날짜도 '26.11.23입니다(월간 '조사개요': 조사기준일은 매월 15일이 포함된 주의 월요일, 조사기간은 기준일로부터 5일).",
+      "rule": "주간 지수에 조사기준일(주 날짜) 이전에 나온 기사만 씁니다. 같은 7일 창을 하루 앞당겨 [이전 기준일, 이번 기준일)로 묶습니다(§8 R2와 같은 규칙).",
+      "r1_analog": "적용하지 않음: 주간 조사기준일 이후의 일별 가격 정보가 없습니다.",
+      "articles_on_reference_day_share": 0.171796,
+      "seoul_fallback_share": {
+        "all_articles": 0.015202,
+        "before_reference": 0.01433
+      },
+      "variants": {
+        "all_articles_narrow": [
+          {
+            "question": "Q2",
+            "b": "N",
+            "a": "F",
+            "weeks": 342,
+            "mae_a_pp": 0.324262,
+            "mae_b_pp": 0.314758,
+            "diff_b_minus_a_pp": -0.009504,
+            "ci_95": [
+              -0.017143,
+              -0.003124
+            ],
+            "dm_absolute": {
+              "statistic": -2.571765,
+              "p_value": 0.010541,
+              "status": "computed"
+            },
+            "clark_west": {
+              "statistic": 5.682359,
+              "p_value": 6.64e-09,
+              "status": "computed"
+            }
+          },
+          {
+            "question": "Q2b",
+            "b": "SN",
+            "a": "S",
+            "weeks": 342,
+            "mae_a_pp": 0.320661,
+            "mae_b_pp": 0.31402,
+            "diff_b_minus_a_pp": -0.006641,
+            "ci_95": [
+              -0.013696,
+              -0.000234
+            ],
+            "dm_absolute": {
+              "statistic": -1.904872,
+              "p_value": 0.057638,
+              "status": "computed"
+            },
+            "clark_west": {
+              "statistic": 5.832407,
+              "p_value": 2.73e-09,
+              "status": "computed"
+            }
+          }
+        ],
+        "all_articles_wide": [
+          {
+            "question": "Q2",
+            "b": "N",
+            "a": "F",
+            "weeks": 342,
+            "mae_a_pp": 0.324605,
+            "mae_b_pp": 0.312752,
+            "diff_b_minus_a_pp": -0.011853,
+            "ci_95": [
+              -0.020361,
+              -0.004741
+            ],
+            "dm_absolute": {
+              "statistic": -2.914609,
+              "p_value": 0.003797,
+              "status": "computed"
+            },
+            "clark_west": {
+              "statistic": 5.260479,
+              "p_value": 7.18e-08,
+              "status": "computed"
+            }
+          },
+          {
+            "question": "Q2b",
+            "b": "SN",
+            "a": "S",
+            "weeks": 342,
+            "mae_a_pp": 0.318381,
+            "mae_b_pp": 0.311794,
+            "diff_b_minus_a_pp": -0.006587,
+            "ci_95": [
+              -0.0136,
+              -0.000454
+            ],
+            "dm_absolute": {
+              "statistic": -1.944241,
+              "p_value": 0.052688,
+              "status": "computed"
+            },
+            "clark_west": {
+              "statistic": 5.354809,
+              "p_value": 4.28e-08,
+              "status": "computed"
+            }
+          }
+        ],
+        "before_reference_narrow": [
+          {
+            "question": "Q2",
+            "b": "N",
+            "a": "F",
+            "weeks": 342,
+            "mae_a_pp": 0.324262,
+            "mae_b_pp": 0.315631,
+            "diff_b_minus_a_pp": -0.008631,
+            "ci_95": [
+              -0.015859,
+              -0.002821
+            ],
+            "dm_absolute": {
+              "statistic": -2.462852,
+              "p_value": 0.014277,
+              "status": "computed"
+            },
+            "clark_west": {
+              "statistic": 5.430198,
+              "p_value": 2.81e-08,
+              "status": "computed"
+            }
+          },
+          {
+            "question": "Q2b",
+            "b": "SN",
+            "a": "S",
+            "weeks": 342,
+            "mae_a_pp": 0.320661,
+            "mae_b_pp": 0.31466,
+            "diff_b_minus_a_pp": -0.006001,
+            "ci_95": [
+              -0.012666,
+              -0.000249
+            ],
+            "dm_absolute": {
+              "statistic": -1.872476,
+              "p_value": 0.061996,
+              "status": "computed"
+            },
+            "clark_west": {
+              "statistic": 5.639147,
+              "p_value": 8.54e-09,
+              "status": "computed"
+            }
+          }
+        ],
+        "before_reference_wide": [
+          {
+            "question": "Q2",
+            "b": "N",
+            "a": "F",
+            "weeks": 342,
+            "mae_a_pp": 0.324605,
+            "mae_b_pp": 0.313655,
+            "diff_b_minus_a_pp": -0.010951,
+            "ci_95": [
+              -0.019291,
+              -0.004159
+            ],
+            "dm_absolute": {
+              "statistic": -2.800584,
+              "p_value": 0.005392,
+              "status": "computed"
+            },
+            "clark_west": {
+              "statistic": 5.048519,
+              "p_value": 2.23e-07,
+              "status": "computed"
+            },
+            "bh_q": 0.01348,
+            "significant_fdr_10pct": true
+          },
+          {
+            "question": "Q2b",
+            "b": "SN",
+            "a": "S",
+            "weeks": 342,
+            "mae_a_pp": 0.318381,
+            "mae_b_pp": 0.311933,
+            "diff_b_minus_a_pp": -0.006447,
+            "ci_95": [
+              -0.012912,
+              -0.000914
+            ],
+            "dm_absolute": {
+              "statistic": -2.115599,
+              "p_value": 0.035104,
+              "status": "computed"
+            },
+            "clark_west": {
+              "statistic": 5.143381,
+              "p_value": 1.35e-07,
+              "status": "computed"
+            },
+            "bh_q": 0.043879,
+            "significant_fdr_10pct": true
+          }
+        ]
+      }
+    },
+    "bh_fdr_10pct": [
+      {
+        "test": "dl N − F h=1",
+        "p_value": 0.004357,
+        "bh_q": 0.01348,
+        "significant_fdr_10pct": true
+      },
+      {
+        "test": "dl N+ − F+ h=1",
+        "p_value": 0.086649,
+        "bh_q": 0.086649,
+        "significant_fdr_10pct": true
+      },
+      {
+        "test": "dl N+ − F+ h=3",
+        "p_value": 0.009257,
+        "bh_q": 0.015429,
+        "significant_fdr_10pct": true
+      },
+      {
+        "test": "weekly before_reference Q2",
+        "p_value": 0.005392,
+        "bh_q": 0.01348,
+        "significant_fdr_10pct": true
+      },
+      {
+        "test": "weekly before_reference Q2b",
+        "p_value": 0.035104,
+        "bh_q": 0.043879,
+        "significant_fdr_10pct": true
+      }
+    ],
+    "bh_family_note": "§9.5: §9.4 결과만 묶었습니다(§9.6으로 시도별 결과가 없음). TF-IDF(direction-v1) 넓은 α 재계산은 비교 기준이라 가족에서 뺐습니다.",
+    "deviations": [
+      "넓힌 α 격자는 study_v2의 choose_alpha를 실행 중에만 바꿔 끼우는 방식으로 적용했습니다(주 결과 코드는 그대로). 좁은 격자로 Q2(N − F, h=1)를 다시 계산해 주 결과와 같음을 확인했습니다.",
+      "딥러닝 분류기 최적화: AdamW(weight decay 0.01, bias·LayerNorm 제외), 기울기 노름 1.0 자르기, 드롭아웃 기본값 0.1은 계획서에 없어 일반적인 기본값으로 정했습니다. MPS 연산은 비트 단위로 결정적이지 않습니다.",
+      "검증 표본(2019 제목 10%)은 numpy default_rng(42)로 뽑았고, 학습은 §3 학습 제목에서 검증 표본을 뺀 나머지로 했습니다.",
+      "§9.4 결과에는 §9.2 강한 가짜 변수 검사와 20회 섞기를 적용하지 않았습니다(계획서가 §9.2 적용 대상으로 정하지 않음).",
+      "주간 시점 검사는 같은 7일 창을 하루 앞당겨 조사기준일 당일 기사를 다음 주로 넘겼습니다. 주간 뉴스 점수는 주 분석과 같은 direction-v1(TF-IDF) 점수입니다."
+    ]
+  },
+  "youtube": {
+    "label": "§10 유튜브 보조 분석 Q4 (결과 계산 전 고정, 2026-11-30) + §10.1 설명란 (Q4 결과 산출 후·열람 전 등록) — 모두 탐색적",
+    "protocol": "docs/study-v2-protocol.md#10-유튜브-보조-분석-q4-2026-11-30-결과-계산-전-고정--탐색적",
+    "notice": "유튜브 '부동산 전망' 검색 결과의 선택 채널 20개 영상(2020-01~2026-10)의 제목과 댓글에 §3 TF-IDF 집값 방향 분류기(다시 학습하지 않음)를 적용해 서울 월 지수를 만들었습니다. 영상이 없는 달은 0과 결측 표시를 넣습니다. 구 고정효과 릿지(α는 logspace(-3,6,19)), 원점 2022-01부터 매월, 학습은 2020-01 이후 행만 쓰고 비교 모델은 모두 같은 행을 씁니다. 검정은 이동 블록 부트스트랩 95% CI(블록 = h, seed 42), DM-HLN 단측 p(개선 방향), §9.2 강한 가짜 변수 검사(서울 단일 계열 AR(1), 200번), 실행한 Q4 여덟 비교의 BH-FDR 10%입니다. §10.1 설명란 지수는 설명란 전체를 한 텍스트로 같은 분류기에 넣어 제목 지수와 같은 규칙으로 만들었고, 자막은 수집이 29/294에서 차단되어 비교하지 않았습니다. 2022 이후는 v1에서 본 구간이라 모두 탐색적이며, 관련도순 검색 결과는 확률 표본이 아닙니다.",
+    "measurement": {
+      "classifier": "direction-v1 TF-IDF(char_wb 2-4gram) + LR, P(낙관) − P(비관)",
+      "videos": 294,
+      "comments_loaded": 10003,
+      "comments_usable": 9660,
+      "comments_outside_months": 285,
+      "comments_edited_after_month_excluded": 58,
+      "title_coverage": {
+        "from": "2020-01",
+        "to": "2026-10",
+        "months": 82,
+        "months_with_items": 59,
+        "items": 294,
+        "per_month_mean": 3.585366,
+        "per_month_median": 2.0,
+        "per_covered_month_mean": 4.983051,
+        "max_per_month": 14
+      },
+      "title_coverage_from_origins": {
+        "from": "2022-01",
+        "to": "2026-10",
+        "months": 58,
+        "months_with_items": 35,
+        "items": 91,
+        "per_month_mean": 1.568966,
+        "per_month_median": 1.0,
+        "per_covered_month_mean": 2.6,
+        "max_per_month": 10
+      },
+      "comment_coverage": {
+        "from": "2020-01",
+        "to": "2026-10",
+        "months": 82,
+        "months_with_items": 82,
+        "items": 9660,
+        "per_month_mean": 117.804878,
+        "per_month_median": 88.0,
+        "per_covered_month_mean": 117.804878,
+        "max_per_month": 684
+      },
+      "comment_coverage_from_origins": {
+        "from": "2022-01",
+        "to": "2026-10",
+        "months": 58,
+        "months_with_items": 58,
+        "items": 4664,
+        "per_month_mean": 80.413793,
+        "per_month_median": 40.0,
+        "per_covered_month_mean": 80.413793,
+        "max_per_month": 684
+      },
+      "corr_title_comment_tone": 0.092483,
+      "description_lengths": {
+        "texts": 294,
+        "empty": 0,
+        "chars_mean": 562.676871,
+        "chars_median": 500.0,
+        "chars_p90": 943.6,
+        "chars_max": 3867,
+        "over_1000_chars": 25
+      },
+      "description_coverage": {
+        "from": "2020-01",
+        "to": "2026-10",
+        "months": 82,
+        "months_with_items": 59,
+        "items": 294,
+        "per_month_mean": 3.585366,
+        "per_month_median": 2.0,
+        "per_covered_month_mean": 4.983051,
+        "max_per_month": 14
+      },
+      "description_coverage_from_origins": {
+        "from": "2022-01",
+        "to": "2026-10",
+        "months": 58,
+        "months_with_items": 35,
+        "items": 91,
+        "per_month_mean": 1.568966,
+        "per_month_median": 1.0,
+        "per_covered_month_mean": 2.6,
+        "max_per_month": 10
+      },
+      "corr_title_description_video": 0.230504,
+      "transcripts": {
+        "videos": 294,
+        "ok": 29,
+        "used": false,
+        "reason": "수집 차단(29/294, 정렬한 ID 앞쪽만)으로 사용하지 않음"
+      }
+    },
+    "sample": {
+      "train_from": "2020-01",
+      "rows_to": "2026-10",
+      "rows": 2050,
+      "origins_from": "2022-01"
+    },
+    "groups": {
+      "F+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret"
+      ],
+      "S+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret",
+        "buyer_superiority",
+        "price_outlook",
+        "trade_activity"
+      ],
+      "Y+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret",
+        "yt_title_tone",
+        "yt_video_count_log",
+        "yt_title_missing"
+      ],
+      "SY+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret",
+        "buyer_superiority",
+        "price_outlook",
+        "trade_activity",
+        "yt_title_tone",
+        "yt_video_count_log",
+        "yt_title_missing"
+      ],
+      "Yc+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret",
+        "yt_comment_tone",
+        "yt_comment_count_log",
+        "yt_comment_missing"
+      ],
+      "SYc+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret",
+        "buyer_superiority",
+        "price_outlook",
+        "trade_activity",
+        "yt_comment_tone",
+        "yt_comment_count_log",
+        "yt_comment_missing"
+      ],
+      "Yd+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret",
+        "yt_desc_tone",
+        "yt_desc_count_log",
+        "yt_desc_missing"
+      ]
+    },
+    "comparisons": [
+      {
+        "model": "ridge",
+        "horizon": 3,
+        "b": "Y+",
+        "a": "F+",
+        "months": 56,
+        "mae_a_pp": 1.558839,
+        "mae_b_pp": 1.512324,
+        "diff_b_minus_a_pp": -0.046515,
+        "ci_95": [
+          -0.120066,
+          0.021911
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": -1.202966,
+          "p_value": 0.234142,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": 1.383796,
+          "p_value": 0.08321,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.777857,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 3.35e-79
+        },
+        "direction_b": {
+          "hit_rate": 0.8,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 1.51e-95
+        },
+        "bh_q": 0.433603,
+        "significant_fdr_10pct": false,
+        "name": "Y4a",
+        "label": "Y4a 유튜브 제목 Y+ − F+ (h=3, 주)",
+        "index": "title",
+        "role": "main",
+        "dm_one_sided_p": 0.117071,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 31,
+          "empirical_p": 0.159204,
+          "placebo_median": 0.015913,
+          "placebo_q05": -0.097076
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 3,
+        "b": "SY+",
+        "a": "S+",
+        "months": 56,
+        "mae_a_pp": 1.365074,
+        "mae_b_pp": 1.340787,
+        "diff_b_minus_a_pp": -0.024287,
+        "ci_95": [
+          -0.07631,
+          0.026034
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": -0.864973,
+          "p_value": 0.390811,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": 1.063576,
+          "p_value": 0.143761,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.837857,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 1.95e-127
+        },
+        "direction_b": {
+          "hit_rate": 0.86,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 2.25e-147
+        },
+        "bh_q": 0.433603,
+        "significant_fdr_10pct": false,
+        "name": "Y4b",
+        "label": "Y4b 설문 위 유튜브 제목 SY+ − S+ (h=3)",
+        "index": "title",
+        "role": "secondary",
+        "dm_one_sided_p": 0.195405,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 27,
+          "empirical_p": 0.139303,
+          "placebo_median": 0.026705,
+          "placebo_q05": -0.051165
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 1,
+        "b": "Y+",
+        "a": "F+",
+        "months": 58,
+        "mae_a_pp": 0.252199,
+        "mae_b_pp": 0.264641,
+        "diff_b_minus_a_pp": 0.012442,
+        "ci_95": [
+          -0.003764,
+          0.029509
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": 1.472929,
+          "p_value": 0.146271,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": -0.752231,
+          "p_value": 0.774044,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.891034,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 1.75e-187
+        },
+        "direction_b": {
+          "hit_rate": 0.903448,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 1.23e-199
+        },
+        "bh_q": 0.985703,
+        "significant_fdr_10pct": false,
+        "name": "Y4c",
+        "label": "Y4c 유튜브 제목 Y+ − F+ (h=1)",
+        "index": "title",
+        "role": "secondary",
+        "dm_one_sided_p": 0.926864,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 68,
+          "empirical_p": 0.343284,
+          "placebo_median": 0.015467,
+          "placebo_q05": 0.002337
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 3,
+        "b": "Yc+",
+        "a": "F+",
+        "months": 56,
+        "mae_a_pp": 1.558839,
+        "mae_b_pp": 1.531127,
+        "diff_b_minus_a_pp": -0.027711,
+        "ci_95": [
+          -0.101037,
+          0.030691
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": -0.788822,
+          "p_value": 0.433603,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": 0.94854,
+          "p_value": 0.171427,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.777857,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 3.35e-79
+        },
+        "direction_b": {
+          "hit_rate": 0.774286,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 5.78e-76
+        },
+        "bh_q": 0.433603,
+        "significant_fdr_10pct": false,
+        "name": "Y4a_c",
+        "label": "Y4a 댓글 지수 Yc+ − F+ (h=3, 보조)",
+        "index": "comment",
+        "role": "comment",
+        "dm_one_sided_p": 0.216802,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 39,
+          "empirical_p": 0.199005,
+          "placebo_median": 0.010727,
+          "placebo_q05": -0.071238
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 3,
+        "b": "SYc+",
+        "a": "S+",
+        "months": 56,
+        "mae_a_pp": 1.365074,
+        "mae_b_pp": 1.358999,
+        "diff_b_minus_a_pp": -0.006075,
+        "ci_95": [
+          -0.037346,
+          0.029271
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": -0.343699,
+          "p_value": 0.732383,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": 0.429207,
+          "p_value": 0.333886,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.837857,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 1.95e-127
+        },
+        "direction_b": {
+          "hit_rate": 0.836429,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 5.9e-126
+        },
+        "bh_q": 0.585907,
+        "significant_fdr_10pct": false,
+        "name": "Y4b_c",
+        "label": "Y4b 댓글 지수 SYc+ − S+ (h=3, 보조)",
+        "index": "comment",
+        "role": "comment",
+        "dm_one_sided_p": 0.366192,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 46,
+          "empirical_p": 0.233831,
+          "placebo_median": 0.019007,
+          "placebo_q05": -0.033409
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 1,
+        "b": "Yc+",
+        "a": "F+",
+        "months": 58,
+        "mae_a_pp": 0.252199,
+        "mae_b_pp": 0.268024,
+        "diff_b_minus_a_pp": 0.015825,
+        "ci_95": [
+          0.001741,
+          0.02994
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": 2.246026,
+          "p_value": 0.028595,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": -1.315484,
+          "p_value": 0.905826,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.891034,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 1.75e-187
+        },
+        "direction_b": {
+          "hit_rate": 0.876552,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 1.45e-171
+        },
+        "bh_q": 0.985703,
+        "significant_fdr_10pct": false,
+        "name": "Y4c_c",
+        "label": "Y4c 댓글 지수 Yc+ − F+ (h=1, 보조)",
+        "index": "comment",
+        "role": "comment",
+        "dm_one_sided_p": 0.985703,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 144,
+          "empirical_p": 0.721393,
+          "placebo_median": 0.011138,
+          "placebo_q05": 0.001459
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 3,
+        "b": "Yd+",
+        "a": "F+",
+        "months": 56,
+        "mae_a_pp": 1.558839,
+        "mae_b_pp": 1.517536,
+        "diff_b_minus_a_pp": -0.041302,
+        "ci_95": [
+          -0.110524,
+          0.01773
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": -1.19718,
+          "p_value": 0.236371,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": 1.50379,
+          "p_value": 0.066318,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.777857,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 3.35e-79
+        },
+        "direction_b": {
+          "hit_rate": 0.79,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 1.21e-87
+        },
+        "bh_q": 0.433603,
+        "significant_fdr_10pct": false,
+        "name": "Y4a_d",
+        "label": "Y4a 설명란 지수 Y+_설명 − F+ (h=3, §10.1)",
+        "index": "description",
+        "role": "§10.1",
+        "dm_one_sided_p": 0.118186,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 35,
+          "empirical_p": 0.179104,
+          "placebo_median": 0.01548,
+          "placebo_q05": -0.096336
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 1,
+        "b": "Yd+",
+        "a": "F+",
+        "months": 58,
+        "mae_a_pp": 0.252199,
+        "mae_b_pp": 0.265384,
+        "diff_b_minus_a_pp": 0.013185,
+        "ci_95": [
+          -0.002539,
+          0.03057
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": 1.523627,
+          "p_value": 0.133131,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": -0.724584,
+          "p_value": 0.765646,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.891034,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 1.75e-187
+        },
+        "direction_b": {
+          "hit_rate": 0.894483,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 9.31e-190
+        },
+        "bh_q": 0.985703,
+        "significant_fdr_10pct": false,
+        "name": "Y4c_d",
+        "label": "Y4c 설명란 지수 Y+_설명 − F+ (h=1, §10.1)",
+        "index": "description",
+        "role": "§10.1",
+        "dm_one_sided_p": 0.933434,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 75,
+          "empirical_p": 0.378109,
+          "placebo_median": 0.015482,
+          "placebo_q05": 0.002384
+        }
+      }
+    ],
+    "bh_family": [
+      "Y4a",
+      "Y4b",
+      "Y4c",
+      "Y4a_c",
+      "Y4b_c",
+      "Y4c_c",
+      "Y4a_d",
+      "Y4c_d"
+    ],
+    "not_run": {
+      "Y4a_t": "자막 Y+_자막 − F+ (h=3): 실행하지 못함(수집 차단, 29/294)",
+      "Y4c_t": "자막 Y+_자막 − F+ (h=1): 실행하지 못함(수집 차단, 29/294)"
+    },
+    "alpha_choice": [
+      {
+        "group": "F+",
+        "horizon": 1,
+        "origins": 58,
+        "median": 100.0,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "F+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 316.227766,
+        "share_at_upper_bound": 0.089286,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "S+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 1000.0,
+        "share_at_upper_bound": 0.053571,
+        "share_at_lower_bound": 0.017857
+      },
+      {
+        "group": "SY+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 1000.0,
+        "share_at_upper_bound": 0.053571,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "SYc+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 1000.0,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.017857
+      },
+      {
+        "group": "Y+",
+        "horizon": 1,
+        "origins": 58,
+        "median": 316.227766,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Y+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 1000.0,
+        "share_at_upper_bound": 0.071429,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Yc+",
+        "horizon": 1,
+        "origins": 58,
+        "median": 100.0,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Yc+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 1000.0,
+        "share_at_upper_bound": 0.017857,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Yd+",
+        "horizon": 1,
+        "origins": 58,
+        "median": 100.0,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Yd+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 658.113883,
+        "share_at_upper_bound": 0.071429,
+        "share_at_lower_bound": 0.0
+      }
+    ],
+    "deviations": [
+      "결측 표시 변수: §10의 '영상·댓글이 모두 없는 달'을 지수별로 적용했습니다. 제목 지수는 그 달 영상이 없으면, 댓글 지수는 그 달 사용 가능한 댓글이 없으면 점수 0과 결측 표시 1을 넣습니다. Y+·SY+(댓글은 Yc+·SYc+)에는 점수·log(1+개수)와 함께 이 결측 표시 변수도 넣었습니다(§10 측정 항목).",
+      "댓글 최소 개수: youtube_sentiment의 MIN_COMMENTS=5(5개 미만이면 지수 보류) 규칙은 쓰지 않았습니다. §10이 결측을 '댓글이 없는 달'로 정했으므로 1개 이상이면 평균을 씁니다. 월 배정(Asia/Seoul 게시 월)과 게시 다음 달 이후 수정 댓글 제외 규칙은 그대로 따릅니다.",
+      "영상 게시 월도 댓글과 같이 Asia/Seoul 기준으로 정했습니다(UTC 기준과 다른 영상이 있음).",
+      "영상 목록은 수집기 규칙대로 검색 결과 중 manifest의 선택 채널 20개 영상(중복 제거)이며, 댓글 파일의 영상 목록과 같음을 확인했습니다.",
+      "학습 행: 2020-01 이후이면서 F+·S+와 유튜브 두 지수의 모든 특성이 있는 행만 씁니다. 같은 시차에서는 비교하는 모든 모델이 같은 행으로 학습·예측합니다(목표 유무만 h에 따라 다름).",
+      "BH-FDR 10% 가족은 실행한 Q4 비교 여덟 개(제목 Y4a·Y4b·Y4c, 댓글 보조 세 개, §10.1 설명란 Y4a_d·Y4c_d)이고 DM-HLN 단측 p(t(T−1) 아래쪽 꼬리)를 씁니다.",
+      "§10.1 설명란: 영상마다 설명란 전체를 한 텍스트로 §3 분류기에 넣었습니다(길이 제한·조각 나누기 없음, 길이 통계는 index 요약에 기록). 월 지수는 제목 지수와 같은 규칙(Asia/Seoul 게시 월, 비어 있지 않은 설명란 영상의 단순 평균, log(1+영상 수), 없는 달은 0과 결측 표시)입니다. 294개 모두 비어 있지 않았습니다. §10.1 비교는 Q4 제목·댓글 결과 산출 후·열람 전 등록(7180272 정정)입니다.",
+      "§10.1 자막: YouTube가 IP를 차단해 294개 중 29개(정렬한 ID 앞쪽 29개)만 받았으므로 자막 비교(Y4a·Y4c의 Y+_자막)는 실행하지 않았고 BH 가족에서 뺐습니다. 받은 29개 자막은 쓰지 않았습니다.",
+      "강한 가짜 변수 검사: 추가한 유튜브 변수 세 개(점수, log(1+개수), 결측 표시) 각각에 비교의 모델링 행(2020-01 이후)에서 서울 단일 월 계열의 AR(1)(절편 포함 OLS, 혁신 분산 = 잔차제곱합/(n−2))을 맞추고 같은 seed의 rng로 변수 순서대로 가짜 계열을 뽑아 모든 구에 같은 값을 넣었습니다. 결측 표시 변수도 연속값 가짜 계열로 바뀝니다. 작은 모델은 실제 예측을 그대로 씁니다(§9.2와 같음).",
+      "부트스트랩·DM의 월 평균은 원점 2022-01 이후만 쓰므로 v2 compare의 2020–2021 하위 구간 값은 비어 있습니다."
+    ]
+  }
 }

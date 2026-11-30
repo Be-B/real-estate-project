@@ -52,8 +52,8 @@ describe("glossary tooltips", () => {
     const required = [
       "mae", "pp", "ci", "blockBootstrap", "holdout", "rolling", "purge", "baseline", "featureGroups",
       "s0", "b0", "b1", "b2", "y1", "b0c", "b0p", "randomForest", "xgboost", "linearRegression",
-      "cohensD", "welch", "pValue", "multipleComparisons", "exploratory", "preregistration", "kappa",
-      "llm", "shap", "kmeans", "pca", "stl", "driscollKraay", "jeonseRatio", "breakEven", "seoulFallback", "effectBound",
+      "cohensD", "welch", "pValue", "multipleComparisons", "exploratory", "preregistration",
+      "shap", "kmeans", "pca", "stl", "driscollKraay", "jeonseRatio", "breakEven", "seoulFallback", "effectBound",
     ];
     expect(required.filter((id) => !(id in GLOSSARY))).toEqual([]);
   });

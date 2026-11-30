@@ -71,10 +71,15 @@ export function Step5Rq1() {
   const horizonRuns = (bundle.horizons?.horizons ?? []).filter((r) => r.rq1).sort((a, b) => a.horizon_months - b.horizon_months);
   const classifierRuns = (bundle.news_classifier?.horizons ?? []).filter((r) => r.rq1).sort((a, b) => a.horizon_months - b.horizon_months);
   const c6 = classifierRuns.find((r) => r.horizon_months === 6);
-  const llmRuns = (bundle.llm_tone?.horizons ?? []).filter((r) => r.rq1).sort((a, b) => a.horizon_months - b.horizon_months);
-  const l6 = llmRuns.find((r) => r.horizon_months === 6);
+  const jRuns = (["J1", "J2"] as const).map((k) => ({
+    key: k,
+    label: k === "J1" ? "넓힌 검색어 제목 지수" : "넓힌 검색어 본문 지수",
+    runs: (bundle.appendix_j?.results[k].horizons ?? []).filter((r) => r.rq1).sort((a, b) => a.horizon_months - b.horizon_months),
+  }));
+  const j6 = jRuns.map((j) => ({ ...j, six: j.runs.find((r) => r.horizon_months === 6) })).filter((j) => j.six);
+  const jReproduced = j6.filter((j) => !ciIncludesZero(j.six!.rq1.block_ci_95));
+  const jAny = jRuns.some((j) => j.runs.length > 0);
   const c6Reverse = !!c6 && !ciIncludesZero(c6.rq1.block_ci_95);
-  const l6Zero = !!l6 && ciIncludesZero(l6.rq1.block_ci_95);
 
   return (
     <>
@@ -107,7 +112,7 @@ export function Step5Rq1() {
           },
           {
             figure: "H1 지지 근거 없음",
-            text: `유효 비중첩 블록이 ${h.effective_nonoverlap_blocks}개뿐이고 방향 측정 오차도 커서 관계의 방향·유의성·인과를 결론내리지 않습니다.${c6 && c6Reverse ? ` 분류 모델 지수의 6개월에만 역방향 탐색 신호(${fmt.pp2(c6.rq1.difference_pp)} ${fmt.ci(c6.rq1.block_ci_95)})가 있었지만,${l6 ? ` LLM 지수의 6개월(${fmt.pp2(l6.rq1.difference_pp)} ${fmt.ci(l6.rq1.block_ci_95)})에서는 ${l6Zero ? "구간이 0을 포함해 재현되지 않았습니다" : "구간이 0을 포함하지 않았습니다"}.` : " 재검증 대상입니다."}` : ""}`,
+            text: `유효 비중첩 블록이 ${h.effective_nonoverlap_blocks}개뿐이고 방향 측정 오차도 커서 관계의 방향·유의성·인과를 결론내리지 않습니다.${c6 && c6Reverse ? ` 분류 모델 지수의 6개월에만 역방향 탐색 신호(${fmt.pp2(c6.rq1.difference_pp)} ${fmt.ci(c6.rq1.block_ci_95)})가 있었지만,${j6.length ? ` 검색어를 넓힌 6개월 지수에서는 ${j6.map((j) => `${j.label} ${fmt.pp2(j.six!.rq1.difference_pp)} ${fmt.ci(j.six!.rq1.block_ci_95)}`).join(", ")}로 ${jReproduced.length === j6.length ? "모두 구간이 0을 포함하지 않았습니다" : jReproduced.length ? `${jReproduced.map((j) => j.label).join("·")}만 구간이 0을 포함하지 않았습니다` : "모두 구간이 0을 포함해 재현되지 않았습니다"}.` : " 재검증 대상입니다."}` : ""}`,
             source: "연구 결과 문서",
           },
         ]}
@@ -152,7 +157,7 @@ export function Step5Rq1() {
         </Panel>
       </div>
 
-      {(horizonRuns.length > 0 || classifierRuns.length > 0 || llmRuns.length > 0) && (
+      {(horizonRuns.length > 0 || classifierRuns.length > 0 || jAny) && (
         <Panel
           className="mt-6"
           title={
@@ -187,7 +192,7 @@ export function Step5Rq1() {
               },
               ...horizonRuns.map((r) => rq1Row("사전 지수", r.rq1)),
               ...classifierRuns.map((r) => rq1Row("분류 모델 지수", r.rq1)),
-              ...llmRuns.map((r) => rq1Row("LLM 지수", r.rq1)),
+              ...jRuns.flatMap((j) => j.runs.map((r) => rq1Row(j.label, r.rq1))),
             ]}
           />
           <div className="mt-4 space-y-2 text-sm text-ink-2">
@@ -202,18 +207,17 @@ export function Step5Rq1() {
                 입니다. 구간 상한이 0에 가깝고, 시험 기간을 본 뒤 측정을 바꾼 보정 없는 탐색이라 확증이 아니며 재검증이 필요합니다. 같은 지수의 12·24개월은 0을 포함했습니다.
               </p>
             )}
-            {l6 && (
+            {j6.length > 0 && (
               <p>
-                <strong className="text-ink">LLM 지수의 6개월</strong>은 차이 {fmt.pp2(l6.rq1.difference_pp)}, Cohen&apos;s d {fmt.d2(l6.rq1.cohens_d)}, 블록 구간 {fmt.ci(l6.rq1.block_ci_95)}입니다.
-                {c6 && ` 분류 모델 지수와 같은 방향(${fmt.pp2(c6.rq1.difference_pp)})이지만`} 구간이 0을 {l6Zero ? "포함해" : "포함하지 않아"}{" "}
-                <strong className="text-ink">{l6Zero ? "분류 모델 지수의 역방향 신호는 LLM 측정에서 재현되지 않았습니다" : "역방향 신호가 이어졌습니다"}</strong>.{" "}
-                {llmRuns.filter((r) => r.horizon_months !== 6).map((r) => `${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${r.rq1.block_ci_95 ? fmt.ci(r.rq1.block_ci_95) : `(블록 ${r.rq1.effective_nonoverlap_blocks}개로 구간 보류)`}`).join(", ")}.
-                사전·분류 모델·LLM 세 측정 중 하나에서만 나타난 신호라 견고하지 않습니다. 이 방향도 라벨 검증 전의 탐색 결과입니다.
+                <strong className="text-ink">검색어를 넓힌 6개월</strong>(부록 J)은 {j6.map((j) => `${j.label} 차이 ${fmt.pp2(j.six!.rq1.difference_pp)}, 블록 구간 ${fmt.ci(j.six!.rq1.block_ci_95)}`).join(" / ")}입니다.{" "}
+                <strong className="text-ink">{jReproduced.length === j6.length ? "역방향 신호가 두 측정 모두에서 이어졌습니다" : jReproduced.length ? "역방향 신호가 한 측정에서만 이어졌습니다" : "분류 모델 지수의 역방향 신호는 재현되지 않았습니다"}</strong>.{" "}
+                {jRuns.flatMap((j) => j.runs.filter((r) => r.horizon_months !== 6).map((r) => `${j.label} ${r.horizon_months}개월 ${fmt.pp2(r.rq1.difference_pp)} ${r.rq1.block_ci_95 ? fmt.ci(r.rq1.block_ci_95) : `(블록 ${r.rq1.effective_nonoverlap_blocks}개로 구간 보류)`}`)).join(", ")}.
+                측정과 검색어에 따라 달라지는 신호라 견고하지 않으며, 모두 라벨 검증 전의 탐색 결과입니다.
               </p>
             )}
           </div>
           <p className="mt-2 text-xs text-muted">
-            {bundle.horizons?.notice} {bundle.news_classifier?.notice} {bundle.llm_tone?.notice}
+            {bundle.horizons?.notice} {bundle.news_classifier?.notice}
           </p>
         </Panel>
       )}

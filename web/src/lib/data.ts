@@ -322,53 +322,6 @@ export interface NewsClassifier {
   horizons: ClassifierHorizon[];
 }
 
-/** Optional exploratory LLM tone index (llm_tone.v1, scripts/package_llm_tone.py). */
-export interface LlmHorizon {
-  horizon_months: number;
-  test_start: string;
-  test_end: string;
-  n_test: number;
-  news_mae: { model: string; feature_group: string; mae_pp_lexicon: number; mae_pp_llm: number }[];
-  llm_vs_b0: Comparison[];
-  llm_vs_lexicon: Comparison[];
-  llm_vs_mean_baseline: Comparison[];
-  rq1: HorizonRq1;
-}
-
-export interface LlmTone {
-  schema: string;
-  protocol?: string;
-  status: string;
-  measurement: string;
-  notice: string;
-  limitations?: string[];
-  validated_direction_measure: boolean;
-  model: { id: string; revision: string; license: string };
-  articles: {
-    in_coverage_months: number;
-    labeled: number;
-    unlabeled: number;
-    unique_titles?: number;
-    model_label_counts: Record<"낙관" | "중립" | "비관", number>;
-    polarity_mean?: number;
-  };
-  index_stats?: Record<string, number>;
-  seoul_fallback_share: number;
-  llm_agreement: {
-    comparison: string;
-    n_pairs: number;
-    agreement: number;
-    cohen_kappa: number;
-    threshold: number;
-    confusion: Record<string, Record<string, number>>;
-    sonnet_counts?: Record<string, number>;
-    opus_counts?: Record<string, number>;
-  };
-  human_validation: { sample_rows: number; labeled: boolean };
-  seoul_monthly: { month: string; seoul_articles: number; seoul_tone: number | null; district_rows: number }[];
-  horizons: LlmHorizon[];
-}
-
 export interface Research {
   schema_version: number;
   training_end: string;
@@ -488,7 +441,7 @@ export interface Rq3Coefficient {
 }
 
 export interface Rq3Run {
-  measure: "lexicon" | "classifier" | "llm";
+  measure: "lexicon" | "classifier" | "classifier_location";
   role: "primary" | "sensitivity";
   horizon_months: number;
   sample: { rows: number; months: number; districts: number; first_month: string; last_month: string; seoul_fallback_share: number };
@@ -622,38 +575,6 @@ export interface EdaExtras {
   };
 }
 
-/** Optional exploratory YouTube comment LLM labels (youtube_llm.v1). */
-export interface YoutubeLlmComparison {
-  model: string;
-  mean_error_difference_pp: number;
-  months: number;
-  effective_nonoverlap_blocks: number;
-  ci_95: [number, number] | null;
-  status: string;
-}
-
-export interface YoutubeLlm {
-  schema: string;
-  status: string;
-  measurement: string;
-  notice: string;
-  validated_housing_optimism: boolean;
-  model: { id: string; check_model: string };
-  comments: { in_period: number; labeled: number; unlabeled: number; label_counts: Record<"낙관" | "중립" | "비관", number> };
-  coverage: { start: string; end: string; usable_comments: number; min_comments: number; months_available: number };
-  llm_agreement: { comparison: string; n_pairs: number; agreement: number; cohen_kappa: number; threshold: number; confusion: Record<string, Record<string, number>> };
-  human_validation: { sample_rows: number; labeled: boolean };
-  monthly_index: { month: string; yt_tone: number | null; yt_comment_count?: number; yt_available?: number }[];
-  horizons: {
-    horizon_months: number;
-    test_start: string;
-    test_end: string;
-    n_test: number;
-    mae: { model: string; feature_group: string; mae_pp: number }[];
-    y1_vs_b1: YoutubeLlmComparison[];
-  }[];
-}
-
 export interface WorkbenchBundle {
   schema_version: number;
   run: {
@@ -689,12 +610,10 @@ export interface WorkbenchBundle {
   youtube_aux?: YoutubeAux;
   horizons?: Horizons;
   news_classifier?: NewsClassifier;
-  llm_tone?: LlmTone;
   history_extension?: HistoryExtension;
   plan_tests?: PlanTests;
   feature_groups?: FeatureGroups;
   eda_extras?: EdaExtras;
-  youtube_llm?: YoutubeLlm;
   effect_bounds?: EffectBounds;
   dong_matching?: DongMatching;
   opinion_only?: OpinionOnly;
@@ -703,6 +622,8 @@ export interface WorkbenchBundle {
   appendix_h_core?: AppendixHCore;
   appendix_h_ts?: AppendixHTs;
   signal_search?: SignalSearch;
+  appendix_j?: AppendixJ;
+  district_effects?: DistrictEffects;
 }
 
 
@@ -745,8 +666,8 @@ export interface EffectBounds {
 export interface DongMatchingNewsMae {
   model: string;
   feature_group: string;
-  mae_pp_llm_gu_name: number;
-  mae_pp_llm_dong: number;
+  mae_pp_gu_name: number;
+  mae_pp_dong: number;
 }
 
 export interface DongMatchingHorizon {
@@ -757,7 +678,7 @@ export interface DongMatchingHorizon {
   news_mae: DongMatchingNewsMae[];
   rq1: { difference_pp: number; block_ci_95?: [number, number] | null; effective_nonoverlap_blocks?: number };
   dong_vs_b0: Comparison[];
-  dong_vs_llm_gu_name: Comparison[];
+  dong_vs_gu_name: Comparison[];
 }
 
 export interface DongMatching {
@@ -766,9 +687,9 @@ export interface DongMatching {
   notice: string;
   dictionary: { source: string; path: string; names: number; ambiguous_excluded: number; ambiguous_names: { dong: string }[] };
   match: { articles: number; with_district_before: number; with_district_after: number; gained_district: number; with_dong_match: number; top_dongs: { dong: string; articles: number }[] };
-  false_positive_review: { sample_size: number; false_positives: number; false_positive_names: string[] };
+  false_positive_review: { status: string; note: string; sample_size: number };
   seoul_fallback_share: { before: number; after: number; district_rows_before: number; district_rows_after: number; rows: number };
-  post_hoc_diagnostic: { dropped_names: string[]; articles_matching_dropped_names: number; index_without_dropped_names: { seoul_fallback_share: number } };
+  post_hoc_diagnostic: { dropped_names: string[]; articles_matching_dropped_names: number };
   horizons: DongMatchingHorizon[];
   rq3_primary_rerun: { runs: { measure: string; role: string; horizon_months: number; joint_wald: { statistic: number; df: number; p_value: number; reject_null: boolean } }[] };
   limitations?: string[];
@@ -822,7 +743,7 @@ export interface OpinionOnly {
   measures: OpinionOnlyMeasure[];
 }
 
-/* ---------- LLM-free SO-PMI lexicon (sopmi.v1, appendix G) and BigKinds location entities (location_matching.v1, appendix F) ---------- */
+/* ---------- SO-PMI automatic lexicon (sopmi.v1, appendix G) and BigKinds location entities (location_matching.v1, appendix F) ---------- */
 
 export interface SopmiWord {
   word: string;
@@ -833,9 +754,9 @@ export interface SopmiWord {
 export interface SopmiHorizon {
   horizon_months: number;
   rq1: { horizon_months: number; positive_months: number; negative_months: number; status: string };
-  news_mae: { model: string; feature_group: string; mae_pp_llm: number; mae_pp_sopmi: number }[];
+  news_mae: { model: string; feature_group: string; mae_pp_classifier: number; mae_pp_sopmi: number }[];
   sopmi_vs_b0: Comparison[];
-  sopmi_vs_llm: Comparison[];
+  sopmi_vs_classifier: Comparison[];
   sopmi_vs_mean_baseline: Comparison[];
 }
 
@@ -846,10 +767,6 @@ export interface Sopmi {
   seeds: { positive: string[]; negative: string[] };
   lexicon: { training_titles: number; positive_words: number; negative_words: number; positive: SopmiWord[]; negative: SopmiWord[] };
   articles: { in_coverage_months: number; nonzero_share_articles: number; sign_counts: { 낙관: number; 중립: number; 비관: number } };
-  llm_agreement: {
-    title_level: { all: { agreement: number; cohen_kappa: number } };
-    district_month_spearman: { all_rows: { n: number; rho: number } };
-  };
   seoul_monthly: { month: string; seoul_articles: number; seoul_tone: number }[];
   horizons: SopmiHorizon[];
   deviations?: { item: string; actual: string }[];
@@ -861,10 +778,10 @@ export interface LocationHorizon {
   test_start: string;
   test_end: string;
   n_test: number;
-  news_mae: { model: string; feature_group: string; mae_pp_llm_title: number; mae_pp_llm_location: number }[];
+  news_mae: { model: string; feature_group: string; mae_pp_title: number; mae_pp_location: number }[];
   rq1: { difference_pp: number; block_ci_95?: [number, number] | null; effective_nonoverlap_blocks?: number };
   location_vs_b0: Comparison[];
-  location_vs_llm_title: Comparison[];
+  location_vs_title: Comparison[];
   location_vs_mean_baseline: Comparison[];
 }
 
@@ -879,18 +796,15 @@ export interface LocationMatching {
   status?: string;
   notice: string;
   source: { location_files: number; articles: number };
-  seoul_fallback_share: { llm_title_gu_name: number; llm_title_gu_or_dong: number; primary: number; secondary: number; rows: number };
+  seoul_fallback_share: { title_gu_name: number; title_gu_or_dong: number; primary: number; rows: number };
   primary: LocationRule;
-  secondary: LocationRule;
   false_positive_review: {
+    status: string;
+    note: string;
     sample_size: number;
-    false_positives: number;
-    uncertain: number;
-    seoul_entity_but_subject_elsewhere: number;
     post_hoc_descriptive: { location_only_articles: number; location_only_articles_whose_sole_matched_entity_is: Record<string, number> };
   };
   horizons: LocationHorizon[];
-  secondary_h6_vs_b0: { comparisons: Comparison[] };
   rq3_primary_rerun: { runs: { measure: string; role: string; horizon_months: number; joint_wald: { statistic: number; df: number; p_value: number; reject_null: boolean } }[] };
   limitations?: string[];
 }
@@ -1031,7 +945,7 @@ export interface AppendixHTs {
     b0t: { horizon_months: number; b0_replication_check: string; holdout_b0t_minus_b0: Comparison[]; rolling: { pooled_b0t_minus_b0: Comparison[] } }[];
   };
   seoul_timeseries: {
-    periods: Record<"pre_test_2014_2021" | "full", Record<"llm" | "location", TsPeriodMeasure>>;
+    periods: Record<"pre_test_2014_2021" | "full", Record<"location", TsPeriodMeasure>>;
   };
   event_study: {
     events_used: number;
@@ -1061,6 +975,12 @@ export interface SignalSearchTest {
   favors: string;
 }
 
+export interface SignalSearchPlaceboRun {
+  run_id: string;
+  seeds: number[];
+  models: { model: string; original_diff: number; shuffled_diffs: number[]; shuffled_mean_diff: number; shuffled_min_diff: number; placebo_pass: boolean }[];
+}
+
 export interface SignalSearch {
   schema: string;
   status?: string;
@@ -1070,7 +990,122 @@ export interface SignalSearch {
   raw_p_below_0_05: { count: number; favoring_news: number; favoring_b0: number };
   surviving_fdr_10pct: number;
   limitations?: string[];
+  placebo: { rule: string; runs: SignalSearchPlaceboRun[] };
+  survivors: (SignalSearchTest & { run_id: string; placebo_pass: boolean })[];
   tests: SignalSearchTest[];
+}
+
+/* ---------- appendix_j.v1 (broadened query, title / body-excerpt classifier index) ---------- */
+export interface AppendixJPlaceboModel {
+  model: string;
+  original_diff: number;
+  original_ci_95: [number, number] | null;
+  shuffled: { seed: number; diff: number; ci_95: [number, number] | null; dm_p: number | null }[];
+  shuffled_seed42_diff: number;
+  shuffled_mean_diff: number;
+}
+
+export interface AppendixJHorizon {
+  horizon_months: number;
+  test_start: string;
+  test_end: string;
+  n_test: number;
+  news_mae: { model: string; feature_group: string; mae_pp_existing_location: number; mae_pp_new: number }[];
+  rq1: HorizonRq1;
+  vs_b0: Comparison[];
+  vs_existing_location_index: Comparison[];
+  vs_mean_baseline: Comparison[];
+}
+
+export interface AppendixJIndex {
+  horizons: AppendixJHorizon[];
+  placebo_h6_b1: { placebo: string; horizon_months: number; feature_group: string; models: AppendixJPlaceboModel[] };
+}
+
+export interface AppendixJ {
+  schema: string;
+  status: string;
+  notice: string;
+  download: {
+    query: string;
+    months: number;
+    rows_total: number;
+    rows_with_body: number;
+    body_excerpt_chars: number;
+    overlap_with_original_query: { original_articles: number; wide_articles: number; original_in_wide: number; wide_only: number };
+  };
+  j1_title_scoring: { scored: number };
+  index: Record<"J1" | "J2", { scored_articles: number; match: { with_district_title_only: number; with_district_after: number }; seoul_fallback_share_title_only: number; seoul_fallback_share: number }>;
+  body_vs_title_classifier_correlation: {
+    district_month: { rows: number; pearson: number; spearman: number };
+    seoul_month_mean: { months: number; pearson: number };
+    article: { rows: number; pearson: number; spearman: number };
+  };
+  results: Record<"J1" | "J2", AppendixJIndex>;
+  limitations?: string[];
+}
+
+/* ---------- district_effects.v1 (appendix L, per-district B1 - B0 at 6 months) ---------- */
+export interface DistrictEffectDistrict {
+  gu_code: string;
+  gu: string;
+  months: number;
+  complete_months?: boolean;
+  diff: number;
+  ci_95: [number, number] | null;
+  dm_p: number | null;
+  diff_first_half: number | null;
+  diff_second_half: number | null;
+  fdr_q: number | null;
+}
+
+export interface DistrictTraitRow {
+  trait: string;
+  label: string;
+  spearman: number;
+  perm_p: number;
+  fdr_q: number;
+}
+
+export interface DistrictStability {
+  spearman_first_vs_second_half: number;
+  perm_p_one_sided: number;
+  first_half: string;
+  second_half: string;
+}
+
+export interface DistrictEffectModel {
+  model: string;
+  stability: DistrictStability;
+  stage2_significant?: boolean;
+  trait_interpretation?: "descriptive_only" | "confirmatory_candidate";
+  near_constant_traits?: string[];
+  districts_fdr_10pct: number;
+  districts_ci_excludes_zero_improving: number;
+  districts_ci_excludes_zero_worsening: number;
+  traits: DistrictTraitRow[];
+  districts?: DistrictEffectDistrict[];
+  district_diff_sd?: number;
+  best_district_diff?: number;
+}
+
+export type DistrictMeasureKey = "lexicon" | "classifier_title" | "classifier_location" | "wide_title" | "wide_body";
+
+export interface DistrictEffectMeasure {
+  run_id: string;
+  models: DistrictEffectModel[];
+  traits_by_district: Record<string, number | string>[];
+  placebo_seed42: { run_id: string; models: DistrictEffectModel[] };
+}
+
+export interface DistrictEffects {
+  schema: string;
+  status: string;
+  notice: string;
+  conventions: { test_start: string; first_half: string; second_half: string; permutations: number; traits_period: string };
+  primary_measure: DistrictMeasureKey;
+  measures: Record<DistrictMeasureKey, DistrictEffectMeasure>;
+  limitations?: string[];
 }
 
 export type SeoulGeo = FeatureCollection<Polygon | MultiPolygon, { gu_code: string; gu: string }>;

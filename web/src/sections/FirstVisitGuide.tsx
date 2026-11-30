@@ -20,7 +20,7 @@ const STORY: { label: string; text: ReactNode; step: number }[] = [
     label: "결과",
     text: (
       <>
-        뉴스를 세 가지 방법으로 재도 예측 오차가 줄었다는 근거가 없었고, <Term id="baseline">과거 평균</Term>조차 안정적으로 이기는 모델이 없었다.
+        뉴스를 여러 방법으로 재도 쓸 만한 예측 이득이 생겼다는 근거가 없었고, <Term id="baseline">과거 평균</Term>조차 안정적으로 이기는 모델이 없었다.
       </>
     ),
     step: 6,

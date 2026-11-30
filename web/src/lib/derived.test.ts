@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { Comparison, PanelData, WorkbenchBundle } from "./data";
-import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, findLlmHorizon, newsMeasureRuns, toneMeasures, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary, rq3Summary, kpiSummary, featureGroupSummary, seasonalitySummary, shapSummary, youtubeLlmSummary, effectBoundsSummary, dongMatchingSummary, opinionOnlySummary, sopmiSummary, locationMatchingSummary, formalTestsSummary, directionSummary, newsOnlyLocationSummary, featureAdditionsSummary, seoulTimeSeriesSummary, eventStudySummary, searchTrendsSummary } from "./derived";
+import { ciBelowZero, ciIncludesZero, ciPendingText, classifierVsLexicon, findClassifierHorizon, findHorizon, newsMeasureRuns, historyExtensionSummary, pick, headlineModels, horizonSummary, panelQuality, rollingDelta, seoulNewsSeries, youtubeSummary, rq3Summary, kpiSummary, featureGroupSummary, seasonalitySummary, shapSummary, effectBoundsSummary, dongMatchingSummary, opinionOnlySummary, sopmiSummary, locationMatchingSummary, formalTestsSummary, directionSummary, newsOnlyLocationSummary, featureAdditionsSummary, seoulTimeSeriesSummary, eventStudySummary, searchTrendsSummary } from "./derived";
 
 // Checks the derived figures against the numbers published in docs/research-results.md.
 const dataDir = fileURLToPath(new URL("../../public/data/", import.meta.url));
@@ -160,79 +160,10 @@ describe("Korean news classifier matches research-results.md", () => {
   });
 });
 
-describe("LLM tone index (llm_tone.v1)", () => {
-  const llm = bundle.llm_tone!;
-  const l6 = findLlmHorizon(bundle, 6)!;
-  const l12 = findLlmHorizon(bundle, 12)!;
-  const l24 = findLlmHorizon(bundle, 24)!;
-  const f3 = (v?: number | null) => v?.toFixed(3);
-  const ci3 = (ci?: [number, number] | null) => ci?.map((v) => v.toFixed(3));
-  it("labels 415,381 of 415,685 titles, unvalidated by humans", () => {
-    expect(llm.schema).toBe("llm_tone.v1");
-    expect(llm.articles.in_coverage_months).toBe(415685);
-    expect(llm.articles.labeled).toBe(415381);
-    expect(llm.articles.unlabeled).toBe(304);
-    expect(llm.articles.model_label_counts).toEqual({ 낙관: 138685, 중립: 192671, 비관: 84025 });
-    expect(llm.articles.labeled + llm.articles.unlabeled).toBe(llm.articles.in_coverage_months);
-    expect(llm.human_validation.labeled).toBe(false);
-    expect(llm.validated_direction_measure).toBe(false);
-    expect(llm.seoul_fallback_share.toFixed(3)).toBe("0.964");
-  });
-  it("LLM-vs-LLM agreement is 0.863 / kappa 0.790 with 3 of 300 opposite labels", () => {
-    const ag = llm.llm_agreement;
-    expect(ag.n_pairs).toBe(300);
-    expect(ag.agreement.toFixed(3)).toBe("0.863");
-    expect(ag.cohen_kappa.toFixed(3)).toBe("0.790");
-    expect(ag.threshold).toBe(0.6);
-    expect(ag.confusion["낙관"]["비관"] + ag.confusion["비관"]["낙관"]).toBe(3);
-    const diag = ag.confusion["낙관"]["낙관"] + ag.confusion["중립"]["중립"] + ag.confusion["비관"]["비관"];
-    expect(diag / 300).toBeCloseTo(ag.agreement, 3);
-  });
-  it("6-month B1 - B0 intervals all include zero (RF -0.369 [-1.038, 0.256])", () => {
-    expect(f3(pick(l6.llm_vs_b0, "랜덤포레스트", "B1")?.mean_error_difference_pp)).toBe("-0.369");
-    expect(ci3(pick(l6.llm_vs_b0, "랜덤포레스트", "B1")?.ci_95)).toEqual(["-1.038", "0.256"]);
-    expect(l6.llm_vs_b0.filter((c) => c.ci_95).length).toBe(6);
-    expect(l6.llm_vs_b0.every((c) => ciIncludesZero(c.ci_95))).toBe(true);
-    expect(l6.llm_vs_lexicon.every((c) => ciIncludesZero(c.ci_95))).toBe(true);
-  });
-  it("vs mean baseline: B2 linear lower, tree models significantly worse", () => {
-    const lin = pick(l6.llm_vs_mean_baseline, "선형회귀", "B2")!;
-    expect(f3(lin.mean_error_difference_pp)).toBe("-0.792");
-    expect(ci3(lin.ci_95)).toEqual(["-1.801", "-0.079"]);
-    const trees = l6.llm_vs_mean_baseline.filter((c) => c.model !== "선형회귀" && (c.feature_group === "B1" || c.feature_group === "B2"));
-    expect(trees).toHaveLength(4);
-    expect(trees.every((c) => !!c.ci_95 && c.ci_95[0] > 0)).toBe(true);
-    const diffs = trees.map((c) => c.mean_error_difference_pp);
-    expect(Math.min(...diffs)).toBeGreaterThan(4.2);
-    expect(Math.max(...diffs)).toBeLessThan(4.9);
-  });
-  it("RQ1 6-month -3.18 pp, d -0.46, block CI includes zero; the classifier reverse signal does not replicate", () => {
-    expect(l6.rq1.difference_pp.toFixed(2)).toBe("-3.18");
-    expect(l6.rq1.cohens_d?.toFixed(2)).toBe("-0.46");
-    expect(l6.rq1.block_ci_95?.map((v) => v.toFixed(2))).toEqual(["-6.88", "0.22"]);
-    expect(ciIncludesZero(l6.rq1.block_ci_95)).toBe(true);
-    const c6 = findClassifierHorizon(bundle, 6)!;
-    expect(ciBelowZero(c6.rq1.block_ci_95)).toBe(true);
-    expect(Math.sign(l6.rq1.difference_pp)).toBe(Math.sign(c6.rq1.difference_pp));
-  });
-  it("24- and 12-month model-comparison intervals are withheld", () => {
-    expect(l24.rq1.difference_pp.toFixed(2)).toBe("-4.64");
-    expect(l24.rq1.block_ci_95?.map((v) => v.toFixed(2))).toEqual(["-18.48", "8.37"]);
-    expect(l24.llm_vs_b0.every((c) => c.ci_95 === null)).toBe(true);
-    expect(l12.llm_vs_b0.every((c) => c.ci_95 === null)).toBe(true);
-    expect(l12.rq1.block_ci_95?.map((v) => v.toFixed(2))).toEqual(["-5.32", "6.80"]);
-  });
-  it("normalized measure runs expose both measures per horizon", () => {
-    expect(newsMeasureRuns(bundle, 6).map((r) => r.key)).toEqual(["classifier", "llm"]);
-    const run = newsMeasureRuns(bundle, 6)[1];
-    expect(run.vsB0).toBe(l6.llm_vs_b0);
-    expect(run.newsMae).toHaveLength(6);
-  });
-  it("monthly Seoul LLM tone covers 154 months and is positively correlated with the others", () => {
-    const m = toneMeasures(bundle, panel);
-    expect(m.rows).toHaveLength(154);
-    expect(m.rVsLexicon).toBeGreaterThan(0);
-    expect(m.rVsClassifier).toBeGreaterThan(0);
+describe("news measure runs", () => {
+  it("expose only the classifier measure per horizon", () => {
+    for (const h of [6, 12, 24]) expect(newsMeasureRuns(bundle, h).map((r) => r.key)).toEqual(["classifier"]);
+    expect(newsMeasureRuns(bundle, 6)[0].vsB0).toBe(findClassifierHorizon(bundle, 6)!.classifier_vs_b0);
   });
 });
 
@@ -295,7 +226,7 @@ describe("history extension (2011-) matches docs/improvement-protocol.md appendi
 describe("unfulfilled plan items match docs/research-results.md (기획안 미이행 항목)", () => {
   const f3 = (v?: number | null) => v?.toFixed(3);
   const ci = (v?: [number, number] | null, d = 3) => v?.map((x) => x.toFixed(d));
-  it("RQ3: primary 24m lexicon does not reject, 6m rejects for all three measures", () => {
+  it("RQ3: primary 24m lexicon does not reject, 6m rejects for two of three measures", () => {
     const r = rq3Summary(bundle.plan_tests)!;
     expect(r.tests).toBe(6);
     expect(r.primary.measure).toBe("lexicon");
@@ -304,9 +235,9 @@ describe("unfulfilled plan items match docs/research-results.md (기획안 미�
     expect(f3(r.primary.joint_wald.p_value)).toBe("0.156");
     expect(r.primary.sample.rows).toBe(2709);
     expect(r.primary.sample.months).toBe(118);
-    expect(r.h6AllReject).toBe(true);
+    expect(r.h6AllReject).toBe(false);
     expect(r.h24NoneReject).toBe(true);
-    expect(r.rejectCount).toBe(3);
+    expect(r.rejectCount).toBe(2);
     expect((100 * r.fallbackShare).toFixed(1)).toBe("98.0");
     expect(r.mostNegative.cluster_name).toBe("유형2");
     expect(r.mostNegative.news_tone_slope.toFixed(2)).toBe("-21.87");
@@ -318,8 +249,9 @@ describe("unfulfilled plan items match docs/research-results.md (기획안 미�
     expect(p("lexicon", 6)).toBe("0.028");
     expect(p("classifier", 24)).toBe("0.056");
     expect(p("classifier", 6)).toBe("0.019"); // doc prints 0.020 for 0.01948
-    expect(p("llm", 24)).toBe("0.103");
-    expect(p("llm", 6)).toBe("0.025");
+    expect(p("classifier_location", 24)).toBe("0.205");
+    expect(p("classifier_location", 6)).toBe("0.159");
+    expect(r.runs.map((x) => x.measure).sort()).toEqual(["classifier", "classifier", "classifier_location", "classifier_location", "lexicon", "lexicon"]);
   });
   it("KPI: every trained model says buy, so precision equals the base rate", () => {
     const k = kpiSummary(bundle.plan_tests)!;
@@ -378,53 +310,39 @@ describe("unfulfilled plan items match docs/research-results.md (기획안 미�
     expect(sh.years.map((y) => y.news_tone_mean_shap_pp.toFixed(2))).toEqual(["2.36", "0.50", "-0.42"]);
     expect(sh.inverse).toBe(true);
   });
-  it("YouTube LLM: kappa 0.758, no Y1 gain, XGBoost significantly worse at 6m, 12m withheld", () => {
-    const y = youtubeLlmSummary(bundle.youtube_llm)!;
-    expect(y.y.comments.labeled).toBe(9718);
-    expect(y.y.comments.label_counts).toEqual({ 낙관: 1548, 중립: 6770, 비관: 1400 });
-    expect(y.y.llm_agreement.agreement.toFixed(3)).toBe("0.890");
-    expect(f3(y.y.llm_agreement.cohen_kappa)).toBe("0.758");
-    expect(y.months).toBe(81);
-    expect(y.anyBetter6).toBe(false);
-    expect(f3(y.xgb6?.mean_error_difference_pp)).toBe("0.189");
-    expect(ci(y.xgb6?.ci_95)).toEqual(["0.003", "0.346"]);
-    expect(y.anyWorse6).toBe(true);
-    expect(y.h12Pending).toBe(true);
-  });
 });
 
 describe("weakness follow-up blocks match research-results.md", () => {
-  it("effect bounds: 18 news comparisons, none improving, max 1.74%p at LLM XGBoost B2", () => {
+  it("effect bounds: 30 news comparisons, one improving, max 2.36%p at classifier-location XGBoost B2", () => {
     const e = effectBoundsSummary(bundle.effect_bounds, bundle)!;
-    expect(e.news.comparisons).toBe(18);
-    expect(e.news.ci_excluding_zero_below).toBe(0);
-    expect(e.news.largest_compatible_improvement_pp.toFixed(2)).toBe("1.74");
-    expect(e.news.median_compatible_improvement_pp.toFixed(2)).toBe("1.00");
-    expect(`${e.news.at.measure} ${e.news.at.model} ${e.news.at.feature_group}`).toBe("LLM 지수 XGBoost B2");
-    expect(Math.round(e.news.largest_compatible_improvement_share * 100)).toBe(11);
+    expect(e.news.comparisons).toBe(30);
+    expect(e.news.ci_excluding_zero_below).toBe(1);
+    expect(e.news.ci_excluding_zero_above).toBe(2);
+    expect(e.news.largest_compatible_improvement_pp.toFixed(2)).toBe("2.36");
+    expect(e.news.median_compatible_improvement_pp.toFixed(2)).toBe("0.80");
+    expect(`${e.news.at.measure} ${e.news.at.model} ${e.news.at.feature_group}`).toBe("분류 모델 지수(위치 개체명) XGBoost B2");
+    expect(Math.round(e.news.largest_compatible_improvement_share * 100)).toBe(15);
     expect(e.newsRow?.reference_mae_pp.toFixed(2)).toBe("15.24");
     expect(e.meanMae?.toFixed(2)).toBe("10.90");
-    expect(e.maxCaseMae).toBeCloseTo(13.5, 1);
+    expect(e.maxCaseMae).toBeCloseTo(12.88, 1);
     expect(e.maxCaseStillWorse).toBe(true);
     expect(e.youtube.largest_compatible_improvement_pp.toFixed(2)).toBe("0.31");
     expect((e.youtube.largest_compatible_improvement_share * 100).toFixed(1)).toBe("3.5");
-    expect(e.newsRows.length + e.ytRows.length).toBe(24);
+    expect(e.newsRows.length + e.ytRows.length).toBe(33);
   });
-  it("dong matching: fallback 96.4% -> 89.6%, RF B1 is the only CI below 0", () => {
+  it("dong matching: fallback 96.4% -> 89.6%, all six vs B0 include 0", () => {
     const d = dongMatchingSummary(bundle.dong_matching, bundle)!;
     expect((d.fallbackBefore * 100).toFixed(1)).toBe("96.4");
     expect((d.fallbackAfter * 100).toFixed(1)).toBe("89.6");
     expect([d.districtRowsBefore, d.districtRowsAfter]).toEqual([140, 400]);
-    expect([d.fpCount, d.fpSample]).toEqual([2, 30]);
+    expect(bundle.dong_matching?.false_positive_review.status).toBe("excluded_appendix_k");
     expect(d.droppedArticles).toBe(660);
-    expect(d.excluding).toHaveLength(1);
-    expect(d.first?.model).toBe("랜덤포레스트");
-    expect(d.first?.feature_group).toBe("B1");
-    expect(d.first?.mean_error_difference_pp.toFixed(3)).toBe("-0.512");
-    expect(d.firstMae?.toFixed(2)).toBe("14.36");
-    expect(d.includingZero).toBe(5);
-    expect(d.rq1?.difference_pp.toFixed(2)).toBe("-3.09");
-    expect(d.rq3?.joint_wald.p_value.toFixed(3)).toBe("0.296");
+    expect(d.excluding).toHaveLength(0);
+    expect(d.first).toBeUndefined();
+    expect(d.includingZero).toBe(6);
+    expect(d.rq1?.difference_pp.toFixed(2)).toBe("-4.15");
+    expect(ciBelowZero(d.rq1?.block_ci_95)).toBe(true);
+    expect(d.rq3?.joint_wald.p_value.toFixed(3)).toBe("0.184");
   });
 });
 
@@ -432,19 +350,18 @@ describe("news-only / YouTube-only models match research-results.md (뉴스만·
   const o = opinionOnlySummary(bundle.opinion_only)!;
   const f = (v: number | null | undefined, d = 2) => (v === null || v === undefined ? "?" : v.toFixed(d));
 
-  it("is a 6-month exploratory block with 4 measures, 8 news and 5 YouTube blocks", () => {
+  it("is a 6-month exploratory block with 3 measures, 8+8 news and 5 YouTube blocks", () => {
     expect(bundle.opinion_only?.schema).toBe("opinion_only.v1");
-    expect(o.six.map((r) => r.label)).toEqual(["뉴스 사전 지수", "뉴스 LLM 지수", "YouTube 모델 대리 지수", "YouTube LLM 지수"]);
+    expect(o.six.map((r) => r.label)).toEqual(["뉴스 사전 지수", "뉴스 분류 모델 위치 지수", "YouTube 모델 대리 지수"]);
     expect(o.news.map((r) => r.blocks)).toEqual([8, 8]);
-    expect(o.yt.map((r) => r.blocks)).toEqual([5, 5]);
+    expect(o.yt.map((r) => r.blocks)).toEqual([5]);
   });
 
   it("MAE table rows (선형회귀 / 랜덤포레스트 / XGBoost)", () => {
     expect(o.six.map((r) => r.mae.map((m) => f(m.own)).join(" / "))).toEqual([
       "11.17 / 11.04 / 10.88",
-      "11.34 / 11.16 / 11.08",
+      "11.74 / 11.71 / 11.72",
       "14.30 / 10.44 / 9.76",
-      "10.97 / 10.03 / 12.29",
     ]);
     expect(f(o.newsMeanMae)).toBe("10.90");
     expect(f(o.ytMeanMae)).toBe("9.80");
@@ -452,55 +369,47 @@ describe("news-only / YouTube-only models match research-results.md (뉴스만·
     expect(o.ytG0Range?.map((v) => f(v))).toEqual(["9.91", "10.11"]);
   });
 
-  // The doc prints 2 decimals; three interval ends there differ from the bundle in the last digit
-  // (1.475→1.48, 1.605→1.61, 0.415→0.42), so these pins allow half a hundredth plus that slack.
   const near = (actual: (number | null | undefined)[], doc: number[]) =>
     expect(actual.map((v, i) => v !== null && v !== undefined && Math.abs(v - doc[i]) <= 0.0055)).toEqual(doc.map(() => true));
   const flat = (c: Comparison | undefined) => [c?.mean_error_difference_pp, c?.ci_95?.[0], c?.ci_95?.[1]];
 
   it("minus G0 with 95% block intervals", () => {
     const doc = [
-      [0.42, -0.06, 1.0, 0.19, -0.45, 0.99, 0.04, -0.49, 0.62],
-      [0.64, -0.06, 1.48, 0.43, -0.32, 1.22, 0.34, -0.35, 1.09],
-      [4.21, 3.11, 4.99, 0.54, -0.35, 1.13, -0.21, -1.06, 0.42],
-      [0.85, 0.37, 1.61, 0.11, -0.61, 1.28, 2.31, 1.12, 4.44],
+      [0.415, -0.059, 0.999, 0.191, -0.447, 0.993, 0.041, -0.489, 0.623],
+      [1.046, 0.217, 1.951, 0.974, 0.158, 1.791, 0.993, 0.181, 1.794],
+      [4.214, 3.108, 4.99, 0.535, -0.351, 1.131, -0.212, -1.064, 0.422],
     ];
-    o.six.forEach((r, i) => near(r.vsG0.flatMap(flat), doc[i]));
-    const mean = [
-      [0.37, 0.17, 0.01],
-      [0.59, 0.4, 0.32],
-      [4.53, 0.65, -0.05],
-      [1.16, 0.23, 2.48],
-    ];
-    o.six.forEach((r, i) => near(r.vsMean.map((c) => c.mean_error_difference_pp), mean[i]));
-    // "모두 CI 0 포함" for the news rows' − 과거 평균
-    expect(o.news.every((r) => r.vsMean.every((c) => c.ci_95 && c.ci_95[0] <= 0 && c.ci_95[1] >= 0))).toBe(true);
+    const tol = (actual: (number | null | undefined)[], want: number[]) => expect(actual.map((v, i) => v !== null && v !== undefined && Math.abs(v - want[i]) <= 0.0011)).toEqual(want.map(() => true));
+    o.six.forEach((r, i) => tol(r.vsG0.flatMap(flat), doc[i]));
+    // news rows' − historical mean: the dictionary index includes 0 everywhere
+    expect(o.news[0].vsMean.every((c) => c.ci_95 && c.ci_95[0] <= 0 && c.ci_95[1] >= 0)).toBe(true);
   });
 
-  it("never beats G0 or the historical mean; YouTube-only is significantly worse three times", () => {
-    expect(o.comparisons).toBe(24);
+  it("never beats G0 or the historical mean; the classifier-location news-only model and YouTube-only linear are significantly worse", () => {
+    expect(o.comparisons).toBe(18);
     expect(o.betterThanG0OrMean).toBe(0);
-    expect(o.ytWorse.map((w) => `${w.label} ${w.c.model}`)).toEqual(["YouTube 모델 대리 지수 선형회귀", "YouTube LLM 지수 선형회귀", "YouTube LLM 지수 XGBoost"]);
-    expect(o.significantlyWorse.every((w) => w.group === "Yo")).toBe(true);
+    expect(o.ytWorse.map((w) => `${w.label} ${w.c.model}`)).toEqual(["YouTube 모델 대리 지수 선형회귀"]);
+    expect(o.significantlyWorse.filter((w) => w.group === "N").every((w) => w.label === "뉴스 분류 모델 위치 지수")).toBe(true);
+    expect(o.significantlyWorse.filter((w) => w.group === "N")).toHaveLength(3);
   });
 
   it("news-only beats tree B0 only because tree B0 failed after 2022; worse than linear B0", () => {
     expect(o.newsVsTreeB0.every((c) => c.ci_95 && c.ci_95[1] < 0)).toBe(true);
-    expect(o.newsVsTreeB0.map((c) => Math.round(-c.mean_error_difference_pp))).toEqual([4, 5, 4, 5]);
+    expect(o.newsVsTreeB0.map((c) => Math.round(-c.mean_error_difference_pp))).toEqual([4, 5, 4, 4]);
     expect(o.treeB0MaeRange?.map((v) => f(v, 1))).toEqual(["14.8", "15.2"]);
     expect(f(o.linearB0Mae)).toBe("10.12");
-    near(o.newsVsLinearB0.flatMap((r) => flat(r.c)), [1.01, 0.23, 2.17, 1.23, 0.42, 2.5]);
+    near(o.newsVsLinearB0.flatMap((r) => flat(r.c)), [1.01, 0.23, 2.17, 1.64, 0.98, 2.78]);
   });
 
   it("12 and 24 months: intervals withheld, news-only point estimates all worse than G0", () => {
-    expect(o.h12NewsVsG0?.map((v) => f(v))).toEqual(["0.15", "1.45"]);
-    expect(o.h24NewsVsG0?.map((v) => f(v))).toEqual(["3.57", "5.67"]);
+    expect(o.h12NewsVsG0?.map((v) => f(v))).toEqual(["0.15", "2.06"]);
+    expect(o.h24NewsVsG0?.map((v) => f(v))).toEqual(["3.57", "7.46"]);
     const long = bundle.opinion_only!.measures.flatMap((m) => m.horizons.filter((h) => h.horizon_months > 6).flatMap((h) => (m.opinion_group === "N" ? h.N_minus_G0 : h.Yo_minus_G0) ?? []));
     expect(long.every((c) => !c.ci_95 && c.mean_error_difference_pp > 0)).toBe(true);
   });
 });
 
-describe("LLM-free SO-PMI lexicon matches research-results.md (LLM 없이 자동 구축한 감성 사전)", () => {
+describe("SO-PMI automatic lexicon matches research-results.md (자동 구축한 감성 사전)", () => {
   const s = sopmiSummary(bundle.sopmi)!;
   it("is a failed measure: 207+207 words, skewed positive, every Seoul month positive so RQ1 is not computable", () => {
     expect(bundle.sopmi?.schema).toBe("sopmi.v1");
@@ -518,12 +427,7 @@ describe("LLM-free SO-PMI lexicon matches research-results.md (LLM 없이 자동
     const neg = s.topNegative.map((w) => w.word);
     for (const w of ["장기", "늪", "먹구름", "깡통", "붕괴", "얼어붙", "빙하기"]) expect(neg).toContain(w);
   });
-  it("agrees weakly with the LLM labels", () => {
-    expect(s.kappa.toFixed(3)).toBe("0.139");
-    expect(s.agreement.toFixed(3)).toBe("0.438");
-    expect(s.spearmanDistrictMonth.toFixed(3)).toBe("0.460");
-  });
-  it("6-month B1/B2 − B0: XGBoost B1 improves, linear B1 worsens, the rest include 0; all vs LLM include 0", () => {
+  it("6-month B1/B2 − B0: XGBoost B1 improves, linear B1 worsens, the rest include 0; five of six vs the classifier index include 0", () => {
     expect(s.vsB0).toHaveLength(6);
     expect(s.improves.map((c) => `${c.model} ${c.feature_group}`)).toEqual(["XGBoost B1"]);
     expect(s.improves[0].mean_error_difference_pp.toFixed(3)).toBe("-0.529");
@@ -532,8 +436,8 @@ describe("LLM-free SO-PMI lexicon matches research-results.md (LLM 없이 자동
     expect(s.worsens[0].mean_error_difference_pp.toFixed(3)).toBe("0.236");
     expect(s.worsens[0].ci_95?.map((v) => v.toFixed(3))).toEqual(["0.016", "0.456"]);
     expect(s.includingZero).toBe(4);
-    expect(s.vsLlm).toHaveLength(6);
-    expect(s.llmIncludingZero).toBe(6);
+    expect(s.vsClassifier).toHaveLength(6);
+    expect(s.classifierIncludingZero).toBe(5);
   });
   it("12 and 24 months hold the interval back", () => {
     for (const h of bundle.sopmi!.horizons.filter((x) => x.horizon_months > 6)) expect(h.sopmi_vs_b0.every((c) => !c.ci_95)).toBe(true);
@@ -548,37 +452,27 @@ describe("BigKinds location entities match research-results.md (빅카인즈 위
     expect((l.fallbackAfter * 100).toFixed(1)).toBe("0.3");
     expect([l.fallbackRowsAfter, l.rows]).toEqual([12, 3850]);
     expect([l.articlesBefore, l.articlesAfter]).toEqual([14548, 218014]);
-    expect((l.fallbackSecondary * 100).toFixed(1)).toBe("0.0");
+    expect((l.fallbackTitleGu * 100).toFixed(1)).toBe("96.4");
   });
-  it("30-article check: 2 false positives, 2 uncertain, 5 subject elsewhere", () => {
-    expect([l.fpSample, l.fpCount, l.fpUncertain, l.fpElsewhere]).toEqual([30, 2, 2, 5]);
+  it("30-article AI check is excluded (appendix K)", () => {
+    expect(l.fpSample).toBe(30);
+    expect(bundle.location_matching?.false_positive_review.status).toBe("excluded_appendix_k");
   });
-  it("6 months: all six vs B0 include 0; XGBoost B1 and RF B1 as printed; one vs title-LLM is significantly worse", () => {
+  it("6 months: all six vs B0 include 0; XGBoost B1 and RF B1 as printed; none is significantly worse than the title index", () => {
     expect(l.vsB0).toHaveLength(6);
     expect(l.includingZeroB0).toBe(6);
     const xgb = l.vsB0.find((c) => c.model === "XGBoost" && c.feature_group === "B1")!;
-    expect(xgb.mean_error_difference_pp.toFixed(3)).toBe("-0.834");
-    expect(xgb.ci_95?.map((v) => v.toFixed(3))).toEqual(["-2.203", "0.188"]);
+    expect(xgb.mean_error_difference_pp.toFixed(3)).toBe("-0.563");
+    expect(xgb.ci_95?.map((v) => v.toFixed(3))).toEqual(["-1.738", "0.293"]);
     const rf = l.vsB0.find((c) => c.model === "랜덤포레스트" && c.feature_group === "B1")!;
-    expect(rf.mean_error_difference_pp.toFixed(3)).toBe("-0.248");
-    expect(rf.ci_95?.map((v) => v.toFixed(3))).toEqual(["-0.933", "0.264"]);
-    expect(l.worseVsTitle).toHaveLength(1);
-    const w = l.worseVsTitle[0];
-    expect([w.model, w.feature_group]).toEqual(["선형회귀", "B2"]);
-    expect(w.mean_error_difference_pp.toFixed(3)).toBe("0.177");
-    expect(w.ci_95?.map((v) => v.toFixed(3))).toEqual(["0.049", "0.301"]);
+    expect(rf.mean_error_difference_pp.toFixed(3)).toBe("-0.309");
+    expect(rf.ci_95?.map((v) => v.toFixed(3))).toEqual(["-0.910", "0.103"]);
+    expect(l.worseVsTitle).toHaveLength(0);
   });
-  it("secondary (short names) rule: only RF B1 is below 0", () => {
-    expect(l.secondaryBelow.map((c) => `${c.model} ${c.feature_group}`)).toEqual(["랜덤포레스트 B1"]);
-    expect(l.secondaryBelow[0].mean_error_difference_pp.toFixed(3)).toBe("-0.530");
-    expect(l.secondaryBelow[0].ci_95?.map((v) => v.toFixed(3))).toEqual(["-1.305", "-0.018"]);
-  });
-  it("RQ1 6 months −3.57 [−7.41, 0.005], RQ3 p = 0.106", () => {
-    expect(l.rq1?.difference_pp.toFixed(2)).toBe("-3.57");
-    expect(l.rq1?.block_ci_95?.map((v) => v.toFixed(2))).toEqual(["-7.41", "0.01"]);
-    expect(l.rq1?.block_ci_95?.[1]).toBeGreaterThan(0);
-    expect(l.rq1?.block_ci_95?.[1]).toBeLessThan(0.006);
-    expect(l.rq3?.joint_wald.p_value.toFixed(3)).toBe("0.106");
+  it("RQ1 6 months −5.26 [−8.47, −2.17] (reverse direction, CI excludes 0), RQ3 p = 0.205", () => {
+    expect(l.rq1?.difference_pp.toFixed(2)).toBe("-5.26");
+    expect(l.rq1?.block_ci_95?.map((v) => v.toFixed(2))).toEqual(["-8.47", "-2.17"]);
+    expect(l.rq3?.joint_wald.p_value.toFixed(3)).toBe("0.205");
     expect(l.rq3?.joint_wald.reject_null).toBe(false);
   });
   it("post-hoc sole-entity counts", () => {
@@ -594,18 +488,18 @@ describe("literature-based additions match research-results.md (문헌 기반 �
     expect([f.h6.dmAbsNews, f.h6.dmAbsRef]).toEqual([0, 1]);
     expect(f.dmAbsAgainstNews).toHaveLength(1);
   });
-  it("Clark–West: 6/24 at 6 months, 32/72 overall, 19 of those at 24 months", () => {
-    expect([f.h6.cw, f.all.cw, f.all.tests]).toEqual([6, 32, 72]);
+  it("Clark–West: 5/24 at 6 months, 33/72 overall, 19 of those at 24 months", () => {
+    expect([f.h6.cw, f.all.cw, f.all.tests]).toEqual([5, 33, 72]);
     expect(f.h24.cw).toBe(19);
-    expect(f.cwSix).toHaveLength(6);
+    expect(f.cwSix).toHaveLength(5);
   });
-  it("12+24 months: news better in squared 5/48, absolute 7/48", () => {
-    expect([f.longDmSq, f.longDmAbs, f.longTests]).toEqual([5, 7, 48]);
+  it("12+24 months: news better in squared 4/48, absolute 8/48", () => {
+    expect([f.longDmSq, f.longDmAbs, f.longTests]).toEqual([4, 8, 48]);
   });
   it("YouTube Y1 is never significantly better than B1 by DM", () => {
-    expect(f.y1?.tests).toBe(12);
+    expect(f.y1?.tests).toBe(6);
     expect(f.y1?.favorsY1).toBe(0);
-    expect(f.y1?.worseSq).toBe(2);
+    expect(f.y1?.worseSq).toBe(1);
   });
   const d = directionSummary(bundle.appendix_h_core)!;
   it("direction: news 0.60-0.67, B0 0.61-0.66, always-up 0.59; 24 months is always-up", () => {
@@ -615,12 +509,12 @@ describe("literature-based additions match research-results.md (문헌 기반 �
     expect(r(d.h6.alwaysUp)).toEqual(["0.59", "0.59"]);
     expect(d.h24.allConstantUp).toBe(true);
   });
-  it("news-only (location): never better than district-only, XGBoost significantly worse (+1.08)", () => {
+  it("news-only (classifier location): never better than district-only, all three models significantly worse", () => {
     const n = newsOnlyLocationSummary(bundle.appendix_h_core)!;
     expect(n.better).toHaveLength(0);
-    expect(n.worse.map((c) => c.model)).toEqual(["XGBoost"]);
-    expect(n.worse[0].mean_error_difference_pp.toFixed(2)).toBe("1.08");
-    expect(n.worse[0].ci_95?.map((v) => v.toFixed(2))).toEqual(["0.04", "2.10"]);
+    expect(n.worse.map((c) => c.model).sort()).toEqual(["XGBoost", "랜덤포레스트", "선형회귀"]);
+    expect(n.worse.find((c) => c.model === "XGBoost")?.mean_error_difference_pp.toFixed(2)).toBe("0.99");
+    expect(n.worse.find((c) => c.model === "XGBoost")?.ci_95?.map((v) => v.toFixed(2))).toEqual(["0.18", "1.79"]);
   });
   it("B0v: only RF is better (-0.187); B0g: all include 0", () => {
     const a = featureAdditionsSummary(bundle.appendix_h_core)!;
@@ -642,25 +536,24 @@ describe("literature-based additions match research-results.md (문헌 기반 �
 
 describe("Seoul monthly time series and event study match research-results.md", () => {
   const t = seoulTimeSeriesSummary(bundle.appendix_h_ts)!;
-  it("before 2022 tone Granger-causes price (p 0.043 LLM, 0.011 location); not over the full period (0.14-0.32)", () => {
+  it("before 2022 tone does not significantly Granger-cause price (p 0.056); nor over the full period (0.23-0.36)", () => {
     expect(bundle.appendix_h_ts?.schema).toBe("appendix_h_ts.v1");
-    expect(t.get("pre_test_2014_2021", "llm").toneToPrice.p_value.toFixed(3)).toBe("0.043");
-    expect(t.get("pre_test_2014_2021", "location").toneToPrice.p_value.toFixed(3)).toBe("0.011");
-    expect(t.fullToneCountPRange?.map((v) => v.toFixed(2))).toEqual(["0.14", "0.32"]);
-    expect(t.get("pre_test_2014_2021", "llm").countToPrice.p_value).toBeLessThan(0.05);
-    expect(t.get("pre_test_2014_2021", "llm").priceToCount.p_value).toBeLessThan(0.05);
+    expect(t.get("pre_test_2014_2021", "location").toneToPrice.p_value.toFixed(3)).toBe("0.056");
+    expect(t.fullToneCountPRange?.map((v) => v.toFixed(2))).toEqual(["0.23", "0.36"]);
+    expect(t.get("pre_test_2014_2021", "location").countToPrice.p_value).toBeGreaterThan(0.05);
+    expect(Object.keys(bundle.appendix_h_ts!.seoul_timeseries.periods.full)).toEqual(["location"]);
   });
-  it("local projection: 3-month response -0.9..-1.1 significant before 2022; full period -0.36/-0.14 not significant; full peaks +0.83/+0.93 at other horizons", () => {
-    expect(t.preAt3?.map((v) => v.toFixed(1))).toEqual(["-1.1", "-0.9"]);
+  it("local projection: 3-month response -0.90 significant before 2022; full period -0.33 not significant; full peak +0.76 at the 1-month horizon", () => {
+    expect(t.preAt3?.map((v) => v.toFixed(2))).toEqual(["-0.90", "-0.90"]);
     expect(t.preAt3Significant).toBe(true);
-    expect(t.fullAt3?.map((v) => v.toFixed(2))).toEqual(["-0.36", "-0.14"]);
+    expect(t.fullAt3?.map((v) => v.toFixed(2))).toEqual(["-0.33", "-0.33"]);
     expect(t.fullAt3Zero).toBe(true);
-    expect(t.fullPeak?.map((v) => v.toFixed(2))).toEqual(["0.83", "0.93"]);
-    expect([t.get("full", "llm").lpTone.peak_abs.h, t.get("full", "location").lpTone.peak_abs.h]).toEqual([9, 1]);
+    expect(t.fullPeak?.map((v) => v.toFixed(2))).toEqual(["0.76", "0.76"]);
+    expect(t.get("full", "location").lpTone.peak_abs.h).toBe(1);
   });
-  it("article count: bidirectional in the LLM VAR, only count->price in the location VAR (price->count p 0.085)", () => {
-    expect(t.get("pre_test_2014_2021", "location").countToPrice.p_value).toBeLessThan(0.05);
-    expect(t.get("pre_test_2014_2021", "location").priceToCount.p_value.toFixed(3)).toBe("0.085");
+  it("reverse direction: price -> tone is the only significant Granger direction before 2022 (p 0.026)", () => {
+    expect(t.get("pre_test_2014_2021", "location").priceToTone.p_value.toFixed(3)).toBe("0.026");
+    expect(t.get("pre_test_2014_2021", "location").priceToCount.p_value).toBeGreaterThan(0.05);
   });
   it("event study: 48 of 52 events, 50 overlapped, every post-pre CI includes 0", () => {
     const e = eventStudySummary(bundle.appendix_h_ts)!;

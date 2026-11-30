@@ -2,7 +2,7 @@
  * Every number a takeaway shows is computed here from the exported JSON, so the
  * slides cannot drift from public_artifacts/current. Covered by derived.test.ts.
  */
-import type { AppendixHCore, AppendixHTs, EventDirection, FormalSummaryKey, FormalTest, TsPeriodMeasure, ClassifierHorizon, Comparison, DongMatching, LocationMatching, OpinionOnly, Sopmi, OpinionOnlyHorizon, EdaExtras, EffectBounds, FeatureGroups, HorizonRq1, LlmHorizon, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux, YoutubeLlm } from "./data";
+import type { AppendixHCore, AppendixJ, DistrictEffects, DistrictMeasureKey, AppendixHTs, EventDirection, FormalSummaryKey, FormalTest, TsPeriodMeasure, ClassifierHorizon, Comparison, DongMatching, LocationMatching, OpinionOnly, Sopmi, OpinionOnlyHorizon, EdaExtras, EffectBounds, FeatureGroups, HorizonRq1, HistoryExtension, HorizonRun, MetricRow, PanelData, PlanTests, WorkbenchBundle, YoutubeAux } from "./data";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -288,9 +288,9 @@ export function classifierVsLexicon(bundle: WorkbenchBundle, panel: PanelData) {
   return { rows, seoulMonthlyR: r };
 }
 
-/* ---------------- LLM tone index (exploratory) ---------------- */
+/* ---------------- news classifier run in a common shape ---------------- */
 
-export type NewsMeasureKey = "classifier" | "llm";
+export type NewsMeasureKey = "classifier";
 
 export interface NewsMeasureRun {
   key: NewsMeasureKey;
@@ -305,56 +305,18 @@ export interface NewsMeasureRun {
   rq1: HorizonRq1;
 }
 
-/** Classifier and LLM runs of one horizon in a common shape (only those present in the bundle). */
+/** Classifier run of one horizon in a common shape (only if present in the bundle). */
 export function newsMeasureRuns(bundle: WorkbenchBundle, months: number): NewsMeasureRun[] {
-  const out: NewsMeasureRun[] = [];
   const c = findClassifierHorizon(bundle, months);
-  if (c)
-    out.push({
+  if (!c) return [];
+  return [
+    {
       key: "classifier", label: "한국어 분류 모델", n_test: c.n_test, test_start: c.test_start, test_end: c.test_end,
       vsB0: c.classifier_vs_b0, vsLexicon: c.classifier_vs_lexicon, vsMean: c.classifier_vs_mean_baseline,
       newsMae: c.news_mae.map((r) => ({ model: r.model, feature_group: r.feature_group, lexicon: r.mae_pp_lexicon, alt: r.mae_pp_classifier })),
       rq1: c.rq1,
-    });
-  const l = findLlmHorizon(bundle, months);
-  if (l)
-    out.push({
-      key: "llm", label: "LLM 논조", n_test: l.n_test, test_start: l.test_start, test_end: l.test_end,
-      vsB0: l.llm_vs_b0, vsLexicon: l.llm_vs_lexicon, vsMean: l.llm_vs_mean_baseline,
-      newsMae: l.news_mae.map((r) => ({ model: r.model, feature_group: r.feature_group, lexicon: r.mae_pp_lexicon, alt: r.mae_pp_llm })),
-      rq1: l.rq1,
-    });
-  return out;
-}
-
-export function findLlmHorizon(bundle: WorkbenchBundle, months: number): LlmHorizon | undefined {
-  return bundle.llm_tone?.horizons.find((h) => h.horizon_months === months);
-}
-
-/** Seoul monthly tone for all three measures on the same months (lexicon, classifier, LLM) and the LLM-vs-others Pearson r. */
-export function toneMeasures(bundle: WorkbenchBundle, panel: PanelData) {
-  const lexicon = new Map(seoulNewsSeries(panel).map((r) => [r.month, r.seoul_tone]));
-  const classifier = new Map((bundle.news_classifier?.seoul_monthly ?? []).map((r) => [r.month, r.seoul_tone]));
-  const rows = (bundle.llm_tone?.seoul_monthly ?? []).map((r) => ({
-    month: r.month,
-    llm: r.seoul_tone,
-    classifier: classifier.get(r.month) ?? null,
-    lexicon: lexicon.get(r.month) ?? null,
-  }));
-  const corr = (k: "classifier" | "lexicon") => {
-    const pairs = rows.filter((r) => isNum(r.llm) && isNum(r[k])) as { llm: number; classifier: number; lexicon: number }[];
-    if (pairs.length < 3) return null;
-    const mx = pairs.reduce((a, p) => a + p.llm, 0) / pairs.length;
-    const my = pairs.reduce((a, p) => a + p[k], 0) / pairs.length;
-    let sxy = 0, sxx = 0, syy = 0;
-    for (const p of pairs) {
-      sxy += (p.llm - mx) * (p[k] - my);
-      sxx += (p.llm - mx) ** 2;
-      syy += (p[k] - my) ** 2;
-    }
-    return sxy / Math.sqrt(sxx * syy);
-  };
-  return { rows, rVsLexicon: corr("lexicon"), rVsClassifier: corr("classifier") };
+    },
+  ];
 }
 
 /* ---------------- history extension (2011-, exploratory) ---------------- */
@@ -416,7 +378,7 @@ export function historyExtensionSummary(ext: HistoryExtension) {
 
 /* ---------------- plan items: RQ3 and KPI (plan_tests.v1) ---------------- */
 
-export const MEASURE_LABELS: Record<string, string> = { lexicon: "사전 지수", classifier: "분류 모델 지수", llm: "LLM 지수" };
+export const MEASURE_LABELS: Record<string, string> = { lexicon: "사전 지수", classifier: "분류 모델 지수", classifier_location: "분류 모델 위치 지수" };
 
 export function rq3Summary(pt: PlanTests | undefined) {
   if (!pt?.rq3?.runs?.length) return null;
@@ -533,54 +495,6 @@ export function shapSummary(eda: EdaExtras | undefined) {
   };
 }
 
-/* ---------------- YouTube LLM labels (youtube_llm.v1) ---------------- */
-
-export function youtubeLlmSummary(y: YoutubeLlm | undefined) {
-  if (!y) return null;
-  const h6 = y.horizons.find((h) => h.horizon_months === 6);
-  const h12 = y.horizons.find((h) => h.horizon_months === 12);
-  const cm = y.llm_agreement.confusion;
-  const valued = y.monthly_index.filter((r) => isNum(r.yt_tone)) as { month: string; yt_tone: number }[];
-  const six = h6?.y1_vs_b1 ?? [];
-  return {
-    y,
-    h6,
-    h12,
-    six,
-    xgb6: six.find((m) => m.model === "XGBoost"),
-    anyBetter6: six.some((m) => ciBelowZero(m.ci_95)),
-    anyWorse6: six.some((m) => ciAboveZero(m.ci_95)),
-    h12Pending: !!h12 && h12.y1_vs_b1.every((m) => !m.ci_95),
-    opposite: (cm["낙관"]?.["비관"] ?? 0) + (cm["비관"]?.["낙관"] ?? 0),
-    months: valued.length,
-    first: valued[0]?.month,
-    last: valued[valued.length - 1]?.month,
-    labelTotal: y.comments.label_counts["낙관"] + y.comments.label_counts["중립"] + y.comments.label_counts["비관"],
-  };
-}
-
-/** Monthly LLM comment index next to the earlier YouTube proxy index (same months), plus their Pearson r. */
-export function youtubeLlmVsProxy(bundle: WorkbenchBundle) {
-  const proxy = new Map((bundle.youtube_aux?.monthly_index ?? []).map((r) => [r.month, isNum(r.yt_tone) ? r.yt_tone : null]));
-  const rows = (bundle.youtube_llm?.monthly_index ?? []).map((r) => ({
-    month: r.month,
-    llm: isNum(r.yt_tone) ? r.yt_tone : null,
-    proxy: proxy.get(r.month) ?? null,
-    count: r.yt_comment_count ?? null,
-  }));
-  const both = rows.filter((r) => r.llm !== null && r.proxy !== null) as { month: string; llm: number; proxy: number }[];
-  let r: number | null = null;
-  if (both.length > 2) {
-    const mx = both.reduce((a, b) => a + b.llm, 0) / both.length;
-    const my = both.reduce((a, b) => a + b.proxy, 0) / both.length;
-    const sxy = both.reduce((a, b) => a + (b.llm - mx) * (b.proxy - my), 0);
-    const sxx = both.reduce((a, b) => a + (b.llm - mx) ** 2, 0);
-    const syy = both.reduce((a, b) => a + (b.proxy - my) ** 2, 0);
-    r = sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : null;
-  }
-  return { rows, r, pairedMonths: both.length };
-}
-
 /* ---------------- weakness follow-up (effect_bounds, dong_matching) ---------------- */
 
 /** Largest compatible improvement per news / YouTube comparison, with the historical-mean MAE for context. */
@@ -609,7 +523,7 @@ export function effectBoundsSummary(eb: EffectBounds | undefined, bundle: Workbe
   };
 }
 
-/** Dong-name matching: coverage change and the 6-month rerun with the new LLM index. */
+/** Dong-name matching: coverage change and the 6-month rerun with the classifier index. */
 export function dongMatchingSummary(dm: DongMatching | undefined, bundle: WorkbenchBundle) {
   if (!dm) return null;
   const h6 = dm.horizons.find((h) => h.horizon_months === 6);
@@ -617,7 +531,7 @@ export function dongMatchingSummary(dm: DongMatching | undefined, bundle: Workbe
   const vsB0 = h6?.dong_vs_b0 ?? [];
   const excluding = vsB0.filter((c) => ciBelowZero(c.ci_95));
   const first = excluding[0];
-  const firstMae = first ? h6?.news_mae.find((m) => m.model === first.model && m.feature_group === first.feature_group)?.mae_pp_llm_dong ?? null : null;
+  const firstMae = first ? h6?.news_mae.find((m) => m.model === first.model && m.feature_group === first.feature_group)?.mae_pp_dong ?? null : null;
   const rq3 = dm.rq3_primary_rerun.runs.find((r) => r.role === "rerun");
   const f = dm.seoul_fallback_share;
   return {
@@ -638,11 +552,8 @@ export function dongMatchingSummary(dm: DongMatching | undefined, bundle: Workbe
     articlesAfter: dm.match.with_district_after,
     dictNames: dm.dictionary.names,
     dictAmbiguous: dm.dictionary.ambiguous_excluded,
-    fpSample: dm.false_positive_review.sample_size,
-    fpCount: dm.false_positive_review.false_positives,
     droppedNames: dm.post_hoc_diagnostic.dropped_names,
     droppedArticles: dm.post_hoc_diagnostic.articles_matching_dropped_names,
-    fallbackWithoutDropped: dm.post_hoc_diagnostic.index_without_dropped_names.seoul_fallback_share,
   };
 }
 
@@ -725,24 +636,24 @@ export function opinionOnlySummary(oo: OpinionOnly | undefined) {
   };
 }
 
-/* ---------- LLM-free SO-PMI lexicon (sopmi.v1, appendix G) ---------- */
+/* ---------- SO-PMI automatic lexicon (sopmi.v1, appendix G) ---------- */
 
 const SIX_MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
 const byOrder = <T extends { model: string; feature_group?: string }>(rows: T[] | undefined) =>
   [...(rows ?? [])].sort((a, b) => (a.feature_group === "B2" ? 10 : 0) + SIX_MODELS.indexOf(a.model) - ((b.feature_group === "B2" ? 10 : 0) + SIX_MODELS.indexOf(b.model)));
 
-/** Exploratory LLM-free lexicon: the measure failed (skewed positive, RQ1 not computable). Mirrors "LLM 없이 자동 구축한 감성 사전 (탐색적)". */
+/** Exploratory automatic lexicon: the measure failed (skewed positive, RQ1 not computable). */
 export function sopmiSummary(sp: Sopmi | undefined) {
   if (!sp) return null;
   const h6 = sp.horizons.find((h) => h.horizon_months === 6);
   const vsB0 = byOrder(h6?.sopmi_vs_b0);
-  const vsLlm = byOrder(h6?.sopmi_vs_llm);
+  const vsClassifier = byOrder(h6?.sopmi_vs_classifier);
   const generic = ["아파트", "정부", "규제", "매매"];
   const posWords = sp.lexicon.positive.map((w) => w.word);
   return {
     h6,
     vsB0,
-    vsLlm,
+    vsClassifier,
     trainingTitles: sp.lexicon.training_titles,
     posWords: sp.lexicon.positive_words,
     negWords: sp.lexicon.negative_words,
@@ -757,13 +668,10 @@ export function sopmiSummary(sp: Sopmi | undefined) {
     seoulPositiveMonths: sp.seoul_monthly.filter((m) => m.seoul_tone > 0).length,
     rq1Status: h6?.rq1.status ?? null,
     rq1NegativeMonths: h6?.rq1.negative_months ?? null,
-    kappa: sp.llm_agreement.title_level.all.cohen_kappa,
-    agreement: sp.llm_agreement.title_level.all.agreement,
-    spearmanDistrictMonth: sp.llm_agreement.district_month_spearman.all_rows.rho,
     improves: vsB0.filter((c) => ciBelowZero(c.ci_95)),
     worsens: vsB0.filter((c) => ciAboveZero(c.ci_95)),
     includingZero: vsB0.filter((c) => ciIncludesZero(c.ci_95)).length,
-    llmIncludingZero: vsLlm.filter((c) => ciIncludesZero(c.ci_95)).length,
+    classifierIncludingZero: vsClassifier.filter((c) => ciIncludesZero(c.ci_95)).length,
     maeOf: (model: string, group: string) => h6?.news_mae.find((m) => m.model === model && m.feature_group === group),
   };
 }
@@ -776,8 +684,7 @@ export function locationMatchingSummary(lm: LocationMatching | undefined, bundle
   const h6 = lm.horizons.find((h) => h.horizon_months === 6);
   const meanMae = findHorizon(bundle, 6)?.metrics.find((m) => m.model === MEAN_BASELINE)?.mae_pp ?? null;
   const vsB0 = byOrder(h6?.location_vs_b0);
-  const vsTitle = byOrder(h6?.location_vs_llm_title);
-  const secondary = byOrder(lm.secondary_h6_vs_b0.comparisons);
+  const vsTitle = byOrder(h6?.location_vs_title);
   const rq3 = lm.rq3_primary_rerun.runs.find((r) => r.role === "rerun");
   const fp = lm.false_positive_review;
   const rows = lm.seoul_fallback_share.rows;
@@ -786,28 +693,21 @@ export function locationMatchingSummary(lm: LocationMatching | undefined, bundle
     meanMae,
     vsB0,
     vsTitle,
-    secondary,
     rq1: h6?.rq1,
     rq3,
     rows,
-    fallbackTitleGu: lm.seoul_fallback_share.llm_title_gu_name,
-    fallbackBefore: lm.seoul_fallback_share.llm_title_gu_or_dong,
+    fallbackTitleGu: lm.seoul_fallback_share.title_gu_name,
+    fallbackBefore: lm.seoul_fallback_share.title_gu_or_dong,
     fallbackAfter: lm.seoul_fallback_share.primary,
-    fallbackSecondary: lm.seoul_fallback_share.secondary,
     fallbackRowsAfter: rows - lm.primary.district_rows,
     districtRowsAfter: lm.primary.district_rows,
     articles: lm.source.articles,
     articlesBefore: lm.primary.match.with_district_title_only,
     articlesAfter: lm.primary.match.with_district_after,
     locationOnly: lm.primary.match.with_district_location_only,
-    articlesSecondary: lm.secondary.match.with_district_after,
     fpSample: fp.sample_size,
-    fpCount: fp.false_positives,
-    fpUncertain: fp.uncertain,
-    fpElsewhere: fp.seoul_entity_but_subject_elsewhere,
     soleEntity: Object.entries(fp.post_hoc_descriptive.location_only_articles_whose_sole_matched_entity_is),
     includingZeroB0: vsB0.filter((c) => ciIncludesZero(c.ci_95)).length,
-    secondaryBelow: secondary.filter((c) => ciBelowZero(c.ci_95)),
     worseVsTitle: vsTitle.filter((c) => ciAboveZero(c.ci_95)),
     maeOf: (model: string, group: string) => h6?.news_mae.find((m) => m.model === model && m.feature_group === group),
   };
@@ -917,10 +817,10 @@ export function featureAdditionsSummary(core: AppendixHCore | undefined) {
 
 /* ---------- appendix H time series: Seoul monthly VAR / Granger / local projections, event study, Google Trends ---------- */
 
-export type TsMeasure = "llm" | "location";
+export type TsMeasure = "location";
 export type TsPeriod = "pre_test_2014_2021" | "full";
 export const TS_PERIOD_LABELS: Record<TsPeriod, string> = { pre_test_2014_2021: "2022년 이전", full: "전체 기간" };
-export const TS_MEASURE_LABELS: Record<TsMeasure, string> = { llm: "LLM 지수(제목 구 이름)", location: "LLM 지수(위치 개체명)" };
+export const TS_MEASURE_LABELS: Record<TsMeasure, string> = { location: "분류 모델 지수(위치 개체명)" };
 export const EVENT_LABELS: Record<EventDirection["direction"], string> = { tighten: "규제 강화", ease: "규제 완화", supply: "공급 대책" };
 
 function tsCell(pm: TsPeriodMeasure) {
@@ -1001,5 +901,133 @@ export function searchTrendsSummary(ts: AppendixHTs | undefined) {
     holdoutBetter: holdout.filter((x) => ciBelowZero(x.ci_95)),
     rollingBetter: rolling.filter((x) => ciBelowZero(x.ci_95)),
     replicated: h6?.b0_replication_check === "passed",
+  };
+}
+
+/* ---------- appendix J: broadened query, title (J1) and body-excerpt (J2) classifier index ---------- */
+
+export const J_INDEX_LABELS: Record<"J1" | "J2", string> = { J1: "J1 · 제목 점수", J2: "J2 · 본문 앞 200자 점수" };
+export const J_HORIZONS = [6, 12, 24] as const;
+
+export function appendixJSummary(j: AppendixJ | undefined) {
+  if (!j) return null;
+  const keys = ["J1", "J2"] as const;
+  const ov = j.download.overlap_with_original_query;
+  const per = keys.map((k) => {
+    const res = j.results[k];
+    const at = (h: number) => res.horizons.find((x) => x.horizon_months === h);
+    const h6 = at(6);
+    const b1 = (rows: Comparison[] | undefined, model: string) => rows?.find((c) => c.model === model && c.feature_group === "B1");
+    const placebo = (model: string) => {
+      const m = res.placebo_h6_b1.models.find((x) => x.model === model)!;
+      const diffs = m.shuffled.map((x) => x.diff);
+      return {
+        original: m.original_diff,
+        ci: m.original_ci_95,
+        shuffledMin: Math.min(...diffs),
+        shuffledMax: Math.max(...diffs),
+        shuffledDiffs: diffs,
+        seeds: m.shuffled.length,
+        beatsAllShuffles: m.original_diff < Math.min(...diffs),
+        withinShuffleRange: m.original_diff >= Math.min(...diffs) && m.original_diff <= Math.max(...diffs),
+      };
+    };
+    return {
+      key: k,
+      label: J_INDEX_LABELS[k],
+      horizons: res.horizons,
+      at,
+      h6,
+      rfB1: b1(h6?.vs_b0, "랜덤포레스트"),
+      xgbB1: b1(h6?.vs_b0, "XGBoost"),
+      rfVsMean: b1(h6?.vs_mean_baseline, "랜덤포레스트"),
+      xgbVsMean: b1(h6?.vs_mean_baseline, "XGBoost"),
+      linVsMean: b1(h6?.vs_mean_baseline, "선형회귀"),
+      rfPlacebo: placebo("랜덤포레스트"),
+      xgbPlacebo: placebo("XGBoost"),
+      linPlacebo: placebo("선형회귀"),
+      ciHorizonPending: res.horizons.filter((h) => h.horizon_months > 6).every((h) => h.vs_b0.every((c) => !c.ci_95)),
+    };
+  });
+  const rfNeverBeatsMean = per.every((p) => p.rfVsMean && ciAboveZero(p.rfVsMean.ci_95));
+  return {
+    per,
+    queryOriginal: ov.original_articles,
+    queryWide: ov.wide_articles,
+    wideOnly: ov.wide_only,
+    wideRatio: ov.wide_articles / ov.original_articles,
+    originalInWide: ov.original_in_wide,
+    query: j.download.query,
+    months: j.download.months,
+    bodyChars: j.download.body_excerpt_chars,
+    corr: j.body_vs_title_classifier_correlation,
+    scoredTitles: j.j1_title_scoring.scored,
+    rfGainsBeatShuffles: per.every((p) => p.rfPlacebo.beatsAllShuffles && ciBelowZero(p.rfB1?.ci_95)),
+    xgbWithinShuffles: per.every((p) => p.xgbPlacebo.withinShuffleRange),
+    rfNeverBeatsMean,
+    notice: j.notice,
+    limitations: j.limitations ?? [],
+  };
+}
+
+/* ---------- appendix L: per-district effects ---------- */
+
+export const DE_MEASURE_LABELS: Record<DistrictMeasureKey, string> = {
+  classifier_location: "분류 모델 위치 지수 (주 측정치)",
+  classifier_title: "분류 모델 제목 지수",
+  lexicon: "사전 지수",
+  wide_title: "넓힌 검색어 · 제목 지수",
+  wide_body: "넓힌 검색어 · 본문 발췌 지수",
+};
+export const DE_MEASURE_ORDER: DistrictMeasureKey[] = ["classifier_location", "classifier_title", "lexicon", "wide_title", "wide_body"];
+export const DE_MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"] as const;
+
+export function districtEffectModel(de: DistrictEffects | undefined, measure: DistrictMeasureKey, model: string) {
+  const m = de?.measures[measure];
+  return {
+    real: m?.models.find((x) => x.model === model),
+    placebo: m?.placebo_seed42.models.find((x) => x.model === model),
+    traitsByDistrict: m?.traits_by_district ?? [],
+  };
+}
+
+export function districtEffectsSummary(de: DistrictEffects | undefined) {
+  if (!de) return null;
+  const primary = de.primary_measure;
+  const stab = DE_MEASURE_ORDER.flatMap((measure) =>
+    DE_MODELS.map((model) => {
+      const { real, placebo } = districtEffectModel(de, measure, model);
+      return {
+        measure,
+        model,
+        rho: real?.stability.spearman_first_vs_second_half ?? null,
+        p: real?.stability.perm_p_one_sided ?? null,
+        placeboRho: placebo?.stability.spearman_first_vs_second_half ?? null,
+        placeboP: placebo?.stability.perm_p_one_sided ?? null,
+        improving: real?.districts_ci_excludes_zero_improving ?? 0,
+        worsening: real?.districts_ci_excludes_zero_worsening ?? 0,
+        placeboImproving: placebo?.districts_ci_excludes_zero_improving ?? 0,
+        placeboWorsening: placebo?.districts_ci_excludes_zero_worsening ?? 0,
+        stable: (real?.stability.perm_p_one_sided ?? 1) < 0.05 && (real?.stability.spearman_first_vs_second_half ?? 0) > 0,
+        placeboStable: (placebo?.stability.perm_p_one_sided ?? 1) < 0.05 && (placebo?.stability.spearman_first_vs_second_half ?? 0) > 0,
+      };
+    }),
+  );
+  const cell = (measure: DistrictMeasureKey, model: string) => stab.find((x) => x.measure === measure && x.model === model)!;
+  const trait = (measure: DistrictMeasureKey, model: string, key: string) => districtEffectModel(de, measure, model).real?.traits.find((t) => t.trait === key);
+  return {
+    primary,
+    stab,
+    cell,
+    trait,
+    primaryRf: cell(primary, "랜덤포레스트"),
+    wideXgb: cell("wide_title", "XGBoost"),
+    lexXgb: cell("lexicon", "XGBoost"),
+    /** stable in real news but not in shuffled news = candidate for real heterogeneity */
+    stableNotPlacebo: stab.filter((x) => x.stable && !x.placeboStable),
+    stableAndPlacebo: stab.filter((x) => x.stable && x.placeboStable),
+    cells: stab.length,
+    notice: de.notice,
+    limitations: de.limitations ?? [],
   };
 }

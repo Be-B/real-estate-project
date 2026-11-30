@@ -12,10 +12,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useChartTheme, type ChartTheme } from "@/lib/chartTheme";
 import { useWorkbench } from "@/lib/context";
 import { GROUP_LABELS, type Comparison, type HistoryExtension, type HorizonRun, type YoutubeAuxExperiment } from "@/lib/data";
-import { bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, newsMeasureRuns, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
+import { appendixJSummary, dongMatchingSummary, districtEffectsSummary, effectBoundsSummary, locationMatchingSummary, bestMetric, ciAboveZero, ciBelowZero, ciIncludesZero, ciPendingText, newsMeasureRuns, findHorizon, historyExtensionSummary, pick, findMetric, headlineModels, horizonSummary, MEAN_BASELINE, rollingDelta } from "@/lib/derived";
 import { fmt, monthLabel } from "@/lib/format";
 import { useFilters, useParam } from "@/lib/state";
-import { AddedFeaturesPanel, DirectionPanel, DongMatchingModelPanel, FormalTestsPanel, EffectBoundsPanel, FeatureGroupsPanel, LocationMatchingModelPanel, OpinionOnlyPanel, ShapPanel, SignalSearchPanel, SopmiModelPanel, YoutubeLlmModelPanel } from "@/sections/PlanExtras";
+import { AddedFeaturesPanel, DirectionPanel, DongMatchingModelPanel, FormalTestsPanel, EffectBoundsPanel, FeatureGroupsPanel, LocationMatchingModelPanel, OpinionOnlyPanel, ShapPanel, SignalSearchPanel, SopmiModelPanel } from "@/sections/PlanExtras";
+import { AppendixJModelPanel, DistrictEffectsPanel } from "@/sections/AppendixJL";
 
 const MODELS = ["선형회귀", "랜덤포레스트", "XGBoost"];
 const GROUPS = ["S0", "B0", "B1", "B2"];
@@ -64,6 +65,11 @@ export function Step6Models() {
   const available = HORIZON_OPTIONS.filter((o) => o.value === "24" || findHorizon(bundle, Number(o.value)));
   const horizon = available.some((o) => o.value === raw) ? (raw as string) : "24";
   const run = horizon === "24" ? undefined : findHorizon(bundle, Number(horizon));
+  const eb = effectBoundsSummary(bundle.effect_bounds, bundle);
+  const dm = dongMatchingSummary(bundle.dong_matching, bundle);
+  const loc = locationMatchingSummary(bundle.location_matching, bundle);
+  const jj = appendixJSummary(bundle.appendix_j);
+  const ds = districtEffectsSummary(bundle.district_effects);
   return (
     <>
       <StepHeader n={6} />
@@ -99,18 +105,28 @@ export function Step6Models() {
 
       <YoutubeExperimentPanel />
 
-      <YoutubeLlmModelPanel />
-
       <FeatureGroupsPanel months={Number(horizon)} />
 
       <ShapPanel />
 
       <SignalSearchPanel />
 
+      <AppendixJModelPanel />
+
+      <DistrictEffectsPanel />
+
       <Caveat className="mt-6" title="RQ2를 읽는 법">
-        뉴스(사전 지수·한국어 분류 모델 지수{bundle.llm_tone ? "·LLM 지수" : ""} 모두)·토픽·댓글 변수의 이득은 어느 예측 기간에서도 신뢰구간으로 확인되지 않았습니다. 6개월 S0 트리 모델이 과거 평균보다 나았다는 결과는 사후에 추가한 변수군과 보정 없는 다중
+        뉴스(사전 지수·한국어 분류 모델 지수 모두)·토픽·댓글 변수의 이득은 어느 예측 기간에서도 신뢰구간으로 확인되지 않았습니다. 6개월 S0 트리 모델이 과거 평균보다 나았다는 결과는 사후에 추가한 변수군과 보정 없는 다중
         비교에서 나온 탐색적 신호였고,{" "}
-        {bundle.history_extension ? "학습 이력을 2011년부터로 늘리자 2022년 이후 시험에서 사라져 견고하지 않았습니다. " : "다음 독립 검증에서 확인할 가설입니다. "}{bundle.effect_bounds && `뉴스 효과가 있더라도 6개월 최대 ${fmt.d2(bundle.effect_bounds.news.largest_compatible_improvement_pp)}%p이고, 그만큼 좋아져도 XGBoost MAE는 과거 평균보다 나쁩니다. `}{bundle.dong_matching && "동 이름으로 구를 더 찾은 LLM 지수의 6개월 랜덤포레스트 B1만 구간이 0을 벗어났지만 MAE는 과거 평균보다 크게 나빠 탐색적 신호로만 둡니다. "}{bundle.location_matching && `빅카인즈 위치 개체명으로 구 배정을 거의 완성해도(서울 값 대체 ${fmt.share1(bundle.location_matching.seoul_fallback_share.primary)}) 6개월 비교가 모두 B0와 구별되지 않았고, 결론은 측정이 서울 값에 묻혀서 생긴 것이 아닙니다. `}{bundle.sopmi && "LLM 없이 자동으로 만든 감성 사전은 점수가 긍정 쪽으로 쏠려 측정이 작동하지 않았고, 비교 결과도 방향이 엇갈렸습니다. "}{bundle.opinion_only && "뉴스만·유튜브만 모델도 구만 아는 G0이나 과거 평균보다 나은 경우가 없었고, 유튜브만 모델은 일부에서 유의하게 나빴습니다. "}모든 결과는 회고 분석이며 매수 권고가 아닙니다.
+        {bundle.history_extension ? "학습 이력을 2011년부터로 늘리자 2022년 이후 시험에서 사라져 견고하지 않았습니다. " : "다음 독립 검증에서 확인할 가설입니다. "}
+        {eb && `뉴스 효과가 있더라도 6개월 최대 ${fmt.d2(eb.news.largest_compatible_improvement_pp)}%p이고, ${eb.maxCaseStillWorse ? "그만큼 좋아져도 그 모델의 MAE는 과거 평균보다 나쁩니다. " : "그만큼 좋아지면 과거 평균과 비슷해집니다. "}`}
+        {dm && (dm.excluding.length === 0 ? "동 이름으로 구를 더 찾은 지수에서도 6개월 비교가 모두 B0와 구별되지 않았습니다. " : "동 이름으로 구를 더 찾은 지수에서 구간이 0을 벗어난 비교가 있었지만 탐색적 신호로만 둡니다. ")}
+        {bundle.location_matching && `빅카인즈 위치 개체명으로 구 배정을 거의 완성해도(서울 값 대체 ${fmt.share1(bundle.location_matching.seoul_fallback_share.primary)}) 6개월 비교가 ${loc && loc.includingZeroB0 === loc.vsB0.length ? "모두 B0와 구별되지 않았고, 결론은 측정이 서울 값에 묻혀서 생긴 것이 아닙니다. " : "대부분 B0와 구별되지 않았습니다. "}`}
+        {jj && `검색어를 넓히고 본문 앞부분까지 읽으면 6개월 랜덤포레스트 B1의 개선이 섞은 뉴스보다 컸지만 그 모델은 과거 평균보다 약 ${fmt.d1(jj.per[0].rfVsMean?.mean_error_difference_pp)}%p 나빠 실질 이득은 아니었습니다. `}
+        {bundle.sopmi && "자동으로 만든 감성 사전은 점수가 긍정 쪽으로 쏠려 측정이 작동하지 않았습니다. "}
+        {bundle.opinion_only && "뉴스만·유튜브만 모델도 구만 아는 G0이나 과거 평균보다 나은 경우가 없었고, 유튜브만 모델은 일부에서 유의하게 나빴습니다. "}
+        {ds && `구별로 쪼개도 주 측정치의 구별 차이 안정성(ρ ${fmt.d2(ds.primaryRf.rho)})은 섞은 뉴스(ρ ${fmt.d2(ds.primaryRf.placeboRho)})와 비슷해 뉴스가 만든 차이로 보기 어렵습니다. `}
+        모든 결과는 회고 분석이며 매수 권고가 아닙니다.
       </Caveat>
     </>
   );
@@ -713,7 +729,7 @@ function YoutubeExperiment({ exp }: { exp: YoutubeAuxExperiment }) {
   );
 }
 
-/* ---------------- exploratory: news measured by the Korean classifier or the LLM ---------------- */
+/* ---------------- exploratory: news measured by the Korean classifier ---------------- */
 
 const NC_VIEWS = [
   { value: "b0", label: "B0 대비" },
@@ -732,7 +748,7 @@ function ClassifierModelPanel({ months }: { months: number }) {
   const [rawMeasure, setRawMeasure] = useParam("nm");
   const runs = newsMeasureRuns(bundle, months);
   if (runs.length === 0) return null;
-  const run = runs.find((r) => r.key === rawMeasure) ?? runs.find((r) => r.key === "llm") ?? runs[0];
+  const run = runs.find((r) => r.key === rawMeasure) ?? runs[0];
   const measureOptions = runs.map((r) => ({ value: r.key, label: r.label }));
   const view = NC_VIEWS.some((v) => v.value === raw) ? (raw as string) : "b0";
   const rows = view === "b0" ? run.vsB0 : view === "lexicon" ? run.vsLexicon : run.vsMean;
@@ -751,7 +767,7 @@ function ClassifierModelPanel({ months }: { months: number }) {
   const newsAllZero = run.vsB0.filter((c) => c.feature_group === "B1").every((c) => ciIncludesZero(c.ci_95));
   const cell = (c?: Comparison) => (c ? `${fmt.pp3(c.mean_error_difference_pp)} ${fmt.ci(c.ci_95, 3)}` : "—");
   const source = `연구 결과 문서 · ${run.label} 지수`;
-  const unvalidated = run.key === "llm" ? "탐색적 · 사람 검증 전" : "탐색적 · 미검증";
+  const unvalidated = "탐색적 · 미검증";
 
   return (
     <section className="mt-10" aria-labelledby="nc-model-title">
@@ -764,7 +780,7 @@ function ClassifierModelPanel({ months }: { months: number }) {
       </p>
       {measureOptions.length > 1 && (
         <div className="mt-3">
-          <Segmented label="새 뉴스 지수" value={run.key} onValueChange={(v) => setRawMeasure(v === "llm" ? null : v)} options={measureOptions} className="w-full sm:w-[22rem]" />
+          <Segmented label="새 뉴스 지수" value={run.key} onValueChange={(v) => setRawMeasure(v === "classifier" ? null : v)} options={measureOptions} className="w-full sm:w-[22rem]" />
         </div>
       )}
 
@@ -864,7 +880,7 @@ function ClassifierModelPanel({ months }: { months: number }) {
           <p className="mt-3 text-xs text-muted">MAE 차이는 행 단위 단순 차이이고, 왼쪽 구간 그림은 월을 같은 가중치로 둔 paired 차이라 값이 다를 수 있습니다.</p>
         </Panel>
       </div>
-      <p className="mt-3 text-xs text-muted">{run.key === "llm" ? bundle.llm_tone?.notice : bundle.news_classifier?.notice}</p>
+      <p className="mt-3 text-xs text-muted">{bundle.news_classifier?.notice}</p>
     </section>
   );
 }

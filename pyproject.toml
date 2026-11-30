@@ -13,10 +13,13 @@ dependencies = [
   "requests>=2.32,<3",
   "python-dotenv>=1,<2",
   "streamlit>=1.67,<2",
-  "youtube-transcript-api==1.2.5",
 ]
 
 [project.optional-dependencies]
+# Unofficial transcript tool (not permitted by YouTube ToS); kept optional, see docs/study-v2-protocol.md §10.1.
+youtube-content = [
+  "youtube-transcript-api==1.2.5",
+]
 analysis = [
   "scikit-learn>=1.6,<2",
   "scipy>=1.15,<2",

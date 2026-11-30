@@ -392,7 +392,6 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "requests" },
     { name = "streamlit" },
-    { name = "youtube-transcript-api" },
 ]
 
 [package.optional-dependencies]
@@ -412,6 +411,9 @@ sentiment = [
 ]
 text = [
     { name = "kiwipiepy" },
+]
+youtube-content = [
+    { name = "youtube-transcript-api" },
 ]
 
 [package.dev-dependencies]
@@ -436,9 +438,9 @@ requires-dist = [
     { name = "torch", marker = "extra == 'sentiment'", specifier = "==2.15.0" },
     { name = "transformers", marker = "extra == 'sentiment'", specifier = "==5.24.1" },
     { name = "xgboost", marker = "extra == 'analysis'", specifier = ">=2,<4" },
-    { name = "youtube-transcript-api", specifier = "==1.2.5" },
+    { name = "youtube-transcript-api", marker = "extra == 'youtube-content'", specifier = "==1.2.5" },
 ]
-provides-extras = ["analysis", "text", "sentiment", "llm"]
+provides-extras = ["youtube-content", "analysis", "text", "sentiment", "llm"]
 
 [package.metadata.requires-dev]
 dev = [

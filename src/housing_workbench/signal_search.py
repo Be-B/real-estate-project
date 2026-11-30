@@ -1,5 +1,7 @@
 """Pre-registered news signal search (improvement-protocol appendix I, commit 8769b36).
 
+Appendix K (2026-11-30) replaces the LLM-label location index with the classifier location
+index (seoul-newskl) and the LLM topic tone with classifier title scores; no LLM is used.
 Runs the fixed comparisons, then the package script applies one Benjamini–Hochberg
 correction (FDR 10%) over every DM absolute-error p-value of the appendix.
 
@@ -20,8 +22,8 @@ import pandas as pd
 TEST_START = "2022-01"
 REPORTING_LAG = 1
 SEED = 42
-MEASURES = {"location": "seoul-newsloc-v1-panel", "lexicon": "seoul-full-news-v1-panel"}
-H6_REFERENCES = {"location": "seoul-newsloc-h6-models", "lexicon": "seoul-horizon-h6-models"}
+MEASURES = {"location": "seoul-newskl-v1-panel", "lexicon": "seoul-full-news-v1-panel"}
+H6_REFERENCES = {"location": "seoul-newskl-h6-models", "lexicon": "seoul-horizon-h6-models"}
 TOPIC_COUNT = 10  # LDA topics; the protocol fixes only "top 4 training-period topics"
 TOP_TOPICS = 4
 DISTRICT_GROUPS = {
@@ -29,7 +31,8 @@ DISTRICT_GROUPS = {
     "mapo_yongsan_seongdong": ("11440", "11170", "11200"),  # 마포·용산·성동
     "nowon_dobong_gangbuk": ("11350", "11320", "11305"),  # 노원·도봉·강북
 }
-LABELS_PATH = Path("data/processed/llm-tone-v1/title_labels_private.csv")
+# Pinned local classifier title scores (title_id, polarity), appendix J/K; no LLM.
+SCORES_PATH = Path("data/processed/wide-news-v1/title_scores_private.csv")
 NEWS_DIR = Path("data/raw/bigkinds")
 
 
@@ -37,7 +40,7 @@ def run_specs() -> list[dict]:
     """Every new holdout run of items 1-4 (item 5 reuses the saved 6-month runs)."""
     specs = []
     for measure in MEASURES:
-        short = "loc" if measure == "location" else "lex"
+        short = "kloc" if measure == "location" else "lex"
         for horizon in (1, 3):
             specs.append(
                 {
@@ -69,7 +72,7 @@ def run_specs() -> list[dict]:
         )
     specs.append(
         {
-            "run_id": "seoul-sig-topic-h6",
+            "run_id": "seoul-sig-ktopic-h6",
             "item": 4,
             "measure": "location",
             "horizon": 6,
@@ -94,12 +97,14 @@ def topic_tone(
     top: int = TOP_TOPICS,
     tokenizer: str = "kiwi",
 ) -> tuple[pd.DataFrame, dict]:
-    """Seoul monthly mean LLM polarity within each of the top training-period LDA topics.
+    """Seoul monthly mean title score within each of the top training-period LDA topics.
+
+    ``labels`` holds ``title_id`` and a numeric ``polarity`` (classifier score).
 
     The LDA is fitted on titles up to ``training_end`` only; every title gets its argmax
     topic, and topics are ranked by their share of training-period titles.
     """
-    from housing_workbench.llm_tone import LABELS, _title_id
+    from housing_workbench.llm_tone import _title_id
     from housing_workbench.news import fit_news_topics
 
     articles = articles.reset_index(drop=True)
@@ -117,8 +122,8 @@ def topic_tone(
         .fillna(0)
     )
     selected = sorted(prevalence.index, key=lambda k: (-prevalence[k], k))[:top]
-    lookup = dict(zip(labels.title_id, labels.label, strict=True))
-    polarity = articles.title.map(lambda title: lookup.get(_title_id(title))).map(LABELS)
+    lookup = dict(zip(labels.title_id, labels.polarity.astype(float), strict=True))
+    polarity = articles.title.map(lambda title: lookup.get(_title_id(title))).astype(float)
     work = pd.DataFrame({"month": articles.month, "topic": topics, "polarity": polarity})
     work = work.loc[work.topic.isin(selected) & work.polarity.notna()]
     grouped = work.groupby(["month", "topic"]).polarity
@@ -135,7 +140,7 @@ def topic_tone(
         "text_processor": fit["text_processor"],
         "training_articles_fitted": fit["training_articles"],
         "vocabulary_size": fit["vocabulary_size"],
-        "labeled_title_share": float(polarity.notna().mean()),
+        "scored_title_share": float(polarity.notna().mean()),
         "topics": [
             {
                 "rank": rank,
@@ -143,8 +148,8 @@ def topic_tone(
                 "lda_topic": int(k),
                 "training_title_share": float(prevalence[k]),
                 "terms": terms[k],
-                "monthly_labeled_titles_min": int(counts[k].min()),
-                "monthly_labeled_titles_median": float(counts[k].median()),
+                "monthly_scored_titles_min": int(counts[k].min()),
+                "monthly_scored_titles_median": float(counts[k].median()),
                 "months_missing": int(table[columns[k]].isna().sum()),
             }
             for rank, k in enumerate(selected, start=1)
@@ -293,9 +298,9 @@ def _run(spec: dict, root: Path, news_dir: Path, labels_path: Path) -> None:
         frame = price_labels(bundle.panel, spec["horizon"], REPORTING_LAG)
         train, _ = holdout_masks(frame, TEST_START, end, as_of_month=as_of)
         training_end = str(frame.loc[train, "month"].max())
-        labels = pd.read_csv(labels_path, dtype=str)
+        labels = pd.read_csv(labels_path, dtype={"title_id": str})
         tones, topic_info = topic_tone(_articles(bundle.manifest, news_dir), labels, training_end)
-        topic_info["labels_sha256"] = _sha256(labels_path)
+        topic_info["title_scores_sha256"] = _sha256(labels_path)
     metrics, predictions, context = run_holdout(
         bundle.panel,
         test_start=TEST_START,
@@ -318,7 +323,7 @@ def _run(spec: dict, root: Path, news_dir: Path, labels_path: Path) -> None:
         "run_id": spec["run_id"],
         "parent_run_id": panel_id,
         "created_at": datetime.now(UTC).isoformat(),
-        "protocol": "docs/improvement-protocol.md 부록 I (커밋 8769b36)",
+        "protocol": "docs/improvement-protocol.md 부록 I (커밋 8769b36), 부록 K 측정치 교체",
         "signal_search": spec,
         "runtime": _runtime_info(),
         "panel_sha256": bundle.manifest.get("panel_sha256"),
@@ -329,12 +334,74 @@ def _run(spec: dict, root: Path, news_dir: Path, labels_path: Path) -> None:
     )
 
 
+PLACEBO_SEEDS = (42, 43, 44, 45, 46)
+
+
+def placebo(spec: dict, root: Path, seeds=PLACEBO_SEEDS) -> dict:
+    """Within-district shuffled news (appendix I placebo) for one item 1-3 run."""
+    from housing_workbench.artifacts import load_bundle
+    from housing_workbench.experiments import run_holdout
+    from housing_workbench.wide_news import within_district_shuffle
+
+    if spec.get("topic_tone"):
+        raise ValueError("주제 논조 실행에는 구 안 섞기 검사를 적용하지 않습니다.")
+    bundle = load_bundle(root / MEASURES[spec["measure"]])
+    as_of = pd.Timestamp(bundle.manifest["data_as_of"]).strftime("%Y-%m")
+    kwargs = dict(
+        test_start=TEST_START,
+        test_end=test_end(as_of, spec["horizon"]),
+        horizon=spec["horizon"],
+        reporting_lag=REPORTING_LAG,
+        as_of_month=as_of,
+        target=spec["target"],
+    )
+    saved = pd.read_csv(
+        root / spec["run_id"] / "predictions.csv", dtype={"gu_code": str, "month": str}
+    )
+    original = compare(
+        saved, group="B1", reference="B0", horizon=spec["horizon"], block=spec["horizon"]
+    )
+    shuffled = []
+    for seed in seeds:
+        _, predictions, _ = run_holdout(within_district_shuffle(bundle.panel, seed), **kwargs)
+        rows = compare(
+            predictions, group="B1", reference="B0", horizon=spec["horizon"], block=spec["horizon"]
+        )
+        shuffled.append({"seed": seed, "comparisons": rows})
+        if seed == seeds[0]:
+            # B0 has no news columns, so it must equal the saved run exactly.
+            replay = identity(predictions, saved, groups=["baseline", "B0"])
+    return {
+        "run_id": spec["run_id"],
+        "placebo": "news_tone and news_count permuted across months within each district",
+        "seeds": list(seeds),
+        "b0_replay_identity": replay,
+        "original": original,
+        "shuffled": shuffled,
+        "created_at": datetime.now(UTC).isoformat(),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, default=Path("artifacts"))
     parser.add_argument("--news-dir", type=Path, default=NEWS_DIR)
-    parser.add_argument("--labels", type=Path, default=LABELS_PATH)
+    parser.add_argument("--labels", type=Path, default=SCORES_PATH, help="title_id,polarity CSV")
+    parser.add_argument(
+        "--placebo-runs", nargs="+", help="items 1-3 run ids: write <run>/placebo.json"
+    )
     args = parser.parse_args(argv)
+    if args.placebo_runs:
+        specs = {spec["run_id"]: spec for spec in run_specs()}
+        for run_id in args.placebo_runs:
+            target = args.artifacts / run_id / "placebo.json"
+            if target.exists():
+                print(f"건너뜀(이미 있음): {target}")
+                continue
+            result = placebo(specs[run_id], args.artifacts)
+            target.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+            print(f"저장: {target}")
+        return 0
     for spec in run_specs():
         if (args.artifacts / spec["run_id"]).exists():
             print(f"건너뜀(이미 있음): {spec['run_id']}")

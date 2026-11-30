@@ -1,4 +1,4 @@
-"""Effect bounds for news/YouTube features (improvement-protocol appendix D.1).
+"""Effect bounds for news/YouTube features (improvement-protocol appendix D.1; K: no LLM).
 
 No new experiments: reads the 6-month paired comparisons already packaged and reports the
 95% block-CI lower bound of (feature model error − reference error) as the largest
@@ -59,8 +59,14 @@ def main() -> None:
         "같은 모델 B0",
         b0_mae,
     )
-    llm = json.loads((ROOT / "llm_tone.json").read_text())
-    rows += _rows("LLM 지수", _by_horizon(llm["horizons"], 6)["llm_vs_b0"], "같은 모델 B0", b0_mae)
+    # Appendix K: only measures built without an LLM.
+    for name, key, label in (
+        ("dong_matching.json", "dong_vs_b0", "분류 모델 지수(구 이름+법정동)"),
+        ("location_matching.json", "location_vs_b0", "분류 모델 지수(위치 개체명)"),
+        ("sopmi.json", "sopmi_vs_b0", "SO-PMI 자동 사전 지수"),
+    ):
+        block = json.loads((ROOT / name).read_text())
+        rows += _rows(label, _by_horizon(block["horizons"], 6)[key], "같은 모델 B0", b0_mae)
 
     proxy_run = Path("artifacts/seoul-youtube-aux-v1-h6")
     proxy = json.loads((proxy_run / "manifest.json").read_text())["experiment"]
@@ -72,13 +78,6 @@ def main() -> None:
     )
     rows += _rows(
         "YouTube 모델 대리 지수", proxy["youtube_comparison"]["models"], "같은 모델 B1", b1_mae
-    )
-    youtube_llm = json.loads((ROOT / "youtube_llm.json").read_text())
-    rows += _rows(
-        "YouTube LLM 지수",
-        _by_horizon(youtube_llm["horizons"], 6)["y1_vs_b1"],
-        "같은 모델 B1",
-        b1_mae,
     )
 
     frame = pd.DataFrame(rows)
@@ -108,6 +107,7 @@ def main() -> None:
             "95% 블록 CI 하한을 자료와 양립하는 최대 개선 폭으로 읽은 서술입니다. 동등성 검정이 아니며 "
             "다중 비교를 보정하지 않았습니다. 음수 차이가 개선입니다."
         ),
+        "llm_excluded": "부록 K에 따라 LLM 라벨 지수(뉴스·YouTube)는 제외했습니다.",
         "news": summary(news),
         "youtube": summary(youtube),
         "rows": frame.to_dict(orient="records"),

@@ -353,7 +353,8 @@ def run_rq3(root: Path) -> dict:
     panels = {
         "lexicon": root / "artifacts/seoul-full-news-v1-panel",
         "classifier": root / "artifacts/seoul-newsk-v1-panel",
-        "llm": root / "artifacts/seoul-newsl-v1-panel",
+        # Appendix K: the LLM-label panel is replaced by the classifier location panel.
+        "classifier_location": root / "artifacts/seoul-newskl-v1-panel",
     }
     lexicon, _ = _load_panel(panels["lexicon"])
     clustering = cluster_districts(lexicon, training_end=CLUSTER_TRAINING_END, seed=42)

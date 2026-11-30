@@ -16,9 +16,9 @@
    "jeonse": "면적당 전세가 변동률(%)"
   },
   "measures": {
-   "location": "LLM 라벨·위치 개체명 지수 (seoul-newsloc-v1-panel)",
+   "location": "분류 모델 제목 점수·위치 개체명 지수 (seoul-newskl-v1-panel)",
    "lexicon": "감성 사전 지수 (seoul-full-news-v1-panel)",
-   "llm_topic_tone": "학습 기간 LDA 상위 4개 주제별 LLM 라벨 평균 (서울 월 단위)"
+   "classifier_topic_tone": "학습 기간 LDA 상위 4개 주제별 분류 모델 제목 점수 평균 (서울 월 단위)"
   },
   "subgroups": {
    "gangnam3": "강남·서초·송파",
@@ -31,10 +31,12 @@
  },
  "deviations": [
   "주제 수: 부록 I은 '학습 기간 상위 4개 주제'만 정하고 LDA 주제 수를 정하지 않았습니다. 결과 계산 전에 fit_news_topics의 허용 최댓값인 10개로 정하고, 학습 기간 제목의 argmax 주제 비율 상위 4개를 썼습니다. 상위 주제가 부록의 예시(재건축·정비, 대출·금리, 공급·분양, 전세)와 정확히 대응하지는 않으며 실제 상위 단어를 topic_tone에 공개합니다.",
-  "주제 논조는 구 단위가 너무 희소해 서울 월 단위로 만들었습니다(제목마다 argmax 주제, LLM 라벨 낙관 +1·중립 0·비관 −1의 월 평균, 라벨 없는 제목 제외, 최소 건수 규칙 없음). news_tone과 같이 그 달 기사를 같은 기준 월에 붙였습니다.",
-  "항목 4는 LLM 라벨만 쓰므로 두 뉴스 측정과 교차하지 않고 위치 지수 패널에서 3개 모델 B0topic − B0만 검정했습니다(B0은 측정과 무관하며 기준 실행과 동일함을 확인).",
+  "주제 논조는 구 단위가 너무 희소해 서울 월 단위로 만들었습니다(제목마다 argmax 주제, 고정 분류 모델 제목 점수 P(긍정) − P(부정)의 월 평균, 최소 건수 규칙 없음). news_tone과 같이 그 달 기사를 같은 기준 월에 붙였습니다.",
+  "항목 4는 두 뉴스 측정과 교차하지 않고 위치 지수 패널에서 3개 모델 B0topic − B0만 검정했습니다(B0은 측정과 무관하며 기준 실행과 동일함을 확인).",
+  "부록 K: 원래 부록 I의 위치 지수와 주제 논조는 LLM 라벨이었으나, 같은 설정에서 측정치만 분류 모델 제목 점수로 바꿔 다시 실행하고 FDR 가족을 LLM 없는 항목으로 다시 구성했습니다.",
+  "가짜 변수 검사: FDR 10%를 통과한 비교가 있는 항목 1–3 실행마다 구 안에서 뉴스 두 열의 월 순서를 섞어(seed 42–46) 같은 비교를 다시 했습니다. 원래 개선이 다섯 번의 섞은 결과 모두보다 크면 placebo_pass로 표시합니다(결과 계산 전 정한 기준).",
   "시장 국면은 서울 전체가 아니라 각 예측 행 구의 기준 월 ret_12m 부호로 나눴습니다. 그 결과 일부 달에 행이 없는 부분집단은 달력 공백이 생겨 블록 CI를 보류했고, DM은 관측된 달만으로 계산했습니다. ret_12m이 결측(12개월 전 가격 없음, 모델당 45행)이거나 0인 행은 어느 국면에도 넣지 않았습니다.",
-  "항목 5는 새 적합 없이 기존 6개월 예측(seoul-newsloc-h6-models, seoul-horizon-h6-models)을 나눠 계산했습니다.",
+  "항목 5는 새 적합 없이 기존 6개월 예측(seoul-newskl-h6-models, seoul-horizon-h6-models)을 나눠 계산했습니다.",
   "거래량 목표는 로그 변화에 100을 곱한 값이며 거래 0건 행(패널 5행)이 걸린 라벨은 제외했습니다. '직전 변동률 지속' 기준선은 각 목표의 직전 같은 기간 변화로 바꿨습니다.",
   "rolling 검증은 하지 않았습니다(holdout이 주 분석).",
   "DM p값을 계산할 수 없는 비교는 p = 1로 가족에 남깁니다(보수적)."
@@ -42,26 +44,458 @@
  "limitations": [
   "구·월 손실을 월마다 평균한 DM은 기간이 겹치는 예측의 자기상관을 HAC로만 보정합니다.",
   "최근 달의 거래 수는 신고 기한(계약 후 30일) 때문에 덜 집계됐을 수 있으나 공표 지연 1개월 가정을 그대로 썼습니다.",
-  "LLM 라벨은 사람 검증 전이며 사후 지식 누설 가능성이 있습니다."
+  "분류 모델 제목 점수는 기업 뉴스 호재·악재로 학습된 미검증 대리 지표입니다."
  ],
+ "llm_excluded": "부록 K에 따라 LLM 라벨 측정치는 가족에서 제외했습니다.",
+ "placebo": {
+  "rule": "placebo_pass = 원래 diff < 0 이고 다섯 번 섞은 diff의 최솟값보다 작음",
+  "runs": [
+   {
+    "run_id": "seoul-sig-h1-kloc",
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "b0_replay_identity": {
+     "compared_groups": [
+      "B0",
+      "baseline"
+     ],
+     "rows": 6595,
+     "unmatched_rows": 0,
+     "identical": true,
+     "max_abs_difference": 0.0
+    },
+    "models": [
+     {
+      "model": "XGBoost",
+      "original_diff": -0.14120342559555904,
+      "shuffled_diffs": [
+       -0.21505920932842948,
+       -0.6058045769185751,
+       -0.3103440195227574,
+       -0.3139730585986338,
+       -0.23824261374055844
+      ],
+      "shuffled_mean_diff": -0.3366846956217909,
+      "shuffled_min_diff": -0.6058045769185751,
+      "placebo_pass": false
+     },
+     {
+      "model": "랜덤포레스트",
+      "original_diff": -0.4165966003731436,
+      "shuffled_diffs": [
+       -0.06141794766763314,
+       -0.4833210893330308,
+       -0.06606209092180652,
+       -0.19447588345575897,
+       -0.029429803434330687
+      ],
+      "shuffled_mean_diff": -0.16694136296251202,
+      "shuffled_min_diff": -0.4833210893330308,
+      "placebo_pass": false
+     },
+     {
+      "model": "선형회귀",
+      "original_diff": 0.049139853333953605,
+      "shuffled_diffs": [
+       0.04728764362924455,
+       0.04600071634934398,
+       -0.00690931610205377,
+       -0.007471194264241003,
+       -0.03586271013705337
+      ],
+      "shuffled_mean_diff": 0.008609027895048079,
+      "shuffled_min_diff": -0.03586271013705337,
+      "placebo_pass": false
+     }
+    ]
+   },
+   {
+    "run_id": "seoul-sig-h1-lex",
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "b0_replay_identity": {
+     "compared_groups": [
+      "B0",
+      "baseline"
+     ],
+     "rows": 6595,
+     "unmatched_rows": 0,
+     "identical": true,
+     "max_abs_difference": 0.0
+    },
+    "models": [
+     {
+      "model": "XGBoost",
+      "original_diff": -0.2764689316297934,
+      "shuffled_diffs": [
+       -0.21411642362818445,
+       -0.12902330785697355,
+       -0.2435796590137207,
+       -0.28129274310015984,
+       -0.37161937039209986
+      ],
+      "shuffled_mean_diff": -0.24792630079822767,
+      "shuffled_min_diff": -0.37161937039209986,
+      "placebo_pass": false
+     },
+     {
+      "model": "랜덤포레스트",
+      "original_diff": -0.048222368768251075,
+      "shuffled_diffs": [
+       -0.07266250901930962,
+       -0.12340094741428811,
+       0.018198367343977177,
+       -0.17258759795802545,
+       -0.0791289142114236
+      ],
+      "shuffled_mean_diff": -0.08591632025181392,
+      "shuffled_min_diff": -0.17258759795802545,
+      "placebo_pass": false
+     },
+     {
+      "model": "선형회귀",
+      "original_diff": -0.010454694838420358,
+      "shuffled_diffs": [
+       0.03503952491897378,
+       0.01461607449722058,
+       0.006810338971137429,
+       0.04121987918253404,
+       -0.0063114614383611625
+      ],
+      "shuffled_mean_diff": 0.018274871226300934,
+      "shuffled_min_diff": -0.0063114614383611625,
+      "placebo_pass": true
+     }
+    ]
+   },
+   {
+    "run_id": "seoul-sig-h3-lex",
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "b0_replay_identity": {
+     "compared_groups": [
+      "B0",
+      "baseline"
+     ],
+     "rows": 6285,
+     "unmatched_rows": 0,
+     "identical": true,
+     "max_abs_difference": 0.0
+    },
+    "models": [
+     {
+      "model": "XGBoost",
+      "original_diff": -0.14416585352034322,
+      "shuffled_diffs": [
+       0.015321360299328622,
+       0.14602806764130138,
+       -0.21566935740432266,
+       0.0702785206494852,
+       0.05469450467418209
+      ],
+      "shuffled_mean_diff": 0.014130619171994926,
+      "shuffled_min_diff": -0.21566935740432266,
+      "placebo_pass": false
+     },
+     {
+      "model": "랜덤포레스트",
+      "original_diff": -0.011229627875695862,
+      "shuffled_diffs": [
+       -0.057598531577474896,
+       -0.029509852351261943,
+       -0.003932290870160621,
+       -0.09213067814835528,
+       -0.017969014786680122
+      ],
+      "shuffled_mean_diff": -0.04022807354678658,
+      "shuffled_min_diff": -0.09213067814835528,
+      "placebo_pass": false
+     },
+     {
+      "model": "선형회귀",
+      "original_diff": 0.954377291495814,
+      "shuffled_diffs": [
+       -0.061929394229404175,
+       0.006402549210012246,
+       0.12213302174972786,
+       0.01962103407305656,
+       -0.008818906239954915
+      ],
+      "shuffled_mean_diff": 0.015481660912687514,
+      "shuffled_min_diff": -0.061929394229404175,
+      "placebo_pass": false
+     }
+    ]
+   },
+   {
+    "run_id": "seoul-sig-trade-h6-lex",
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "b0_replay_identity": {
+     "compared_groups": [
+      "B0",
+      "baseline"
+     ],
+     "rows": 6425,
+     "unmatched_rows": 0,
+     "identical": true,
+     "max_abs_difference": 0.0
+    },
+    "models": [
+     {
+      "model": "XGBoost",
+      "original_diff": -12.795272882369158,
+      "shuffled_diffs": [
+       0.41278176372329267,
+       0.6576399592567035,
+       0.20226720138318768,
+       0.4787044601551981,
+       0.8416176342077257
+      ],
+      "shuffled_mean_diff": 0.5186022037452215,
+      "shuffled_min_diff": 0.20226720138318768,
+      "placebo_pass": true
+     },
+     {
+      "model": "랜덤포레스트",
+      "original_diff": -18.90610208222122,
+      "shuffled_diffs": [
+       0.030564066665476675,
+       -0.1731013914675517,
+       -0.11594781729927249,
+       -0.10985715245469764,
+       -0.11804217988417212
+      ],
+      "shuffled_mean_diff": -0.09727689488804345,
+      "shuffled_min_diff": -0.1731013914675517,
+      "placebo_pass": true
+     },
+     {
+      "model": "선형회귀",
+      "original_diff": -17.204852126321956,
+      "shuffled_diffs": [
+       0.520751737363965,
+       -0.1638520420677939,
+       0.38889374548261607,
+       -0.8312925482867102,
+       0.7723504419561824
+      ],
+      "shuffled_mean_diff": 0.13737026688965187,
+      "shuffled_min_diff": -0.8312925482867102,
+      "placebo_pass": true
+     }
+    ]
+   }
+  ],
+  "by_comparison": {
+   "seoul-sig-h1-kloc|XGBoost": {
+    "model": "XGBoost",
+    "original_diff": -0.14120342559555904,
+    "shuffled_diffs": [
+     -0.21505920932842948,
+     -0.6058045769185751,
+     -0.3103440195227574,
+     -0.3139730585986338,
+     -0.23824261374055844
+    ],
+    "shuffled_mean_diff": -0.3366846956217909,
+    "shuffled_min_diff": -0.6058045769185751,
+    "placebo_pass": false
+   },
+   "seoul-sig-h1-kloc|랜덤포레스트": {
+    "model": "랜덤포레스트",
+    "original_diff": -0.4165966003731436,
+    "shuffled_diffs": [
+     -0.06141794766763314,
+     -0.4833210893330308,
+     -0.06606209092180652,
+     -0.19447588345575897,
+     -0.029429803434330687
+    ],
+    "shuffled_mean_diff": -0.16694136296251202,
+    "shuffled_min_diff": -0.4833210893330308,
+    "placebo_pass": false
+   },
+   "seoul-sig-h1-kloc|선형회귀": {
+    "model": "선형회귀",
+    "original_diff": 0.049139853333953605,
+    "shuffled_diffs": [
+     0.04728764362924455,
+     0.04600071634934398,
+     -0.00690931610205377,
+     -0.007471194264241003,
+     -0.03586271013705337
+    ],
+    "shuffled_mean_diff": 0.008609027895048079,
+    "shuffled_min_diff": -0.03586271013705337,
+    "placebo_pass": false
+   },
+   "seoul-sig-h1-lex|XGBoost": {
+    "model": "XGBoost",
+    "original_diff": -0.2764689316297934,
+    "shuffled_diffs": [
+     -0.21411642362818445,
+     -0.12902330785697355,
+     -0.2435796590137207,
+     -0.28129274310015984,
+     -0.37161937039209986
+    ],
+    "shuffled_mean_diff": -0.24792630079822767,
+    "shuffled_min_diff": -0.37161937039209986,
+    "placebo_pass": false
+   },
+   "seoul-sig-h1-lex|랜덤포레스트": {
+    "model": "랜덤포레스트",
+    "original_diff": -0.048222368768251075,
+    "shuffled_diffs": [
+     -0.07266250901930962,
+     -0.12340094741428811,
+     0.018198367343977177,
+     -0.17258759795802545,
+     -0.0791289142114236
+    ],
+    "shuffled_mean_diff": -0.08591632025181392,
+    "shuffled_min_diff": -0.17258759795802545,
+    "placebo_pass": false
+   },
+   "seoul-sig-h1-lex|선형회귀": {
+    "model": "선형회귀",
+    "original_diff": -0.010454694838420358,
+    "shuffled_diffs": [
+     0.03503952491897378,
+     0.01461607449722058,
+     0.006810338971137429,
+     0.04121987918253404,
+     -0.0063114614383611625
+    ],
+    "shuffled_mean_diff": 0.018274871226300934,
+    "shuffled_min_diff": -0.0063114614383611625,
+    "placebo_pass": true
+   },
+   "seoul-sig-h3-lex|XGBoost": {
+    "model": "XGBoost",
+    "original_diff": -0.14416585352034322,
+    "shuffled_diffs": [
+     0.015321360299328622,
+     0.14602806764130138,
+     -0.21566935740432266,
+     0.0702785206494852,
+     0.05469450467418209
+    ],
+    "shuffled_mean_diff": 0.014130619171994926,
+    "shuffled_min_diff": -0.21566935740432266,
+    "placebo_pass": false
+   },
+   "seoul-sig-h3-lex|랜덤포레스트": {
+    "model": "랜덤포레스트",
+    "original_diff": -0.011229627875695862,
+    "shuffled_diffs": [
+     -0.057598531577474896,
+     -0.029509852351261943,
+     -0.003932290870160621,
+     -0.09213067814835528,
+     -0.017969014786680122
+    ],
+    "shuffled_mean_diff": -0.04022807354678658,
+    "shuffled_min_diff": -0.09213067814835528,
+    "placebo_pass": false
+   },
+   "seoul-sig-h3-lex|선형회귀": {
+    "model": "선형회귀",
+    "original_diff": 0.954377291495814,
+    "shuffled_diffs": [
+     -0.061929394229404175,
+     0.006402549210012246,
+     0.12213302174972786,
+     0.01962103407305656,
+     -0.008818906239954915
+    ],
+    "shuffled_mean_diff": 0.015481660912687514,
+    "shuffled_min_diff": -0.061929394229404175,
+    "placebo_pass": false
+   },
+   "seoul-sig-trade-h6-lex|XGBoost": {
+    "model": "XGBoost",
+    "original_diff": -12.795272882369158,
+    "shuffled_diffs": [
+     0.41278176372329267,
+     0.6576399592567035,
+     0.20226720138318768,
+     0.4787044601551981,
+     0.8416176342077257
+    ],
+    "shuffled_mean_diff": 0.5186022037452215,
+    "shuffled_min_diff": 0.20226720138318768,
+    "placebo_pass": true
+   },
+   "seoul-sig-trade-h6-lex|랜덤포레스트": {
+    "model": "랜덤포레스트",
+    "original_diff": -18.90610208222122,
+    "shuffled_diffs": [
+     0.030564066665476675,
+     -0.1731013914675517,
+     -0.11594781729927249,
+     -0.10985715245469764,
+     -0.11804217988417212
+    ],
+    "shuffled_mean_diff": -0.09727689488804345,
+    "shuffled_min_diff": -0.1731013914675517,
+    "placebo_pass": true
+   },
+   "seoul-sig-trade-h6-lex|선형회귀": {
+    "model": "선형회귀",
+    "original_diff": -17.204852126321956,
+    "shuffled_diffs": [
+     0.520751737363965,
+     -0.1638520420677939,
+     0.38889374548261607,
+     -0.8312925482867102,
+     0.7723504419561824
+    ],
+    "shuffled_mean_diff": 0.13737026688965187,
+    "shuffled_min_diff": -0.8312925482867102,
+    "placebo_pass": true
+   }
+  }
+ },
  "family_size": 69,
  "fdr_level": 0.1,
  "raw_p_below_0_05": {
-  "count": 18,
-  "favoring_news": 15,
+  "count": 15,
+  "favoring_news": 12,
   "favoring_b0": 3
  },
- "surviving_fdr_10pct": 11,
+ "surviving_fdr_10pct": 6,
  "by_item": {
   "1": {
    "tests": 12,
-   "raw_p_below_0_05": 7,
-   "survive_fdr_10pct": 7
+   "raw_p_below_0_05": 5,
+   "survive_fdr_10pct": 5
   },
   "2": {
    "tests": 12,
-   "raw_p_below_0_05": 6,
-   "survive_fdr_10pct": 3
+   "raw_p_below_0_05": 5,
+   "survive_fdr_10pct": 1
   },
   "3": {
    "tests": 6,
@@ -70,33 +504,16 @@
   },
   "4": {
    "tests": 3,
-   "raw_p_below_0_05": 1,
-   "survive_fdr_10pct": 1
+   "raw_p_below_0_05": 0,
+   "survive_fdr_10pct": 0
   },
   "5": {
    "tests": 36,
-   "raw_p_below_0_05": 4,
+   "raw_p_below_0_05": 5,
    "survive_fdr_10pct": 0
   }
  },
  "survivors": [
-  {
-   "item": 1,
-   "measure": "location",
-   "model": "XGBoost",
-   "horizon_months": 1,
-   "target": "price",
-   "subgroup": "all",
-   "group": "B1",
-   "diff": -0.28022257426560626,
-   "ci_95": [
-    -0.4042741499367607,
-    -0.1617288541044859
-   ],
-   "dm_p": 1.6524771341131195e-05,
-   "bh_q": 0.0002280418445076105,
-   "favors": "B1"
-  },
   {
    "item": 1,
    "measure": "location",
@@ -105,14 +522,16 @@
    "target": "price",
    "subgroup": "all",
    "group": "B1",
-   "diff": -0.44981113882122864,
+   "diff": -0.4165966003731436,
    "ci_95": [
-    -0.6075581286209618,
-    -0.31003420931564735
+    -0.6454671091061888,
+    -0.2180380520448401
    ],
-   "dm_p": 2.9117652570788617e-07,
-   "bh_q": 1.0045590136922073e-05,
-   "favors": "B1"
+   "dm_p": 0.0004374864450659931,
+   "bh_q": 0.006037312941910705,
+   "favors": "B1",
+   "run_id": "seoul-sig-h1-kloc",
+   "placebo_pass": false
   },
   {
    "item": 1,
@@ -122,65 +541,16 @@
    "target": "price",
    "subgroup": "all",
    "group": "B1",
-   "diff": -0.18547984708759416,
+   "diff": 0.049139853333953605,
    "ci_95": [
-    -0.2416700438428294,
-    -0.12750431805488635
+    0.02853260450885311,
+    0.07205776165673655
    ],
-   "dm_p": 4.836626376444936e-08,
-   "bh_q": 3.337272199747006e-06,
-   "favors": "B1"
-  },
-  {
-   "item": 1,
-   "measure": "location",
-   "model": "선형회귀",
-   "horizon_months": 3,
-   "target": "price",
-   "subgroup": "all",
-   "group": "B1",
-   "diff": 0.37580688933260553,
-   "ci_95": [
-    0.2080880816545463,
-    0.5406965537599919
-   ],
-   "dm_p": 6.763374377265065e-05,
-   "bh_q": 0.0006666754743304136,
-   "favors": "B0"
-  },
-  {
-   "item": 2,
-   "measure": "location",
-   "model": "선형회귀",
-   "horizon_months": 3,
-   "target": "trade",
-   "subgroup": "all",
-   "group": "B1",
-   "diff": -7.685792940974302,
-   "ci_95": [
-    -12.057133416208217,
-    -2.5686540649844853
-   ],
-   "dm_p": 0.005463756344377124,
-   "bh_q": 0.03769991877620216,
-   "favors": "B1"
-  },
-  {
-   "item": 2,
-   "measure": "location",
-   "model": "선형회귀",
-   "horizon_months": 6,
-   "target": "trade",
-   "subgroup": "all",
-   "group": "B1",
-   "diff": -16.555250350362034,
-   "ci_95": [
-    -27.609258659665446,
-    -8.692811956066643
-   ],
-   "dm_p": 0.00219825460482617,
-   "bh_q": 0.016853285303667302,
-   "favors": "B1"
+   "dm_p": 4.09955152139486e-05,
+   "bh_q": 0.0007071726374406134,
+   "favors": "B0",
+   "run_id": "seoul-sig-h1-kloc",
+   "placebo_pass": false
   },
   {
    "item": 1,
@@ -196,8 +566,10 @@
     -0.17071848131230377
    ],
    "dm_p": 1.5542726753849017e-05,
-   "bh_q": 0.0002280418445076105,
-   "favors": "B1"
+   "bh_q": 0.00047616171191820333,
+   "favors": "B1",
+   "run_id": "seoul-sig-h1-lex",
+   "placebo_pass": false
   },
   {
    "item": 1,
@@ -213,8 +585,10 @@
     -0.020944248839368032
    ],
    "dm_p": 0.0010199306380937086,
-   "bh_q": 0.008796901753558236,
-   "favors": "B1"
+   "bh_q": 0.011729202338077649,
+   "favors": "B1",
+   "run_id": "seoul-sig-h1-lex",
+   "placebo_pass": false
   },
   {
    "item": 1,
@@ -230,8 +604,10 @@
     1.3224901841957306
    ],
    "dm_p": 1.5350480693164435e-05,
-   "bh_q": 0.0002280418445076105,
-   "favors": "B0"
+   "bh_q": 0.00047616171191820333,
+   "favors": "B0",
+   "run_id": "seoul-sig-h3-lex",
+   "placebo_pass": false
   },
   {
    "item": 2,
@@ -247,25 +623,10 @@
     -11.146545668176408
    ],
    "dm_p": 2.0702683126878405e-05,
-   "bh_q": 0.00023808085595910166,
-   "favors": "B1"
-  },
-  {
-   "item": 4,
-   "measure": "llm_topic_tone",
-   "model": "랜덤포레스트",
-   "horizon_months": 6,
-   "target": "price",
-   "subgroup": "all",
-   "group": "B0topic",
-   "diff": -0.9132983434054022,
-   "ci_95": [
-    -1.6431829225890706,
-    -0.4506139735352277
-   ],
-   "dm_p": 0.010361586525842454,
-   "bh_q": 0.06499540638937538,
-   "favors": "B0topic"
+   "bh_q": 0.00047616171191820333,
+   "favors": "B1",
+   "run_id": "seoul-sig-trade-h6-lex",
+   "placebo_pass": true
   }
  ],
  "topic_tone": {
@@ -283,7 +644,7 @@
   "text_processor": "Kiwi 0.25.1: nouns, verbs, adjectives",
   "training_articles_fitted": 20000,
   "vocabulary_size": 6440,
-  "labeled_title_share": 0.9992686770030191,
+  "scored_title_share": 1.0,
   "topics": [
    {
     "rank": 1,
@@ -302,8 +663,8 @@
      "공시",
      "전셋값"
     ],
-    "monthly_labeled_titles_min": 201,
-    "monthly_labeled_titles_median": 495.0,
+    "monthly_scored_titles_min": 201,
+    "monthly_scored_titles_median": 495.0,
     "months_missing": 0
    },
    {
@@ -323,8 +684,8 @@
      "상한",
      "지역"
     ],
-    "monthly_labeled_titles_min": 81,
-    "monthly_labeled_titles_median": 314.5,
+    "monthly_scored_titles_min": 81,
+    "monthly_scored_titles_median": 314.5,
     "months_missing": 0
    },
    {
@@ -344,8 +705,8 @@
      "대통령",
      "추진"
     ],
-    "monthly_labeled_titles_min": 64,
-    "monthly_labeled_titles_median": 199.0,
+    "monthly_scored_titles_min": 64,
+    "monthly_scored_titles_median": 199.0,
     "months_missing": 0
    },
    {
@@ -365,8 +726,8 @@
      "시장",
      "로또"
     ],
-    "monthly_labeled_titles_min": 98,
-    "monthly_labeled_titles_median": 285.0,
+    "monthly_scored_titles_min": 98,
+    "monthly_scored_titles_median": 285.0,
     "months_missing": 0
    }
   ],
@@ -382,11 +743,11 @@
    "9": 0.09218352339037388,
    "10": 0.06739408596858786
   },
-  "labels_sha256": "ff2f448694bcd196e90d8805fd6be02c9104b4120674d9d519f5fbae3117193e"
+  "title_scores_sha256": "023adc898538be5ba38962d1b8048ab11030b4db61dcaf4771a946f28cad4953"
  },
  "subgroup_audit": {
   "location": {
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "rows_per_group": 3492,
    "district_group_rows": {
     "gangnam3": 459,
@@ -416,7 +777,7 @@
  },
  "identity_checks": {
   "topic_run_vs_reference": {
-   "reference_run": "seoul-newsloc-h6-models",
+   "reference_run": "seoul-newskl-h6-models",
    "compared_groups": [
     "B0",
     "B1",
@@ -429,7 +790,7 @@
   },
   "b0_equal_across_measures": [
    {
-    "location_run": "seoul-sig-h1-loc",
+    "location_run": "seoul-sig-h1-kloc",
     "lexicon_run": "seoul-sig-h1-lex",
     "compared_groups": [
      "B0",
@@ -441,7 +802,7 @@
     "max_abs_difference": 0.0
    },
    {
-    "location_run": "seoul-sig-h3-loc",
+    "location_run": "seoul-sig-h3-kloc",
     "lexicon_run": "seoul-sig-h3-lex",
     "compared_groups": [
      "B0",
@@ -453,7 +814,7 @@
     "max_abs_difference": 0.0
    },
    {
-    "location_run": "seoul-sig-trade-h3-loc",
+    "location_run": "seoul-sig-trade-h3-kloc",
     "lexicon_run": "seoul-sig-trade-h3-lex",
     "compared_groups": [
      "B0",
@@ -465,7 +826,7 @@
     "max_abs_difference": 0.0
    },
    {
-    "location_run": "seoul-sig-trade-h6-loc",
+    "location_run": "seoul-sig-trade-h6-kloc",
     "lexicon_run": "seoul-sig-trade-h6-lex",
     "compared_groups": [
      "B0",
@@ -477,7 +838,7 @@
     "max_abs_difference": 0.0
    },
    {
-    "location_run": "seoul-sig-jeonse-h6-loc",
+    "location_run": "seoul-sig-jeonse-h6-kloc",
     "lexicon_run": "seoul-sig-jeonse-h6-lex",
     "compared_groups": [
      "B0",
@@ -493,22 +854,22 @@
    {
     "measure": "location",
     "model": "XGBoost",
-    "full_sample_dm_p": 0.21399531434930397,
-    "appendix_h_dm_p": 0.21399531434930397,
+    "full_sample_dm_p": 0.3230031434982431,
+    "appendix_h_dm_p": 0.3230031434982431,
     "equal": true
    },
    {
     "measure": "location",
     "model": "랜덤포레스트",
-    "full_sample_dm_p": 0.45815510347706245,
-    "appendix_h_dm_p": 0.45815510347706245,
+    "full_sample_dm_p": 0.2705927639241712,
+    "appendix_h_dm_p": 0.2705927639241712,
     "equal": true
    },
    {
     "measure": "location",
     "model": "선형회귀",
-    "full_sample_dm_p": 0.22475082928948753,
-    "appendix_h_dm_p": 0.22475082928948753,
+    "full_sample_dm_p": 0.9359860261061178,
+    "appendix_h_dm_p": 0.9359860261061178,
     "equal": true
    },
    {
@@ -542,7 +903,7 @@
    "horizon_months": 1,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-h1-loc",
+   "run_id": "seoul-sig-h1-kloc",
    "test_months": 57,
    "model": "XGBoost",
    "group": "B1",
@@ -551,20 +912,20 @@
    "months": 57,
    "missing_calendar_months": 0,
    "mae_reference": 9.17200723107243,
-   "mae_model": 8.92089834832054,
-   "diff": -0.28022257426560626,
+   "mae_model": 8.951468478729508,
+   "diff": -0.14120342559555904,
    "ci_95": [
-    -0.4042741499367607,
-    -0.1617288541044859
+    -0.3724932222199873,
+    0.10295084755086688
    ],
    "ci_status": "computed",
    "block_months": 1,
-   "dm_statistic": -4.713948465865349,
-   "dm_p": 1.6524771341131195e-05,
+   "dm_statistic": -1.1421960566211011,
+   "dm_p": 0.2582327706549496,
    "dm_status": "computed",
-   "dm_squared_p": 0.0002587837862748585,
-   "bh_q": 0.0002280418445076105,
-   "survives_fdr_10pct": true,
+   "dm_squared_p": 0.5650820175133063,
+   "bh_q": 0.5399412477330765,
+   "survives_fdr_10pct": false,
    "favors": "B1"
   },
   {
@@ -573,7 +934,7 @@
    "horizon_months": 1,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-h1-loc",
+   "run_id": "seoul-sig-h1-kloc",
    "test_months": 57,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -582,21 +943,22 @@
    "months": 57,
    "missing_calendar_months": 0,
    "mae_reference": 8.96975757095131,
-   "mae_model": 8.522094004868,
-   "diff": -0.44981113882122864,
+   "mae_model": 8.525748380898763,
+   "diff": -0.4165966003731436,
    "ci_95": [
-    -0.6075581286209618,
-    -0.31003420931564735
+    -0.6454671091061888,
+    -0.2180380520448401
    ],
    "ci_status": "computed",
    "block_months": 1,
-   "dm_statistic": -5.8260215173632615,
-   "dm_p": 2.9117652570788617e-07,
+   "dm_statistic": -3.737921756940505,
+   "dm_p": 0.0004374864450659931,
    "dm_status": "computed",
-   "dm_squared_p": 7.299517057100932e-07,
-   "bh_q": 1.0045590136922073e-05,
+   "dm_squared_p": 0.003570491398682812,
+   "bh_q": 0.006037312941910705,
    "survives_fdr_10pct": true,
-   "favors": "B1"
+   "favors": "B1",
+   "placebo_pass": false
   },
   {
    "item": 1,
@@ -604,7 +966,7 @@
    "horizon_months": 1,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-h1-loc",
+   "run_id": "seoul-sig-h1-kloc",
    "test_months": 57,
    "model": "선형회귀",
    "group": "B1",
@@ -613,21 +975,22 @@
    "months": 57,
    "missing_calendar_months": 0,
    "mae_reference": 8.833134857329432,
-   "mae_model": 8.640042243090654,
-   "diff": -0.18547984708759416,
+   "mae_model": 8.882879111028014,
+   "diff": 0.049139853333953605,
    "ci_95": [
-    -0.2416700438428294,
-    -0.12750431805488635
+    0.02853260450885311,
+    0.07205776165673655
    ],
    "ci_status": "computed",
    "block_months": 1,
-   "dm_statistic": -6.3045471732582135,
-   "dm_p": 4.836626376444936e-08,
+   "dm_statistic": 4.4524490790690106,
+   "dm_p": 4.09955152139486e-05,
    "dm_status": "computed",
-   "dm_squared_p": 3.6798962269303166e-08,
-   "bh_q": 3.337272199747006e-06,
+   "dm_squared_p": 0.0003999307736197627,
+   "bh_q": 0.0007071726374406134,
    "survives_fdr_10pct": true,
-   "favors": "B1"
+   "favors": "B0",
+   "placebo_pass": false
   },
   {
    "item": 1,
@@ -635,7 +998,7 @@
    "horizon_months": 3,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-h3-loc",
+   "run_id": "seoul-sig-h3-kloc",
    "test_months": 55,
    "model": "XGBoost",
    "group": "B1",
@@ -644,21 +1007,21 @@
    "months": 55,
    "missing_calendar_months": 0,
    "mae_reference": 10.294846206150758,
-   "mae_model": 10.080698589728092,
-   "diff": -0.12814151664295728,
+   "mae_model": 10.25891194634916,
+   "diff": 0.07574561020097935,
    "ci_95": [
-    -0.5962302413812113,
-    0.3609401522428837
+    -0.5063132629629497,
+    0.6667919029351524
    ],
    "ci_status": "computed",
    "block_months": 3,
-   "dm_statistic": -0.5157269607448062,
-   "dm_p": 0.6081503190985211,
+   "dm_statistic": 0.243472504084743,
+   "dm_p": 0.8085619553832724,
    "dm_status": "computed",
-   "dm_squared_p": 0.8515972877871764,
-   "bh_q": 0.7234891727206545,
+   "dm_squared_p": 0.6093338329910696,
+   "bh_q": 0.9267348261319875,
    "survives_fdr_10pct": false,
-   "favors": "B1"
+   "favors": "B0"
   },
   {
    "item": 1,
@@ -666,7 +1029,7 @@
    "horizon_months": 3,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-h3-loc",
+   "run_id": "seoul-sig-h3-kloc",
    "test_months": 55,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -675,21 +1038,21 @@
    "months": 55,
    "missing_calendar_months": 0,
    "mae_reference": 9.916456845515187,
-   "mae_model": 9.86518571927997,
-   "diff": 0.028357289229316053,
+   "mae_model": 9.671883728659257,
+   "diff": -0.21345635238346378,
    "ci_95": [
-    -0.3819186380414868,
-    0.4811435013189896
+    -0.5640738101667271,
+    0.07842702225630979
    ],
    "ci_status": "computed",
    "block_months": 3,
-   "dm_statistic": 0.12367595798255919,
-   "dm_p": 0.9020310490809951,
+   "dm_statistic": -1.2480816080937598,
+   "dm_p": 0.21738591625799547,
    "dm_status": "computed",
-   "dm_squared_p": 0.7820187661458982,
-   "bh_q": 0.9289573490535621,
+   "dm_squared_p": 0.2515966044280888,
+   "bh_q": 0.5004976667536174,
    "survives_fdr_10pct": false,
-   "favors": "B0"
+   "favors": "B1"
   },
   {
    "item": 1,
@@ -697,7 +1060,7 @@
    "horizon_months": 3,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-h3-loc",
+   "run_id": "seoul-sig-h3-kloc",
    "test_months": 55,
    "model": "선형회귀",
    "group": "B1",
@@ -706,20 +1069,20 @@
    "months": 55,
    "missing_calendar_months": 0,
    "mae_reference": 10.038622701962,
-   "mae_model": 10.428275717183707,
-   "diff": 0.37580688933260553,
+   "mae_model": 10.057924193149278,
+   "diff": 0.03362189772076236,
    "ci_95": [
-    0.2080880816545463,
-    0.5406965537599919
+    -0.13602002263455543,
+    0.18771278939348932
    ],
    "ci_status": "computed",
    "block_months": 3,
-   "dm_statistic": 4.318526225157606,
-   "dm_p": 6.763374377265065e-05,
+   "dm_statistic": 0.3993837964008866,
+   "dm_p": 0.6911856700400226,
    "dm_status": "computed",
-   "dm_squared_p": 0.00014576601202026076,
-   "bh_q": 0.0006666754743304136,
-   "survives_fdr_10pct": true,
+   "dm_squared_p": 0.5810664353206184,
+   "bh_q": 0.8582729845037805,
+   "survives_fdr_10pct": false,
    "favors": "B0"
   },
   {
@@ -728,7 +1091,7 @@
    "horizon_months": 3,
    "target": "trade",
    "subgroup": "all",
-   "run_id": "seoul-sig-trade-h3-loc",
+   "run_id": "seoul-sig-trade-h3-kloc",
    "test_months": 55,
    "model": "XGBoost",
    "group": "B1",
@@ -737,19 +1100,19 @@
    "months": 55,
    "missing_calendar_months": 0,
    "mae_reference": 61.22977034618931,
-   "mae_model": 52.62197082501983,
-   "diff": -8.597539412336804,
+   "mae_model": 56.54549670284764,
+   "diff": -4.6745464053587344,
    "ci_95": [
-    -15.316334930087898,
-    -1.8350165949735022
+    -8.280232399743067,
+    -0.7661369910631103
    ],
    "ci_status": "computed",
    "block_months": 3,
-   "dm_statistic": -2.3364894369731166,
-   "dm_p": 0.023206462756540903,
+   "dm_statistic": -2.3096984407054837,
+   "dm_p": 0.024756421708802937,
    "dm_status": "computed",
-   "dm_squared_p": 0.01465728705948091,
-   "bh_q": 0.11816306627658006,
+   "dm_squared_p": 0.013542101604160577,
+   "bh_q": 0.1523336529005318,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -759,7 +1122,7 @@
    "horizon_months": 3,
    "target": "trade",
    "subgroup": "all",
-   "run_id": "seoul-sig-trade-h3-loc",
+   "run_id": "seoul-sig-trade-h3-kloc",
    "test_months": 55,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -768,19 +1131,19 @@
    "months": 55,
    "missing_calendar_months": 0,
    "mae_reference": 61.80374511702727,
-   "mae_model": 52.90245240197551,
-   "diff": -8.895911920182536,
+   "mae_model": 55.70083069335366,
+   "diff": -6.090392966693487,
    "ci_95": [
-    -17.80474951133855,
-    0.07031336722591533
+    -10.405366831470738,
+    -0.949327114355272
    ],
    "ci_status": "computed",
    "block_months": 3,
-   "dm_statistic": -1.8568039246178991,
-   "dm_p": 0.06879717739134726,
+   "dm_statistic": -2.291384189820445,
+   "dm_p": 0.025868354673234464,
    "dm_status": "computed",
-   "dm_squared_p": 0.033098382547464056,
-   "bh_q": 0.2063915321740418,
+   "dm_squared_p": 0.0159067714697368,
+   "bh_q": 0.1523336529005318,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -790,7 +1153,7 @@
    "horizon_months": 3,
    "target": "trade",
    "subgroup": "all",
-   "run_id": "seoul-sig-trade-h3-loc",
+   "run_id": "seoul-sig-trade-h3-kloc",
    "test_months": 55,
    "model": "선형회귀",
    "group": "B1",
@@ -799,21 +1162,21 @@
    "months": 55,
    "missing_calendar_months": 0,
    "mae_reference": 67.71860164855053,
-   "mae_model": 59.945866844514434,
-   "diff": -7.685792940974302,
+   "mae_model": 68.16175142783682,
+   "diff": 0.4361947905241467,
    "ci_95": [
-    -12.057133416208217,
-    -2.5686540649844853
+    -0.2587913415651848,
+    1.379607228767358
    ],
    "ci_status": "computed",
    "block_months": 3,
-   "dm_statistic": -2.8948267830806493,
-   "dm_p": 0.005463756344377124,
+   "dm_statistic": 0.9768723094008033,
+   "dm_p": 0.33298851100982274,
    "dm_status": "computed",
-   "dm_squared_p": 0.00996931495797515,
-   "bh_q": 0.03769991877620216,
-   "survives_fdr_10pct": true,
-   "favors": "B1"
+   "dm_squared_p": 0.625031348765311,
+   "bh_q": 0.5891335194789171,
+   "survives_fdr_10pct": false,
+   "favors": "B0"
   },
   {
    "item": 2,
@@ -821,7 +1184,7 @@
    "horizon_months": 6,
    "target": "trade",
    "subgroup": "all",
-   "run_id": "seoul-sig-trade-h6-loc",
+   "run_id": "seoul-sig-trade-h6-kloc",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B1",
@@ -830,19 +1193,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 80.67641337888459,
-   "mae_model": 67.36566248196532,
-   "diff": -13.32548433418896,
+   "mae_model": 76.84043322744309,
+   "diff": -3.8370484062529395,
    "ci_95": [
-    -28.406335143944748,
-    -4.0197847177067825
+    -10.209207157126349,
+    -0.22454100594203097
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -2.0039920663876742,
-   "dm_p": 0.05039604830233855,
+   "dm_statistic": -1.3132503403519638,
+   "dm_p": 0.19497663818904876,
    "dm_status": "computed",
-   "dm_squared_p": 0.03552555883309782,
-   "bh_q": 0.18301722804533474,
+   "dm_squared_p": 0.14533713989721586,
+   "bh_q": 0.4804781441087273,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -852,7 +1215,7 @@
    "horizon_months": 6,
    "target": "trade",
    "subgroup": "all",
-   "run_id": "seoul-sig-trade-h6-loc",
+   "run_id": "seoul-sig-trade-h6-kloc",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -861,19 +1224,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 82.88304778660682,
-   "mae_model": 68.00466886588154,
-   "diff": -14.986865639019603,
+   "mae_model": 78.77959279231058,
+   "diff": -4.134088260993502,
    "ci_95": [
-    -32.07914185871119,
-    -5.199067313084796
+    -9.667209052606507,
+    -0.2274567757849265
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.93743095946076,
-   "dm_p": 0.05824012651330567,
+   "dm_statistic": -1.5754898173190988,
+   "dm_p": 0.12132702705877929,
    "dm_status": "computed",
-   "dm_squared_p": 0.06934613702333778,
-   "bh_q": 0.20092843647090458,
+   "dm_squared_p": 0.13552422092225963,
+   "bh_q": 0.3780209761781531,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -883,7 +1246,7 @@
    "horizon_months": 6,
    "target": "trade",
    "subgroup": "all",
-   "run_id": "seoul-sig-trade-h6-loc",
+   "run_id": "seoul-sig-trade-h6-kloc",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B1",
@@ -892,20 +1255,20 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 117.85002051808564,
-   "mae_model": 101.25534332651395,
-   "diff": -16.555250350362034,
+   "mae_model": 117.70477883879023,
+   "diff": -0.23608330695651075,
    "ci_95": [
-    -27.609258659665446,
-    -8.692811956066643
+    -6.548775012521383,
+    5.22147997426587
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -3.225329937834622,
-   "dm_p": 0.00219825460482617,
+   "dm_statistic": -0.07335700719844629,
+   "dm_p": 0.9418089865909206,
    "dm_status": "computed",
-   "dm_squared_p": 0.006391495100703549,
-   "bh_q": 0.016853285303667302,
-   "survives_fdr_10pct": true,
+   "dm_squared_p": 0.8279068831545003,
+   "bh_q": 0.9789937229706541,
+   "survives_fdr_10pct": false,
    "favors": "B1"
   },
   {
@@ -914,7 +1277,7 @@
    "horizon_months": 6,
    "target": "jeonse",
    "subgroup": "all",
-   "run_id": "seoul-sig-jeonse-h6-loc",
+   "run_id": "seoul-sig-jeonse-h6-kloc",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B1",
@@ -923,21 +1286,21 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 7.359985116665365,
-   "mae_model": 7.268148160063138,
-   "diff": -0.09183695660222793,
+   "mae_model": 7.402415980974662,
+   "diff": 0.04243086430929478,
    "ci_95": [
-    -0.2366684030524094,
-    0.00019335179576641302
+    -0.03507059775982547,
+    0.12317334747683432
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.3716006711393054,
-   "dm_p": 0.17619221228674561,
+   "dm_statistic": 1.0301607400794097,
+   "dm_p": 0.30779545869276065,
    "dm_status": "computed",
-   "dm_squared_p": 0.21478710594112976,
-   "bh_q": 0.3377017402162624,
+   "dm_squared_p": 0.4667640507185191,
+   "bh_q": 0.5689502429973264,
    "survives_fdr_10pct": false,
-   "favors": "B1"
+   "favors": "B0"
   },
   {
    "item": 3,
@@ -945,7 +1308,7 @@
    "horizon_months": 6,
    "target": "jeonse",
    "subgroup": "all",
-   "run_id": "seoul-sig-jeonse-h6-loc",
+   "run_id": "seoul-sig-jeonse-h6-kloc",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -954,19 +1317,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 7.459003729017168,
-   "mae_model": 7.40958117226551,
-   "diff": -0.04942255675165947,
+   "mae_model": 7.439617438122308,
+   "diff": -0.01938629089486053,
    "ci_95": [
-    -0.14191755213878587,
-    0.007378686312832292
+    -0.05444139552865255,
+    0.006924851245717547
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.1438953430461118,
-   "dm_p": 0.2580078012649246,
+   "dm_statistic": -1.0914113855351866,
+   "dm_p": 0.2802213079840205,
    "dm_status": "computed",
-   "dm_squared_p": 0.23368408207399574,
-   "bh_q": 0.44506345718199497,
+   "dm_squared_p": 0.18297493954219085,
+   "bh_q": 0.5686844191440417,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -976,7 +1339,7 @@
    "horizon_months": 6,
    "target": "jeonse",
    "subgroup": "all",
-   "run_id": "seoul-sig-jeonse-h6-loc",
+   "run_id": "seoul-sig-jeonse-h6-kloc",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B1",
@@ -985,21 +1348,21 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 8.094957913997003,
-   "mae_model": 8.207585151861638,
-   "diff": 0.11262723786463334,
+   "mae_model": 8.025003124988896,
+   "diff": -0.0699547890081083,
    "ci_95": [
-    -0.09236554534308432,
-    0.4069683040765656
+    -0.1686495433164076,
+    -0.021496766037959015
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": 0.8376711912895949,
-   "dm_p": 0.4061239718043452,
+   "dm_statistic": -1.7517334367287993,
+   "dm_p": 0.08583125062178629,
    "dm_status": "computed",
-   "dm_squared_p": 0.20067660669950965,
-   "bh_q": 0.5638696319506074,
+   "dm_squared_p": 0.05025982705780219,
+   "bh_q": 0.3290197940501807,
    "survives_fdr_10pct": false,
-   "favors": "B0"
+   "favors": "B1"
   },
   {
    "item": 1,
@@ -1028,9 +1391,10 @@
    "dm_p": 1.5542726753849017e-05,
    "dm_status": "computed",
    "dm_squared_p": 0.00031421026269075396,
-   "bh_q": 0.0002280418445076105,
+   "bh_q": 0.00047616171191820333,
    "survives_fdr_10pct": true,
-   "favors": "B1"
+   "favors": "B1",
+   "placebo_pass": false
   },
   {
    "item": 1,
@@ -1059,9 +1423,10 @@
    "dm_p": 0.0010199306380937086,
    "dm_status": "computed",
    "dm_squared_p": 4.066906456698319e-05,
-   "bh_q": 0.008796901753558236,
+   "bh_q": 0.011729202338077649,
    "survives_fdr_10pct": true,
-   "favors": "B1"
+   "favors": "B1",
+   "placebo_pass": false
   },
   {
    "item": 1,
@@ -1090,7 +1455,7 @@
    "dm_p": 0.07799298100592612,
    "dm_status": "computed",
    "dm_squared_p": 0.09551178751117508,
-   "bh_q": 0.2152606275763561,
+   "bh_q": 0.3165597464358178,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1121,7 +1486,7 @@
    "dm_p": 0.5475735066480697,
    "dm_status": "computed",
    "dm_squared_p": 0.7057460579760976,
-   "bh_q": 0.686955853794851,
+   "bh_q": 0.7829533760476669,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1152,7 +1517,7 @@
    "dm_p": 0.9429487845233145,
    "dm_status": "computed",
    "dm_squared_p": 0.8812476077924547,
-   "bh_q": 0.9568156784133632,
+   "bh_q": 0.9789937229706541,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1183,9 +1548,10 @@
    "dm_p": 1.5350480693164435e-05,
    "dm_status": "computed",
    "dm_squared_p": 6.765274469222498e-05,
-   "bh_q": 0.0002280418445076105,
+   "bh_q": 0.00047616171191820333,
    "survives_fdr_10pct": true,
-   "favors": "B0"
+   "favors": "B0",
+   "placebo_pass": false
   },
   {
    "item": 2,
@@ -1214,7 +1580,7 @@
    "dm_p": 0.031173609426913617,
    "dm_status": "computed",
    "dm_squared_p": 0.018783684291616237,
-   "bh_q": 0.13443619065356496,
+   "bh_q": 0.1654599269582338,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1245,7 +1611,7 @@
    "dm_p": 0.18603512165157385,
    "dm_status": "computed",
    "dm_squared_p": 0.14653208872373952,
-   "bh_q": 0.34693036199888094,
+   "bh_q": 0.47883161834432386,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1276,7 +1642,7 @@
    "dm_p": 0.023417824642451852,
    "dm_status": "computed",
    "dm_squared_p": 0.03502834617149391,
-   "bh_q": 0.11816306627658006,
+   "bh_q": 0.1523336529005318,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1307,7 +1673,7 @@
    "dm_p": 0.06620606323362281,
    "dm_status": "computed",
    "dm_squared_p": 0.04149877218746955,
-   "bh_q": 0.2063915321740418,
+   "bh_q": 0.2855136476949984,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1338,7 +1704,7 @@
    "dm_p": 0.12600699205938437,
    "dm_status": "computed",
    "dm_squared_p": 0.1330508168304495,
-   "bh_q": 0.27170257662804753,
+   "bh_q": 0.3780209761781531,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1369,9 +1735,10 @@
    "dm_p": 2.0702683126878405e-05,
    "dm_status": "computed",
    "dm_squared_p": 0.00015576871030957201,
-   "bh_q": 0.00023808085595910166,
+   "bh_q": 0.00047616171191820333,
    "survives_fdr_10pct": true,
-   "favors": "B1"
+   "favors": "B1",
+   "placebo_pass": true
   },
   {
    "item": 3,
@@ -1400,7 +1767,7 @@
    "dm_p": 0.5117303368639612,
    "dm_status": "computed",
    "dm_squared_p": 0.5483355422723301,
-   "bh_q": 0.6538776526595059,
+   "bh_q": 0.751263686034326,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1431,7 +1798,7 @@
    "dm_p": 0.30118417088338645,
    "dm_status": "computed",
    "dm_squared_p": 0.3020602376354613,
-   "bh_q": 0.4962823981728868,
+   "bh_q": 0.5689502429973264,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1462,17 +1829,17 @@
    "dm_p": 0.5817903721335552,
    "dm_status": "computed",
    "dm_squared_p": 0.16343552530627461,
-   "bh_q": 0.7168488513788448,
+   "bh_q": 0.8028707135443063,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
   {
    "item": 4,
-   "measure": "llm_topic_tone",
+   "measure": "classifier_topic_tone",
    "horizon_months": 6,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-topic-h6",
+   "run_id": "seoul-sig-ktopic-h6",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B0topic",
@@ -1481,29 +1848,29 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 15.243530191896102,
-   "mae_model": 14.256063003180465,
-   "diff": -1.0973365224685527,
+   "mae_model": 15.101099738343635,
+   "diff": -0.30001171697657003,
    "ci_95": [
-    -2.3183909941343948,
-    -0.26160206563290606
+    -1.6809283272085394,
+    0.6872474879632524
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.8912111281326607,
-   "dm_p": 0.06428232315289338,
+   "dm_statistic": -0.4648292759427812,
+   "dm_p": 0.6440322467328792,
    "dm_status": "computed",
-   "dm_squared_p": 0.05183625929332204,
-   "bh_q": 0.2063915321740418,
+   "dm_squared_p": 0.27394233380727423,
+   "bh_q": 0.8229300930475679,
    "survives_fdr_10pct": false,
    "favors": "B0topic"
   },
   {
    "item": 4,
-   "measure": "llm_topic_tone",
+   "measure": "classifier_topic_tone",
    "horizon_months": 6,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-topic-h6",
+   "run_id": "seoul-sig-ktopic-h6",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B0topic",
@@ -1512,29 +1879,29 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 14.827077869754808,
-   "mae_model": 13.956916631145896,
-   "diff": -0.9132983434054022,
+   "mae_model": 14.29585095726431,
+   "diff": -0.5853964573621001,
    "ci_95": [
-    -1.6431829225890706,
-    -0.4506139735352277
+    -1.4222269276029744,
+    -0.03312327082674908
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -2.6620883745973973,
-   "dm_p": 0.010361586525842454,
+   "dm_statistic": -1.5627402560713732,
+   "dm_p": 0.12429824403271328,
    "dm_status": "computed",
-   "dm_squared_p": 0.024225374406131733,
-   "bh_q": 0.06499540638937538,
-   "survives_fdr_10pct": true,
+   "dm_squared_p": 0.12948089213183897,
+   "bh_q": 0.3780209761781531,
+   "survives_fdr_10pct": false,
    "favors": "B0topic"
   },
   {
    "item": 4,
-   "measure": "llm_topic_tone",
+   "measure": "classifier_topic_tone",
    "horizon_months": 6,
    "target": "price",
    "subgroup": "all",
-   "run_id": "seoul-sig-topic-h6",
+   "run_id": "seoul-sig-ktopic-h6",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B0topic",
@@ -1543,21 +1910,21 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 10.121144302994235,
-   "mae_model": 10.45553219286227,
-   "diff": 0.245519363751054,
+   "mae_model": 9.506546242237116,
+   "diff": -0.7184451106558559,
    "ci_95": [
-    -0.6810772508990715,
-    1.3041760135619076
+    -1.7172946975695145,
+    0.24919696833401053
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": 0.44802701124720884,
-   "dm_p": 0.6560312303143174,
+   "dm_statistic": -1.180313481638325,
+   "dm_p": 0.24335150662983773,
    "dm_status": "computed",
-   "dm_squared_p": 0.975631250696688,
-   "bh_q": 0.7420681129784902,
+   "dm_squared_p": 0.23392899688453733,
+   "bh_q": 0.5247266861705876,
    "survives_fdr_10pct": false,
-   "favors": "B0"
+   "favors": "B0topic"
   },
   {
    "item": 5,
@@ -1565,7 +1932,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "gangnam3",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B1",
@@ -1574,19 +1941,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 15.318962189885244,
-   "mae_model": 14.552545678594042,
-   "diff": -0.8181036425907382,
+   "mae_model": 14.804385832543458,
+   "diff": -0.5623980234942758,
    "ci_95": [
-    -2.893996542618433,
-    0.6297824894282673
+    -2.0555730507542935,
+    0.29579347748569085
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -0.8413513096256562,
-   "dm_p": 0.40407894158681074,
+   "dm_statistic": -0.8476759874532744,
+   "dm_p": 0.4005791945519157,
    "dm_status": "computed",
-   "dm_squared_p": 0.2385978010064382,
-   "bh_q": 0.5638696319506074,
+   "dm_squared_p": 0.19383153097339453,
+   "bh_q": 0.6507534732682628,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1596,7 +1963,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "gangnam3",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -1605,19 +1972,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 16.65922894672436,
-   "mae_model": 16.085746605075336,
-   "diff": -0.5965628598631828,
+   "mae_model": 16.154374305766513,
+   "diff": -0.5365840564508372,
    "ci_95": [
-    -1.72000949826091,
-    -0.00907906587966057
+    -1.5370378399100564,
+    0.033122306746238415
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.2441095073526114,
-   "dm_p": 0.21914700567312362,
+   "dm_statistic": -1.2483385826358786,
+   "dm_p": 0.21760768119722496,
    "dm_status": "computed",
-   "dm_squared_p": 0.23311284060569415,
-   "bh_q": 0.38772162542168026,
+   "dm_squared_p": 0.22737899342246717,
+   "bh_q": 0.5004976667536174,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1627,7 +1994,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "gangnam3",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B1",
@@ -1636,19 +2003,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 13.038884091249335,
-   "mae_model": 13.954599803731867,
-   "diff": 0.8755617940958484,
+   "mae_model": 13.436655307154679,
+   "diff": 0.361219386495401,
    "ci_95": [
-    -0.11125728475032894,
-    1.9763008547815797
+    -0.36729030394512907,
+    1.158593999165051
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": 1.5154399051270289,
-   "dm_p": 0.13583496312781945,
+   "dm_statistic": 0.8247716028861474,
+   "dm_p": 0.4133423247903728,
    "dm_status": "computed",
-   "dm_squared_p": 0.28099093025271626,
-   "bh_q": 0.28401855926725883,
+   "dm_squared_p": 0.9708392811160785,
+   "bh_q": 0.6507534732682628,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
@@ -1658,7 +2025,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "mapo_yongsan_seongdong",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B1",
@@ -1667,19 +2034,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 13.783920278010854,
-   "mae_model": 12.90852187119018,
-   "diff": -0.9194563637795328,
+   "mae_model": 13.280790706949578,
+   "diff": -0.6035151148423429,
    "ci_95": [
-    -2.2755065326233943,
-    0.33302660807761214
+    -1.468150979829515,
+    0.259162400615337
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.2611304965217236,
-   "dm_p": 0.21300034799866496,
+   "dm_statistic": -1.200298748640146,
+   "dm_p": 0.23556917284827072,
    "dm_status": "computed",
-   "dm_squared_p": 0.41340116678632405,
-   "bh_q": 0.3867637897870495,
+   "dm_squared_p": 0.24574096851097285,
+   "bh_q": 0.5243313847267962,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1689,7 +2056,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "mapo_yongsan_seongdong",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -1698,19 +2065,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 13.75264931603879,
-   "mae_model": 13.446522874450476,
-   "diff": -0.14038427484362792,
+   "mae_model": 13.534194401494423,
+   "diff": -0.11957513857825045,
    "ci_95": [
-    -0.8498032390506427,
-    0.6525060909430345
+    -0.7532035073112666,
+    0.5739839626830611
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -0.34210516441688255,
-   "dm_p": 0.7336775709277358,
+   "dm_statistic": -0.32129649040658803,
+   "dm_p": 0.7492987826382833,
    "dm_status": "computed",
-   "dm_squared_p": 0.9746076586309751,
-   "bh_q": 0.7909961311564652,
+   "dm_squared_p": 0.8576081145751969,
+   "bh_q": 0.8914071724489921,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1720,7 +2087,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "mapo_yongsan_seongdong",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B1",
@@ -1729,21 +2096,21 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 10.33988654826655,
-   "mae_model": 10.8298258264968,
-   "diff": 0.37423780864908507,
+   "mae_model": 10.423309288422834,
+   "diff": -0.0461360289267072,
    "ci_95": [
-    -0.2690797202103029,
-    1.1680007988554624
+    -0.5355294182121921,
+    0.5638461131030594
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": 0.8886781378417633,
-   "dm_p": 0.3783485205844067,
+   "dm_statistic": -0.13752350863759585,
+   "dm_p": 0.8911585283755776,
    "dm_status": "computed",
-   "dm_squared_p": 0.7460274633180477,
-   "bh_q": 0.5638696319506074,
+   "dm_squared_p": 0.4955730934340073,
+   "bh_q": 0.9607802884049196,
    "survives_fdr_10pct": false,
-   "favors": "B0"
+   "favors": "B1"
   },
   {
    "item": 5,
@@ -1751,7 +2118,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "nowon_dobong_gangbuk",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B1",
@@ -1760,19 +2127,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 18.650247070602024,
-   "mae_model": 17.19216298541178,
-   "diff": -1.7652279343816204,
+   "mae_model": 18.3168907824448,
+   "diff": -0.6235717678847397,
    "ci_95": [
-    -4.1938885024847234,
-    0.03952476312561537
+    -2.87848248155824,
+    0.9255955631796299
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.5689075988142223,
-   "dm_p": 0.12285375820172235,
+   "dm_statistic": -0.5926859296128453,
+   "dm_p": 0.5560103684976185,
    "dm_status": "computed",
-   "dm_squared_p": 0.07492067045452369,
-   "bh_q": 0.27170257662804753,
+   "dm_squared_p": 0.15348839586075616,
+   "bh_q": 0.7829533760476669,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1782,7 +2149,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "nowon_dobong_gangbuk",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -1791,19 +2158,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 17.40116414093298,
-   "mae_model": 16.72809770277577,
-   "diff": -0.745960814504423,
+   "mae_model": 16.88408504482029,
+   "diff": -0.6142309864245563,
    "ci_95": [
-    -1.7455541932675764,
-    -0.0821086579950073
+    -1.624458269918393,
+    -0.001519259994263901
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.597040664511255,
-   "dm_p": 0.11643501035253294,
+   "dm_statistic": -1.33634360714971,
+   "dm_p": 0.18736889413473543,
    "dm_status": "computed",
-   "dm_squared_p": 0.11024936441015518,
-   "bh_q": 0.27170257662804753,
+   "dm_squared_p": 0.09479922216153658,
+   "bh_q": 0.47883161834432386,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1813,7 +2180,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "nowon_dobong_gangbuk",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B1",
@@ -1822,19 +2189,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 8.797059116165999,
-   "mae_model": 8.401858880995416,
-   "diff": -0.4171258442535535,
+   "mae_model": 8.799927596410457,
+   "diff": -0.02963361900265759,
    "ci_95": [
-    -1.4646712521233753,
-    0.5000891652171205
+    -0.9215248630842064,
+    0.7750834496130172
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -0.7733669523449833,
-   "dm_p": 0.4428751947872769,
+   "dm_statistic": -0.062237355907784786,
+   "dm_p": 0.9506170933193308,
    "dm_status": "computed",
-   "dm_squared_p": 0.46474460768462306,
-   "bh_q": 0.5765733667985303,
+   "dm_squared_p": 0.8191276023060401,
+   "bh_q": 0.9789937229706541,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1844,7 +2211,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "other",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B1",
@@ -1853,19 +2220,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 14.838083488702308,
-   "mae_model": 14.301293769249204,
-   "diff": -0.609525783137559,
+   "mae_model": 14.43929491741733,
+   "diff": -0.5225525462536598,
    "ci_95": [
-    -1.9270522942495443,
-    0.42839700542177084
+    -1.5693046041461989,
+    0.26345889047719745
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -0.9444046925570994,
-   "dm_p": 0.34941570340310624,
+   "dm_statistic": -1.0183148698202724,
+   "dm_p": 0.3133349164333102,
    "dm_status": "computed",
-   "dm_squared_p": 0.5381956155366607,
-   "bh_q": 0.547947353063962,
+   "dm_squared_p": 0.1974558809096955,
+   "bh_q": 0.5689502429973264,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1875,7 +2242,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "other",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -1884,19 +2251,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 14.147618913221002,
-   "mae_model": 14.038656114134307,
-   "diff": -0.08240073777389462,
+   "mae_model": 13.931951079147357,
+   "diff": -0.22288909813793104,
    "ci_95": [
-    -0.7184141017345782,
-    0.5231556216276092
+    -0.74870151608983,
+    0.18673682061183783
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -0.24042875026073052,
-   "dm_p": 0.810961749633112,
+   "dm_statistic": -0.8707742906488591,
+   "dm_p": 0.3879578759629849,
    "dm_status": "computed",
-   "dm_squared_p": 0.9582260113958139,
-   "bh_q": 0.8565276423341096,
+   "dm_squared_p": 0.5674941179741269,
+   "bh_q": 0.6507534732682628,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1906,7 +2273,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "other",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B1",
@@ -1915,21 +2282,21 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 9.730098025709419,
-   "mae_model": 10.216483161091391,
-   "diff": 0.4578826440799605,
+   "mae_model": 9.701217254514344,
+   "diff": -0.03036909037442324,
    "ci_95": [
-    -0.021849253101243252,
-    1.0963733031584073
+    -0.3884800449173174,
+    0.3656836702441185
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": 1.4561812701545387,
-   "dm_p": 0.15147155491184613,
+   "dm_statistic": -0.14014724922272598,
+   "dm_p": 0.8890956898279002,
    "dm_status": "computed",
-   "dm_squared_p": 0.19690462813692255,
-   "bh_q": 0.3073981555563936,
+   "dm_squared_p": 0.7194019320474091,
+   "bh_q": 0.9607802884049196,
    "survives_fdr_10pct": false,
-   "favors": "B0"
+   "favors": "B1"
   },
   {
    "item": 5,
@@ -1937,7 +2304,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "regime_positive",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B1",
@@ -1946,16 +2313,16 @@
    "months": 51,
    "missing_calendar_months": 1,
    "mae_reference": 11.532500452783589,
-   "mae_model": 11.320357386278388,
-   "diff": -0.31879597720742364,
+   "mae_model": 11.575254791821308,
+   "diff": -0.08907239224755857,
    "ci_95": null,
    "ci_status": "calendar_gaps",
    "block_months": 6,
-   "dm_statistic": -0.8193078544547168,
-   "dm_p": 0.4164990858824456,
+   "dm_statistic": -0.25372077190580933,
+   "dm_p": 0.8007517216033473,
    "dm_status": "computed",
-   "dm_squared_p": 0.3775781489322358,
-   "bh_q": 0.5638696319506074,
+   "dm_squared_p": 0.6230316147042442,
+   "bh_q": 0.9267348261319875,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -1965,7 +2332,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "regime_positive",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -1974,16 +2341,16 @@
    "months": 51,
    "missing_calendar_months": 1,
    "mae_reference": 11.247979925371745,
-   "mae_model": 11.284308586955092,
-   "diff": 0.19038425540024734,
+   "mae_model": 11.2805944563533,
+   "diff": 0.1477746880312701,
    "ci_95": null,
    "ci_status": "calendar_gaps",
    "block_months": 6,
-   "dm_statistic": 0.8337679431633591,
-   "dm_p": 0.40837735323720653,
+   "dm_statistic": 0.7890030464973374,
+   "dm_p": 0.43383564884550857,
    "dm_status": "computed",
-   "dm_squared_p": 0.31384950418711083,
-   "bh_q": 0.5638696319506074,
+   "dm_squared_p": 0.33986707279408324,
+   "bh_q": 0.6507534732682628,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
@@ -1993,7 +2360,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "regime_positive",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B1",
@@ -2002,18 +2369,18 @@
    "months": 51,
    "missing_calendar_months": 1,
    "mae_reference": 10.274077275850601,
-   "mae_model": 10.814174768354544,
-   "diff": 0.5773903819424546,
+   "mae_model": 10.296951755912053,
+   "diff": -0.006108878702193007,
    "ci_95": null,
    "ci_status": "calendar_gaps",
    "block_months": 6,
-   "dm_statistic": 1.571090831723399,
-   "dm_p": 0.12246893103428744,
+   "dm_statistic": -0.027710559122947735,
+   "dm_p": 0.9780033100435793,
    "dm_status": "computed",
-   "dm_squared_p": 0.2213499603183666,
-   "bh_q": 0.27170257662804753,
+   "dm_squared_p": 0.8742254855312318,
+   "bh_q": 0.9923857116618673,
    "survives_fdr_10pct": false,
-   "favors": "B0"
+   "favors": "B1"
   },
   {
    "item": 5,
@@ -2021,7 +2388,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "regime_negative",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "XGBoost",
    "group": "B1",
@@ -2030,19 +2397,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 21.278324571944257,
-   "mae_model": 19.875563484642843,
-   "diff": -1.673208660162304,
+   "mae_model": 20.249349159501673,
+   "diff": -1.138209163738843,
    "ci_95": [
-    -3.533143863054549,
-    -0.13322955758631155
+    -2.624419008262525,
+    0.10500819937963954
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.6913119076003735,
-   "dm_p": 0.09688018715063036,
+   "dm_statistic": -1.4492667347460526,
+   "dm_p": 0.1533846188410392,
    "dm_status": "computed",
-   "dm_squared_p": 0.10218985788215086,
-   "bh_q": 0.24758270049605538,
+   "dm_squared_p": 0.06799313123355048,
+   "bh_q": 0.4409807791679878,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2052,7 +2419,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "regime_negative",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "랜덤포레스트",
    "group": "B1",
@@ -2061,19 +2428,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 20.656710974965044,
-   "mae_model": 20.02168154127554,
-   "diff": -0.8445686364737028,
+   "mae_model": 19.952898658933453,
+   "diff": -0.8609466171098629,
    "ci_95": [
-    -1.7904432988269636,
-    -0.10870352839494561
+    -1.6114674264339,
+    -0.27909856440035147
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": -1.828008537252387,
-   "dm_p": 0.07340040852423427,
+   "dm_statistic": -2.2851843094307576,
+   "dm_p": 0.026492809200092487,
    "dm_status": "computed",
-   "dm_squared_p": 0.13261319645494601,
-   "bh_q": 0.21102617450717354,
+   "dm_squared_p": 0.034688894631515886,
+   "bh_q": 0.1523336529005318,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2083,7 +2450,7 @@
    "horizon_months": 6,
    "target": "price",
    "subgroup": "regime_negative",
-   "run_id": "seoul-newsloc-h6-models",
+   "run_id": "seoul-newskl-h6-models",
    "test_months": 52,
    "model": "선형회귀",
    "group": "B1",
@@ -2092,19 +2459,19 @@
    "months": 52,
    "missing_calendar_months": 0,
    "mae_reference": 9.810568606517926,
-   "mae_model": 10.325475384148897,
-   "diff": 0.3953548262661159,
+   "mae_model": 9.993524113123614,
+   "diff": 0.05439965006476732,
    "ci_95": [
-    -0.19651085406695715,
-    1.2710484987803952
+    -0.36533759170166813,
+    0.5473596934476637
    ],
    "ci_status": "computed",
    "block_months": 6,
-   "dm_statistic": 0.957179135857921,
-   "dm_p": 0.34299245066604156,
+   "dm_statistic": 0.20144837770956223,
+   "dm_p": 0.8411493272606004,
    "dm_status": "computed",
-   "dm_squared_p": 0.25852379760903443,
-   "bh_q": 0.547947353063962,
+   "dm_squared_p": 0.9592506722573887,
+   "bh_q": 0.9361177996932489,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
@@ -2135,7 +2502,7 @@
    "dm_p": 0.4241176358749359,
    "dm_status": "computed",
    "dm_squared_p": 0.39660141912243607,
-   "bh_q": 0.5638696319506074,
+   "bh_q": 0.6507534732682628,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
@@ -2166,7 +2533,7 @@
    "dm_p": 0.03540006576983644,
    "dm_status": "computed",
    "dm_squared_p": 0.1456095990831399,
-   "bh_q": 0.14368261988933614,
+   "bh_q": 0.1744717527227653,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2197,7 +2564,7 @@
    "dm_p": 0.02511113318600962,
    "dm_status": "computed",
    "dm_squared_p": 0.0029821432018030548,
-   "bh_q": 0.11816306627658006,
+   "bh_q": 0.1523336529005318,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
@@ -2259,7 +2626,7 @@
    "dm_p": 0.6295963798495919,
    "dm_status": "computed",
    "dm_squared_p": 0.8408517066992447,
-   "bh_q": 0.7240358368270308,
+   "bh_q": 0.8196632115022989,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2290,7 +2657,7 @@
    "dm_p": 0.42494522987582,
    "dm_status": "computed",
    "dm_squared_p": 0.7175355303864948,
-   "bh_q": 0.5638696319506074,
+   "bh_q": 0.6507534732682628,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
@@ -2321,7 +2688,7 @@
    "dm_p": 0.6286332553693906,
    "dm_status": "computed",
    "dm_squared_p": 0.9915921675059876,
-   "bh_q": 0.7240358368270308,
+   "bh_q": 0.8196632115022989,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2352,7 +2719,7 @@
    "dm_p": 0.09532519518660877,
    "dm_status": "computed",
    "dm_squared_p": 0.12073637067593947,
-   "bh_q": 0.24758270049605538,
+   "bh_q": 0.346180971993474,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2383,7 +2750,7 @@
    "dm_p": 0.02568762310360436,
    "dm_status": "computed",
    "dm_squared_p": 0.05846836390456851,
-   "bh_q": 0.11816306627658006,
+   "bh_q": 0.1523336529005318,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2414,7 +2781,7 @@
    "dm_p": 0.719514401658059,
    "dm_status": "computed",
    "dm_squared_p": 0.9945114283198333,
-   "bh_q": 0.7880395827683503,
+   "bh_q": 0.8709911177965978,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2445,7 +2812,7 @@
    "dm_p": 0.3020849380182789,
    "dm_status": "computed",
    "dm_squared_p": 0.4289239297917919,
-   "bh_q": 0.4962823981728868,
+   "bh_q": 0.5689502429973264,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2476,7 +2843,7 @@
    "dm_p": 0.3614139712636948,
    "dm_status": "computed",
    "dm_squared_p": 0.7060688259807387,
-   "bh_q": 0.5541680892709987,
+   "bh_q": 0.6234391004298735,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
@@ -2504,7 +2871,7 @@
    "dm_p": 0.11147879115665467,
    "dm_status": "computed",
    "dm_squared_p": 0.16358193728175036,
-   "bh_q": 0.27170257662804753,
+   "bh_q": 0.3780209761781531,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2532,7 +2899,7 @@
    "dm_p": 0.696569378727706,
    "dm_status": "computed",
    "dm_squared_p": 0.8618630846217358,
-   "bh_q": 0.7752143085840599,
+   "bh_q": 0.8582729845037805,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2560,7 +2927,7 @@
    "dm_p": 0.17599490036328141,
    "dm_status": "computed",
    "dm_squared_p": 0.4533633818851065,
-   "bh_q": 0.3377017402162624,
+   "bh_q": 0.47883161834432386,
    "survives_fdr_10pct": false,
    "favors": "B0"
   },
@@ -2591,7 +2958,7 @@
    "dm_p": 0.5937195034615723,
    "dm_status": "computed",
    "dm_squared_p": 0.6812399528922015,
-   "bh_q": 0.7187130831376929,
+   "bh_q": 0.8032675635068331,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2622,7 +2989,7 @@
    "dm_p": 0.038466052537782396,
    "dm_status": "computed",
    "dm_squared_p": 0.07976336750588416,
-   "bh_q": 0.14745320139483253,
+   "bh_q": 0.17694384167379903,
    "survives_fdr_10pct": false,
    "favors": "B1"
   },
@@ -2653,7 +3020,7 @@
    "dm_p": 0.8192873100587136,
    "dm_status": "computed",
    "dm_squared_p": 0.8717897848338688,
-   "bh_q": 0.8565276423341096,
+   "bh_q": 0.9267348261319875,
    "survives_fdr_10pct": false,
    "favors": "B0"
   }

@@ -4,23 +4,24 @@
  "status": "exploratory",
  "horizon_months": 6,
  "notice": "95% 블록 CI 하한을 자료와 양립하는 최대 개선 폭으로 읽은 서술입니다. 동등성 검정이 아니며 다중 비교를 보정하지 않았습니다. 음수 차이가 개선입니다.",
+ "llm_excluded": "부록 K에 따라 LLM 라벨 지수(뉴스·YouTube)는 제외했습니다.",
  "news": {
-  "comparisons": 18,
-  "ci_excluding_zero_below": 0,
-  "ci_excluding_zero_above": 1,
-  "largest_compatible_improvement_pp": 1.740969353975342,
-  "largest_compatible_improvement_share": 0.11421037857102753,
+  "comparisons": 30,
+  "ci_excluding_zero_below": 1,
+  "ci_excluding_zero_above": 2,
+  "largest_compatible_improvement_pp": 2.3602178464132586,
+  "largest_compatible_improvement_share": 0.1548340716816383,
   "at": {
-   "measure": "LLM 지수",
+   "measure": "분류 모델 지수(위치 개체명)",
    "model": "XGBoost",
    "feature_group": "B2"
   },
-  "median_compatible_improvement_pp": 1.0020203206313658
+  "median_compatible_improvement_pp": 0.7997394170086538
  },
  "youtube": {
-  "comparisons": 6,
+  "comparisons": 3,
   "ci_excluding_zero_below": 0,
-  "ci_excluding_zero_above": 1,
+  "ci_excluding_zero_above": 0,
   "largest_compatible_improvement_pp": 0.3085209367021461,
   "largest_compatible_improvement_share": 0.03493836913713171,
   "at": {
@@ -28,7 +29,7 @@
    "model": "선형회귀",
    "feature_group": "Y1"
   },
-  "median_compatible_improvement_pp": 0.1363363079896394
+  "median_compatible_improvement_pp": 0.15612271543672024
  },
  "rows": [
   {
@@ -224,99 +225,291 @@
    "blocks": 8
   },
   {
-   "measure": "LLM 지수",
+   "measure": "분류 모델 지수(구 이름+법정동)",
    "model": "XGBoost",
    "feature_group": "B1",
    "reference": "같은 모델 B0",
-   "point_pp": -0.30083119471037356,
+   "point_pp": 0.2523772382852145,
    "ci_95": [
-    -1.3453583207475788,
-    0.7837679044868668
+    -0.8941223016946334,
+    1.3633039437036745
    ],
-   "max_improvement_pp": 1.3453583207475788,
-   "max_worsening_pp": 0.7837679044868668,
+   "max_improvement_pp": 0.8941223016946334,
+   "max_worsening_pp": 1.3633039437036745,
    "reference_mae_pp": 15.243530191896102,
-   "max_improvement_share_of_reference_mae": 0.08825766104119437,
+   "max_improvement_share_of_reference_mae": 0.05865585533264299,
    "blocks": 8
   },
   {
-   "measure": "LLM 지수",
+   "measure": "분류 모델 지수(구 이름+법정동)",
    "model": "XGBoost",
    "feature_group": "B2",
    "reference": "같은 모델 B0",
-   "point_pp": -0.5794317336267716,
+   "point_pp": -0.07763170910222353,
    "ci_95": [
-    -1.740969353975342,
-    0.4848707537343691
+    -1.573075303785287,
+    1.2107621032437585
    ],
-   "max_improvement_pp": 1.740969353975342,
-   "max_worsening_pp": 0.4848707537343691,
+   "max_improvement_pp": 1.573075303785287,
+   "max_worsening_pp": 1.2107621032437585,
    "reference_mae_pp": 15.243530191896102,
-   "max_improvement_share_of_reference_mae": 0.11421037857102753,
+   "max_improvement_share_of_reference_mae": 0.10319625992026302,
    "blocks": 8
   },
   {
-   "measure": "LLM 지수",
+   "measure": "분류 모델 지수(구 이름+법정동)",
    "model": "랜덤포레스트",
    "feature_group": "B1",
    "reference": "같은 모델 B0",
-   "point_pp": -0.36905163851134,
+   "point_pp": 0.6117579069275793,
    "ci_95": [
-    -1.0378726833644607,
-    0.2562549111755396
+    -0.16494695249701577,
+    1.3688608855408575
    ],
-   "max_improvement_pp": 1.0378726833644607,
-   "max_worsening_pp": 0.2562549111755396,
+   "max_improvement_pp": 0.16494695249701577,
+   "max_worsening_pp": 1.3688608855408575,
    "reference_mae_pp": 14.827077869754808,
-   "max_improvement_share_of_reference_mae": 0.06999846446355945,
+   "max_improvement_share_of_reference_mae": 0.011124710745162051,
    "blocks": 8
   },
   {
-   "measure": "LLM 지수",
+   "measure": "분류 모델 지수(구 이름+법정동)",
    "model": "랜덤포레스트",
    "feature_group": "B2",
    "reference": "같은 모델 B0",
-   "point_pp": -0.35874305654468436,
+   "point_pp": 0.7571156863695759,
    "ci_95": [
-    -1.1485409642813555,
-    0.3527254808656445
+    -0.09282696883703805,
+    1.5357270017362172
    ],
-   "max_improvement_pp": 1.1485409642813555,
-   "max_worsening_pp": 0.3527254808656445,
+   "max_improvement_pp": 0.09282696883703805,
+   "max_worsening_pp": 1.5357270017362172,
    "reference_mae_pp": 14.827077869754808,
-   "max_improvement_share_of_reference_mae": 0.0774623951105174,
+   "max_improvement_share_of_reference_mae": 0.0062606381144319915,
    "blocks": 8
   },
   {
-   "measure": "LLM 지수",
+   "measure": "분류 모델 지수(구 이름+법정동)",
    "model": "선형회귀",
    "feature_group": "B1",
    "reference": "같은 모델 B0",
-   "point_pp": 0.047363895993335486,
+   "point_pp": -0.23694610321782708,
    "ci_95": [
-    -0.562369802862609,
-    0.726690753639193
+    -0.7247801899382771,
+    0.2742823383017113
    ],
-   "max_improvement_pp": 0.562369802862609,
-   "max_worsening_pp": 0.726690753639193,
+   "max_improvement_pp": 0.7247801899382771,
+   "max_worsening_pp": 0.2742823383017113,
    "reference_mae_pp": 10.121144302994235,
-   "max_improvement_share_of_reference_mae": 0.05556385582766938,
+   "max_improvement_share_of_reference_mae": 0.07161049859983307,
    "blocks": 8
   },
   {
-   "measure": "LLM 지수",
+   "measure": "분류 모델 지수(구 이름+법정동)",
    "model": "선형회귀",
    "feature_group": "B2",
    "reference": "같은 모델 B0",
-   "point_pp": -0.15700680494735642,
+   "point_pp": -0.38083297748967504,
    "ci_95": [
-    -1.113491614692483,
-    0.8245023028769685
+    -1.2183036333073354,
+    0.5165944032022189
    ],
-   "max_improvement_pp": 1.113491614692483,
-   "max_worsening_pp": 0.8245023028769685,
+   "max_improvement_pp": 1.2183036333073354,
+   "max_worsening_pp": 0.5165944032022189,
    "reference_mae_pp": 10.121144302994235,
-   "max_improvement_share_of_reference_mae": 0.11001637575338868,
+   "max_improvement_share_of_reference_mae": 0.12037212362903599,
+   "blocks": 8
+  },
+  {
+   "measure": "분류 모델 지수(위치 개체명)",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.5627080904861141,
+   "ci_95": [
+    -1.7384951704350162,
+    0.29272259903635384
+   ],
+   "max_improvement_pp": 1.7384951704350162,
+   "max_worsening_pp": 0.29272259903635384,
+   "reference_mae_pp": 15.243530191896102,
+   "max_improvement_share_of_reference_mae": 0.11404806816725761,
+   "blocks": 8
+  },
+  {
+   "measure": "분류 모델 지수(위치 개체명)",
+   "model": "XGBoost",
+   "feature_group": "B2",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.6155110976023691,
+   "ci_95": [
+    -2.3602178464132586,
+    0.6339188186926628
+   ],
+   "max_improvement_pp": 2.3602178464132586,
+   "max_worsening_pp": 0.6339188186926628,
+   "reference_mae_pp": 15.243530191896102,
+   "max_improvement_share_of_reference_mae": 0.1548340716816383,
+   "blocks": 8
+  },
+  {
+   "measure": "분류 모델 지수(위치 개체명)",
+   "model": "랜덤포레스트",
+   "feature_group": "B1",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.30937074720361263,
+   "ci_95": [
+    -0.9103188739252147,
+    0.10329369949989159
+   ],
+   "max_improvement_pp": 0.9103188739252147,
+   "max_worsening_pp": 0.10329369949989159,
+   "reference_mae_pp": 14.827077869754808,
+   "max_improvement_share_of_reference_mae": 0.06139570331536058,
+   "blocks": 8
+  },
+  {
+   "measure": "분류 모델 지수(위치 개체명)",
+   "model": "랜덤포레스트",
+   "feature_group": "B2",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.2353426479237764,
+   "ci_95": [
+    -1.0963153157922434,
+    0.3808977003381814
+   ],
+   "max_improvement_pp": 1.0963153157922434,
+   "max_worsening_pp": 0.3808977003381814,
+   "reference_mae_pp": 14.827077869754808,
+   "max_improvement_share_of_reference_mae": 0.07394007945615334,
+   "blocks": 8
+  },
+  {
+   "measure": "분류 모델 지수(위치 개체명)",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "reference": "같은 모델 B0",
+   "point_pp": 0.017335655047769412,
+   "ci_95": [
+    -0.3410215951931401,
+    0.3772902883662665
+   ],
+   "max_improvement_pp": 0.3410215951931401,
+   "max_worsening_pp": 0.3772902883662665,
+   "reference_mae_pp": 10.121144302994235,
+   "max_improvement_share_of_reference_mae": 0.03369397619321093,
+   "blocks": 8
+  },
+  {
+   "measure": "분류 모델 지수(위치 개체명)",
+   "model": "선형회귀",
+   "feature_group": "B2",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.21067238523537798,
+   "ci_95": [
+    -1.0384859496681356,
+    0.6941391350726693
+   ],
+   "max_improvement_pp": 1.0384859496681356,
+   "max_worsening_pp": 0.6941391350726693,
+   "reference_mae_pp": 10.121144302994235,
+   "max_improvement_share_of_reference_mae": 0.10260558673794526,
+   "blocks": 8
+  },
+  {
+   "measure": "SO-PMI 자동 사전 지수",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.528771357466606,
+   "ci_95": [
+    -0.9325195014086378,
+    -0.249831361982015
+   ],
+   "max_improvement_pp": 0.9325195014086378,
+   "max_worsening_pp": -0.249831361982015,
+   "reference_mae_pp": 15.243530191896102,
+   "max_improvement_share_of_reference_mae": 0.06117477314437255,
+   "blocks": 8
+  },
+  {
+   "measure": "SO-PMI 자동 사전 지수",
+   "model": "XGBoost",
+   "feature_group": "B2",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.09289404217502542,
+   "ci_95": [
+    -0.7944510562302165,
+    0.5741786653709087
+   ],
+   "max_improvement_pp": 0.7944510562302165,
+   "max_worsening_pp": 0.5741786653709087,
+   "reference_mae_pp": 15.243530191896102,
+   "max_improvement_share_of_reference_mae": 0.052117261961574325,
+   "blocks": 8
+  },
+  {
+   "measure": "SO-PMI 자동 사전 지수",
+   "model": "랜덤포레스트",
+   "feature_group": "B1",
+   "reference": "같은 모델 B0",
+   "point_pp": 0.035596788003557873,
+   "ci_95": [
+    -0.047109793615911014,
+    0.1274955703159919
+   ],
+   "max_improvement_pp": 0.047109793615911014,
+   "max_worsening_pp": 0.1274955703159919,
+   "reference_mae_pp": 14.827077869754808,
+   "max_improvement_share_of_reference_mae": 0.0031772810549547657,
+   "blocks": 8
+  },
+  {
+   "measure": "SO-PMI 자동 사전 지수",
+   "model": "랜덤포레스트",
+   "feature_group": "B2",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.009534859844644718,
+   "ci_95": [
+    -0.5164712825127312,
+    0.4059676939966734
+   ],
+   "max_improvement_pp": 0.5164712825127312,
+   "max_worsening_pp": 0.4059676939966734,
+   "reference_mae_pp": 14.827077869754808,
+   "max_improvement_share_of_reference_mae": 0.03483297835551679,
+   "blocks": 8
+  },
+  {
+   "measure": "SO-PMI 자동 사전 지수",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "reference": "같은 모델 B0",
+   "point_pp": 0.23585068697262707,
+   "ci_95": [
+    0.01602419776513515,
+    0.4561836482229411
+   ],
+   "max_improvement_pp": -0.01602419776513515,
+   "max_worsening_pp": 0.4561836482229411,
+   "reference_mae_pp": 10.121144302994235,
+   "max_improvement_share_of_reference_mae": -0.0015832397291672402,
+   "blocks": 8
+  },
+  {
+   "measure": "SO-PMI 자동 사전 지수",
+   "model": "선형회귀",
+   "feature_group": "B2",
+   "reference": "같은 모델 B0",
+   "point_pp": -0.28597245267751914,
+   "ci_95": [
+    -0.8050277777870911,
+    0.22939198977833297
+   ],
+   "max_improvement_pp": 0.8050277777870911,
+   "max_worsening_pp": 0.22939198977833297,
+   "reference_mae_pp": 10.121144302994235,
+   "max_improvement_share_of_reference_mae": 0.07953920561620013,
    "blocks": 8
   },
   {
@@ -365,54 +558,6 @@
    "max_worsening_pp": 0.10130917177595329,
    "reference_mae_pp": 10.668552675618544,
    "max_improvement_share_of_reference_mae": 0.014633917100443853,
-   "blocks": 5
-  },
-  {
-   "measure": "YouTube LLM 지수",
-   "model": "선형회귀",
-   "feature_group": "Y1",
-   "reference": "같은 모델 B1",
-   "point_pp": -0.014350377002256982,
-   "ci_95": [
-    -0.21647613001529434,
-    0.05703152705216764
-   ],
-   "max_improvement_pp": 0.21647613001529434,
-   "max_worsening_pp": 0.05703152705216764,
-   "reference_mae_pp": 8.830433254947122,
-   "max_improvement_share_of_reference_mae": 0.0245147801659694,
-   "blocks": 5
-  },
-  {
-   "measure": "YouTube LLM 지수",
-   "model": "랜덤포레스트",
-   "feature_group": "Y1",
-   "reference": "같은 모델 B1",
-   "point_pp": -0.01780755874724055,
-   "ci_95": [
-    -0.08643772101997871,
-    0.08241635505420573
-   ],
-   "max_improvement_pp": 0.08643772101997871,
-   "max_worsening_pp": 0.08241635505420573,
-   "reference_mae_pp": 12.819432663144916,
-   "max_improvement_share_of_reference_mae": 0.006742710328241114,
-   "blocks": 5
-  },
-  {
-   "measure": "YouTube LLM 지수",
-   "model": "XGBoost",
-   "feature_group": "Y1",
-   "reference": "같은 모델 B1",
-   "point_pp": 0.18859746100125235,
-   "ci_95": [
-    0.0026594552321032236,
-    0.3459409839398531
-   ],
-   "max_improvement_pp": -0.0026594552321032236,
-   "max_worsening_pp": 0.3459409839398531,
-   "reference_mae_pp": 10.668552675618544,
-   "max_improvement_share_of_reference_mae": -0.00024927985200663905,
    "blocks": 5
   }
  ]

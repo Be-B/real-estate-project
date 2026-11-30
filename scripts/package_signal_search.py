@@ -2,7 +2,11 @@
 
 Aggregates only. Exploratory hypothesis generation: every comparison of the appendix is
 reported, and one Benjamini–Hochberg correction covers all DM absolute-error p-values.
-Run ``python -m housing_workbench.signal_search`` first.
+Run ``python -m housing_workbench.signal_search`` first, then
+``--placebo-runs`` for the item 1-3 runs with an FDR survivor.
+
+Appendix K: the location measure is the classifier location index (seoul-newskl) and the
+topic tone uses classifier title scores; no LLM measure is in the family.
 """
 
 import argparse
@@ -27,7 +31,7 @@ from housing_workbench.signal_search import (
 )
 
 FDR = 0.10
-_H_MEASURES = {"location": "news_location", "lexicon": "news_lexicon"}
+_H_MEASURES = {"location": "news_classifier_location", "lexicon": "news_lexicon"}
 
 
 def _load(root: Path, run_id: str) -> tuple[pd.DataFrame, dict]:
@@ -53,7 +57,7 @@ def _new_runs(root: Path) -> tuple[list[dict], dict, dict]:
             topic = context["topic_tone_feature"]
         base = {
             "item": spec["item"],
-            "measure": "llm_topic_tone" if spec.get("topic_tone") else spec["measure"],
+            "measure": "classifier_topic_tone" if spec.get("topic_tone") else spec["measure"],
             "horizon_months": spec["horizon"],
             "target": spec["target"],
             "subgroup": "all",
@@ -119,7 +123,7 @@ def _subgroups(root: Path) -> tuple[list[dict], dict]:
 
 def _identity_checks(root: Path, runs: dict, subgroup_checks: dict) -> dict:
     output = {}
-    spec, predictions, _ = runs["seoul-sig-topic-h6"]
+    spec, predictions, _ = runs["seoul-sig-ktopic-h6"]
     reference, _ = _load(root, H6_REFERENCES["location"])
     output["topic_run_vs_reference"] = {
         "reference_run": H6_REFERENCES["location"],
@@ -129,7 +133,7 @@ def _identity_checks(root: Path, runs: dict, subgroup_checks: dict) -> dict:
     for run_id, (spec, predictions, _) in runs.items():
         if spec["measure"] != "location" or spec.get("topic_tone"):
             continue
-        twin = run_id.replace("-loc", "-lex")
+        twin = run_id.replace("-kloc", "-lex")
         cross.append(
             {
                 "location_run": run_id,
@@ -166,6 +170,51 @@ def _identity_checks(root: Path, runs: dict, subgroup_checks: dict) -> dict:
     return output
 
 
+def _placebo(root: Path, survivors: list[dict]) -> dict:
+    """Attach the within-district shuffle results for the runs with an FDR survivor."""
+    needed = sorted({row["run_id"] for row in survivors if row["item"] in (1, 2, 3)})
+    runs, by_comparison, missing = [], {}, []
+    for run_id in needed:
+        path = root / run_id / "placebo.json"
+        if not path.exists():
+            missing.append(run_id)
+            continue
+        data = json.loads(path.read_text())
+        shuffled = {}
+        for item in data["shuffled"]:
+            for row in item["comparisons"]:
+                shuffled.setdefault(row["model"], []).append(row["diff"])
+        models = []
+        for row in data["original"]:
+            diffs = shuffled[row["model"]]
+            passed = row["diff"] is not None and row["diff"] < 0 and row["diff"] < min(diffs)
+            entry = {
+                "model": row["model"],
+                "original_diff": row["diff"],
+                "shuffled_diffs": diffs,
+                "shuffled_mean_diff": sum(diffs) / len(diffs),
+                "shuffled_min_diff": min(diffs),
+                "placebo_pass": bool(passed),
+            }
+            models.append(entry)
+            by_comparison[f"{run_id}|{row['model']}"] = entry
+        runs.append(
+            {
+                "run_id": run_id,
+                "seeds": data["seeds"],
+                "b0_replay_identity": data["b0_replay_identity"],
+                "models": models,
+            }
+        )
+    if missing:
+        raise SystemExit(f"가짜 변수 검사 결과가 없습니다: {missing}")
+    return {
+        "rule": "placebo_pass = 원래 diff < 0 이고 다섯 번 섞은 diff의 최솟값보다 작음",
+        "runs": runs,
+        "by_comparison": by_comparison,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts", type=Path, default=Path("artifacts"))
@@ -199,6 +248,10 @@ def main() -> None:
             "raw_p_below_0_05": sum(r["dm_p"] is not None and r["dm_p"] < 0.05 for r in subset),
             "survive_fdr_10pct": sum(r["survives_fdr_10pct"] for r in subset),
         }
+    placebo = _placebo(args.artifacts, survivors)
+    for row in survivors:
+        verdict = placebo["by_comparison"].get(f"{row['run_id']}|{row['model']}")
+        row["placebo_pass"] = None if verdict is None else verdict["placebo_pass"]
     payload = {
         "schema": "signal_search.v1",
         "protocol": "docs/improvement-protocol.md 부록 I (커밋 8769b36, 실행 전 고정)",
@@ -229,9 +282,9 @@ def main() -> None:
                 "jeonse": "면적당 전세가 변동률(%)",
             },
             "measures": {
-                "location": "LLM 라벨·위치 개체명 지수 (seoul-newsloc-v1-panel)",
+                "location": "분류 모델 제목 점수·위치 개체명 지수 (seoul-newskl-v1-panel)",
                 "lexicon": "감성 사전 지수 (seoul-full-news-v1-panel)",
-                "llm_topic_tone": "학습 기간 LDA 상위 4개 주제별 LLM 라벨 평균 (서울 월 단위)",
+                "classifier_topic_tone": "학습 기간 LDA 상위 4개 주제별 분류 모델 제목 점수 평균 (서울 월 단위)",
             },
             "subgroups": {
                 "gangnam3": "강남·서초·송파",
@@ -248,14 +301,19 @@ def main() -> None:
             "주제 비율 상위 4개를 썼습니다. 상위 주제가 부록의 예시(재건축·정비, 대출·금리, 공급·분양, "
             "전세)와 정확히 대응하지는 않으며 실제 상위 단어를 topic_tone에 공개합니다.",
             "주제 논조는 구 단위가 너무 희소해 서울 월 단위로 만들었습니다(제목마다 argmax 주제, "
-            "LLM 라벨 낙관 +1·중립 0·비관 −1의 월 평균, 라벨 없는 제목 제외, 최소 건수 규칙 없음). "
+            "고정 분류 모델 제목 점수 P(긍정) − P(부정)의 월 평균, 최소 건수 규칙 없음). "
             "news_tone과 같이 그 달 기사를 같은 기준 월에 붙였습니다.",
-            "항목 4는 LLM 라벨만 쓰므로 두 뉴스 측정과 교차하지 않고 위치 지수 패널에서 3개 모델 "
-            "B0topic − B0만 검정했습니다(B0은 측정과 무관하며 기준 실행과 동일함을 확인).",
+            "항목 4는 두 뉴스 측정과 교차하지 않고 위치 지수 패널에서 3개 모델 B0topic − B0만 "
+            "검정했습니다(B0은 측정과 무관하며 기준 실행과 동일함을 확인).",
+            "부록 K: 원래 부록 I의 위치 지수와 주제 논조는 LLM 라벨이었으나, 같은 설정에서 측정치만 "
+            "분류 모델 제목 점수로 바꿔 다시 실행하고 FDR 가족을 LLM 없는 항목으로 다시 구성했습니다.",
+            "가짜 변수 검사: FDR 10%를 통과한 비교가 있는 항목 1–3 실행마다 구 안에서 뉴스 두 열의 "
+            "월 순서를 섞어(seed 42–46) 같은 비교를 다시 했습니다. 원래 개선이 다섯 번의 섞은 결과 "
+            "모두보다 크면 placebo_pass로 표시합니다(결과 계산 전 정한 기준).",
             "시장 국면은 서울 전체가 아니라 각 예측 행 구의 기준 월 ret_12m 부호로 나눴습니다. 그 "
             "결과 일부 달에 행이 없는 부분집단은 달력 공백이 생겨 블록 CI를 보류했고, DM은 관측된 "
             "달만으로 계산했습니다. ret_12m이 결측(12개월 전 가격 없음, 모델당 45행)이거나 0인 행은 어느 국면에도 넣지 않았습니다.",
-            "항목 5는 새 적합 없이 기존 6개월 예측(seoul-newsloc-h6-models, seoul-horizon-h6-models)을 "
+            "항목 5는 새 적합 없이 기존 6개월 예측(seoul-newskl-h6-models, seoul-horizon-h6-models)을 "
             "나눠 계산했습니다.",
             "거래량 목표는 로그 변화에 100을 곱한 값이며 거래 0건 행(패널 5행)이 걸린 라벨은 "
             "제외했습니다. '직전 변동률 지속' 기준선은 각 목표의 직전 같은 기간 변화로 바꿨습니다.",
@@ -266,8 +324,10 @@ def main() -> None:
             "구·월 손실을 월마다 평균한 DM은 기간이 겹치는 예측의 자기상관을 HAC로만 보정합니다.",
             "최근 달의 거래 수는 신고 기한(계약 후 30일) 때문에 덜 집계됐을 수 있으나 공표 지연 1개월 "
             "가정을 그대로 썼습니다.",
-            "LLM 라벨은 사람 검증 전이며 사후 지식 누설 가능성이 있습니다.",
+            "분류 모델 제목 점수는 기업 뉴스 호재·악재로 학습된 미검증 대리 지표입니다.",
         ],
+        "llm_excluded": "부록 K에 따라 LLM 라벨 측정치는 가족에서 제외했습니다.",
+        "placebo": placebo,
         "family_size": len(rows),
         "fdr_level": FDR,
         "raw_p_below_0_05": {
@@ -293,6 +353,8 @@ def main() -> None:
                     "dm_p",
                     "bh_q",
                     "favors",
+                    "run_id",
+                    "placebo_pass",
                 )
             }
             for row in survivors

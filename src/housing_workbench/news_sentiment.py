@@ -145,6 +145,7 @@ class PinnedNewsScorer:
         if digest != SAFETENSORS_SHA256:
             raise ValueError("뉴스 감성 모델 safetensors checksum이 고정값과 다릅니다.")
         self.device = "mps" if torch.backends.mps.is_available() else "cpu"
+        self.max_length = MAX_LENGTH
         self._torch = torch
         self._tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
         self._model = AutoModelForSequenceClassification.from_pretrained(
@@ -163,7 +164,7 @@ class PinnedNewsScorer:
 
     def __call__(self, texts: list[str]) -> np.ndarray:
         encoded = self._tokenizer(
-            texts, truncation=True, max_length=MAX_LENGTH, padding=True, return_tensors="pt"
+            texts, truncation=True, max_length=self.max_length, padding=True, return_tensors="pt"
         ).to(self.device)
         with self._torch.inference_mode():
             logits = self._model(**encoded).logits

@@ -132,7 +132,7 @@ def test_topic_tone_is_the_monthly_mean_label_within_argmax_topics():
     labels = pd.DataFrame(
         {
             "title_id": articles.title.map(_title_id),
-            "label": np.where(articles.title.str.contains("상승"), "낙관", "비관"),
+            "polarity": np.where(articles.title.str.contains("상승"), 1.0, -1.0),
         }
     ).iloc[:-1]  # one future title is unlabeled
     table, info = topic_tone(articles, labels, "2020-12", n_topics=3, top=2, tokenizer="regex")

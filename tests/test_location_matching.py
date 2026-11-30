@@ -91,3 +91,32 @@ def test_index_and_panel_cli_add_location_only_articles(tmp_path, capsys):
     bad += ["--dictionary", str(dictionary), "--labels", str(labels)]
     assert lm.main([*bad, "--output", str(tmp_path / "index3")]) == 1
     assert "기존 기사 식별자" in capsys.readouterr().err
+
+
+def test_appendix_k_reindex_builds_three_classifier_indexes(tmp_path):
+    from housing_workbench import wide_news
+
+    news, labels, dictionary = write_inputs(tmp_path)
+    entities = {f"s{i:03d}": "송파구,서울" for i in range(13, 23)}
+    locations = write_locations(tmp_path / "loc", entities)
+    # Classifier-style scores: same sign as the synthetic label, no LLM involved.
+    sign = {"낙관": 0.5, "중립": 0.0, "비관": -0.5}
+    frame = pd.read_csv(labels)
+    scores = tmp_path / "scores.csv"
+    frame.assign(polarity=frame.label.map(sign))[["title_id", "polarity"]].to_csv(
+        scores, index=False
+    )
+    out = tmp_path / "k"
+    command = ["reindex", "--files", str(news), "--locations", str(locations)]
+    command += ["--dictionary", str(dictionary), "--title-scores", str(scores)]
+    assert wide_news.main([*command, "--output", str(out)]) == 0
+    counts = {}
+    for measure in ("k-title", "k-dong", "k-loc"):
+        summary = json.loads((out / measure / "summary.json").read_text())
+        assert "no LLM" in summary["tone_method"] and "tone_definition" in summary
+        counts[measure] = summary["index_after"]["district_rows"]
+    assert counts["k-title"] <= counts["k-dong"] <= counts["k-loc"]
+    index = pd.read_csv(out / "k-loc" / "district_month_index.csv", dtype={"gu_code": str})
+    row = index.set_index(["gu_code", "month"]).loc[("11710", "2023-01")]
+    assert row.news_count == 23
+    assert wide_news.main([*command, "--output", str(out)]) == 1

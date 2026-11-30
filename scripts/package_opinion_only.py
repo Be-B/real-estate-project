@@ -1,5 +1,8 @@
 """Package news-only (N) and YouTube-only (Yo) models (improvement-protocol appendix E).
 
+Appendix K: the LLM news and YouTube groups are excluded; the news location group uses the
+classifier location index (seoul-newskl).
+
 Aggregates only: MAE per model for G0/N/Yo/B0/baselines and same-model paired monthly
 absolute-error differences with moving-block CIs (block = horizon, seed 42; withheld when
 fewer than 5 non-overlapping blocks). Exploratory: the test period was already seen.
@@ -43,11 +46,11 @@ _MEASURES = (
         },
     },
     {
-        "measure": "news_llm",
-        "label": "뉴스 LLM 지수",
+        "measure": "news_classifier_location",
+        "label": "뉴스 분류 모델 위치 지수",
         "group": "N",
-        "runs": {h: f"seoul-oponly-news-llm-h{h}" for h in (6, 12, 24)},
-        "references": {h: f"seoul-newsl-h{h}-models" for h in (6, 12, 24)},
+        "runs": {h: f"seoul-oponly-news-kloc-h{h}" for h in (6, 12, 24)},
+        "references": {h: f"seoul-newskl-h{h}-models" for h in (6, 12, 24)},
     },
     {
         "measure": "youtube_proxy",
@@ -55,13 +58,6 @@ _MEASURES = (
         "group": "Yo",
         "runs": {h: f"seoul-oponly-yt-proxy-h{h}" for h in (6, 12)},
         "references": {h: f"seoul-youtube-aux-v1-h{h}" for h in (6, 12)},
-    },
-    {
-        "measure": "youtube_llm",
-        "label": "YouTube LLM 지수",
-        "group": "Yo",
-        "runs": {h: f"seoul-oponly-yt-llm-h{h}" for h in (6, 12)},
-        "references": {h: f"seoul-youtube-llm-v1-h{h}" for h in (6, 12)},
     },
 )
 
@@ -192,6 +188,10 @@ def main() -> None:
             "models": "선형회귀·랜덤포레스트·XGBoost 기존 고정 설정",
         },
         "deviations": [],
+        "llm_excluded": (
+            "부록 K에 따라 뉴스·YouTube LLM 지수 그룹은 제외했고, 뉴스 위치 지수 그룹은 분류 모델 "
+            "제목 점수로 다시 실행했습니다."
+        ),
         "measures": measures,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

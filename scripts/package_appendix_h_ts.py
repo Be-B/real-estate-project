@@ -135,11 +135,11 @@ def _b0t(panel: pd.DataFrame, trends: pd.DataFrame, as_of: str) -> list[dict]:
     return output
 
 
-def _timeseries(panel: pd.DataFrame, llm_panel: pd.DataFrame) -> dict:
+def _timeseries(panel: pd.DataFrame, title_panel: pd.DataFrame) -> dict:
     series = pd.concat(
         [
             seoul_price_change(panel),
-            seoul_news_mean(llm_panel).rename("tone_llm"),
+            seoul_news_mean(title_panel).rename("tone_title"),
             seoul_news_mean(panel).rename("tone_loc"),
             seoul_article_count(panel).rename("news_count"),
         ],
@@ -149,7 +149,7 @@ def _timeseries(panel: pd.DataFrame, llm_panel: pd.DataFrame) -> dict:
         "pre_test_2014_2021": series.loc[: pd.Period("2021-12", freq="M")],
         "full": series,
     }
-    specs = {"llm": "tone_llm", "location": "tone_loc"}
+    specs = {"title": "tone_title", "location": "tone_loc"}
     results = {}
     for period, data in periods.items():
         results[period] = {
@@ -162,9 +162,9 @@ def _timeseries(panel: pd.DataFrame, llm_panel: pd.DataFrame) -> dict:
         }
     return {
         "definitions": {
-            "price_chg": "median across districts of month-over-month % change in price_per_m2 (seoul-newsloc-v1-panel)",
-            "tone_llm": "mean across districts of news_tone, seoul-newsl-v1-panel (LLM, title district)",
-            "tone_loc": "mean across districts of news_tone, seoul-newsloc-v1-panel (LLM, location entities)",
+            "price_chg": "median across districts of month-over-month % change in price_per_m2 (seoul-newskl-v1-panel)",
+            "tone_title": "mean across districts of news_tone, seoul-newsk-v1-panel (local classifier, title district)",
+            "tone_loc": "mean across districts of news_tone, seoul-newskl-v1-panel (local classifier, location entities)",
             "news_count": "seoul_count (total Seoul articles per month), raw level",
             "var": "levels as defined, constant, AIC lag 1..6; Granger = VAR F test of excluding the causing variable's lags",
             "local_projection": "price_chg_{t+h} on 1-SD shock_t + lags 1..p of all three variables (p = VAR AIC lag), Newey–West maxlags = h",
@@ -176,9 +176,11 @@ def _timeseries(panel: pd.DataFrame, llm_panel: pd.DataFrame) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--panel-dir", type=Path, default=Path("artifacts/seoul-newsloc-v1-panel"))
+    parser.add_argument("--panel-dir", type=Path, default=Path("artifacts/seoul-newskl-v1-panel"))
     parser.add_argument(
-        "--llm-panel", type=Path, default=Path("artifacts/seoul-newsl-v1-panel/district_month.csv")
+        "--title-panel",
+        type=Path,
+        default=Path("artifacts/seoul-newsk-v1-panel/district_month.csv"),
     )
     parser.add_argument("--events", type=Path, default=Path("data/reference/policy_events.csv"))
     parser.add_argument("--trends-dir", type=Path, default=Path("data/raw/google-trends"))
@@ -190,7 +192,7 @@ def main() -> None:
     bundle = load_bundle(args.panel_dir)
     panel = bundle.panel
     as_of = pd.Timestamp(bundle.manifest["data_as_of"]).strftime("%Y-%m")
-    llm_panel = pd.read_csv(args.llm_panel, dtype={"gu_code": str})
+    title_panel = pd.read_csv(args.title_panel, dtype={"gu_code": str})
     events = pd.read_csv(args.events, dtype=str, keep_default_na=False)
 
     trends_info, trends = _trends(args.trends_dir, args.fetch_trends)
@@ -216,14 +218,18 @@ def main() -> None:
             "7: 'pre-test' period is 2014-02..2021-12 because the first price change needs 2014-01 as base.",
             "8: post − pre uses k = +1..+6 minus k = −3..−1 (k = 0 excluded); events without a complete −3..+6 window are dropped; block bootstrap resamples calendar years of announcements (≥5 year blocks required).",
         ],
+        "llm_excluded": (
+            "부록 K에 따라 LLM 라벨 방향 지수 대신 고정 한국어 분류 모델 지수(제목 구 이름·위치 "
+            "개체명)로 다시 계산했습니다."
+        ),
         "search_trends": search,
-        "seoul_timeseries": _timeseries(panel, llm_panel),
+        "seoul_timeseries": _timeseries(panel, title_panel),
         "event_study": event_study(change, events, seed=42),
         "inputs_sha256": {
             "panel": hashlib.sha256(
                 (args.panel_dir / "district_month.csv").read_bytes()
             ).hexdigest(),
-            "llm_panel": hashlib.sha256(args.llm_panel.read_bytes()).hexdigest(),
+            "title_panel": hashlib.sha256(args.title_panel.read_bytes()).hexdigest(),
             "events": hashlib.sha256(args.events.read_bytes()).hexdigest(),
         },
     }

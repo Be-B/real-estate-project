@@ -1,6 +1,9 @@
 """Package improvement-protocol appendix H items 1-5 (formal tests, direction, N on the
 location panel, B0v news attention, B0g Gangnam spillover).
 
+Appendix K: LLM measures are excluded; the location measure is the classifier location index
+(seoul-newskl) and the legal-dong classifier index (seoul-newskd) is added.
+
 Aggregates only. Exploratory: the test period was already seen, no multiple-comparison
 correction, every computed comparison is reported.
 """
@@ -28,13 +31,14 @@ _NEWS_RUNS = {
         24: "seoul-full-news-v1-models",
     },
     "news_classifier": {h: f"seoul-newsk-h{h}-models" for h in (6, 12, 24)},
-    "news_llm": {h: f"seoul-newsl-h{h}-models" for h in (6, 12, 24)},
-    "news_location": {h: f"seoul-newsloc-h{h}-models" for h in (6, 12, 24)},
+    "news_classifier_dong": {h: f"seoul-newskd-h{h}-models" for h in (6, 12, 24)},
+    "news_classifier_location": {h: f"seoul-newskl-h{h}-models" for h in (6, 12, 24)},
 }
 _YOUTUBE_RUNS = {
     "youtube_proxy": {h: f"seoul-youtube-aux-v1-h{h}" for h in (6, 12)},
-    "youtube_llm": {h: f"seoul-youtube-llm-v1-h{h}" for h in (6, 12)},
 }
+# seoul-feath-* ran on the LLM location panel; only tone-free groups are compared or shown.
+_TONE_FREE = ["baseline", "S0", "B0", "B0v", "B0g"]
 _MEAN = ("과거 평균", "baseline")
 _DIFF_KEYS = (
     "model",
@@ -145,10 +149,11 @@ def _trim(rows: list[dict]) -> list[dict]:
 
 
 def _feature_additions(root: Path, horizon: int) -> dict:
-    run_id, reference = f"seoul-feath-h{horizon}", f"seoul-newsloc-h{horizon}-models"
+    run_id, reference = f"seoul-feath-h{horizon}", f"seoul-newskl-h{horizon}-models"
     if not (root / run_id).exists():
         return {"horizon_months": horizon, "status": "pending"}
     predictions, context = _load(root, run_id)
+    predictions = predictions.loc[predictions.feature_group.isin(_TONE_FREE)]
     metrics = pd.read_csv(root / run_id / "metrics.csv")
     seed = int(context["seed"])
     output = {
@@ -185,6 +190,7 @@ def _feature_additions(root: Path, horizon: int) -> dict:
     }
     new = pd.read_csv(root / run_id / "rolling_audit/predictions.csv", dtype={"gu_code": str})
     old = pd.read_csv(root / reference / "rolling_audit/predictions.csv", dtype={"gu_code": str})
+    new = new.loc[new.feature_group.isin(_TONE_FREE)]
     new["month"] = new.fold.astype(str) + ":" + new.month
     old["month"] = old.fold.astype(str) + ":" + old.month
     output["identity_check"]["rolling_audit"] = _opinion._identity(new, old)
@@ -214,9 +220,9 @@ def main() -> None:
                 vs_mean.extend(_vs_mean(predictions, horizon, base))
                 direction.extend(_direction(predictions, base))
     opinion_spec = {
-        "runs": {h: f"seoul-oponly-news-loc-h{h}" for h in (6, 12, 24)},
+        "runs": {h: f"seoul-oponly-news-kloc-h{h}" for h in (6, 12, 24)},
         "group": "N",
-        "references": {h: f"seoul-newsloc-h{h}-models" for h in (6, 12, 24)},
+        "references": {h: f"seoul-newskl-h{h}-models" for h in (6, 12, 24)},
     }
     payload = {
         "schema": "appendix_h_core.v1",
@@ -252,7 +258,15 @@ def main() -> None:
             "독립이 아닙니다. 부록 H가 단위를 정하지 않아 구·월 행 전체를 썼으며 p값은 낙관적입니다.",
             "24개월 예측은 T = 34개월에 HAC 시차 23이라 장기분산 추정이 불안정하고 HLN 보정이 "
             "매우 큽니다. 계산은 고정 설정대로 했으며 해석에 주의가 필요합니다.",
+            "B0v·B0g 실행(seoul-feath-*)은 부록 H 당시 위치 개체명 패널에서 돌렸습니다. 이 패널의 "
+            "news_count는 분류 모델 위치 패널과 같고 B0v·B0g는 방향 점수를 쓰지 않으므로 다시 "
+            "학습하지 않았으며, 방향 점수가 들어간 B1 행은 공개하지 않습니다. 같은 변수군 예측은 "
+            "seoul-newskl과 비교합니다.",
         ],
+        "llm_excluded": (
+            "부록 K에 따라 LLM 라벨 뉴스 지수와 YouTube LLM 지수는 제외하고 분류 모델 지수(구 이름·"
+            "법정동·위치 개체명)로 다시 계산했습니다."
+        ),
         "formal_tests": {
             "news_vs_b0": {"summary": _summaries(news_vs_b0), "tests": news_vs_b0},
             "y1_vs_b1": {"summary": _summaries(y1_vs_b1), "tests": y1_vs_b1},
@@ -260,12 +274,12 @@ def main() -> None:
         },
         "direction": direction,
         "opinion_only_location": {
-            "panel": "seoul-newsloc-v1-panel",
+            "panel": "seoul-newskl-v1-panel",
             "settings": "train --opinion-only --feature-ablation, 시험 시작 2022-01, rolling 5회(6개월)",
             "horizons": [_opinion._run(opinion_spec, h, args.artifacts) for h in (6, 12, 24)],
         },
         "feature_additions": {
-            "panel": "seoul-newsloc-v1-panel",
+            "panel": "seoul-newsloc-v1-panel (news_count는 seoul-newskl-v1-panel과 같음)",
             "settings": (
                 "train --news-attention-feature --gangnam-spillover-feature --feature-ablation, "
                 "시험 시작 2022-01, rolling 5회(6개월)"

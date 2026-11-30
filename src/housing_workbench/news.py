@@ -143,6 +143,10 @@ def read_news(path: str | Path) -> pd.DataFrame:
     exclusion = columns.get(_normalized_header("분석제외 여부"))
     if exclusion is not None:
         raw = raw.loc[raw[exclusion].astype(str).str.strip().eq("")].copy()
+    # Provider exports occasionally contain a fully blank row (counted in the UI total).
+    blank = raw.astype(str).apply(lambda column: column.str.strip()).eq("").all(axis=1)
+    if blank.any():
+        raw = raw.loc[~blank].copy()
     selected: dict[str, str] = {}
     for canonical, aliases in ALIASES.items():
         found = next(
@@ -203,7 +207,8 @@ def read_news(path: str | Path) -> pd.DataFrame:
     frame = frame.sort_values(["published_at", "article_id"]).reset_index(drop=True)
     frame.attrs["quality"] = {
         "export_rows": original_count,
-        "after_provider_exclusions": len(raw),
+        "after_provider_exclusions": len(raw) + int(blank.sum()),
+        "blank_rows_dropped": int(blank.sum()),
         "normalized_articles": len(frame),
     }
     return frame

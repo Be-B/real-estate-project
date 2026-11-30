@@ -353,9 +353,21 @@ PANEL_LABEL = "실거래·금리·뉴스(LLM 지수, 구·법정동 이름 매�
 
 
 def build_panel(
-    bundle_dir: Path, index_dir: Path, run_id: str, output: Path, label: str = PANEL_LABEL
+    bundle_dir: Path,
+    index_dir: Path,
+    run_id: str,
+    output: Path,
+    label: str = PANEL_LABEL,
+    *,
+    measurement: str = LLM_MEASUREMENT,
+    model: dict | None = None,
+    new_inputs: bool = False,
 ) -> pd.DataFrame:
-    """Replace the panel news columns with the dong-expanded index; record provenance."""
+    """Replace the panel news columns with the dong-expanded index; record provenance.
+
+    ``new_inputs`` (appendix J) accepts an index built from a different article set: the
+    panel's ``news.inputs`` become the index inputs and the count floor check is skipped.
+    """
     from housing_workbench.artifacts import load_bundle, validate_panel
 
     if output.exists():
@@ -374,10 +386,10 @@ def build_panel(
         raise ValueError("동 매칭 summary.json 형식이 유효하지 않습니다.") from error
     if _sha256(index_path) != expected:
         raise ValueError("구·월 지수 파일 checksum이 summary와 다릅니다.")
-    if summary.get("measurement") != LLM_MEASUREMENT or "matching_rule" not in summary:
+    if summary.get("measurement") != measurement or "matching_rule" not in summary:
         raise ValueError("동 매칭 LLM 지수 summary가 아닙니다.")
     supplied = {item["name"]: item["sha256"] for item in summary.get("inputs", [])}
-    if supplied != {item["name"]: item["sha256"] for item in previous["inputs"]}:
+    if not new_inputs and supplied != {i["name"]: i["sha256"] for i in previous["inputs"]}:
         raise ValueError("지수에 사용한 뉴스 파일이 기존 패널의 뉴스 입력과 다릅니다.")
     index = pd.read_csv(index_path, dtype={"gu_code": str, "month": str})
     if list(index.columns) != INDEX_COLUMNS or index.duplicated(["gu_code", "month"]).any():
@@ -391,7 +403,10 @@ def build_panel(
     if merged.news_tone.isna().ne(merged.news_missing.astype(str).str.lower().eq("true")).any():
         raise ValueError("지수 결측 표시가 일치하지 않습니다.")
     observed = merged.news_count_panel.notna()
-    if not merged.news_count[observed].ge(merged.news_count_panel[observed]).all():
+    if (
+        not new_inputs
+        and not merged.news_count[observed].ge(merged.news_count_panel[observed]).all()
+    ):
         raise ValueError(
             "확장 매칭 구 기사 수가 기존 패널보다 작습니다. 같은 기사 집합인지 확인하세요."
         )
@@ -419,7 +434,8 @@ def build_panel(
         "seoul_fallback_share": summary["index_after"]["seoul_fallback_share"],
         "min_articles": summary["coverage"].get("min_articles", MIN_ARTICLES),
         "validated_direction_measure": False,
-        "model": {
+        "model": model
+        or {
             "id": FULL_MODEL,
             "revision": "API alias at run time",
             "safetensors_sha256": None,
@@ -436,6 +452,10 @@ def build_panel(
             "seoul_fallback_share_before": summary["index_before"]["seoul_fallback_share"],
         },
     }
+    if new_inputs:
+        news["inputs"] = summary["inputs"]
+        # acquisition/quality_by_file still describe the parent panel's original exports.
+        news["inputs_replaced_from_parent"] = True
     manifest.update(
         {
             "run_id": run_id,

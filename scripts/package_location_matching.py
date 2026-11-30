@@ -1,4 +1,9 @@
-"""Package BigKinds location-entity district assignment results (appendix F): aggregates only."""
+"""Package BigKinds location-entity district assignment results (appendix F, re-run under K).
+
+Appendix K replaces the LLM title labels with the pinned local classifier title score; the
+primary district rule is unchanged. The secondary (short-name) rule was not re-run.
+Aggregates only.
+"""
 
 import argparse
 import hashlib
@@ -9,7 +14,6 @@ from pathlib import Path
 import pandas as pd
 
 from housing_workbench.clustering import cluster_districts
-from housing_workbench.news_inference import paired_news_gain
 from housing_workbench.plan_tests import (
     CLUSTER_TRAINING_END,
     panel_as_of_month,
@@ -19,11 +23,12 @@ from housing_workbench.plan_tests import (
 ROOT = Path(__file__).resolve().parents[1]
 PANELS = {
     "lexicon": Path("artifacts/seoul-full-news-v1-panel"),
-    "llm_gu_name": Path("artifacts/seoul-newsl-v1-panel"),
-    "llm_location": Path("artifacts/seoul-newsloc-v1-panel"),
+    "classifier_gu_name": Path("artifacts/seoul-newsk-v1-panel"),
+    "classifier_location": Path("artifacts/seoul-newskl-v1-panel"),
 }
 NO_NEWS_GROUPS = ["baseline", "S0", "B0"]
 REDOWNLOAD_PERIODS = ["2017Q4", "2018Q3", "2019Q4"]
+NOTE = "부록 K: 30건 오배정 점검은 AI 에이전트가 판정했으므로 제외했습니다. 배정 정확도는 사람 점검 전입니다."
 DEVIATIONS = [
     {
         "item": "data",
@@ -34,8 +39,8 @@ DEVIATIONS = [
             "버렸습니다."
         ),
         "reason": (
-            "빅카인즈가 수집 이후 기사를 추가 색인한 것으로 보이며, 기존 제목·LLM 라벨과 같은 기사 "
-            "집합을 유지하기 위해서입니다."
+            "빅카인즈가 수집 이후 기사를 추가 색인한 것으로 보이며, 기존 제목과 같은 기사 집합을 "
+            "유지하기 위해서입니다."
         ),
     },
     {
@@ -74,7 +79,7 @@ def _classifier_module():
 
 
 def _identity(new_models: Path, reference: Path) -> dict:
-    """News-free groups must reproduce the title-only LLM run exactly."""
+    """News-free groups must reproduce the title-only classifier run exactly."""
     keys = ["model", "feature_group", "gu_code", "month"]
     frames = []
     for directory in (new_models, reference):
@@ -99,14 +104,14 @@ def _rq3() -> dict:
     clustering = cluster_districts(lexicon, training_end=CLUSTER_TRAINING_END, seed=42)
     assignments = pd.DataFrame(clustering["assignments"])
     runs = []
-    for measure in ("llm_location", "llm_gu_name"):
+    for measure in ("classifier_location", "classifier_gu_name"):
         directory = PANELS[measure]
         panel = pd.read_csv(directory / "district_month.csv", dtype={"gu_code": str})
         manifest = json.loads((directory / "manifest.json").read_text())
         runs.append(
             {
                 "measure": measure,
-                "role": "rerun" if measure == "llm_location" else "reference",
+                "role": "rerun" if measure == "classifier_location" else "reference",
                 "panel_run_id": manifest["run_id"],
                 "panel_sha256": _sha256(directory / "district_month.csv"),
                 **rq3_interaction_test(
@@ -127,16 +132,17 @@ def _rq3() -> dict:
     }
 
 
-def _index_block(summary: dict) -> dict:
+def _index_block(summary: dict, match: dict) -> dict:
     if (
         _sha256(Path(summary["_dir"]) / "district_month_index.csv")
         != (summary["files"]["district_month_index.csv"]["sha256"])
     ):
         raise SystemExit("district_month_index.csv checksum does not match summary.json")
     return {
-        "rule": summary["rule"],
+        "rule": "primary",
         "matching_rule": summary["matching_rule"],
-        "match": summary["match"],
+        "tone_method": summary["tone_method"],
+        "match": match,
         "seoul_fallback_share": summary["index_after"]["seoul_fallback_share"],
         "district_rows": summary["index_after"]["district_rows"],
         "index_stats": summary["index_stats"],
@@ -146,26 +152,25 @@ def _index_block(summary: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--index-root", type=Path, default=Path("data/processed/location-v1"))
+    parser.add_argument("--k-root", type=Path, default=Path("data/processed/k-classifier-v1"))
     parser.add_argument("--locations", type=Path, default=Path("data/raw/bigkinds-loc"))
-    parser.add_argument(
-        "--title-only-summary",
-        type=Path,
-        default=Path("data/processed/dong-matching-v1/summary.json"),
-    )
     parser.add_argument(
         "--output", type=Path, default=Path("public_artifacts/current/location_matching.json")
     )
     args = parser.parse_args()
     helper = _classifier_module()
-    summaries = {}
-    for rule in ("primary", "secondary"):
-        directory = args.index_root / rule
-        summaries[rule] = {
-            **json.loads((directory / "summary.json").read_text()),
-            "_dir": str(directory),
+    k = {
+        m: {
+            **json.loads((args.k_root / m / "summary.json").read_text()),
+            "_dir": str(args.k_root / m),
         }
+        for m in ("k-title", "k-dong", "k-loc")
+    }
+    # Assignment counts (tone-independent) come from the appendix-F primary run.
+    match = json.loads((args.index_root / "primary" / "summary.json").read_text())["match"]
+    if k["k-loc"]["coverage"]["articles_with_district_mention"] != match["with_district_after"]:
+        raise SystemExit("appendix K location assignment differs from the appendix-F assignment")
     review = json.loads((args.index_root / "primary" / "fp_review.json").read_text())
-    title_only = json.loads(args.title_only_summary.read_text())
     sidecars = [json.loads(p.read_text()) for p in sorted(args.locations.glob("NewsResult_*.json"))]
     changed = [s for s in sidecars if s["checks"]["ids_only_new"]]
     if any(s["checks"]["ids_only_earlier"] for s in sidecars):
@@ -173,14 +178,14 @@ def main() -> None:
 
     horizons = []
     for horizon in (24, 6, 12):
-        models = Path(f"artifacts/seoul-newsloc-h{horizon}-models")
-        reference = Path(f"artifacts/seoul-newsl-h{horizon}-models")
+        models = Path(f"artifacts/seoul-newskl-h{horizon}-models")
+        reference = Path(f"artifacts/seoul-newsk-h{horizon}-models")
         block = helper._horizon(
-            horizon, models, Path(f"artifacts/seoul-newsloc-h{horizon}-research"), reference
+            horizon, models, Path(f"artifacts/seoul-newskl-h{horizon}-research"), reference
         )
         block["location_vs_b0"] = block.pop("classifier_vs_b0")
-        block["location_vs_llm_title"] = [
-            {**row, "reference_group": f"{row['feature_group']} LLM 지수(제목 구 이름만)"}
+        block["location_vs_title"] = [
+            {**row, "reference_group": f"{row['feature_group']} 분류 모델 지수(제목 구 이름만)"}
             for row in block.pop("classifier_vs_lexicon")
         ]
         block["location_vs_mean_baseline"] = block.pop("classifier_vs_mean_baseline")
@@ -188,25 +193,17 @@ def main() -> None:
             {
                 "model": r["model"],
                 "feature_group": r["feature_group"],
-                "mae_pp_llm_title": r["mae_pp_lexicon"],
-                "mae_pp_llm_location": r["mae_pp_classifier"],
+                "mae_pp_title": r["mae_pp_lexicon"],
+                "mae_pp_location": r["mae_pp_classifier"],
             }
             for r in block["news_mae"]
         ]
         block["identity_check"] = _identity(models, reference)
         horizons.append(block)
 
-    secondary_models = Path("artifacts/seoul-newsloc2-h6-models")
-    secondary_gain = paired_news_gain(
-        pd.read_csv(secondary_models / "predictions.csv", dtype={"gu_code": str, "month": str}),
-        horizon=6,
-        seed=42,
-    )
-    secondary_vs_b0 = [helper._pick(row, helper._CI_KEYS) for row in secondary_gain["comparisons"]]
     identity = [h["identity_check"] for h in horizons]
-    identity.append(_identity(secondary_models, Path("artifacts/seoul-newsl-h6-models")))
     if not all(item["equal"] for item in identity):
-        raise SystemExit("news-free predictions differ from the title-only LLM runs")
+        raise SystemExit("news-free predictions differ from the title-only classifier runs")
 
     deviations = [dict(item) for item in DEVIATIONS]
     deviations[0]["actual"] = deviations[0]["actual"].format(
@@ -224,38 +221,50 @@ def main() -> None:
         }
         for s in changed
     ]
-    primary = summaries["primary"]
+    deviations.append(
+        {
+            "item": "appendix K",
+            "protocol": "부록 F 주 규칙·보조 규칙 지수로 B1·B2 재평가",
+            "actual": (
+                "LLM 라벨 대신 고정 한국어 분류 모델 제목 점수로 주 규칙 지수만 다시 만들어 "
+                "평가했습니다. 보조 규칙(약칭) 지수는 다시 실행하지 않았습니다."
+            ),
+            "reason": "부록 K(LLM 완전 배제)는 주 규칙 재평가만 정했습니다.",
+        }
+    )
+    primary = k["k-loc"]
     payload = {
         "schema": "location_matching.v1",
         "protocol": "docs/improvement-protocol.md#부록-f-빅카인즈-위치-개체명으로-구-배정-2026-11-29-결과-계산-전-고정",
-        "item": "F 빅카인즈 위치 개체명으로 구 배정",
+        "item": "F 빅카인즈 위치 개체명으로 구 배정 (부록 K: 분류 모델 점수로 재실행)",
         "status": "exploratory",
         "notice": (
-            "시험 기간을 이미 본 뒤의 탐색적 분석입니다. 방향 점수는 사람 검증 전의 LLM 라벨이며, "
-            "차이는 같은 모델의 절대오차 차이(음수가 개선)이고 다중 비교 보정은 하지 않았습니다."
+            "시험 기간을 이미 본 뒤의 탐색적 분석입니다. 방향 점수는 고정 한국어 분류 모델의 제목 "
+            "점수(로컬 추론, 사람 검증 전)이며, 차이는 같은 모델의 절대오차 차이(음수가 개선)이고 "
+            "다중 비교 보정은 하지 않았습니다."
         ),
+        "llm_excluded": "부록 K에 따라 LLM 라벨 지수 결과는 제외했습니다.",
         "source": {
             "location_files": len(sidecars),
             "projection": "article_id and 위치 (location entities) only, private; originals deleted",
-            "articles_with_location_field": primary["match"]["with_location_field"],
-            "articles": primary["match"]["articles"],
+            "articles_with_location_field": match["with_location_field"],
+            "articles": match["articles"],
         },
         "seoul_fallback_share": {
-            "llm_title_gu_name": title_only["index_before"]["seoul_fallback_share"],
-            "llm_title_gu_or_dong": primary["index_before"]["seoul_fallback_share"],
+            "title_gu_name": k["k-title"]["index_after"]["seoul_fallback_share"],
+            "title_gu_or_dong": k["k-dong"]["index_after"]["seoul_fallback_share"],
             "primary": primary["index_after"]["seoul_fallback_share"],
-            "secondary": summaries["secondary"]["index_after"]["seoul_fallback_share"],
             "rows": primary["coverage"]["district_month_rows"],
         },
-        "primary": _index_block(primary),
-        "secondary": _index_block(summaries["secondary"]),
-        "false_positive_review": {k: v for k, v in review.items() if k != "reviewed_at"},
-        "horizons": horizons,
-        "secondary_h6_vs_b0": {
-            "run": secondary_models.name,
-            "horizon_months": 6,
-            "comparisons": secondary_vs_b0,
+        "primary": _index_block(primary, match),
+        "false_positive_review": {
+            "status": "excluded_appendix_k",
+            "note": NOTE,
+            "sample_size": review["sample_size"],
+            # Mechanical counts (no judgement), computed after the review.
+            "post_hoc_descriptive": review["post_hoc_descriptive"],
         },
+        "horizons": horizons,
         "identity_checks": identity,
         "rq3_primary_rerun": _rq3(),
         "deviations": deviations,
@@ -265,9 +274,9 @@ def main() -> None:
             "주 규칙의 정식 이름 '중구'·'강서구'는 다른 시도에도 있고, '중동'은 중동 지역 뜻으로도 "
             "쓰입니다. 이 이름만으로 새로 배정된 기사 수는 false_positive_review.post_hoc_descriptive에 "
             "사후 서술값으로 있습니다.",
-            "보조 규칙의 약칭(예: '강남', '강북')은 자치구가 아닌 넓은 권역을 뜻하는 경우가 많습니다.",
-            "구 배정 기사가 크게 늘어 서울 값 대체가 거의 사라졌지만, 배정의 정확도는 30건 단일 "
-            "검토자 점검뿐입니다.",
+            "구 배정 기사가 크게 늘어 서울 값 대체가 거의 사라졌지만, 배정의 정확도는 사람이 "
+            "점검하지 않았습니다.",
+            "제목 분류 모델은 기업 뉴스 호재·악재로 학습된 모델이라 집값 방향을 직접 재지 않습니다.",
         ],
         "original_text_public": False,
     }

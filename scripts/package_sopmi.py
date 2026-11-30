@@ -43,7 +43,7 @@ def _sha256(path: Path) -> str:
 
 
 def _identity(new_dir: Path, old_dir: Path) -> dict:
-    """Groups without the news tone must reproduce the LLM-index run exactly."""
+    """Groups without the news tone must reproduce the classifier-index run exactly."""
     keys = ["model", "feature_group", "gu_code", "month"]
     frames = []
     for directory in (new_dir, old_dir):
@@ -72,12 +72,13 @@ def _words(lexicon: pd.DataFrame, side: str) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--scores", type=Path, default=Path("data/processed/sopmi-v1"))
-    parser.add_argument("--llm-scores", type=Path, default=Path("data/processed/llm-tone-v1"))
+    parser.add_argument(
+        "--reference-scores", type=Path, default=Path("data/processed/news-sentiment-v1")
+    )
     parser.add_argument("--output", type=Path, default=Path("public_artifacts/current/sopmi.json"))
     args = parser.parse_args()
     helper = _classifier_module()
     summary = json.loads((args.scores / "summary.json").read_text())
-    agreement = json.loads((args.scores / "llm_agreement.json").read_text())
     index_path = args.scores / "district_month_index.csv"
     for name, path in (
         ("district_month_index.csv", index_path),
@@ -89,7 +90,9 @@ def main() -> None:
         args.scores / "lexicon.csv", keep_default_na=False, na_values={"side": [""]}
     )
     index = pd.read_csv(index_path, dtype={"gu_code": str})
-    llm_index = pd.read_csv(args.llm_scores / "district_month_index.csv", dtype={"gu_code": str})
+    reference_index = pd.read_csv(
+        args.reference_scores / "district_month_index.csv", dtype={"gu_code": str}
+    )
     fallback = index.loc[index.used_seoul_fallback]
     seoul = (
         index.groupby("month")
@@ -102,13 +105,13 @@ def main() -> None:
     horizons = []
     for horizon in (24, 6, 12):
         models = Path(f"artifacts/seoul-newss-h{horizon}-models")
-        llm_models = Path(f"artifacts/seoul-newsl-h{horizon}-models")
+        reference = Path(f"artifacts/seoul-newsk-h{horizon}-models")
         block = helper._horizon(
-            horizon, models, Path(f"artifacts/seoul-newss-h{horizon}-research"), llm_models
+            horizon, models, Path(f"artifacts/seoul-newss-h{horizon}-research"), reference
         )
         block["sopmi_vs_b0"] = block.pop("classifier_vs_b0")
-        block["sopmi_vs_llm"] = [
-            {**row, "reference_group": f"{row['feature_group']} LLM 지수"}
+        block["sopmi_vs_classifier"] = [
+            {**row, "reference_group": f"{row['feature_group']} 분류 모델 지수"}
             for row in block.pop("classifier_vs_lexicon")
         ]
         block["sopmi_vs_mean_baseline"] = block.pop("classifier_vs_mean_baseline")
@@ -116,28 +119,35 @@ def main() -> None:
             {
                 "model": r["model"],
                 "feature_group": r["feature_group"],
-                "mae_pp_llm": r["mae_pp_lexicon"],
+                "mae_pp_classifier": r["mae_pp_lexicon"],
                 "mae_pp_sopmi": r["mae_pp_classifier"],
             }
             for r in block["news_mae"]
         ]
-        llm_research = json.loads(
-            Path(f"artifacts/seoul-newsl-h{horizon}-research/research.json").read_text()
+        reference_research = json.loads(
+            Path(f"artifacts/seoul-newsk-h{horizon}-research/research.json").read_text()
         )
-        block["rq1_llm_reference"] = helper._pick(llm_research["news_hypothesis"], helper._RQ1_KEYS)
-        block["identity_check"] = _identity(models, llm_models)
+        block["rq1_classifier_reference"] = helper._pick(
+            reference_research["news_hypothesis"], helper._RQ1_KEYS
+        )
+        block["identity_check"] = _identity(models, reference)
         horizons.append(block)
     if not all(h["identity_check"]["identical"] for h in horizons):
-        raise SystemExit("baseline/S0/B0 예측이 LLM 지수 실행과 다릅니다.")
+        raise SystemExit("baseline/S0/B0 예측이 분류 모델 지수 실행과 다릅니다.")
     seeds = lexicon.loc[lexicon.seed].sort_values("so", ascending=False)
     payload = {
         "schema": "sopmi.v1",
         "protocol": "docs/improvement-protocol.md#부록-g-llm-없이-자동-구축한-감성-사전-2026-11-29-결과-계산-전-고정",
         "status": "exploratory",
         "measurement": summary["measurement"],
-        "notice": summary["notice"],
+        "notice": (
+            "외부 모델 없이 2014~2021년 뉴스 제목의 공출현(SO-PMI)으로 자동 구축한 주택가격 방향 "
+            "사전 점수입니다. 사람 라벨로 검증하지 않았습니다."
+        ),
+        "llm_excluded": "부록 K에 따라 LLM 라벨과의 비교·일치 지표는 제외했습니다.",
         "limitations": [
-            *summary["limitations"],
+            "사람 라벨 검증 전입니다.",
+            *(line for line in summary["limitations"] if "LLM" not in line),
             "공출현 횟수에만 +1 평활(사전 설정의 '+1 평활'을 구현한 선택)을 하면, 드문 부정 씨앗(예: 내림세·폭락)과 "
             "한 번도 같이 나오지 않은 드물거나 중간 빈도의 단어가 그 씨앗과 양의 PMI를 얻어 후보의 96%가 음의 SO로 "
             "밀리고, 이 부풀림을 피한 '아파트'·'정부' 같은 흔한 일반어가 긍정 사전 위쪽에 남습니다. 그 결과 대부분의 제목 점수가 양수이며 이는 사전 설정 그대로의 결과입니다.",
@@ -163,9 +173,8 @@ def main() -> None:
         "index_stats": summary["index_stats"],
         "seoul_fallback_share": {
             "sopmi": float(index.used_seoul_fallback.mean()),
-            "llm_reference": float(llm_index.used_seoul_fallback.mean()),
+            "classifier_reference": float(reference_index.used_seoul_fallback.mean()),
         },
-        "llm_agreement": agreement,
         "human_validation": {"sample_rows": 300, "labeled": False},
         "seoul_monthly": seoul.to_dict(orient="records"),
         "horizons": horizons,

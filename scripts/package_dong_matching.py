@@ -1,4 +1,8 @@
-"""Package legal-dong district matching results (improvement-protocol appendix D-2): aggregates only."""
+"""Package legal-dong district matching results (appendix D-2, re-run under appendix K).
+
+Appendix K replaces the LLM title labels with the pinned local classifier title score; the
+district assignment is unchanged. Aggregates only.
+"""
 
 import argparse
 import hashlib
@@ -18,9 +22,10 @@ from housing_workbench.plan_tests import (
 ROOT = Path(__file__).resolve().parents[1]
 PANELS = {
     "lexicon": Path("artifacts/seoul-full-news-v1-panel"),
-    "llm_gu_name": Path("artifacts/seoul-newsl-v1-panel"),
-    "llm_dong": Path("artifacts/seoul-newsd-v1-panel"),
+    "classifier_gu_name": Path("artifacts/seoul-newsk-v1-panel"),
+    "classifier_dong": Path("artifacts/seoul-newskd-v1-panel"),
 }
+NOTE = "부록 K: 30건 오배정 점검은 AI 에이전트가 판정했으므로 제외했습니다. 배정 정확도는 사람 점검 전입니다."
 DEVIATIONS = [
     {
         "item": "matching",
@@ -65,14 +70,14 @@ def _rq3() -> dict:
     clustering = cluster_districts(lexicon, training_end=CLUSTER_TRAINING_END, seed=42)
     assignments = pd.DataFrame(clustering["assignments"])
     runs = []
-    for measure in ("llm_dong", "llm_gu_name"):
+    for measure in ("classifier_dong", "classifier_gu_name"):
         directory = PANELS[measure]
         panel = pd.read_csv(directory / "district_month.csv", dtype={"gu_code": str})
         manifest = json.loads((directory / "manifest.json").read_text())
         runs.append(
             {
                 "measure": measure,
-                "role": "rerun" if measure == "llm_dong" else "reference",
+                "role": "rerun" if measure == "classifier_dong" else "reference",
                 "panel_run_id": manifest["run_id"],
                 "panel_sha256": _sha256(directory / "district_month.csv"),
                 **rq3_interaction_test(
@@ -96,6 +101,7 @@ def _rq3() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--index-dir", type=Path, default=Path("data/processed/dong-matching-v1"))
+    parser.add_argument("--k-dir", type=Path, default=Path("data/processed/k-classifier-v1/k-dong"))
     parser.add_argument(
         "--dictionary", type=Path, default=Path("data/reference/seoul_dong_to_gu.csv")
     )
@@ -104,11 +110,15 @@ def main() -> None:
     )
     args = parser.parse_args()
     helper = _classifier_module()
+    # Assignment counts come from the D-2 run (tone-independent); index values from appendix K.
     summary = json.loads((args.index_dir / "summary.json").read_text())
     review = json.loads((args.index_dir / "fp_review.json").read_text())
-    index_path = args.index_dir / "district_month_index.csv"
-    if _sha256(index_path) != summary["files"]["district_month_index.csv"]["sha256"]:
+    k = json.loads((args.k_dir / "summary.json").read_text())
+    index_path = args.k_dir / "district_month_index.csv"
+    if _sha256(index_path) != k["files"]["district_month_index.csv"]["sha256"]:
         raise SystemExit("district_month_index.csv checksum does not match summary.json")
+    if k["coverage"]["articles_with_district_mention"] != summary["match"]["with_district_after"]:
+        raise SystemExit("appendix K dong assignment differs from the D-2 assignment")
     if _sha256(args.dictionary) != summary["dictionary"]["sha256"]:
         raise SystemExit("dictionary checksum does not match summary.json")
     ambiguous = pd.read_csv(args.dictionary.with_name("seoul_dong_ambiguous.csv"))
@@ -117,13 +127,13 @@ def main() -> None:
     for horizon in (24, 6, 12):
         block = helper._horizon(
             horizon,
-            Path(f"artifacts/seoul-newsd-h{horizon}-models"),
-            Path(f"artifacts/seoul-newsd-h{horizon}-research"),
-            Path(f"artifacts/seoul-newsl-h{horizon}-models"),
+            Path(f"artifacts/seoul-newskd-h{horizon}-models"),
+            Path(f"artifacts/seoul-newskd-h{horizon}-research"),
+            Path(f"artifacts/seoul-newsk-h{horizon}-models"),
         )
         block["dong_vs_b0"] = block.pop("classifier_vs_b0")
-        block["dong_vs_llm_gu_name"] = [
-            {**row, "reference_group": f"{row['feature_group']} LLM 지수(구 이름만)"}
+        block["dong_vs_gu_name"] = [
+            {**row, "reference_group": f"{row['feature_group']} 분류 모델 지수(구 이름만)"}
             for row in block.pop("classifier_vs_lexicon")
         ]
         block["dong_vs_mean_baseline"] = block.pop("classifier_vs_mean_baseline")
@@ -131,8 +141,8 @@ def main() -> None:
             {
                 "model": r["model"],
                 "feature_group": r["feature_group"],
-                "mae_pp_llm_gu_name": r["mae_pp_lexicon"],
-                "mae_pp_llm_dong": r["mae_pp_classifier"],
+                "mae_pp_gu_name": r["mae_pp_lexicon"],
+                "mae_pp_dong": r["mae_pp_classifier"],
             }
             for r in block["news_mae"]
         ]
@@ -147,9 +157,11 @@ def main() -> None:
         "item": "D-2 동 이름으로 구 매칭 확장",
         "status": "exploratory",
         "notice": (
-            "시험 기간을 이미 본 뒤의 탐색적 분석입니다. 방향 점수는 사람 검증 전의 LLM 라벨이며, "
-            "차이는 같은 모델의 절대오차 차이(음수가 개선)입니다."
+            "시험 기간을 이미 본 뒤의 탐색적 분석입니다. 방향 점수는 고정 한국어 분류 모델의 제목 "
+            "점수(로컬 추론, 사람 검증 전)이며, 차이는 같은 모델의 절대오차 차이(음수가 개선)입니다."
         ),
+        "llm_excluded": "부록 K에 따라 LLM 라벨 지수 결과는 제외했습니다.",
+        "tone_method": k["tone_method"],
         "matching_rule": summary["matching_rule"],
         "dictionary": {
             "source": "국토교통부 실거래 API 원본(매매·전월세) umdNm, 2014-01~2026-10",
@@ -163,16 +175,23 @@ def main() -> None:
             ],
         },
         "match": match,
-        "false_positive_review": {k: v for k, v in review.items() if k != "reviewed_at"},
-        "seoul_fallback_share": {
-            "before": summary["index_before"]["seoul_fallback_share"],
-            "after": summary["index_after"]["seoul_fallback_share"],
-            "district_rows_before": summary["index_before"]["district_rows"],
-            "district_rows_after": summary["index_after"]["district_rows"],
-            "rows": summary["coverage"]["district_month_rows"],
+        "false_positive_review": {
+            "status": "excluded_appendix_k",
+            "note": NOTE,
+            "sample_size": review["sample_size"],
         },
-        "post_hoc_diagnostic": summary["post_hoc_diagnostic"],
-        "index_stats": summary["index_stats"],
+        "seoul_fallback_share": {
+            "before": k["index_before"]["seoul_fallback_share"],
+            "after": k["index_after"]["seoul_fallback_share"],
+            "district_rows_before": k["index_before"]["district_rows"],
+            "district_rows_after": k["index_after"]["district_rows"],
+            "rows": k["coverage"]["district_month_rows"],
+        },
+        "post_hoc_diagnostic": {
+            key: summary["post_hoc_diagnostic"][key]
+            for key in ("status", "dropped_names", "articles_matching_dropped_names")
+        },
+        "index_stats": k["index_stats"],
         "horizons": horizons,
         "rq3_primary_rerun": _rq3(),
         "deviations": deviations,

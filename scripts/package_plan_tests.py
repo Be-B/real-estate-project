@@ -34,7 +34,12 @@ def main() -> None:
             ),
             "구·월 중위가격은 관측 거래 구성에 영향을 받습니다.",
         ],
-        "deviations": result["deviations"],
+        "deviations": [
+            *result["deviations"],
+            "부록 K(LLM 완전 배제)에 따라 RQ3 민감도 분석의 LLM 제목 지수 패널(seoul-newsl)을 분류기 "
+            "위치 개체명 지수 패널(seoul-newskl)로 바꿨습니다. 주 분석(감성 사전)은 그대로입니다.",
+        ],
+        "llm_excluded": "LLM 기반 측정치는 부록 K 결정에 따라 실행했으나 제외했습니다.",
         "rq3": result["rq3"],
         "kpi": result["kpi"],
         "original_text_public": False,

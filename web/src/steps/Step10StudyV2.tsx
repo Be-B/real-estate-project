@@ -9,9 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { Disclosure } from "@/components/ui/disclosure";
 import { Segmented } from "@/components/ui/segmented";
 import { useWorkbench } from "@/lib/context";
-import type { StudyV2Comparison } from "@/lib/data";
+import type { StudyV2Comparison, StudyV2Run } from "@/lib/data";
 import { fmt } from "@/lib/format";
-import { classifierHoldout, horizonSeals, pairLabel, pairNote, passes, relChange, studyV2Summary, V2_GROUP_LABELS, V2_HORIZONS, type V2Summary } from "@/lib/studyV2";
+import { classifierHoldout, horizonSeals, pairLabel, pairNote, passes, relChange, studyV2Summary, V2_GROUP_LABELS, V2_HORIZONS, YT_INDEX_LABELS, type ExtensionSummary, type ReplicationSummary, type V2Summary, type YoutubeSummary } from "@/lib/studyV2";
 
 const H2 = "flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.015em] text-ink";
 const lead = "mt-1 max-w-[70ch] text-sm text-ink-2";
@@ -29,9 +29,7 @@ export function Step10StudyV2() {
       </>
     );
   }
-  const { q, verdict } = s;
-  const s3 = s.rob3Gains.filter((c) => c.b === "S+" || c.b === "N+");
-  const s3Rel = s3.map((c) => Math.abs(relChange(c)));
+  const { q, verdict, rep, ext, yt } = s;
 
   return (
     <>
@@ -39,31 +37,53 @@ export function Step10StudyV2() {
       <Takeaways
         items={[
           {
-            figure: `1개월 · 오차 ${rangeText(relChange(q.Q2), relChange(q.Q1))} 감소`,
-            text: `설문(S − F)과 뉴스(N − F)를 더하면 ${s.months}개월 시험에서 오차가 줄었고 Holm 보정 뒤에도 유의했습니다(보정 p ${fmt.p(q.Q1.holm_p)}, ${fmt.p(q.Q2.holm_p)}). 다만 줄어든 폭이 사전에 계산한 최소 탐지 효과와 같은 크기였습니다.`,
-            source: "연구 v2 · 사전 등록 주 결과 Q1·Q2",
+            figure: `1개월 · 오차 ${pctAbs(relChange(s.fPlus1))} 감소는 시점 때문`,
+            text: `설문(S − F)과 뉴스(N − F)는 ${s.months}개월 시험에서 오차를 ${rangeText(relChange(q.Q2), relChange(q.Q1))} 줄여 Holm 보정 뒤에도 유의했습니다. 그러나 설문 뒤 월말까지 공개된 주간 가격(F+)만 더해도 ${pctAbs(relChange(s.fPlus1))} 줄었고, 그 위에서는 설문·뉴스 이득이 유의하지 않았습니다. 6개월 앞은 보정 뒤 유의한 비교가 없었습니다.`,
+            source: "연구 v2 · 사전 등록 Q1·Q2, §8 시점 점검(탐색적)",
           },
-          {
-            figure: `주간 가격 한 줄 · 오차 ${pctAbs(relChange(s.fPlus1))} 감소`,
-            text: `설문 조사 뒤 월말까지 이미 공개된 KB 주간 가격 변화(F+)를 더하자 F의 오차가 약 ${pctAbs(relChange(s.fPlus1))} 줄었고, 그 위에서는 설문·뉴스의 1개월 이득이 유의하지 않았습니다(보정 q ${fmt.p(s.sPlus1.bh_q)}, ${fmt.p(s.nPlus1.bh_q)}).`,
-            source: "연구 v2 · §8 정보 시점 점검(탐색적)",
-          },
-          {
-            figure: `3개월 · 이득 ${rangeText(s3Rel[0], s3Rel[1])} 유지`,
-            text: `3개월 앞에서는 주간 가격을 통제하고, 설문 이전 기사만 쓰고, 가격 보도 제목을 빼도 설문과 뉴스의 이득이 남았습니다. 결과를 본 뒤 추가한 점검 ${s.rob3.length}개가 모두 BH 기준을 통과했습니다(탐색적).`,
-            source: "연구 v2 · §8 강건성 · 3개월",
-          },
-          {
-            figure: "6개월 · 이득 없음",
-            text: `6개월 앞 비교 ${s.ridge6.length}개는 어느 것도 보정 뒤 유의하지 않았습니다. 뉴스를 설문 위에 더한 Q2b도 1·3·6개월 모두 이득이 없었습니다.`,
-            source: "연구 v2 · 2차 비교 · BH 10%",
-          },
+          ...(rep
+            ? [
+                {
+                  figure: `3개월 · 새 기간에서 ${rep.c2Pass ? "재현됨" : "재현 실패"}`,
+                  text: `결과를 보기 전에 고정한 확증 검정 C2(서울 ${rep.r.c2_sample.origins.replace(/-\d{2}/g, "").replace("~", "–")}년, 2020년대와 겹치지 않음)에서 설문 이득은 오차 ${fmt.d3(rep.c2.mae_a_pp)} → ${fmt.d3(rep.c2.mae_b_pp)}%p(${fmt.share1(rep.c2Rel)})였고 단측 p ${fmt.p(rep.c2.dm_one_sided_p)}입니다. 방향 적중률은 ‘항상 상승’과 같아 방향 예측은 나아지지 않았습니다.`,
+                  source: "연구 v2 · §9 확증 검정 C2",
+                },
+                {
+                  figure: `가짜 변수 ${rep.draws}개 · 최대 ${rep.maxBeating}번 넘음`,
+                  text: `실제 변수와 자기상관이 같은 가짜 계열 ${rep.draws}번 중 실제 이득을 넘은 횟수는 ${rep.beatingAny.length === 0 ? "모든 비교에서 0번" : `많아야 ${rep.maxBeating}번`}이었습니다. 다만 격자를 넓히면 §8 뉴스 3개월은 구간이 0에 닿아 ${rep.news3Unstable ? "불안정" : "안정"}합니다.`,
+                  source: "연구 v2 · §9 강한 가짜 변수 검사·넓힌 α 재계산",
+                },
+              ]
+            : []),
+          ...(ext
+            ? [
+                {
+                  figure: `딥러닝 분류기 · 정확도 ${fmt.share1(ext.dl.accuracy)}`,
+                  text: `미세조정한 딥러닝 분류기는 같은 보류 표본에서 TF-IDF(${fmt.share1(ext.tf.accuracy)})보다 주석 라벨과 더 잘 일치했습니다. 사람 판단의 정확도가 아니라 주석자와의 일치도입니다. 1개월 N − F 이득은 두 기간에 고르게 나타났고, 3개월 N+ − F+ 이득은 2022년 이후에 몰려 있습니다.`,
+                  source: "연구 v2 · §9 보조·탐색적",
+                },
+              ]
+            : []),
+          ...(yt
+            ? [
+                {
+                  figure: `유튜브 · ${yt.rows.length}개 중 ${yt.sig}개 유의`,
+                  text: `제목·설명란·댓글 지수 ${yt.rows.length}개 비교 어디서도 보정 뒤 유의한 이득이 없었습니다. 2022년 이후 영상은 월 중앙값 ${fmt.int(yt.m.title_coverage_from_origins.per_month_median)}개라 검정력이 매우 낮아, ‘효과 없음’이 아니라 ‘판단할 수 없음’입니다.`,
+                  source: "연구 v2 · §10 유튜브 보조 분석(탐색적)",
+                },
+              ]
+            : []),
         ]}
       />
 
       <WhyV2 s={s} />
       <PrimaryResults s={s} />
       <TimingTwist s={s} />
+      {rep && <Replication rep={rep} />}
+      {rep && <PlaceboTable rep={rep} />}
+      {rep && <WideAlpha rep={rep} />}
+      {ext && <DeepLearning ext={ext} />}
+      {yt && <Youtube yt={yt} />}
 
       {/* ---- 4. verdict ---- */}
       <section className="mt-12" aria-labelledby="v2-verdict">
@@ -96,6 +116,10 @@ export function Step10StudyV2() {
 
 function verdictReason(horizon: string, s: V2Summary) {
   if (horizon === "1개월") return `주 결과는 유의했지만, 월중 주간 가격을 알고 나면 설문·뉴스의 이득이 사라집니다.`;
+  if (horizon === "3개월" && s.verdict.h3SurveyReplicated && s.rep) {
+    const wide = s.rep.news3?.wide_grid;
+    return `겹치지 않는 2016–2019년의 사전 등록 확증 검정에서 설문 이득이 다시 나타났습니다(단측 p ${fmt.p(s.rep.c2.dm_one_sided_p)}). 뉴스 이득은 격자를 넓히면 구간 ${fmt.ci(wide?.ci_95, 3)}로 0에 닿아 약합니다.`;
+  }
   if (horizon === "3개월") return `주간 가격 통제, 설문 이전 기사만, 가격 보도 제외 ${s.rob3.length}개 점검 모두에서 이득이 남았습니다. 결과를 본 뒤 추가한 점검이라 가설로만 둡니다.`;
   return `보정 뒤 유의한 비교가 없습니다. 더 긴 기간은 독립 구간이 적어 결론을 내리지 않습니다.`;
 }
@@ -339,6 +363,284 @@ function Step({ k, children, ok, neutral }: { k: string; children: ReactNode; ok
       <span className={`tnum grid size-6 shrink-0 place-items-center rounded-full border font-serif text-xs font-bold ${ok ? "border-accent bg-accent text-accent-ink" : neutral ? "border-line-strong text-muted" : "border-accent text-accent"}`}>{k}</span>
       <span className="min-w-0">{children}</span>
     </li>
+  );
+}
+
+/* ================= 4. replication, placebo, wide alpha, deep learning, YouTube ================= */
+
+function Replication({ rep }: { rep: ReplicationSummary }) {
+  const c = rep.c2;
+  const sp = c.strong_placebo;
+  const dir = c.direction_b;
+  const period = rep.r.c2_sample.origins.replace(/-\d{2}/g, "").replace("~", "–");
+  const rows = [
+    { 항목: "F+ 기준 모델 오차", v: `${fmt.d3(c.mae_a_pp)}%p` },
+    { 항목: "S+ (설문 추가) 오차", v: `${fmt.d3(c.mae_b_pp)}%p` },
+    { 항목: "차이 (S+ − F+)", v: `${fmt.pp3(c.diff_b_minus_a_pp)} (${fmt.share1(rep.c2Rel)})` },
+    { 항목: "95% 구간", v: fmt.ci(c.ci_95, 3) },
+    { 항목: "단측 DM p (Holm 보정 뒤)", v: `${fmt.p(c.dm_one_sided_p)} (${fmt.p(c.holm_p)})` },
+    { 항목: "강한 가짜 변수 검사", v: sp ? `${sp.draws}번 중 ${sp.at_least_as_good}번 · p ${fmt.p(sp.empirical_p)}` : "—" },
+  ];
+  return (
+    <section className="mt-12" aria-labelledby="v2-c2">
+      <h2 id="v2-c2" className={H2}>
+        다른 기간에서 다시 확인 (확증 검정) <Badge tone="accent">사전 등록</Badge>
+      </h2>
+      <p className={lead}>
+        3개월 앞의 설문 이득은 결과를 본 뒤 추가한 점검에서 나왔습니다. 그래서 <Term id="confirmatory">확증 검정</Term> 하나를 결과를 계산하기 전에 고정하고, 지금까지 한 번도 보지 않은 서울 {period}년 구간에서 <Term id="replication">재현</Term>되는지 물었습니다.
+      </p>
+      <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <Panel title={`C2: 서울 ${period}년 원점, 3개월 앞`} description={`${fmt.int(rep.r.c2_sample.rows)}개 구·월 행, 시험 ${c.months}개월. 기존 변수에 설문을 더한 S+ 와 설문 없는 F+ 비교`}>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <Seal lines={rep.c2Pass ? ["재현됨"] : ["재현", "실패"]} label={rep.c2Pass ? "확증 검정 C2: 재현됨" : "확증 검정 C2: 재현되지 않음"} size="sm" press className="shrink-0 [--seal-size:5.5rem] sm:[--seal-size:6.25rem]" />
+            <div className="min-w-0 flex-1">
+              <DataTable
+                caption="확증 검정 C2의 결과"
+                rows={rows}
+                columns={[
+                  { key: "항목", label: "항목", className: "whitespace-nowrap" },
+                  { key: "v", label: "값", align: "right", className: "tnum whitespace-nowrap font-semibold" },
+                ]}
+              />
+            </div>
+          </div>
+          <p className="mt-3 text-xs text-muted">차이가 음수면 설문을 더한 모델이 덜 틀렸다는 뜻입니다. 확증 가족이 C2 하나라 Holm 보정 p는 단측 p와 같습니다.</p>
+        </Panel>
+        <Panel title="사전 등록한 검정이 왜 중요한가" description="초보자용 설명">
+          <div className="space-y-3 text-sm leading-relaxed text-ink-2">
+            <p>
+              <strong className="text-ink">이미 본 답으로 만든 결론은 약합니다.</strong> 시험 결과를 본 뒤에 ‘이 점검도 해 보자’ 하면, 우연히 맞아 보이는 것만 골라내기 쉽습니다.
+            </p>
+            <p>
+              <strong className="text-ink">미리 적어 둔 계획으로 안 본 기간을 시험합니다.</strong> 판정 기준과 방법을 결과 계산 전에 고정하고, 2020년대와 겹치지 않는 {period}년에서 같은 질문을 한 번 물었습니다. 기준을 나중에 바꿀 수 없으니 결과를 맞추는 일이 어렵습니다.
+            </p>
+          </div>
+        </Panel>
+      </div>
+      <Panel className="mt-6" title="이 재현을 읽을 때 함께 볼 한계" description="연구 한계에 적힌 내용입니다. 재현됨이 ‘모든 것이 확인됨’은 아닙니다.">
+        <ul className="grid gap-3 sm:grid-cols-2">
+          <li className="rounded-lg border border-line bg-surface-2 p-3 text-sm text-ink-2">
+            <strong className="block text-ink">의사 실시간 자료</strong>현재 시점의 KB·국토부 자료로 계산했습니다. 그때 실제로 공개된 값과 완전히 같지는 않습니다.
+          </li>
+          <li className="rounded-lg border border-line bg-surface-2 p-3 text-sm text-ink-2">
+            <strong className="block text-ink">방향 적중률은 그대로</strong>
+            F+와 S+ 모두 {fmt.share1(dir?.hit_rate)}, ‘항상 상승’ {fmt.share1(dir?.always_up_hit_rate)}과 같습니다. 오차는 줄었지만 방향을 더 잘 맞힌 것은 아닙니다.
+          </li>
+          <li className="rounded-lg border border-line bg-surface-2 p-3 text-sm text-ink-2">
+            <strong className="block text-ink">서울만</strong>
+            {rep.r.scope_note}
+          </li>
+          <li className="rounded-lg border border-line bg-surface-2 p-3 text-sm text-ink-2">
+            <strong className="block text-ink">해마다 크기가 다름</strong>
+            연도별로는 2017년 이득이 가장 작았습니다.
+          </li>
+        </ul>
+        {rep.c2Limit && <p className="mt-3 text-xs text-muted">{rep.c2Limit}</p>}
+      </Panel>
+    </section>
+  );
+}
+
+function PlaceboTable({ rep }: { rep: ReplicationSummary }) {
+  return (
+    <section className="mt-12" aria-labelledby="v2-placebo">
+      <h2 id="v2-placebo" className={H2}>
+        가짜 변수 200개 검사 <Badge tone="caution">탐색적</Badge>
+      </h2>
+      <p className={lead}>
+        <Term id="arPlacebo">자기상관 가짜 변수</Term>는 실제 설문·뉴스처럼 ‘한 번 오르면 한동안 이어지는’ 성질(자기상관)을 그대로 가진 무작위 계열입니다. 진짜 변수를 이 가짜로 바꿔 {rep.draws}번 다시 학습해, 가짜가 진짜만큼 이득을 내는 일이 얼마나 흔한지 봤습니다.
+      </p>
+      <Panel className="mt-5" title="가짜가 진짜 이득을 넘은 횟수" description={`${rep.draws}번 중 횟수. 가짜 p는 (넘은 횟수 + 1) ÷ (${rep.draws} + 1)입니다.`}>
+        <DataTable
+          caption="강한 가짜 변수 검사 결과"
+          rows={rep.placeboRows.map((x) => ({
+            비교: x.label,
+            h: `${x.horizon}개월`,
+            real: x.wide.diff_b_minus_a_pp,
+            n: x.narrow?.strong_placebo?.at_least_as_good,
+            w: x.wide.strong_placebo?.at_least_as_good,
+            p: x.wide.strong_placebo?.empirical_p,
+            med: x.wide.strong_placebo?.placebo_median,
+          }))}
+          columns={[
+            { key: "비교", label: "비교", className: "whitespace-nowrap font-semibold" },
+            { key: "h", label: "예측 기간", className: "whitespace-nowrap" },
+            { key: "real", label: "실제 차이(%p)", align: "right", render: (r) => fmt.pp3(r.real as number) },
+            { key: "n", label: "넘은 횟수 · 사전 격자", align: "right", render: (r) => (r.n === undefined ? "—" : `${r.n}/${rep.draws}`) },
+            { key: "w", label: "넘은 횟수 · 넓힌 격자", align: "right", render: (r) => `${r.w}/${rep.draws}` },
+            { key: "p", label: "가짜 p", align: "right", render: (r) => fmt.p(r.p as number) },
+            { key: "med", label: "가짜 차이 중앙값", align: "right", render: (r) => fmt.pp3(r.med as number) },
+          ]}
+        />
+        <div className="mt-4 grid gap-4 border-t border-line pt-4 text-sm leading-relaxed text-ink-2 md:grid-cols-2">
+          <p>
+            <strong className="text-ink">읽는 법.</strong> 가짜 계열의 이득은 중앙값이 0 근처였고, 실제 이득을 넘은 횟수는 {rep.beatingAny.length === 0 ? "어느 비교에서도 0번" : `대부분 0번이고 많아야 ${rep.maxBeating}번`}이었습니다. 우연히 이어지는 흐름만으로는 이만한 이득이 나오기 어렵다는 뜻입니다.
+          </p>
+          {rep.beatingAny.length > 0 && (
+            <p>
+              <strong className="text-ink">예외.</strong> {rep.beatingAny.map((x) => x.label).join(", ")}는 넓힌 격자에서 가짜가 {rep.maxBeating}번 넘었습니다. 이 비교는 다음 절에서 구간이 0에 닿습니다.
+            </p>
+          )}
+        </div>
+      </Panel>
+    </section>
+  );
+}
+
+function WideAlpha({ rep }: { rep: ReplicationSummary }) {
+  const rows: IntervalRow[] = rep.recomputes.flatMap((x) => {
+    const unstable = !x.wide_grid.ci_95 || x.wide_grid.ci_95[1] >= 0;
+    return [
+      { label: `${x.label} · 사전 격자`, value: x.narrow_grid.diff_b_minus_a_pp, ci: x.narrow_grid.ci_95, tone: "muted" as const },
+      { label: `${x.label} · 넓힌 격자`, sub: unstable ? "불안정" : undefined, value: x.wide_grid.diff_b_minus_a_pp, ci: x.wide_grid.ci_95, tone: unstable ? ("worse" as const) : ("emphasis" as const) },
+    ];
+  });
+  return (
+    <section className="mt-12" aria-labelledby="v2-wide">
+      <h2 id="v2-wide" className={H2}>
+        격자를 넓혀도 남는가 <Badge tone="caution">탐색적</Badge>
+      </h2>
+      <p className={lead}>
+        릿지의 <Term id="ridge">α(규제 세기)</Term>는 정해 둔 후보 격자에서 고릅니다. 주 분석에서는 α가 격자의 맨 위 값에 자주 걸려, 후보를 더 넓혀도 결과가 같은지 다시 계산했습니다. 돌려본 설정이 결과를 좌우하지 않는지 보는 점검입니다.
+      </p>
+      <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <Panel title="사전 격자와 넓힌 격자의 이득" description="점은 B − A 오차 차이, 막대는 95% 구간입니다.">
+          <IntervalPlot rows={rows} digits={3} ariaLabel="사전 격자와 넓힌 격자에서 다시 계산한 설문·뉴스 이득과 95% 구간" negativeLabel="B가 덜 틀림" positiveLabel="B가 더 틀림" />
+        </Panel>
+        <Panel title="비교별 결과" description="넓힌 격자 기준">
+          <DataTable
+            caption="넓힌 α 격자에서 다시 계산한 결과"
+            rows={rep.recomputes.map((x) => {
+              const w = x.wide_grid;
+              const group = w.b;
+              return {
+                비교: x.label,
+                d: w.diff_b_minus_a_pp,
+                ci: w.ci_95,
+                q: w.bh_q,
+                hit: rep.upper(x.name, "original", group),
+                stable: !!w.ci_95 && w.ci_95[1] < 0,
+              };
+            })}
+            columns={[
+              { key: "비교", label: "비교", className: "whitespace-nowrap font-semibold" },
+              { key: "d", label: "차이(%p)", align: "right", render: (r) => fmt.pp3(r.d as number) },
+              { key: "ci", label: "95% 구간", align: "right", className: "whitespace-nowrap", render: (r) => fmt.ci(r.ci as [number, number] | null, 3) },
+              { key: "q", label: "BH q", align: "right", render: (r) => fmt.p(r.q as number) },
+              { key: "hit", label: "사전 격자 상한에 닿은 비율", align: "right", render: (r) => fmt.share1(r.hit as number) },
+              { key: "stable", label: "판정", render: (r) => <span className="seal-inline">{r.stable ? "남음" : "불안정"}</span> },
+            ]}
+            highlight={(r) => !r.stable}
+          />
+          <p className="mt-3 text-sm text-ink-2">
+            격자를 넓히자 α가 상한에 닿는 일은 사라졌고, 구간이 0 밖에 머문 비교가 남았습니다. 그러나 §8 뉴스 3개월은 이득이 {fmt.pp3(rep.news3?.narrow_grid.diff_b_minus_a_pp)}에서 {fmt.pp3(rep.news3?.wide_grid.diff_b_minus_a_pp)}로 줄었고 구간이 0에 닿아 <strong className="text-ink">불안정</strong>으로 표시합니다. BH 보정은 통과했지만 구간이 0에 닿는 값은 확정으로 읽지 않습니다.
+          </p>
+        </Panel>
+      </div>
+    </section>
+  );
+}
+
+function DeepLearning({ ext }: { ext: ExtensionSummary }) {
+  const scores = [
+    { 지표: "정확도", tf: ext.tf.accuracy, dl: ext.dl.accuracy, fmt: fmt.share1 },
+    { 지표: "macro-F1", tf: ext.tf.macro_f1, dl: ext.dl.macro_f1, fmt: fmt.d3 },
+    { 지표: "κ (우연 보정)", tf: ext.tf.cohen_kappa, dl: ext.dl.cohen_kappa, fmt: fmt.d3 },
+  ];
+  const idxRows = [
+    { 이름: "N − F · 1개월", dl: ext.dlIdx.nf1, tf: ext.tfIdx.nf1, note: ext.n1Even ? "두 기간에 고르게" : "한 기간에 치우침" },
+    { 이름: "N+ − F+ · 1개월", dl: ext.dlIdx.np1, tf: ext.tfIdx.np1, note: ext.np1Zero ? "0과 구별되지 않음" : "0 밖" },
+    { 이름: "N+ − F+ · 3개월", dl: ext.dlIdx.np3, tf: ext.tfIdx.np3, note: ext.np3Late ? "이득 대부분 2022년 이후 (탐색적)" : "두 기간에 고르게" },
+  ];
+  const sub = (c?: StudyV2Run, k = "clean_2020_2021") => c?.subperiods?.[k];
+  return (
+    <section className="mt-12" aria-labelledby="v2-dl">
+      <h2 id="v2-dl" className={H2}>
+        더 좋은 뉴스 분류기(딥러닝) <Badge tone="caution">보조 · 탐색적</Badge>
+      </h2>
+      <p className={lead}>
+        뉴스 방향을 맞히는 단순한 TF-IDF 대신, 한국어로 미리 학습된 {ext.model} 모델을 이 자료의 제목으로 <Term id="fineTuning" />해 같은 일을 시켰습니다. 이 Mac에서 직접 학습했고, 시험은 같은 2020년 이후 보류 표본 {fmt.int(ext.dl.n)}개로 했습니다.
+      </p>
+      <div className="mt-5 grid gap-6 lg:grid-cols-2">
+        <Panel title="분류 성능: 딥러닝 대 TF-IDF" description="같은 보류 표본의 주석 라벨과 비교">
+          <DataTable
+            caption="딥러닝과 TF-IDF 분류기의 보류 표본 성능"
+            rows={scores}
+            columns={[
+              { key: "지표", label: "지표", className: "whitespace-nowrap font-semibold" },
+              { key: "tf", label: "TF-IDF", align: "right", render: (r) => (r.fmt as (v: number) => string)(r.tf as number) },
+              { key: "dl", label: "딥러닝", align: "right", render: (r) => <span className="font-semibold">{(r.fmt as (v: number) => string)(r.dl as number)}</span> },
+            ]}
+          />
+          <p className="mt-3 text-sm text-ink-2">
+            이 점수는 <strong className="text-ink">주석자 라벨과의 일치도</strong>이지 사람 판단 기준의 정확도가 아닙니다. 2019년까지 학습에 쓴 제목의 점수는 학습 표본 안의 점수라 더 높고, 2020년 이후 점수만 표본 밖 성능입니다.
+          </p>
+          {ext.classifierLimit && <p className="mt-2 text-xs text-muted">{ext.classifierLimit}</p>}
+        </Panel>
+        <Panel title="딥러닝 지수로 다시 본 뉴스 이득" description="넓힌 α 격자, 오차 차이 B − A(%p)와 95% 구간">
+          <DataTable
+            caption="딥러닝 뉴스 지수의 이득과 두 기간 나눔"
+            rows={idxRows.map((r) => ({ 이름: r.이름, d: r.dl?.diff_b_minus_a_pp, ci: r.dl?.ci_95, tf: r.tf?.diff_b_minus_a_pp, a: sub(r.dl), b: sub(r.dl, "exploratory_2022_on"), note: r.note }))}
+            columns={[
+              { key: "이름", label: "비교", className: "whitespace-nowrap font-semibold" },
+              { key: "d", label: "딥러닝 차이", align: "right", render: (r) => fmt.pp3(r.d as number) },
+              { key: "ci", label: "95% 구간", align: "right", className: "whitespace-nowrap", render: (r) => fmt.ci(r.ci as [number, number] | null, 3) },
+              { key: "tf", label: "TF-IDF 차이", align: "right", render: (r) => fmt.pp3(r.tf as number) },
+              { key: "a", label: "2020–21", align: "right", render: (r) => fmt.pp3(r.a as number) },
+              { key: "b", label: "2022 이후", align: "right", render: (r) => fmt.pp3(r.b as number) },
+            ]}
+          />
+          <ul className="mt-3 space-y-1 text-sm text-ink-2">
+            {idxRows.map((r) => (
+              <li key={r.이름}>
+                <strong className="text-ink">{r.이름}</strong> — {r.note}
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
+    </section>
+  );
+}
+
+function Youtube({ yt }: { yt: YoutubeSummary }) {
+  const m = yt.m;
+  const idxLabel = (c: StudyV2Run) => YT_INDEX_LABELS[c.index ?? ""] ?? c.index ?? "";
+  return (
+    <section className="mt-12" aria-labelledby="v2-yt">
+      <h2 id="v2-yt" className={H2}>
+        유튜브 (제목·설명란·댓글) <Badge tone="caution">탐색적 · 검정력 낮음</Badge>
+      </h2>
+      <p className={lead}>
+        ‘부동산 전망’ 검색 결과의 선택 채널 영상 {fmt.int(m.videos)}개의 제목·설명란과 댓글 {fmt.int(m.comments_usable)}개로 월별 분위기 지수를 만들어, 설문 위에 더하면 3개월·1개월 앞 예측이 나아지는지 봤습니다. 자막은 쓰지 않았습니다.
+      </p>
+      <Panel className="mt-5" title={`비교 ${yt.rows.length}개 · 보정 뒤 유의한 것 ${yt.sig}개`} description="BH 보정은 이 여덟 비교를 한 묶음으로 했습니다. 오차 차이는 B − A(%p)입니다.">
+        <DataTable
+          caption="유튜브 지수 비교 결과"
+          rows={yt.rows.map((c) => ({ c, 지수: idxLabel(c), 비교: pairLabel(c) }))}
+          columns={[
+            { key: "지수", label: "지수", className: "whitespace-nowrap font-semibold" },
+            { key: "비교", label: "비교", className: "whitespace-nowrap" },
+            { key: "h", label: "기간", render: (r) => `${(r.c as StudyV2Run).horizon}개월` },
+            { key: "d", label: "차이", align: "right", render: (r) => fmt.pp3((r.c as StudyV2Run).diff_b_minus_a_pp) },
+            { key: "ci", label: "95% 구간", align: "right", className: "whitespace-nowrap", render: (r) => fmt.ci((r.c as StudyV2Run).ci_95, 3) },
+            { key: "p", label: "단측 p", align: "right", render: (r) => fmt.p((r.c as StudyV2Run).dm_one_sided_p) },
+            { key: "pl", label: "가짜 p", align: "right", render: (r) => fmt.p((r.c as StudyV2Run).strong_placebo?.empirical_p) },
+            { key: "q", label: "BH q", align: "right", render: (r) => fmt.p((r.c as StudyV2Run).bh_q) },
+            { key: "ok", label: "판정", render: (r) => ((r.c as StudyV2Run).significant_fdr_10pct ? "유의" : "아님") },
+          ]}
+          maxHeight={420}
+        />
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <Stat label="영상이 있는 달" value={`${m.title_coverage_from_origins.months_with_items}/${m.title_coverage_from_origins.months}`} note="2022년 이후 시험 구간" />
+          <Stat label="월 영상 수 중앙값" value={`${fmt.int(m.title_coverage_from_origins.per_month_median)}개`} note="그래서 검정력이 매우 낮음" />
+          <Stat label="가장 작은 BH q" value={fmt.p(yt.minQ)} note="기준 미달" />
+        </div>
+        <p className="mt-3 text-sm text-ink-2">
+          ‘유의하지 않음’은 ‘효과가 없음’이 아닙니다. 영상이 달마다 한두 개뿐이라 작은 효과는 애초에 잡히지 않는 검정입니다. 관련도순 검색 결과라 무작위 표본도 아니므로, 이 결과로는 유튜브가 집값 예측에 도움이 된다고도 안 된다고도 말할 수 없습니다.
+        </p>
+      </Panel>
+    </section>
   );
 }
 

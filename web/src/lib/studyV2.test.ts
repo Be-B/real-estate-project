@@ -100,14 +100,19 @@ describe("study v2: side results", () => {
 });
 
 describe("study v2: verdict seals and registry", () => {
-  it("the verdict flags give 1 month timing, 3 months information (tentative), 6 months none", () => {
-    expect(s.verdict).toEqual({ h1Timing: true, h3Information: true, h6None: true });
+  it("the verdict flags give 1 month timing, 3 months survey replicated with weak news, 6 months none", () => {
+    expect(s.verdict).toEqual({ h1Timing: true, h3Information: true, h6None: true, h3SurveyReplicated: true, h3NewsWeak: true });
     const seals = horizonSeals(s.verdict);
-    expect(seals.map((x) => x.caption)).toEqual(["정보 시점 효과", "심리 정보 효과 있음", "없음"]);
-    expect(seals.map((x) => x.tentative)).toEqual([false, true, false]);
+    expect(seals.map((x) => x.caption)).toEqual(["정보 시점 효과", "설문 심리 효과 재현됨 / 뉴스는 약함", "없음"]);
+    expect(seals.map((x) => x.tentative)).toEqual([false, false, false]);
+  });
+  it("without the replication the 3-month seal stays the tentative information seal", () => {
+    const seals = horizonSeals({ ...s.verdict, h3SurveyReplicated: false, h3NewsWeak: false });
+    expect(seals[1].caption).toBe("심리 정보 효과 있음");
+    expect(seals[1].tentative).toBe(true);
   });
   it("falls back to a withheld verdict when a flag is false", () => {
-    const seals = horizonSeals({ h1Timing: false, h3Information: false, h6None: false });
+    const seals = horizonSeals({ h1Timing: false, h3Information: false, h6None: false, h3SurveyReplicated: false, h3NewsWeak: false });
     expect(seals.every((x) => x.caption === "판정 보류")).toBe(true);
   });
   it("step 10 is registered after step 9 with a seal, summary and method answers", () => {
@@ -115,6 +120,7 @@ describe("study v2: verdict seals and registry", () => {
     expect(STEPS[10].short).toBe("연구 v2");
     expect(STEP_VERDICTS[10].seal.join(" ")).toBe("시점 효과");
     expect(EASY_SUMMARIES[10].found).toContain("정보 시점");
+    expect(EASY_SUMMARIES[10].found).toContain("재현");
     expect(WHY_ITEMS[10].length).toBeGreaterThan(0);
   });
   it("defines the four required glossary terms for step 10", () => {
@@ -128,11 +134,55 @@ describe("study v2: verdict seals and registry", () => {
   });
 });
 
+describe("study v2: §9-§10 replication, placebo, wide alpha, deep learning, YouTube", () => {
+  const rep = s.rep!;
+  const ext = s.ext!;
+  const yt = s.yt!;
+  it("C2 replicates: Holm-significant, interval below 0, no placebo draw beats it, direction equals always-up", () => {
+    expect(rep.c2Pass).toBe(true);
+    expect(rep.c2.ci_95![1]).toBeLessThan(0);
+    expect(rep.c2.strong_placebo!.at_least_as_good).toBe(0);
+    expect(rep.c2.strong_placebo!.draws).toBe(200);
+    expect(rep.c2.direction_b!.hit_rate).toBe(rep.c2.direction_b!.always_up_hit_rate);
+    expect(rep.c2Limit).toContain("2017");
+  });
+  it("the placebo table covers Q1, Q2, §8 S+/N+ and C2; the narrow grid reproduces the stored results", () => {
+    expect(rep.placeboRows.map((x) => x.key)).toEqual(["Q1", "Q2", "R8_S+", "R8_N+", "C2"]);
+    expect(rep.placeboRows.map((x) => x.horizon)).toEqual([1, 1, 3, 3, 3]);
+    for (const x of rep.r.recomputes) expect(x.narrow_grid.strong_placebo!.at_least_as_good).toBe(0);
+  });
+  it("the wide grid keeps all but the §8 news h = 3 gain, whose interval touches 0", () => {
+    expect(rep.news3Unstable).toBe(true);
+    expect(rep.news3!.wide_grid.ci_95![1]).toBeGreaterThanOrEqual(0);
+    for (const x of rep.recomputes.filter((r) => r.name !== "R8_N+")) expect(x.wide_grid.ci_95![1]).toBeLessThan(0);
+  });
+  it("the deep learning classifier beats TF-IDF on the same holdout; the index gains split as described", () => {
+    expect(ext.dl.n).toBe(ext.tf.n);
+    expect(ext.gain.accuracy).toBeGreaterThan(0.05);
+    expect(ext.gain.macroF1).toBeGreaterThan(0);
+    expect(ext.gain.kappa).toBeGreaterThan(0);
+    expect(ext.n1Even).toBe(true);
+    expect(ext.np1Zero).toBe(true);
+    expect(ext.np3Late).toBe(true);
+  });
+  it("YouTube: eight comparisons, none significant, very few videos per month", () => {
+    expect(yt.rows).toHaveLength(8);
+    expect(yt.sig).toBe(0);
+    expect(yt.m.title_coverage_from_origins.per_month_median).toBeLessThanOrEqual(1);
+  });
+  it("defines the new glossary terms for step 10", () => {
+    for (const id of ["confirmatory", "replication", "arPlacebo", "fineTuning"] as const) expect(GLOSSARY[id].steps).toContain(10);
+  });
+});
+
 describe("study v2: step 10 source keeps numbers in the bundle", () => {
   const src = readFileSync(fileURLToPath(new URL("../steps/Step10StudyV2.tsx", import.meta.url)), "utf-8");
   it("has no decimal literal in text (every decimal comes from fmt of a bundle value)", () => {
     const stripped = src.replace(/className="[^"]*"/g, "").replace(/\[--seal-size:[^\]]*\]/g, "");
     expect(stripped.match(/(?<![\w.[-])\d+\.\d+(?![\w])/g) ?? []).toEqual([]);
+  });
+  it("never mentions transcripts' collection or label-model wording", () => {
+    expect(src).not.toMatch(/IP|차단|수집이/);
   });
   it("never renders the bundle's English or raw notice strings", () => {
     expect(src).not.toMatch(/\.notice\b/);

@@ -1316,4 +1316,62 @@ export interface StudyV2 {
   };
   deviations: string[];
   limitations: string[];
+  replication?: StudyV2Replication;
+  extensions?: StudyV2Extensions;
+  youtube?: StudyV2Youtube;
+}
+
+/* ---------- study_v2 §9–§10 (replication, extensions, YouTube) ---------- */
+export interface StudyV2Placebo {
+  draws: number;
+  at_least_as_good: number;
+  empirical_p: number;
+  placebo_median: number;
+  placebo_q05: number;
+}
+
+/** A comparison from the §9/§10 runs: the base fields plus one-sided p and the strong AR(1) placebo. */
+export interface StudyV2Run extends StudyV2Comparison {
+  name?: string;
+  label?: string;
+  grid?: string;
+  role?: string;
+  index?: string;
+  dm_one_sided_p?: number;
+  strong_placebo?: StudyV2Placebo;
+  direction_a?: { hit_rate: number; always_up_hit_rate: number };
+  direction_b?: { hit_rate: number; always_up_hit_rate: number };
+}
+
+export interface StudyV2Replication {
+  scope_note: string;
+  c2_sample: { train_from: string; origins: string; rows: number };
+  confirmatory: { C2: StudyV2Run };
+  recomputes: { name: string; label: string; narrow_grid: StudyV2Run; wide_grid: StudyV2Run }[];
+  alpha_choice: { comparison: string; grid: string; group: string; share_at_upper_bound: number }[];
+}
+
+export interface StudyV2ClassifierScore {
+  n: number;
+  accuracy: number;
+  macro_f1: number;
+  cohen_kappa: number;
+}
+
+export interface StudyV2Extensions {
+  classifier: {
+    dl: { base_model: { id: string }; hyperparameters: { epochs: number }; counts: { fit: number; labeled_holdout: number }; holdout: StudyV2ClassifierScore };
+    tfidf: StudyV2ClassifierScore;
+    title_polarity_corr_dl_tfidf: number;
+  };
+  q2: { indexes: Record<string, { comparisons: StudyV2Run[] }> };
+}
+
+export interface StudyV2Youtube {
+  measurement: {
+    videos: number;
+    comments_usable: number;
+    title_coverage_from_origins: { months: number; months_with_items: number; per_month_median: number };
+  };
+  comparisons: StudyV2Run[];
 }

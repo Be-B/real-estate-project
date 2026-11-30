@@ -2,7 +2,7 @@
  * Step 10 (연구 v2). Every figure on the step is read from bundle.study_v2 through this
  * module, including the news-classifier holdout figures (bundle.study_v2.classifier).
  */
-import type { StudyV2, StudyV2Comparison, StudyV2SurveyKey } from "./data";
+import type { StudyV2, StudyV2Comparison, StudyV2Run, StudyV2SurveyKey } from "./data";
 
 /** Holdout (2020-01 onward) result of the TF-IDF + logistic regression direction classifier. */
 export function classifierHoldout(v2: StudyV2) {
@@ -71,7 +71,116 @@ export interface V2Verdict {
   h3Information: boolean;
   /** 6 months and beyond: nothing survives */
   h6None: boolean;
+  /** 3 months: the survey gain passed the confirmatory test on the unseen 2016-2019 period */
+  h3SurveyReplicated: boolean;
+  /** 3 months: the news gain's interval touches 0 on the wide alpha grid */
+  h3NewsWeak: boolean;
 }
+
+/** Seal lines and caption of the 3-month seal once the replication is known. */
+const H3_REPLICATED = { seal: ["설문", "재현됨"], caption: "설문 심리 효과 재현됨 / 뉴스는 약함" };
+
+/** One row of the strong AR(1) placebo table. */
+export interface PlaceboRow {
+  key: string;
+  label: string;
+  horizon: number;
+  narrow?: StudyV2Run;
+  wide: StudyV2Run;
+}
+
+export const PLACEBO_LABELS: Record<string, string> = {
+  Q1: "Q1 설문 S − F",
+  Q2: "Q2 뉴스 N − F",
+  "R8_S+": "§8 설문 S+ − F+",
+  "R8_N+": "§8 뉴스 N+ − F+",
+};
+
+export function replicationSummary(s: StudyV2) {
+  const r = s.replication;
+  if (!r) return null;
+  const c2 = r.confirmatory.C2;
+  const recomputes = r.recomputes.map((x) => ({ ...x, label: PLACEBO_LABELS[x.name] ?? x.label, horizon: x.wide_grid.horizon }));
+  const upper = (name: string, grid: string, group: string) => r.alpha_choice.find((a) => a.comparison === name && a.grid === grid && a.group === group)?.share_at_upper_bound;
+  const placeboRows: PlaceboRow[] = [
+    ...recomputes.map((x) => ({ key: x.name, label: x.label, horizon: x.horizon, narrow: x.narrow_grid, wide: x.wide_grid })),
+    { key: "C2", label: "C2 설문 S+ − F+ (2016–2019)", horizon: c2.horizon, wide: c2 },
+  ];
+  const draws = c2.strong_placebo?.draws ?? 0;
+  const beating = placeboRows.flatMap((x) => [x.narrow, x.wide]).map((c) => c?.strong_placebo?.at_least_as_good ?? 0);
+  const news3 = recomputes.find((x) => x.name === "R8_N+");
+  const survey3 = recomputes.find((x) => x.name === "R8_S+");
+  /** limitation lines about C2, the data vintage, the weakest year */
+  const c2Limit = s.limitations.find((l) => l.startsWith("C2"));
+  return {
+    r,
+    c2,
+    c2Pass: !!c2.reject_5pct_holm && !!c2.ci_95 && c2.ci_95[1] < 0 && (c2.strong_placebo?.at_least_as_good ?? 1) === 0,
+    c2Rel: relChange(c2),
+    recomputes,
+    placeboRows,
+    draws,
+    maxBeating: Math.max(0, ...beating),
+    beatingAny: placeboRows.filter((x) => [x.narrow, x.wide].some((c) => (c?.strong_placebo?.at_least_as_good ?? 0) > 0)),
+    upper,
+    news3,
+    survey3,
+    news3Unstable: !!news3 && (!news3.wide_grid.ci_95 || news3.wide_grid.ci_95[1] >= 0),
+    c2Limit,
+  };
+}
+export type ReplicationSummary = NonNullable<ReturnType<typeof replicationSummary>>;
+
+export function extensionSummary(s: StudyV2) {
+  const e = s.extensions;
+  if (!e) return null;
+  const dl = e.classifier.dl.holdout;
+  const tf = e.classifier.tfidf;
+  const idx = e.q2.indexes;
+  const find = (k: string, h: number, b: string, a: string) => idx[k]?.comparisons.find((c) => c.horizon === h && c.b === b && c.a === a);
+  const pick = (k: string) => ({ nf1: find(k, 1, "N", "F"), np1: find(k, 1, "N+", "F+"), np3: find(k, 3, "N+", "F+") });
+  const dlIdx = pick("dl");
+  const tfIdx = pick("tfidf_v1");
+  const sub = (c?: StudyV2Run) => c?.subperiods;
+  const clean = (c?: StudyV2Run) => sub(c)?.clean_2020_2021;
+  const late = (c?: StudyV2Run) => sub(c)?.exploratory_2022_on;
+  const classifierLimit = s.limitations.find((l) => l.includes("학습 표본 안의 점수"));
+  return {
+    e,
+    classifierLimit,
+    dl,
+    tf,
+    model: e.classifier.dl.base_model.id,
+    gain: { accuracy: dl.accuracy - tf.accuracy, macroF1: dl.macro_f1 - tf.macro_f1, kappa: dl.cohen_kappa - tf.cohen_kappa },
+    dlIdx,
+    tfIdx,
+    /** N − F (h=1): the gain has the same sign in both periods */
+    n1Even: (clean(dlIdx.nf1) ?? 0) < 0 && (late(dlIdx.nf1) ?? 0) < 0,
+    /** N+ − F+ (h=1): interval touches 0 */
+    np1Zero: !dlIdx.np1?.ci_95 || dlIdx.np1.ci_95[1] >= 0,
+    /** N+ − F+ (h=3): the gain comes from 2022 onward */
+    np3Late: (clean(dlIdx.np3) ?? 0) >= 0 && (late(dlIdx.np3) ?? 0) < 0,
+  };
+}
+export type ExtensionSummary = NonNullable<ReturnType<typeof extensionSummary>>;
+
+export const YT_INDEX_LABELS: Record<string, string> = { title: "제목", comment: "댓글", description: "설명란" };
+
+export function youtubeSummary(s: StudyV2) {
+  const y = s.youtube;
+  if (!y) return null;
+  const rows = y.comparisons;
+  return {
+    y,
+    rows,
+    m: y.measurement,
+    sig: rows.filter((c) => c.significant_fdr_10pct).length,
+    minQ: Math.min(...rows.map((c) => c.bh_q ?? 1)),
+    minOneSided: Math.min(...rows.map((c) => c.dm_one_sided_p ?? 1)),
+    minPlacebo: Math.min(...rows.map((c) => c.strong_placebo?.empirical_p ?? 1)),
+  };
+}
+export type YoutubeSummary = NonNullable<ReturnType<typeof youtubeSummary>>;
 
 export function studyV2Summary(s: StudyV2 | undefined) {
   if (!s) return null;
@@ -104,7 +213,14 @@ export function studyV2Summary(s: StudyV2 | undefined) {
     h1Timing: !!q.Q1.reject_5pct_holm && !!q.Q2.reject_5pct_holm && !!fPlus1.significant_fdr_10pct && !sPlus1.significant_fdr_10pct && !nPlus1.significant_fdr_10pct && !nPlusR2h1.significant_fdr_10pct,
     h3Information: !!s3.significant_fdr_10pct && !!n3.significant_fdr_10pct && rob3.every((c) => c.significant_fdr_10pct),
     h6None: ridge6.every((c) => !c.significant_fdr_10pct),
+    h3SurveyReplicated: false,
+    h3NewsWeak: false,
   };
+  const rep = replicationSummary(s);
+  if (rep) {
+    verdict.h3SurveyReplicated = rep.c2Pass;
+    verdict.h3NewsWeak = rep.news3Unstable;
+  }
 
   const q3 = (Object.keys(V2_SURVEY_LABELS) as StudyV2SurveyKey[]).map((k) => ({ key: k, label: V2_SURVEY_LABELS[k], ...s.q3[k] }));
 
@@ -137,6 +253,9 @@ export function studyV2Summary(s: StudyV2 | undefined) {
     droppedShareR3: s.robustness.r3_dropped_article_share,
     levels: s.levels,
     verdict,
+    rep,
+    ext: extensionSummary(s),
+    yt: youtubeSummary(s),
   };
 }
 
@@ -146,7 +265,9 @@ export type V2Summary = NonNullable<ReturnType<typeof studyV2Summary>>;
 export function horizonSeals(v: V2Verdict) {
   return [
     { horizon: "1개월", seal: v.h1Timing ? (["시점", "효과"] as string[]) : (["판정", "보류"] as string[]), caption: v.h1Timing ? "정보 시점 효과" : "판정 보류", tentative: false },
-    { horizon: "3개월", seal: v.h3Information ? (["정보", "있음"] as string[]) : (["판정", "보류"] as string[]), caption: v.h3Information ? "심리 정보 효과 있음" : "판정 보류", tentative: v.h3Information },
+    v.h3SurveyReplicated
+      ? { horizon: "3개월", seal: H3_REPLICATED.seal, caption: v.h3NewsWeak ? H3_REPLICATED.caption : "설문 심리 효과 재현됨", tentative: false }
+      : { horizon: "3개월", seal: v.h3Information ? (["정보", "있음"] as string[]) : (["판정", "보류"] as string[]), caption: v.h3Information ? "심리 정보 효과 있음" : "판정 보류", tentative: v.h3Information },
     { horizon: "6개월 이상", seal: v.h6None ? (["없음"] as string[]) : (["판정", "보류"] as string[]), caption: v.h6None ? "없음" : "판정 보류", tentative: false },
   ];
 }

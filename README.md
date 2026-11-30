@@ -2,7 +2,7 @@
 
 서울 아파트 가격·금리·뉴스를 살펴보고, **지금 매수와 전세 2년 뒤 매수**의 비용을 같은 조건에서 비교하는 데이터과학 텀 프로젝트입니다. 연구 결과를 다른 사람도 브라우저에서 탐색할 수 있는 웹 워크벤치를 목표로 합니다.
 
-현재는 **서울 전체 실데이터·클릭 가능한 구 지도·고정 모델 비교·분석 진단·비용 시뮬레이션이 동작하는 로컬 웹 앱**입니다. 기본 실행은 검토한 `public_artifacts/current`(`seoul-full-research-v2`)를 읽습니다. 국토부 상세 매매·전월세 7,700개 구·월 조회와 BigKinds 2014-01~2026-10의 154개월 수집을 완료했습니다. 공개 패키지는 25개 구 × 154개월의 집계 3,850행, 415,685건의 정제 기사에서 만든 월 집계·토픽, 14개 고정 모델 설정의 평가 결과만 포함합니다. 기사 원문과 인증값은 포함하지 않습니다. 유튜브 파생 지표는 별도 정책 승인을 확인하지 못해 분석에서 제외했고 외부 호스팅 배포는 하지 않았습니다.
+현재는 **서울 전체 실데이터·클릭 가능한 구 지도·고정 모델 비교·분석 진단·비용 시뮬레이션이 동작하는 로컬 웹 앱**입니다. 기본 실행은 검토한 `public_artifacts/current`(`seoul-full-research-v2`)를 읽습니다. 국토부 상세 매매·전월세 7,700개 구·월 조회와 BigKinds 2014-01~2026-10의 154개월 수집을 완료했습니다. 공개 패키지는 25개 구 × 154개월의 집계 3,850행, 415,685건의 정제 기사에서 만든 월 집계·토픽, 14개 고정 모델 설정의 평가 결과만 포함합니다. 기사 원문과 인증값은 포함하지 않습니다. 유튜브 지표는 v1 보조 분석과 연구 v2 §10(Q4)에서 탐색적으로만 분석했고, 공개 산출물에는 집계 통계만 둡니다. 외부 호스팅 배포는 하지 않았습니다.
 
 ## 실행
 
@@ -49,6 +49,25 @@ npm run preview -- --host 0.0.0.0 --port 5173
 - [뉴스 수집 inventory](docs/news-inventory.json): BigKinds 기간별 파일·행 수·SHA-256과 연속성 검증 결과입니다.
 - [최종 연구 결과](docs/research-results.md): 데이터 범위, 모델·뉴스 결과, 해석과 남은 한계를 한 문서에 정리했습니다.
 - 연구 v2(KB 지수·설문 심리·학습한 뉴스 분류기, 2026-11-30 사전 등록): [계획서](docs/study-v2-protocol.md), 결과는 [연구 결과](docs/research-results.md)의 "연구 v2" 절, 공개 집계는 `public_artifacts/current/study_v2.json`입니다. 재실행은 `uv run --all-extras python -m housing_workbench.study_v2 {table,base,sentiment,placebo,weekly-news,weekly,analyze}`를 순서대로, 이어서 `uv run --all-extras python -m housing_workbench.study_v2_robustness {news,run}`입니다(KB 원 파일·기사 원문 필요, 전체 명령은 연구 결과 "재실행").
+- 연구 v2 §9–§10(2016–2019 서울 재현 C2, 강한 가짜 변수 검사, 넓힌 α, 딥러닝 분류기, 주간 시점 검사, 유튜브 Q4): 결과는 [연구 결과](docs/research-results.md)의 "§9 재현"~"§10 유튜브" 절, 공개 집계는 `study_v2.json`의 `replication`·`extensions`·`youtube` 키입니다. 위 단계 뒤에 순서대로 실행합니다.
+
+```bash
+uv run --all-extras python -m housing_workbench.study_v2_replication real
+uv run --all-extras python -m housing_workbench.study_v2_replication placebo --jobs 8   # §9.2, 200번
+uv run --all-extras python -m housing_workbench.study_v2_replication analyze
+uv run --all-extras python -m housing_workbench.direction_dl train --files-list <넓힌 검색어 기사 파일 목록> --labels <부록 B 주석 라벨 파일> --output data/processed/direction-dl-v1
+uv run --all-extras python -m housing_workbench.direction_dl score --files-list <넓힌 검색어 기사 파일 목록> --labels <부록 B 주석 라벨 파일> --dictionary data/reference/seoul_dong_to_gu.csv --output data/processed/direction-dl-v1
+uv run --all-extras python -m housing_workbench.study_v2_extensions q2 --index dl=data/processed/direction-dl-v1/district_month_index.csv
+uv run --all-extras python -m housing_workbench.study_v2_extensions weekly-timing --files-list <넓힌 검색어 기사 파일 목록> --dictionary data/reference/seoul_dong_to_gu.csv
+uv run --all-extras python -m housing_workbench.study_v2_extensions analyze
+uv run --all-extras python -m housing_workbench.study_v2_youtube index
+uv run --all-extras python -m housing_workbench.study_v2_youtube real
+uv run --all-extras python -m housing_workbench.study_v2_youtube placebo --jobs 8
+uv run --all-extras python -m housing_workbench.study_v2_youtube analyze
+uv run --all-extras python scripts/package_study_v2.py   # → public_artifacts/current/study_v2.json
+```
+
+`direction_dl`은 고정 revision의 공개 `klue/roberta-base` 가중치를 내려받아 맥 MPS에서 학습합니다. `study_v2_youtube`는 이미 받은 비공개 `data/raw/youtube-study-v2`(2026-12-27 삭제·갱신 기한)만 읽고 새로 수집하지 않습니다. 자막 수집 도구(비공식 `youtube-transcript-api`)는 선택 extra `youtube-content`로 분리했고 위 분석 단계는 이것을 쓰지 않습니다. `--all-extras`는 이 extra도 설치하므로, 설치하지 않으려면 필요한 extra만 `--extra`로 지정합니다. 자막은 29/294개에서 수집이 차단됐고 분석에 쓰지 않았습니다([자료 출처](docs/data-sources.md) §5).
 
 ## 만들려는 경험
 
@@ -233,7 +252,7 @@ uv run ruff format --check .
 
 비용 계산의 고정 기대값, API 페이지네이션·오류·키 비노출, 표준 패널·다운로드 출처 표시, Streamlit의 7개 화면·필터·공유 링크를 테스트합니다. 비용 화면은 양쪽이 24개월 뒤 같은 주택을 보유한다고 놓고 이자·사용자 입력 비용·여유자금 기회비용·수익률 민감도를 명목금액으로 비교합니다. 법정 세율·대출 적격성·현재가치 할인·자동 권고를 제공하지 않습니다.
 
-남은 연구 과제는 뉴스 방향 측정을 사람 라벨로 검증하고, 정책·군집 예측 피처와 미열람 최종 시험을 사전에 고정해 재검증하는 것입니다. SHAP·추가 모델·유튜브 분석은 이번 완료 범위에 넣지 않았으며, 유튜브는 파생 지표 승인이 확인되기 전까지 보조 분석에서도 제외합니다.
+남은 연구 과제는 뉴스 방향 측정을 사람 라벨로 검증하고, 정책·군집 예측 피처와 미열람 최종 시험을 사전에 고정해 재검증하는 것입니다. 유튜브는 연구 v2 §10에서 제목·설명란·댓글로 시험했으나 표본 부족으로 판단할 수 없었습니다(자막은 쓰지 않음).
 
 공개용 소형 산출물을 다시 만들 때는 검토한 완결 패널·실험 폴더에서 아래처럼 새 경로로 패키징합니다. 이는 로컬 파일 준비이며 외부 호스팅 배포 명령이 아닙니다.
 

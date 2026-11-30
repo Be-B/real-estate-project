@@ -13,6 +13,7 @@
 - 2011~2013 이력(2026-11-28): 국토부 API가 점검 중(모든 엔드포인트 `returnReasonCode 04`, 잘못된 키는 403)이어서 [실거래가 공개시스템 조건별 자료제공](https://rt.molit.go.kr/pt/xls/xls.do?mobileAt=)의 CSV(로그인 불필요, 계약일자 최대 1년 단위)를 서울 아파트 매매 2006~2014·전월세 2011~2014로 받았다. 2010년 이전 전월세는 "데이터 없음"이다. 파일은 `data/raw/molit-excel/`(git 제외), API 형식 변환은 `scripts/import_molit_csv.py`, 2011-01~2026-10 결합 이력은 `data/raw/seoul-history-201101-202610/`(2014년 이후는 API snapshot 하드링크)이다. 2014년 CSV 패널은 API 패널과 가격·거래 수·전세가율·금리가 300개 구·월 전부 같았다. ECOS는 2011-01~2026-10 190개월을 새로 조회했다.
 - BigKinds: 회원 로그인 상태의 공식 검색·다운로드 흐름으로 2014-01~2026-10의 154개월을 수집했다. 54개 파일·원시 433,532행의 기간 연속성, UI 건수·파일 행 수·SHA-256을 검증했고 정규화 뒤 415,685건을 집계했다.
 - BigKinds 넓힌 검색어([개선 분석 사전 설정](improvement-protocol.md) 부록 J): 같은 공식 흐름으로 2014-01~2026-10을 월 단위 **154개 파일, 819,010행**으로 받았고, 모든 파일에서 행 수가 UI 건수와 같았다. 분석 제외가 아닌 기사 791,927건에 기존 검색어 기사 419,185건이 모두 포함됐다(빠진 기존 기사 0). 아래 §4의 "넓힌 검색어" 절에 저장 범위를 적었다.
+- KB 부동산 데이터허브([연구 v2 계획서](study-v2-protocol.md) §2, 2026-11-30): KB통계 자료실에서 로그인 없이 월간 주택 시계열(2026-11판)과 주간 시계열(2026-11-23판) XLSX 두 개를 내려받았다. 원 지수 값은 비공개이고 파생 통계만 공개한다. 아래 §7에 범위와 저장 규칙을 적었다.
 - 제외한 처리 경로(부록 K): 기사 제목·유튜브 댓글 논조 라벨링에 LLM API를 쓴 적이 있으나(사용자 승인 후, 키는 git 제외 `.env`), 팀 결정으로 그 결과를 분석·결론·웹에서 모두 제외했다. 부록 J용으로 제출한 배치도 결과를 내려받지 않았다. 요청에 쓴 원문과 라벨 파일은 비공개 로컬에만 있으며, 현재 결과에 쓰는 텍스트 처리(감성 사전, 로컬 추론 분류 모델, SO-PMI 자동 사전)는 외부 전송이 없다.
 
 ## 결론
@@ -28,6 +29,7 @@
 | 뉴스 | 빅카인즈 검색 결과 다운로드 | 회원 로그인 필요, 공식 공개 REST endpoint는 이번 확인에서 찾지 못함 | 공식 UI export 2014-01~2026-10 수집·검증 완료(기존 검색어 54개 파일, 넓힌 검색어 154개 파일) |
 | 유튜브 영상·댓글 | YouTube Data API v3 | API 키로 공개 데이터 조회; 파생 지표 승인은 별도 | 2차 표본 20채널·294영상·상위 댓글 10,003건 비공개 수집; 월 감성 집계만 공개 |
 | 정책 보도자료 | 기관별 공공데이터포털 API 또는 수동 목록 | 기관별로 분리 확인 필요 | 정책 목록 파일 먼저 |
+| KB 주택가격·설문 시계열 (연구 v2) | KB 부동산 데이터허브 KB통계 자료실 XLSX | 키·로그인 없음, 파일 다운로드 | 월간(2026-11판)·주간(2026-11-23판) 수집; 원 값 비공개, 파생 통계만 공개 |
 
 ## 1. 국토교통부 아파트 매매
 
@@ -162,6 +164,18 @@ uv run housing purge-youtube --output data/raw/youtube-study --apply  # 확인�
 
 기획안의 정책 변수는 먼저 팀이 사람이 검토한 `policy_events.csv`로 관리한다. 최소 열은 `event_id`, `published_at`, `issuer`, `title`, `source_url`, `category`, `included`, `reason`이다. 기관별 공공데이터포털 API의 서비스명·파라미터·라이선스는 아직 확인하지 않았으므로, 자동 수집 전에 해당 제공기관의 공식 API 페이지를 개별 검증한다. 보도자료 본문을 자동으로 재배포하지 않는다.
 
+## 7. KB 부동산 데이터허브 (연구 v2)
+
+[연구 v2](study-v2-protocol.md)의 목표 변수(KB 아파트 매매가격지수)와 설문 심리(Q1) 자료다.
+
+- **경로:** KB국민은행 KB 부동산 데이터허브의 KB통계 자료실에서 로그인 없이 XLSX를 내려받았다. API는 쓰지 않았다.
+- **파일:** 월간 주택 시계열 2026-11판 `202611-월간-주택-시계열.xlsx`(2026-11까지), 주간 시계열 2026-11-23판 `20261123-주간시계열.xlsx`(2026-11-23 주까지). 위치는 `data/raw/kb/`(git 제외)이고, 두 파일과 정리한 표(`data/processed/kb-v1/`)의 SHA-256은 [출력 해시 기록](study-v2-output-hashes.md)에 있다.
+- **사용 시트:** 월간 `2.매매APT`(목표), `28.아파트매매전세비`, `21.매수우위`, `22.매매거래활발`, `25.KB부동산 매매가격 전망지수`; 주간 `3.매매지수`, `5.매수우위`. 정리 코드는 `python -m housing_workbench.kb_data`(`src/housing_workbench/kb_data.py`)다.
+- **지역 단위:** 매매가격지수와 매매전세비는 25개 구 값이 있고, 설문 3종(매수우위·매매거래활발·매매가격 전망)은 KB 권역(강북 14구·강남 11구)과 서울 값만 있다. 구에 붙일 때는 "구 → 권역 → 서울" 순서로 가장 세밀한 값을 쓴다. 변수별 기간은 [연구 결과](research-results.md)의 "연구 v2 · 자료" 표에 있다.
+- **지수 기준:** 월간 지수는 2026.01 = 100(조사 기준일은 매월 15일이 포함된 주의 월요일), 주간 지수는 2026.1.12 = 100이다. 매수우위지수는 100 + "매수자 많음" 비중 − "매도자 많음" 비중이다.
+- **통계개편:** KB 안내문에 주요 통계개편(표본 확대) 시점이 '22.11월과 '26.4월로 적혀 있다. 자료에서 뚜렷한 수준 단절은 보이지 않았지만, 개편 전후 비교에는 주의한다.
+- **공개 범위:** KB 원 지수 값은 공개 산출물·웹·문서에 싣지 않는다. 공개하는 것은 모델 오차·차이·p값·상관·자료 기간 같은 파생 통계뿐이다(`public_artifacts/current/study_v2.json`).
+
 ## 공통 보안·재현성 규칙
 
 - 키 이름은 `DATA_GO_KR_SERVICE_KEY`, `ECOS_API_KEY`, `YOUTUBE_API_KEY`로 통일한다. CLI와 상태 화면은 프로젝트의 Git 제외 `.env`를 읽으며 export된 환경변수가 우선한다. `.env.example`에는 빈 이름만 두며 실제 키는 Git에 넣지 않는다. 현재 로컬 `.env` 권한은 600이다.
@@ -199,4 +213,5 @@ uv run housing purge-youtube --output data/raw/youtube-study --apply  # 확인�
 - [한국은행 ECOS Open API](https://ecos.bok.or.kr/api/): 인증키 신청 포털.
 - [한국은행 기준금리 추이](https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200761): 변경일 기준의 공식 대조 표.
 - [빅카인즈 사용자 매뉴얼](https://www.bigkinds.or.kr/manual/%EB%B9%85%EC%B9%B4%EC%9D%B8%EC%A6%88_%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A7%A4%EB%89%B4%EC%96%BC.pdf): 회원 다운로드와 검색 결과 export 범위.
+- [KB 부동산 데이터허브](https://data.kbland.kr/): KB통계 자료실의 월간·주간 주택 시계열 다운로드.
 - [YouTube 댓글 thread API](https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list), [쿼터 계산](https://developers.google.com/youtube/data/determine_quota_cost), [개발자 정책](https://developers.google.com/youtube/terms/developer-policies), [파생 지표 정책](https://developers.google.com/youtube/terms/derived-metrics-policy), [감사·쿼터 신청 폼](https://support.google.com/youtube/contact/yt_api_form): 호출 조건, 현행 쿼터, 보관·공개·파생 분석 승인과 제출 정보.

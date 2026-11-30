@@ -306,7 +306,7 @@ function MobileStrip({ current }: { current: number }) {
   const { search } = useLocation();
   return (
     <nav aria-label="발표 단계" className="border-t border-line px-4 py-2 sm:px-6 lg:hidden">
-      <ol className="grid grid-cols-10 overflow-hidden rounded-md border border-line-strong bg-surface">
+      <ol style={{ gridTemplateColumns: `repeat(${STEPS.length}, minmax(0, 1fr))` }} className="grid overflow-hidden rounded-md border border-line-strong bg-surface">
         {STEPS.map((s) => {
           const active = s.n === current;
           return (
@@ -390,7 +390,7 @@ function PresentBar({ current, go, onExit }: { current: number; go: (n: number) 
       className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-bg"
     >
       <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-3 px-4 sm:px-6 lg:px-10">
-        <ol className="hidden flex-1 overflow-hidden rounded-md border border-line-strong sm:grid sm:grid-cols-10" aria-label="단계 진행">
+        <ol style={{ gridTemplateColumns: `repeat(${STEPS.length}, minmax(0, 1fr))` }} className="hidden flex-1 overflow-hidden rounded-md border border-line-strong sm:grid" aria-label="단계 진행">
           {STEPS.map((s) => (
             <li key={s.n} className="border-r border-line last:border-r-0">
               <button

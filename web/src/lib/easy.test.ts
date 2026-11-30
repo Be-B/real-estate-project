@@ -38,7 +38,7 @@ describe("glossary tooltips", () => {
   it("list the step for every term a step file uses directly", () => {
     const problems: string[] = [];
     for (const f of files) {
-      const step = f.path.match(/steps[\\/]Step(\d)/)?.[1];
+      const step = f.path.match(/steps[\\/]Step(\d+)/)?.[1];
       if (step === undefined) continue;
       for (const m of f.text.matchAll(/<Term\b[^>]*\bid="([^"]+)"/g)) {
         const entry = (GLOSSARY as Record<string, GlossaryEntry>)[m[1]];

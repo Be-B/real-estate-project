@@ -2,7 +2,24 @@
   "schema": "study_v2.v1",
   "protocol": "docs/study-v2-protocol.md",
   "status": "pre-registered (2026-11-30); 2022-01 이후 구간과 모든 보조 분석은 탐색적",
-  "notice": "KB 아파트 매매가격지수의 h개월 뒤 로그 변화율(%)을 2020-01부터 매월 다시 학습해 예측했습니다. 차이는 같은 모델의 B − A 절대오차(%p, 음수가 B의 개선)입니다. KB 원 지수 값과 기사 제목은 싣지 않습니다. LLM과 외부 API를 쓰지 않았습니다.",
+  "notice": "KB 아파트 매매가격지수의 h개월 뒤 로그 변화율(%)을 2020-01부터 매월 다시 학습해 예측했습니다. 차이는 같은 모델의 B − A 절대오차(%p, 음수가 B의 개선)입니다. KB 원 지수 값과 기사 제목은 싣지 않습니다. 이번 실행에서 외부 API는 호출하지 않았고, 뉴스 분류기의 학습 라벨은 부록 B에서 이미 받아 둔 주석입니다(측정치는 TF-IDF+로지스틱 회귀).",
+  "classifier": {
+    "method": "TF-IDF(char_wb 2-4gram) + multinomial logistic regression",
+    "train_period": "2014-01~2019-12",
+    "chosen_C": 4,
+    "holdout_period": "2020-01~",
+    "holdout_n": 260228,
+    "accuracy": 0.716168,
+    "macro_f1": 0.694683,
+    "cohen_kappa": 0.550983,
+    "majority_share": 0.44162,
+    "per_class_recall": {
+      "낙관": 0.672805,
+      "중립": 0.822105,
+      "비관": 0.569273
+    },
+    "note": "정답은 부록 B 주석 라벨이며, 사람 판단 기준의 타당도는 아닙니다."
+  },
   "data_coverage": {
     "monthly": {
       "apt_sale_index": {

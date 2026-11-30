@@ -9,6 +9,7 @@ import { Step6Models } from "./Step6Models";
 import { Step7Clusters } from "./Step7Clusters";
 import { Step8Decision } from "./Step8Decision";
 import { Step9Conclusion } from "./Step9Conclusion";
+import { Step10StudyV2 } from "./Step10StudyV2";
 
 /** Index = step number in lib/steps.ts. */
 export const STEP_COMPONENTS: ComponentType[] = [
@@ -22,4 +23,5 @@ export const STEP_COMPONENTS: ComponentType[] = [
   Step7Clusters,
   Step8Decision,
   Step9Conclusion,
+  Step10StudyV2,
 ];

@@ -79,6 +79,13 @@ export const STEPS: StepMeta[] = [
     question: "세 연구 질문에 대해 무엇을 말할 수 있고, 무엇은 아직 말할 수 없나?",
     ref: "기획안 §2.4 성공 기준",
   },
+  {
+    n: 10,
+    short: "연구 v2",
+    title: "설계를 고쳐 다시 물었더니",
+    question: "v1의 영(0) 결과 뒤에 설계의 약점을 고쳐 다시 시험하면, 심리와 뉴스 정보는 예측을 개선하나?",
+    ref: "연구 v2 사전 등록 · §8 시점 점검",
+  },
 ];
 
 export const LAST_STEP = STEPS.length - 1;

@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router";
 import { Caveat, DataTable, Panel, Takeaways } from "@/components/common";
 import { ReadingGuide, Term } from "@/components/easy";
 import { StepHeader } from "@/components/Shell";
@@ -10,6 +11,7 @@ import { SS_TARGETS, signalSearchSummary } from "@/lib/signalSearch";
 
 export function Step9Conclusion() {
   const { bundle } = useWorkbench();
+  const { search } = useLocation();
   const h = bundle.research.news_hypothesis;
   const gain = bundle.research.news_model_gain.comparisons;
   const c = bundle.research.clustering;
@@ -247,6 +249,10 @@ export function Step9Conclusion() {
             : []),
         ]}
       />
+
+      <Caveat tone="info" className="mt-8" title="이 결론 다음 이야기">
+        v1의 영(0) 결과 뒤에 설계의 약점을 고쳐 다시 시험한 <Link to={`/step/10${search}`} className="font-semibold underline underline-offset-2">10단계 연구 v2</Link>가 있습니다. 1개월 앞의 이득은 정보 시점 때문이었고, 3개월 앞에서만 작은 이득이 탐색적으로 남았습니다.
+      </Caveat>
 
       <Panel className="mt-8" title="사전 기준으로 본 연구 질문별 판정">
         <ReadingGuide

@@ -61,6 +61,25 @@ def _comparison(row):
     return out
 
 
+def _classifier() -> dict:
+    """Aggregate holdout metrics of the direction classifier (no titles)."""
+    summary = json.loads(Path("data/processed/direction-v1/summary.json").read_text())
+    holdout = summary["holdout_metrics"]
+    return {
+        "method": "TF-IDF(char_wb 2-4gram) + multinomial logistic regression",
+        "train_period": "2014-01~2019-12",
+        "chosen_C": summary["chosen_C"],
+        "holdout_period": "2020-01~",
+        "holdout_n": holdout["n"],
+        "accuracy": holdout["accuracy"],
+        "macro_f1": holdout["macro_f1"],
+        "cohen_kappa": holdout["cohen_kappa"],
+        "majority_share": summary["baseline"]["holdout_majority_share"],
+        "per_class_recall": {k: v["recall"] for k, v in holdout["per_class"].items()},
+        "note": "정답은 부록 B 주석 라벨이며, 사람 판단 기준의 타당도는 아닙니다.",
+    }
+
+
 def main() -> None:
     data = json.loads(SOURCE.read_text())
     coverage = json.loads(KB_VALIDATION.read_text())
@@ -165,8 +184,10 @@ def main() -> None:
         "notice": (
             "KB 아파트 매매가격지수의 h개월 뒤 로그 변화율(%)을 2020-01부터 매월 다시 학습해 "
             "예측했습니다. 차이는 같은 모델의 B − A 절대오차(%p, 음수가 B의 개선)입니다. "
-            "KB 원 지수 값과 기사 제목은 싣지 않습니다. LLM과 외부 API를 쓰지 않았습니다."
+            "KB 원 지수 값과 기사 제목은 싣지 않습니다. 이번 실행에서 외부 API는 호출하지 않았고, "
+            "뉴스 분류기의 학습 라벨은 부록 B에서 이미 받아 둔 주석입니다(측정치는 TF-IDF+로지스틱 회귀)."
         ),
+        "classifier": _classifier(),
         "data_coverage": {
             "monthly": coverage["monthly"],
             "weekly": coverage["weekly"],

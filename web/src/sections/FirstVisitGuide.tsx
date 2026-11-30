@@ -65,7 +65,7 @@ export function FirstVisitGuide() {
                 <Kbd>←</Kbd>
                 <Kbd>→</Kbd>
               </span>
-              <span>이전·다음 단계로 갑니다. 0단계(질문)부터 9단계(결론)까지 발표 순서대로 이어집니다. 왼쪽(휴대폰은 위쪽) 노선도 번호를 눌러도 됩니다.</span>
+              <span>이전·다음 단계로 갑니다. 0단계(질문)부터 9단계(결론)까지, 이어서 10단계(연구 v2)가 발표 순서대로 이어집니다. 왼쪽(휴대폰은 위쪽) 노선도 번호를 눌러도 됩니다.</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="flex shrink-0 items-start gap-1 pt-px">

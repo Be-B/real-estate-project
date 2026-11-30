@@ -48,6 +48,7 @@ npm run preview -- --host 0.0.0.0 --port 5173
 - [실제 수집 목록과 무결성 정보](docs/data-inventory.json): 수집 기간·행 수·누락·집계 checksum입니다.
 - [뉴스 수집 inventory](docs/news-inventory.json): BigKinds 기간별 파일·행 수·SHA-256과 연속성 검증 결과입니다.
 - [최종 연구 결과](docs/research-results.md): 데이터 범위, 모델·뉴스 결과, 해석과 남은 한계를 한 문서에 정리했습니다.
+- 연구 v2(KB 지수·설문 심리·학습한 뉴스 분류기, 2026-11-30 사전 등록): [계획서](docs/study-v2-protocol.md), 결과는 [연구 결과](docs/research-results.md)의 "연구 v2" 절, 공개 집계는 `public_artifacts/current/study_v2.json`입니다. 재실행은 `uv run --all-extras python -m housing_workbench.study_v2 {table,base,sentiment,placebo,weekly-news,weekly,analyze}`를 순서대로, 이어서 `uv run --all-extras python -m housing_workbench.study_v2_robustness {news,run}`입니다(KB 원 파일·기사 원문 필요, 전체 명령은 연구 결과 "재실행").
 
 ## 만들려는 경험
 

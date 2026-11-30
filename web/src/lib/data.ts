@@ -624,6 +624,7 @@ export interface WorkbenchBundle {
   signal_search?: SignalSearch;
   appendix_j?: AppendixJ;
   district_effects?: DistrictEffects;
+  study_v2?: StudyV2;
 }
 
 
@@ -1209,3 +1210,110 @@ export const GROUP_LABELS: Record<string, string> = {
   B1: "B1 · B0+기사 수·방향 점수",
   B2: "B2 · B1+학습 기간 토픽",
 };
+
+/* ---------- study_v2.v1 (KB index panel, survey ceiling, trained news classifier, ridge with gu fixed effects) ---------- */
+export interface StudyV2Test {
+  statistic: number | null;
+  p_value: number | null;
+  status: string;
+}
+
+export interface StudyV2Comparison {
+  model: string;
+  horizon: number;
+  b: string;
+  a: string;
+  months: number;
+  mae_a_pp: number;
+  mae_b_pp: number;
+  diff_b_minus_a_pp: number;
+  ci_95: [number, number] | null;
+  dm_absolute: StudyV2Test;
+  subperiods?: Record<string, number>;
+  /** primary only */
+  holm_p?: number;
+  reject_5pct_holm?: boolean;
+  /** secondary and robustness */
+  question?: string;
+  check?: string;
+  bh_q?: number;
+  significant_fdr_10pct?: boolean;
+}
+
+export interface StudyV2Level {
+  model: string;
+  feature_group: string;
+  rows: number;
+  mae_pp: number;
+}
+
+export interface StudyV2Correlation {
+  n: number;
+  r: number;
+  n_effective: number;
+  p_value_adjusted: number;
+}
+
+export type StudyV2SurveyKey = "buyer_superiority" | "price_outlook" | "trade_activity";
+
+export interface StudyV2District {
+  model: string;
+  horizon: number;
+  b: string;
+  a: string;
+  first_half: string;
+  second_half: string;
+  stability_spearman: number;
+  stability_perm_p_one_sided: number;
+  placebo_share_at_least_real: number;
+  districts_improving: number;
+  districts_fdr_10pct: number;
+  districts_ci_excludes_zero_improving: number;
+  districts_ci_excludes_zero_worsening: number;
+  districts: { gu_code: string; gu: string }[];
+}
+
+export interface StudyV2Classifier {
+  method: string;
+  train_period: string;
+  chosen_C: number;
+  holdout_period: string;
+  holdout_n: number;
+  accuracy: number;
+  macro_f1: number;
+  cohen_kappa: number;
+  majority_share: number;
+  per_class_recall: Record<string, number>;
+  note: string;
+}
+
+export interface StudyV2 {
+  schema: string;
+  classifier?: StudyV2Classifier;
+  status: string;
+  design: { groups: Record<string, string>; horizons: number[]; baselines: string[] };
+  power: {
+    months: number;
+    standard_error_pp: number;
+    alpha_two_sided: number;
+    power: number;
+    mde_mae_difference_pp: number;
+    f_mae_pp: number;
+    mde_relative_to_f_mae: number;
+  };
+  primary: { Q1: StudyV2Comparison; Q2: StudyV2Comparison };
+  f_vs_g0: Record<string, StudyV2Comparison>;
+  levels: Record<string, StudyV2Level[]>;
+  secondary: StudyV2Comparison[];
+  q3: Record<StudyV2SurveyKey, { level: StudyV2Correlation; change: StudyV2Correlation; months: string; bh_q_level: number; bh_q_change: number }>;
+  districts: { Q1: StudyV2District; Q2: StudyV2District };
+  robustness: {
+    label: string;
+    comparisons: StudyV2Comparison[];
+    r1_definition: { survey_reference: string; ref_week_exact_share: number; corr_post_survey_ret_target_1: number; corr_post_survey_ret_news_tone: number };
+    r2_kept_article_share: number;
+    r3_dropped_article_share: number;
+  };
+  deviations: string[];
+  limitations: string[];
+}

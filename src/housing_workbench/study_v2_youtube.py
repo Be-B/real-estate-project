@@ -399,8 +399,8 @@ def fits() -> list[tuple[str, int]]:
     return seen
 
 
-def real_predictions(table: pd.DataFrame, group: str, horizon: int) -> pd.DataFrame:
-    X, y, g, t, usable = rep._arrays(table, GROUPS[group], horizon)
+def real_predictions(table: pd.DataFrame, group: str, horizon: int, groups=GROUPS) -> pd.DataFrame:
+    X, y, g, t, usable = rep._arrays(table, groups[group], horizon)
     origin_list = rep.origins(table, horizon, ORIGIN_START, None)
     rows, predicted, alpha = rep.expanding_ridge(X, y, g, t, usable, origin_list, horizon, ALPHAS)
     out = table.iloc[rows][["gu_code", "gu", "month"]].reset_index(drop=True)
@@ -411,9 +411,9 @@ def real_predictions(table: pd.DataFrame, group: str, horizon: int) -> pd.DataFr
     return out
 
 
-def added(spec: dict) -> list[str]:
-    small = GROUPS[spec["a"]]
-    return [c for c in GROUPS[spec["b"]] if c not in small]
+def added(spec: dict, groups=GROUPS) -> list[str]:
+    small = groups[spec["a"]]
+    return [c for c in groups[spec["b"]] if c not in small]
 
 
 def seoul_layout(table: pd.DataFrame, columns: list[str], usable: np.ndarray) -> list[dict]:
@@ -439,16 +439,18 @@ def seoul_layout(table: pd.DataFrame, columns: list[str], usable: np.ndarray) ->
     return layout
 
 
-def run_placebo(table, spec, seeds, jobs, log=None) -> tuple[list[float], list[dict]]:
+def run_placebo(
+    table, spec, seeds, jobs, log=None, groups=GROUPS
+) -> tuple[list[float], list[dict]]:
     from joblib import Parallel, delayed
 
     horizon = spec["horizon"]
-    big, small = GROUPS[spec["b"]], GROUPS[spec["a"]]
+    big, small = groups[spec["b"]], groups[spec["a"]]
     X, y, g, t, usable = rep._arrays(table, big, horizon)
     Xa, *_ = rep._arrays(table, small, horizon)
     origin_list = rep.origins(table, horizon, ORIGIN_START, None)
     ref_rows, ref_pred, _ = rep.expanding_ridge(Xa, y, g, t, usable, origin_list, horizon, ALPHAS)
-    columns = added(spec)
+    columns = added(spec, groups)
     slots = {c: big.index(c) for c in columns}
     layout = seoul_layout(table, columns, usable)
     diffs = []
@@ -470,14 +472,20 @@ def run_placebo(table, spec, seeds, jobs, log=None) -> tuple[list[float], list[d
 # ---------------------------------------------------------------------------- tests
 
 
-def analyze(predictions: pd.DataFrame, placebo: pd.DataFrame, ar: dict) -> dict:
+def analyze(
+    predictions: pd.DataFrame,
+    placebo: pd.DataFrame,
+    ar: dict,
+    comparisons=COMPARISONS,
+    groups=GROUPS,
+) -> dict:
     from housing_workbench.signal_search import benjamini_hochberg
 
     rows = {}
-    for name, spec in COMPARISONS.items():
+    for name, spec in comparisons.items():
         result = v2.compare(predictions, "ridge", spec["b"], spec["a"], spec["horizon"])
         result["name"], result["index"], result["role"] = name, spec["index"], spec["role"]
-        result["added"] = added(spec)
+        result["added"] = added(spec, groups)
         result["dm_one_sided_p"] = rep.one_sided_dm_p(result["dm_absolute"])
         draws = placebo.loc[placebo.comparison.eq(name)]
         if len(draws):

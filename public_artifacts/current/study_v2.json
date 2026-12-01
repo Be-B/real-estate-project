@@ -6005,5 +6005,500 @@
       "강한 가짜 변수 검사: 추가한 유튜브 변수 세 개(점수, log(1+개수), 결측 표시) 각각에 비교의 모델링 행(2020-01 이후)에서 서울 단일 월 계열의 AR(1)(절편 포함 OLS, 혁신 분산 = 잔차제곱합/(n−2))을 맞추고 같은 seed의 rng로 변수 순서대로 가짜 계열을 뽑아 모든 구에 같은 값을 넣었습니다. 결측 표시 변수도 연속값 가짜 계열로 바뀝니다. 작은 모델은 실제 예측을 그대로 씁니다(§9.2와 같음).",
       "부트스트랩·DM의 월 평균은 원점 2022-01 이후만 쓰므로 v2 compare의 2020–2021 하위 구간 값은 비어 있습니다."
     ]
+  },
+  "youtube_expanded": {
+    "label": "§10.2 유튜브 표본 확대 (수집 전 등록 9de3aad, 2026-12-01) — 탐색적",
+    "protocol": "docs/study-v2-protocol.md#102-유튜브-표본-확대-2026-12-01-확대-표본-결과-계산-전-고정--탐색적",
+    "notice": "YouTube Data API(공식)의 search.list로 '부동산 전망'을 2020-01~2026-10 Asia/Seoul 월별 창마다 게시일순으로 최대 2페이지(100개)씩 받고, 언론사 채널을 빼고(채널 상한 없음) 월을 넘는 중복 영상을 지운 뒤 videos.list로 설명란을 받았습니다. §3 TF-IDF 분류기(다시 학습하지 않음)를 제목과 설명란에 각각 적용해 §10과 같은 규칙의 서울 월 지수(평균, log(1+영상 수), 결측 표시와 0)를 만들고, §10과 같은 모델·학습 행·검정(블록 CI, 단측 DM-HLN, AR(1) 강한 가짜 변수 200번)으로 비교했으며 이 네 비교에만 BH-FDR 10%를 적용했습니다. Q4 결과를 본 뒤 정한 확대라 모두 탐색적이고, 검색 결과는 확률 표본이 아닙니다.",
+    "collection": {
+      "query": "부동산 전망",
+      "order": "date",
+      "months": 82,
+      "pages_fetched": 164,
+      "months_more_available": 76,
+      "excluded_channels": 98,
+      "excluded_videos": 565,
+      "videos_selected": 7549,
+      "details_missing": 0,
+      "collected_at": "2026-12-01T12:46:07.186493+00:00",
+      "method": "official YouTube Data API v3 only (search.list, videos.list); no transcripts, no scraping, no LLM"
+    },
+    "measurement": {
+      "classifier": "direction-v1 TF-IDF(char_wb 2-4gram) + LR, P(낙관) − P(비관)",
+      "videos": 7549,
+      "per_month_counts": {
+        "2020-01": 89,
+        "2020-02": 95,
+        "2020-03": 97,
+        "2020-04": 94,
+        "2020-05": 100,
+        "2020-06": 95,
+        "2020-07": 87,
+        "2020-08": 86,
+        "2020-09": 87,
+        "2020-10": 98,
+        "2020-11": 92,
+        "2020-12": 88,
+        "2021-01": 92,
+        "2021-02": 91,
+        "2021-03": 96,
+        "2021-04": 94,
+        "2021-05": 74,
+        "2021-06": 77,
+        "2021-07": 98,
+        "2021-08": 96,
+        "2021-09": 96,
+        "2021-10": 90,
+        "2021-11": 71,
+        "2021-12": 90,
+        "2022-01": 88,
+        "2022-02": 86,
+        "2022-03": 91,
+        "2022-04": 81,
+        "2022-05": 94,
+        "2022-06": 87,
+        "2022-07": 93,
+        "2022-08": 92,
+        "2022-09": 85,
+        "2022-10": 83,
+        "2022-11": 89,
+        "2022-12": 87,
+        "2023-01": 82,
+        "2023-02": 98,
+        "2023-03": 88,
+        "2023-04": 96,
+        "2023-05": 98,
+        "2023-06": 98,
+        "2023-07": 89,
+        "2023-08": 96,
+        "2023-09": 86,
+        "2023-10": 95,
+        "2023-11": 88,
+        "2023-12": 91,
+        "2024-01": 96,
+        "2024-02": 100,
+        "2024-03": 97,
+        "2024-04": 97,
+        "2024-05": 96,
+        "2024-06": 96,
+        "2024-07": 95,
+        "2024-08": 96,
+        "2024-09": 93,
+        "2024-10": 97,
+        "2024-11": 95,
+        "2024-12": 90,
+        "2025-01": 93,
+        "2025-02": 94,
+        "2025-03": 98,
+        "2025-04": 99,
+        "2025-05": 98,
+        "2025-06": 96,
+        "2025-07": 96,
+        "2025-08": 100,
+        "2025-09": 98,
+        "2025-10": 90,
+        "2025-11": 94,
+        "2025-12": 92,
+        "2026-01": 94,
+        "2026-02": 88,
+        "2026-03": 93,
+        "2026-04": 93,
+        "2026-05": 98,
+        "2026-06": 90,
+        "2026-07": 86,
+        "2026-08": 95,
+        "2026-09": 92,
+        "2026-10": 90
+      },
+      "count_distribution": {
+        "from": "2020-01",
+        "to": "2026-10",
+        "months": 82,
+        "videos": 7549,
+        "zero_months": 0,
+        "min": 71,
+        "p25": 89.0,
+        "median": 93.0,
+        "mean": 92.060976,
+        "p75": 96.0,
+        "max": 100
+      },
+      "count_distribution_from_origins": {
+        "from": "2022-01",
+        "to": "2026-10",
+        "months": 58,
+        "videos": 5376,
+        "zero_months": 0,
+        "min": 81,
+        "p25": 89.25,
+        "median": 93.5,
+        "mean": 92.689655,
+        "p75": 96.0,
+        "max": 100
+      },
+      "title_coverage": {
+        "from": "2020-01",
+        "to": "2026-10",
+        "months": 82,
+        "months_with_items": 82,
+        "items": 7549,
+        "per_month_mean": 92.060976,
+        "per_month_median": 93.0,
+        "per_covered_month_mean": 92.060976,
+        "max_per_month": 100
+      },
+      "title_coverage_from_origins": {
+        "from": "2022-01",
+        "to": "2026-10",
+        "months": 58,
+        "months_with_items": 58,
+        "items": 5376,
+        "per_month_mean": 92.689655,
+        "per_month_median": 93.5,
+        "per_covered_month_mean": 92.689655,
+        "max_per_month": 100
+      },
+      "description_lengths": {
+        "texts": 7549,
+        "empty": 457,
+        "chars_mean": 460.954431,
+        "chars_median": 361.0,
+        "chars_p90": 922.0,
+        "chars_max": 4996,
+        "over_1000_chars": 618
+      },
+      "description_coverage": {
+        "from": "2020-01",
+        "to": "2026-10",
+        "months": 82,
+        "months_with_items": 82,
+        "items": 7092,
+        "per_month_mean": 86.487805,
+        "per_month_median": 87.0,
+        "per_covered_month_mean": 86.487805,
+        "max_per_month": 99
+      },
+      "description_coverage_from_origins": {
+        "from": "2022-01",
+        "to": "2026-10",
+        "months": 58,
+        "months_with_items": 58,
+        "items": 4959,
+        "per_month_mean": 85.5,
+        "per_month_median": 85.0,
+        "per_covered_month_mean": 85.5,
+        "max_per_month": 95
+      },
+      "corr_title_description_video": 0.270058
+    },
+    "sample": {
+      "train_from": "2020-01",
+      "rows_to": "2026-10",
+      "rows": 2050,
+      "origins_from": "2022-01"
+    },
+    "groups": {
+      "F+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret"
+      ],
+      "Yx+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret",
+        "ytx_title_tone",
+        "ytx_video_count_log",
+        "ytx_title_missing"
+      ],
+      "Yxd+": [
+        "ret_1m",
+        "ret_3m",
+        "ret_6m",
+        "ret_12m",
+        "seoul_ret_1m",
+        "rate_chg",
+        "jeonse_ratio",
+        "trade_chg",
+        "post_survey_ret",
+        "ytx_desc_tone",
+        "ytx_desc_count_log",
+        "ytx_desc_missing"
+      ]
+    },
+    "comparisons": [
+      {
+        "model": "ridge",
+        "horizon": 3,
+        "b": "Yx+",
+        "a": "F+",
+        "months": 56,
+        "mae_a_pp": 1.558839,
+        "mae_b_pp": 1.57708,
+        "diff_b_minus_a_pp": 0.018242,
+        "ci_95": [
+          -0.006991,
+          0.046078
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": 1.295054,
+          "p_value": 0.200712,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": -0.701824,
+          "p_value": 0.758606,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.777857,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 3.35e-79
+        },
+        "direction_b": {
+          "hit_rate": 0.78,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 8.71e-81
+        },
+        "bh_q": 0.996275,
+        "significant_fdr_10pct": false,
+        "name": "Y4a_x",
+        "label": "Y4a_x 확대 표본 제목 Yx+ − F+ (h=3, §10.2)",
+        "index": "title_expanded",
+        "role": "§10.2",
+        "dm_one_sided_p": 0.899644,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 123,
+          "empirical_p": 0.616915,
+          "placebo_median": 0.009636,
+          "placebo_q05": -0.071125
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 1,
+        "b": "Yx+",
+        "a": "F+",
+        "months": 58,
+        "mae_a_pp": 0.252199,
+        "mae_b_pp": 0.261779,
+        "diff_b_minus_a_pp": 0.00958,
+        "ci_95": [
+          0.003621,
+          0.017482
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": 2.775095,
+          "p_value": 0.00745,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": -2.724789,
+          "p_value": 0.996783,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.891034,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 1.75e-187
+        },
+        "direction_b": {
+          "hit_rate": 0.887586,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 5.66e-184
+        },
+        "bh_q": 0.996275,
+        "significant_fdr_10pct": false,
+        "name": "Y4c_x",
+        "label": "Y4c_x 확대 표본 제목 Yx+ − F+ (h=1, §10.2)",
+        "index": "title_expanded",
+        "role": "§10.2",
+        "dm_one_sided_p": 0.996275,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 80,
+          "empirical_p": 0.402985,
+          "placebo_median": 0.011266,
+          "placebo_q05": 0.000663
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 3,
+        "b": "Yxd+",
+        "a": "F+",
+        "months": 56,
+        "mae_a_pp": 1.558839,
+        "mae_b_pp": 1.605191,
+        "diff_b_minus_a_pp": 0.046352,
+        "ci_95": [
+          -0.057162,
+          0.174876
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": 0.747779,
+          "p_value": 0.457779,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": -0.440348,
+          "p_value": 0.670157,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.777857,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 3.35e-79
+        },
+        "direction_b": {
+          "hit_rate": 0.800714,
+          "always_up_hit_rate": 0.642143,
+          "pt_p_value": 1.45e-96
+        },
+        "bh_q": 0.996275,
+        "significant_fdr_10pct": false,
+        "name": "Y4a_xd",
+        "label": "Y4a_xd 확대 표본 설명란 Yxd+ − F+ (h=3, §10.2)",
+        "index": "desc_expanded",
+        "role": "§10.2",
+        "dm_one_sided_p": 0.771111,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 188,
+          "empirical_p": 0.940299,
+          "placebo_median": 0.008396,
+          "placebo_q05": -0.065542
+        }
+      },
+      {
+        "model": "ridge",
+        "horizon": 1,
+        "b": "Yxd+",
+        "a": "F+",
+        "months": 58,
+        "mae_a_pp": 0.252199,
+        "mae_b_pp": 0.270487,
+        "diff_b_minus_a_pp": 0.018288,
+        "ci_95": [
+          0.002928,
+          0.035363
+        ],
+        "bootstrap_status": "computed",
+        "dm_absolute": {
+          "statistic": 2.143354,
+          "p_value": 0.036365,
+          "status": "computed"
+        },
+        "clark_west": {
+          "statistic": -0.782954,
+          "p_value": 0.783173,
+          "status": "computed"
+        },
+        "direction_a": {
+          "hit_rate": 0.891034,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 1.75e-187
+        },
+        "direction_b": {
+          "hit_rate": 0.878621,
+          "always_up_hit_rate": 0.633103,
+          "pt_p_value": 9.22e-175
+        },
+        "bh_q": 0.996275,
+        "significant_fdr_10pct": false,
+        "name": "Y4c_xd",
+        "label": "Y4c_xd 확대 표본 설명란 Yxd+ − F+ (h=1, §10.2)",
+        "index": "desc_expanded",
+        "role": "§10.2",
+        "dm_one_sided_p": 0.981817,
+        "strong_placebo": {
+          "draws": 200,
+          "at_least_as_good": 166,
+          "empirical_p": 0.830846,
+          "placebo_median": 0.011207,
+          "placebo_q05": 0.001268
+        }
+      }
+    ],
+    "bh_family": [
+      "Y4a_x",
+      "Y4c_x",
+      "Y4a_xd",
+      "Y4c_xd"
+    ],
+    "alpha_choice": [
+      {
+        "group": "F+",
+        "horizon": 1,
+        "origins": 58,
+        "median": 100.0,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "F+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 316.227766,
+        "share_at_upper_bound": 0.089286,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Yx+",
+        "horizon": 1,
+        "origins": 58,
+        "median": 100.0,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Yx+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 658.113883,
+        "share_at_upper_bound": 0.125,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Yxd+",
+        "horizon": 1,
+        "origins": 58,
+        "median": 208.113883,
+        "share_at_upper_bound": 0.0,
+        "share_at_lower_bound": 0.0
+      },
+      {
+        "group": "Yxd+",
+        "horizon": 3,
+        "origins": 56,
+        "median": 1000.0,
+        "share_at_upper_bound": 0.107143,
+        "share_at_lower_bound": 0.017857
+      }
+    ],
+    "deviations": [
+      "제목 점수는 §10과 같게 search.list 응답의 제목(snippet.title)에 매겼습니다. 게시 월은 videos.list의 publishedAt(없으면 검색 응답 값)을 Asia/Seoul로 바꿔 정했습니다.",
+      "설명란은 영상마다 전체를 한 텍스트로 분류기에 넣었습니다(§10.1과 같음). videos.list가 돌려주지 않은 영상(삭제·비공개)과 빈 설명란은 설명란 지수에서 빠집니다(개수는 index 요약에 기록).",
+      "학습 행: §10 Q4와 같은 행(2020-01 이후이면서 F+·S+와 §10 유튜브 지수의 모든 특성이 있는 행)에 확대 지수 특성이 모두 있는 조건을 더했습니다. 확대 지수는 모든 달에 값이 있으므로 행은 §10과 같습니다.",
+      "강한 가짜 변수 검사와 BH-FDR은 §10의 study_v2_youtube 코드를 그대로 썼습니다(추가 변수 세 개 각각 서울 단일 월 계열 AR(1), 200번; BH 가족은 이 네 비교).",
+      "게시일순 검색은 월마다 최신 100개까지만 받으므로 영상이 많은 달은 월말 쪽 영상만 들어갑니다(counts_per_month의 more_available 참고).",
+      "부트스트랩·DM의 월 평균은 원점 2022-01 이후만 씁니다."
+    ]
   }
 }

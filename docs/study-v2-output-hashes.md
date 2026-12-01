@@ -31,3 +31,12 @@ d9e2e64ef27ea8c32688930a62478e31dbd0f5424cc861d88c07a4972e5cdce0 data/processed/
 ea20c0fa8090dcb21775239053683695c32ce97f8f797157642cbe9685d4a655 data/processed/direction-dl-v1/title_scores_private.csv
 d39e09007b564b9fa412c8450d7d145a3e1d7c2eff1ff22357cebbc1ab2df4e5 data/processed/direction-dl-v1/district_month_index.csv
 ```
+
+## §10.2 outputs (recorded 2026-12-01, after analysis)
+
+```
+d0a03e95d2d81cf831789c80e7bb8f0a54acfd9c9cc4a8704ad62af68793e3b2 data/raw/youtube-study-v3/manifest.json
+511728a0359c51030e22caea36f27fa8a9852fc9f0c611d770a0565db8b82518 data/processed/study-v2/youtube_x_ar1_private.json
+3b8eaf5805e7036dab2d7caee3d0296cbc1987eefd7a497ca15a2419b669043c data/processed/study-v2/youtube_x_index_summary.json
+e313e4108f374e8688524e07bcbf48e5c450e125b6deacdeb7542b86ff87784d data/processed/study-v2/youtube_x_results.json
+```

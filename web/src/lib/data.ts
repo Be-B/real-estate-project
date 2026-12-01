@@ -1319,6 +1319,7 @@ export interface StudyV2 {
   replication?: StudyV2Replication;
   extensions?: StudyV2Extensions;
   youtube?: StudyV2Youtube;
+  youtube_expanded?: StudyV2YoutubeExpanded;
 }
 
 /* ---------- study_v2 §9–§10 (replication, extensions, YouTube) ---------- */
@@ -1374,4 +1375,26 @@ export interface StudyV2Youtube {
     title_coverage_from_origins: { months: number; months_with_items: number; per_month_median: number };
   };
   comparisons: StudyV2Run[];
+}
+
+/** §10.2: the YouTube comparison rerun on a larger official-API sample (exploratory). */
+export interface StudyV2YoutubeExpanded {
+  collection: {
+    order: string;
+    months: number;
+    videos_selected: number;
+    excluded_channels: number;
+    months_more_available: number;
+    method: string;
+  };
+  measurement: {
+    videos: number;
+    count_distribution_from_origins: { months: number; median: number; min: number; max: number };
+    title_coverage_from_origins: { per_month_median: number };
+    description_coverage_from_origins: { per_month_median: number };
+  };
+  sample: { train_from: string; rows_to: string; rows: number; origins_from: string };
+  comparisons: StudyV2Run[];
+  bh_family: string[];
+  deviations: string[];
 }

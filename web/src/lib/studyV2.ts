@@ -164,7 +164,7 @@ export function extensionSummary(s: StudyV2) {
 }
 export type ExtensionSummary = NonNullable<ReturnType<typeof extensionSummary>>;
 
-export const YT_INDEX_LABELS: Record<string, string> = { title: "제목", comment: "댓글", description: "설명란" };
+export const YT_INDEX_LABELS: Record<string, string> = { title: "제목", comment: "댓글", description: "설명란", title_expanded: "제목 (확대)", desc_expanded: "설명란 (확대)" };
 
 export function youtubeSummary(s: StudyV2) {
   const y = s.youtube;
@@ -181,6 +181,38 @@ export function youtubeSummary(s: StudyV2) {
   };
 }
 export type YoutubeSummary = NonNullable<ReturnType<typeof youtubeSummary>>;
+
+/** §10.2 expanded-sample YouTube rerun: the verdict is derived from the bundle's flags, not hard-coded. */
+export const YT_X_SECTION = "§10.2";
+
+export function youtubeExpandedSummary(s: StudyV2) {
+  const x = s.youtube_expanded;
+  if (!x) return null;
+  const rows = x.comparisons;
+  const at = (h: number) => rows.filter((c) => c.horizon === h);
+  const h1 = at(1);
+  const h3 = at(3);
+  const sig = rows.filter((c) => c.significant_fdr_10pct).length;
+  /** no improvement: no BH-significant row and no interval wholly below 0 (B better than A) */
+  const noGain = (cs: StudyV2Run[]) => cs.length > 0 && cs.every((c) => !c.significant_fdr_10pct && !ciBelow(c));
+  /** worse: the interval of B − A lies wholly above 0 (larger error with the YouTube index) */
+  const worse = (cs: StudyV2Run[]) => cs.length > 0 && cs.every((c) => !!c.ci_95 && c.ci_95[0] > 0);
+  const noGain3 = noGain(h3);
+  const worse1 = worse(h1);
+  return {
+    x,
+    rows,
+    m: x.measurement,
+    sig,
+    minQ: Math.min(...rows.map((c) => c.bh_q ?? 1)),
+    noGain3,
+    worse1,
+    /** verdict changes from "cannot judge" to "no effect within this measurement and design" */
+    noEffect: sig === 0 && noGain3 && worse1,
+    prevMedian: s.youtube?.measurement.title_coverage_from_origins.per_month_median,
+  };
+}
+export type YoutubeExpandedSummary = NonNullable<ReturnType<typeof youtubeExpandedSummary>>;
 
 export function studyV2Summary(s: StudyV2 | undefined) {
   if (!s) return null;
@@ -256,6 +288,7 @@ export function studyV2Summary(s: StudyV2 | undefined) {
     rep,
     ext: extensionSummary(s),
     yt: youtubeSummary(s),
+    ytx: youtubeExpandedSummary(s),
   };
 }
 

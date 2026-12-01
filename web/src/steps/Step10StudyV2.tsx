@@ -11,7 +11,7 @@ import { Segmented } from "@/components/ui/segmented";
 import { useWorkbench } from "@/lib/context";
 import type { StudyV2Comparison, StudyV2Run } from "@/lib/data";
 import { fmt } from "@/lib/format";
-import { classifierHoldout, horizonSeals, pairLabel, pairNote, passes, relChange, studyV2Summary, V2_GROUP_LABELS, V2_HORIZONS, YT_INDEX_LABELS, type ExtensionSummary, type ReplicationSummary, type V2Summary, type YoutubeSummary } from "@/lib/studyV2";
+import { classifierHoldout, horizonSeals, pairLabel, pairNote, passes, relChange, studyV2Summary, V2_GROUP_LABELS, V2_HORIZONS, YT_INDEX_LABELS, YT_X_SECTION, type ExtensionSummary, type ReplicationSummary, type V2Summary, type YoutubeExpandedSummary, type YoutubeSummary } from "@/lib/studyV2";
 
 const H2 = "flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.015em] text-ink";
 const lead = "mt-1 max-w-[70ch] text-sm text-ink-2";
@@ -29,7 +29,7 @@ export function Step10StudyV2() {
       </>
     );
   }
-  const { q, verdict, rep, ext, yt } = s;
+  const { q, verdict, rep, ext, yt, ytx } = s;
 
   return (
     <>
@@ -66,11 +66,17 @@ export function Step10StudyV2() {
             : []),
           ...(yt
             ? [
-                {
-                  figure: `유튜브 · ${yt.rows.length}개 중 ${yt.sig}개 유의`,
-                  text: `제목·설명란·댓글 지수 ${yt.rows.length}개 비교 어디서도 보정 뒤 유의한 이득이 없었습니다. 2022년 이후 영상은 월 중앙값 ${fmt.int(yt.m.title_coverage_from_origins.per_month_median)}개라 검정력이 매우 낮아, ‘효과 없음’이 아니라 ‘판단할 수 없음’입니다.`,
-                  source: "연구 v2 · §10 유튜브 보조 분석(탐색적)",
-                },
+                ytx?.noEffect
+                  ? {
+                      figure: `유튜브 · 확대 표본 ${fmt.int(ytx.x.collection.videos_selected)}개`,
+                      text: `처음 표본은 2022년 이후 월 중앙값 ${fmt.int(yt.m.title_coverage_from_origins.per_month_median)}개라 ‘판단 불가’였습니다. 공식 API로 영상을 월 ${fmt.int(ytx.m.count_distribution_from_origins.median)}개 안팎까지 늘려 다시 보니, 3개월 앞에서는 이득이 없었고 1개월 앞에서는 제목·설명란 지수 모두 오히려 오차가 유의하게 커졌습니다. 이 측정·설계 안에서는 ‘효과 없음’입니다.`,
+                      source: `연구 v2 · ${YT_X_SECTION} 유튜브 표본 확대(탐색적)`,
+                    }
+                  : {
+                      figure: `유튜브 · ${yt.rows.length}개 중 ${yt.sig}개 유의`,
+                      text: `제목·설명란·댓글 지수 ${yt.rows.length}개 비교 어디서도 보정 뒤 유의한 이득이 없었습니다. 2022년 이후 영상은 월 중앙값 ${fmt.int(yt.m.title_coverage_from_origins.per_month_median)}개라 검정력이 매우 낮아, ‘효과 없음’이 아니라 ‘판단할 수 없음’입니다.`,
+                      source: "연구 v2 · §10 유튜브 보조 분석(탐색적)",
+                    },
               ]
             : []),
         ]}
@@ -83,7 +89,7 @@ export function Step10StudyV2() {
       {rep && <PlaceboTable rep={rep} />}
       {rep && <WideAlpha rep={rep} />}
       {ext && <DeepLearning ext={ext} />}
-      {yt && <Youtube yt={yt} />}
+      {yt && <Youtube yt={yt} ytx={ytx} />}
 
       {/* ---- 4. verdict ---- */}
       <section className="mt-12" aria-labelledby="v2-verdict">
@@ -603,13 +609,13 @@ function DeepLearning({ ext }: { ext: ExtensionSummary }) {
   );
 }
 
-function Youtube({ yt }: { yt: YoutubeSummary }) {
+function Youtube({ yt, ytx }: { yt: YoutubeSummary; ytx: YoutubeExpandedSummary | null }) {
   const m = yt.m;
   const idxLabel = (c: StudyV2Run) => YT_INDEX_LABELS[c.index ?? ""] ?? c.index ?? "";
   return (
     <section className="mt-12" aria-labelledby="v2-yt">
       <h2 id="v2-yt" className={H2}>
-        유튜브 (제목·설명란·댓글) <Badge tone="caution">탐색적 · 검정력 낮음</Badge>
+        유튜브 (제목·설명란·댓글) {ytx?.noEffect ? <Badge tone="caution">탐색적 · 효과 없음(이 측정·설계 안에서)</Badge> : <Badge tone="caution">탐색적 · 검정력 낮음</Badge>}
       </h2>
       <p className={lead}>
         ‘부동산 전망’ 검색 결과의 선택 채널 영상 {fmt.int(m.videos)}개의 제목·설명란과 댓글 {fmt.int(m.comments_usable)}개로 월별 분위기 지수를 만들어, 설문 위에 더하면 3개월·1개월 앞 예측이 나아지는지 봤습니다. 자막은 쓰지 않았습니다.
@@ -633,14 +639,62 @@ function Youtube({ yt }: { yt: YoutubeSummary }) {
         />
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <Stat label="영상이 있는 달" value={`${m.title_coverage_from_origins.months_with_items}/${m.title_coverage_from_origins.months}`} note="2022년 이후 시험 구간" />
-          <Stat label="월 영상 수 중앙값" value={`${fmt.int(m.title_coverage_from_origins.per_month_median)}개`} note="그래서 검정력이 매우 낮음" />
+          <Stat label="월 영상 수 중앙값" value={`${fmt.int(m.title_coverage_from_origins.per_month_median)}개`} note={ytx?.noEffect ? "처음 표본: 검정력이 낮았음" : "그래서 검정력이 매우 낮음"} />
           <Stat label="가장 작은 BH q" value={fmt.p(yt.minQ)} note="기준 미달" />
         </div>
         <p className="mt-3 text-sm text-ink-2">
-          ‘유의하지 않음’은 ‘효과가 없음’이 아닙니다. 영상이 달마다 한두 개뿐이라 작은 효과는 애초에 잡히지 않는 검정입니다. 관련도순 검색 결과라 무작위 표본도 아니므로, 이 결과로는 유튜브가 집값 예측에 도움이 된다고도 안 된다고도 말할 수 없습니다.
+          ‘유의하지 않음’은 ‘효과가 없음’이 아닙니다. 영상이 달마다 한두 개뿐이라 작은 효과는 애초에 잡히지 않는 검정입니다. 관련도순 검색 결과라 무작위 표본도 아니므로, {ytx?.noEffect ? "이 처음 표본만으로는 도움이 된다고도 안 된다고도 말할 수 없었고, 아래에서 표본을 늘려 다시 시험했습니다." : "이 결과로는 유튜브가 집값 예측에 도움이 된다고도 안 된다고도 말할 수 없습니다."}
         </p>
       </Panel>
+      {ytx && <YoutubeExpanded ytx={ytx} />}
     </section>
+  );
+}
+
+function YoutubeExpanded({ ytx }: { ytx: YoutubeExpandedSummary }) {
+  const { x, m } = ytx;
+  const idxLabel = (c: StudyV2Run) => YT_INDEX_LABELS[c.index ?? ""] ?? c.index ?? "";
+  return (
+    <Panel
+      className="mt-6"
+      title={`표본을 늘려 다시 시험 (${YT_X_SECTION}, 탐색적)`}
+      description={`공식 YouTube API만 사용, 영상 ${fmt.int(x.collection.videos_selected)}개. 처음 표본의 결과를 본 뒤 정한 확대라 탐색적입니다. BH 보정은 이 ${x.bh_family.length}개 비교만 한 묶음으로 했습니다.`}
+    >
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Stat label="수집 영상" value={`${fmt.int(x.collection.videos_selected)}개`} note={`${fmt.int(x.collection.months)}개월 · 공식 API만`} />
+        <Stat label="월 영상 수 중앙값 (2022년 이후)" value={`${fmt.int(m.count_distribution_from_origins.median)}개`} note={`처음 표본은 ${fmt.int(ytx.prevMedian)}개`} />
+        <Stat label="설명란 지수의 월 중앙값" value={`${fmt.int(m.description_coverage_from_origins.per_month_median)}개`} note="빈 설명란·삭제 영상 제외" />
+      </div>
+      <div className="mt-4">
+        <DataTable
+          caption="확대 표본 유튜브 지수 비교 결과"
+          rows={ytx.rows.map((c) => ({ c, 지수: idxLabel(c), 비교: pairLabel(c) }))}
+          columns={[
+            { key: "지수", label: "지수", className: "whitespace-nowrap font-semibold" },
+            { key: "비교", label: "비교", className: "whitespace-nowrap" },
+            { key: "h", label: "기간", render: (r) => `${(r.c as StudyV2Run).horizon}개월` },
+            { key: "d", label: "차이", align: "right", render: (r) => fmt.pp3((r.c as StudyV2Run).diff_b_minus_a_pp) },
+            { key: "ci", label: "95% 구간", align: "right", className: "whitespace-nowrap", render: (r) => fmt.ci((r.c as StudyV2Run).ci_95, 3) },
+            { key: "p", label: "단측 p", align: "right", render: (r) => fmt.p((r.c as StudyV2Run).dm_one_sided_p) },
+            { key: "pl", label: "가짜 p", align: "right", render: (r) => fmt.p((r.c as StudyV2Run).strong_placebo?.empirical_p) },
+            { key: "q", label: "BH q", align: "right", render: (r) => fmt.p((r.c as StudyV2Run).bh_q) },
+          ]}
+        />
+      </div>
+      <p className="mt-3 text-sm text-ink-2">차이는 B − A(%p)이며 양수는 유튜브 지수를 더한 쪽의 오차가 크다는 뜻입니다. 단측 p는 ‘더해서 나아졌는가’를 묻는 값이라 1에 가까울수록 나아지지 않았다는 뜻입니다.</p>
+      <div className="mt-4 rounded-xl border border-line-strong p-4" role="note">
+        {ytx.noEffect ? (
+          <p className="text-sm text-ink">
+            <strong>결론: 판단 불가에서 ‘효과 없음(이 측정·설계 안에서)’으로 바뀝니다.</strong> 3개월 앞에서는 이득이 없었고, 1개월 앞에서는 제목·설명란 지수 모두 구간이 0보다 위에 있어 오히려 오차가 유의하게 커졌습니다. 보정 뒤 이득으로 인정된 비교는 {ytx.sig}개입니다.
+          </p>
+        ) : (
+          <p className="text-sm text-ink">확대 표본에서도 결론이 뚜렷하게 바뀌지 않아 처음 판정을 유지합니다.</p>
+        )}
+        <p className="mt-2 text-sm text-ink-2">
+          한계: 검색은 게시일순으로 월마다 최신 {fmt.int(m.count_distribution_from_origins.max)}개까지만 받으므로, 영상이 많은 달은 월말 쪽 영상이 더 많이 들어와 표본이 월말로 치우칩니다. 검색 결과는 확률 표본이 아니고, 제목·설명란 지수라는 이 측정과 이 모형 안에서의 결론입니다.
+        </p>
+      </div>
+    </Panel>
   );
 }
 

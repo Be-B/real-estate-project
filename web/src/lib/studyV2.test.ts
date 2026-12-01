@@ -170,6 +170,19 @@ describe("study v2: §9-§10 replication, placebo, wide alpha, deep learning, Yo
     expect(yt.sig).toBe(0);
     expect(yt.m.title_coverage_from_origins.per_month_median).toBeLessThanOrEqual(1);
   });
+  it("YouTube expanded sample (§10.2): four comparisons, no gain at 3 months, worse at 1 month, verdict derived", () => {
+    const x = s.ytx!;
+    expect(x.rows).toHaveLength(4);
+    expect(x.x.bh_family).toHaveLength(4);
+    expect(x.x.collection.videos_selected).toBe(x.m.videos);
+    expect(x.sig).toBe(0);
+    expect(x.noGain3).toBe(true);
+    expect(x.worse1).toBe(true);
+    for (const c of x.rows.filter((r) => r.horizon === 1)) expect(c.ci_95![0]).toBeGreaterThan(0);
+    for (const c of x.rows.filter((r) => r.horizon === 3)) expect(c.ci_95![0]).toBeLessThan(0);
+    expect(x.noEffect).toBe(true);
+    expect(x.m.count_distribution_from_origins.median).toBeGreaterThan(x.prevMedian! * 10);
+  });
   it("defines the new glossary terms for step 10", () => {
     for (const id of ["confirmatory", "replication", "arPlacebo", "fineTuning"] as const) expect(GLOSSARY[id].steps).toContain(10);
   });

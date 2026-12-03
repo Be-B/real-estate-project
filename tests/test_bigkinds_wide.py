@@ -86,3 +86,53 @@ def test_project_writes_no_body_text_and_deletes_original(tmp_path):
 
     articles = load_articles([out / sidecar["file"]])
     assert set(articles.article_id) == {"a1", "a2", "a3"}
+
+
+def test_keep_frame_keeps_excerpt_but_no_reporter_url_or_keywords():
+    module = _module()
+    frame = _frame()
+    frame["키워드"] = ["kw1", "kw2", "kw3"]
+    kept, table, checks = module.keep_frame(frame, 3)
+    assert list(kept.columns) == module.KEEP
+    assert list(table.columns) == module.EXCERPT_COLUMNS
+    assert table.excerpt.str.len().max() == module.BODY_CHARS
+    assert table.excerpt.iloc[0].startswith("집값 상승") and table.excerpt.iloc[2] == ""
+    assert checks["rows_with_body"] == 2 and checks["max_excerpt_chars"] == module.BODY_CHARS
+    with pytest.raises(ValueError, match="화면 건수"):
+        module.keep_frame(frame, 4)
+
+
+def test_keep_frame_drops_fully_blank_row_counted_by_ui():
+    module = _module()
+    frame = pd.concat([_frame(), pd.DataFrame([{c: "" for c in _frame().columns}])])
+    _, table, checks = module.keep_frame(frame.reset_index(drop=True), 4)
+    assert checks["blank_rows"] == 1 and len(table) == 3
+
+
+def test_keep_writes_excerpt_parquet_without_forbidden_fields(tmp_path):
+    module = _module()
+    incoming = tmp_path / "NewsResult_20200101-20200131.xlsx"
+    incoming.write_bytes(b"xlsx")
+    module._xlsx_cells = lambda path: _frame()
+    out = tmp_path / "out"
+    meta = module.keep(incoming, 3, out=out)
+    assert not incoming.exists()
+    table = pd.read_parquet(out / meta["excerpt"]["file"])
+    assert list(table.columns) == module.EXCERPT_COLUMNS and len(table) == 3
+    written = "".join(p.read_text(encoding="utf-8-sig") for p in out.glob("*.*"))
+    assert "기자1" not in written and "집값 상승" not in written
+    assert all(str(v) not in ("기자1", "u") for v in table.to_numpy().ravel())
+    from housing_workbench.news_sentiment import load_articles
+
+    assert set(load_articles([out / meta["file"]]).article_id) == {"a1", "a2", "a3"}
+
+
+def test_v2_output_directory_is_git_ignored():
+    import subprocess
+
+    module = _module()
+    probe = ROOT / module.OUT_V2 / "excerpt" / "NewsResult_x.parquet"
+    result = subprocess.run(
+        ["git", "check-ignore", "-q", str(probe)], cwd=ROOT, capture_output=True
+    )
+    assert result.returncode == 0

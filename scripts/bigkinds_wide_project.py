@@ -6,7 +6,14 @@ body-excerpt polarity. The 200-character body excerpt is scored in memory with t
 local classifier (appendix 2) and never written to disk; the original export is deleted
 after the checks pass.
 
+Study v2 §13 re-download (``keep``): the same projection is written to the git-ignored
+``data/raw/bigkinds-wide-v2`` and, this time, the 200-character body excerpt is KEPT locally
+(``excerpt/<stem>.parquet``: article id, date, publisher, title, excerpt) so a title+excerpt
+classifier can be trained. Reporter names, URLs, keywords and other entity lists are never
+written; no scoring happens at download time. Excerpts are never committed or published.
+
     python scripts/bigkinds_wide_project.py project FILE N [FILE N ...]   # N = UI count
+    python scripts/bigkinds_wide_project.py keep FILE N [FILE N ...]
     python scripts/bigkinds_wide_project.py overlap
 """
 
@@ -22,6 +29,7 @@ import pandas as pd
 from housing_workbench.news import _xlsx_cells
 
 OUT = Path("data/raw/bigkinds-wide")
+OUT_V2 = Path("data/raw/bigkinds-wide-v2")
 ORIGINAL = Path("data/raw/bigkinds")
 SOURCE = "BigKinds authenticated official UI export"
 QUERY = (
@@ -118,6 +126,89 @@ def project(incoming: Path, expected: int, scorer, out: Path = OUT) -> dict:
     return meta
 
 
+EXCERPT_COLUMNS = ["article_id", "date", "publisher", "title", "excerpt"]
+
+
+def keep_frame(frame: pd.DataFrame, expected: int) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Return (kept columns, excerpt table, checks) for the §13 re-download; no scoring."""
+    missing = [c for c in [*KEEP, BODY] if c not in frame.columns]
+    if missing:
+        raise ValueError(f"열 없음 {missing}; 열 목록 {list(frame.columns)}")
+    ids = frame["뉴스 식별자"].fillna("").astype(str).str.strip()
+    # A row whose every cell is blank (seen once, 2017-09) is counted by the UI.
+    blank = frame.fillna("").astype(str).apply(lambda c: c.str.strip()).eq("").all(axis=1)
+    checks = {
+        "rows": len(frame),
+        "expected_rows": int(expected),
+        "rows_match": len(frame) == int(expected),
+        "blank_rows": int(blank.sum()),
+        "ids_unique": bool(ids[~blank].is_unique),
+    }
+    if not checks["rows_match"] or not checks["ids_unique"]:
+        raise ValueError(f"화면 건수·식별자 검사 실패 {checks}")
+    kept = frame[KEEP].fillna("").copy()
+    kept["뉴스 식별자"] = ids
+    excerpt = frame[BODY].fillna("").astype(str).str.strip().str[:BODY_CHARS]
+    table = pd.DataFrame(
+        {
+            "article_id": ids,
+            "date": kept["일자"].astype(str).str.strip(),
+            "publisher": kept["언론사"].astype(str).str.strip(),
+            "title": kept["제목"].astype(str).str.strip(),
+            "excerpt": excerpt,
+        }
+    )[~blank.to_numpy()]
+    checks["rows_with_body"] = int(table.excerpt.ne("").sum())
+    checks["rows_with_locations"] = int(kept["위치"].astype(str).str.strip().ne("").sum())
+    checks["max_excerpt_chars"] = int(table.excerpt.str.len().max() or 0)
+    return kept, table.reset_index(drop=True), checks
+
+
+def keep(incoming: Path, expected: int, out: Path = OUT_V2) -> dict:
+    """Project one export for §13: v1 columns as CSV plus the excerpt table as parquet."""
+    match = STEM.fullmatch(incoming.stem)
+    if match is None:
+        raise ValueError(f"파일 이름이 NewsResult_YYYYMMDD-YYYYMMDD 형식이 아닙니다: {incoming}")
+    raw = incoming.read_bytes()
+    frame = _xlsx_cells(incoming)
+    kept, table, checks = keep_frame(frame, expected)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "excerpt").mkdir(exist_ok=True)
+    target = out / f"{incoming.stem}.csv"
+    kept.to_csv(target, index=False, encoding="utf-8-sig")
+    excerpt_target = out / "excerpt" / f"{incoming.stem}.parquet"
+    table.to_parquet(excerpt_target, index=False)
+    meta = {
+        "source": SOURCE,
+        "protocol": "docs/study-v2-protocol.md §13 (query of improvement-protocol 부록 J)",
+        "query": QUERY,
+        "search_scope": "provider default all-field search; all providers; no analysis-exclusion filter",
+        "start": match.group(1),
+        "end": match.group(2),
+        "expected": int(expected),
+        "rows": checks["rows"],
+        "checks": checks,
+        "original_sha256": _sha(raw),
+        "original_bytes": len(raw),
+        "original_columns": list(frame.columns),
+        "projection": "ID, date, publisher, title, exclusion flag, location entities; original deleted",
+        "file": target.name,
+        "sha256": _sha(target.read_bytes()),
+        "excerpt": {
+            "file": f"excerpt/{excerpt_target.name}",
+            "sha256": _sha(excerpt_target.read_bytes()),
+            "columns": EXCERPT_COLUMNS,
+            "excerpt_chars": BODY_CHARS,
+            "body_text_written": True,
+            "not_written": "reporter names, URLs, keywords, feature words, person/organization entities",
+        },
+        "projected_at": datetime.now(UTC).isoformat(),
+    }
+    (out / f"{incoming.stem}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+    incoming.unlink()
+    return meta
+
+
 def _ids(path: Path) -> set[str]:
     if path.suffix == ".csv":
         frame = pd.read_csv(path, dtype=str, encoding="utf-8-sig", keep_default_na=False)
@@ -148,6 +239,8 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("project")
     p.add_argument("pairs", nargs="+", help="FILE N [FILE N ...] (UI 건수)")
+    k = sub.add_parser("keep")
+    k.add_argument("pairs", nargs="+", help="FILE N [FILE N ...] (UI 건수)")
     sub.add_parser("overlap")
     args = parser.parse_args()
     if args.command == "overlap":
@@ -155,6 +248,11 @@ def main() -> None:
         return
     if len(args.pairs) % 2:
         raise SystemExit("FILE N 쌍으로 지정하세요.")
+    if args.command == "keep":
+        for path, n in zip(args.pairs[::2], args.pairs[1::2], strict=True):
+            c = keep(Path(path), int(n))["checks"]
+            print(f"{Path(path).name}: {c['rows']}행, 발췌 {c['rows_with_body']}")
+        return
     from housing_workbench.news_sentiment import load_pinned_scorer
 
     scorer = load_pinned_scorer()

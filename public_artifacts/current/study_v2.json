@@ -6500,5 +6500,1485 @@
       "게시일순 검색은 월마다 최신 100개까지만 받으므로 영상이 많은 달은 월말 쪽 영상만 들어갑니다(counts_per_month의 more_available 참고).",
       "부트스트랩·DM의 월 평균은 원점 2022-01 이후만 씁니다."
     ]
+  },
+  "classic": {
+    "protocol": "docs/study-v2-protocol.md §11",
+    "label": "보조·탐색적 (RQ4, 2022 이후는 이미 본 기간)",
+    "series": "구별 KB 아파트 매매지수 월 로그 변화율 ×100, 2014-01~원점",
+    "windows": {
+      "main": "원점 2020-01~ (§5·§8 비교와 같은 행)",
+      "aux": "원점 2016-01~2019-12 (§9 C2와 같은 행)"
+    },
+    "orders": {
+      "p": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "d": [
+        0,
+        1
+      ],
+      "q": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "block_seed": 42,
+    "prophet_status": "실행함",
+    "c2_reproduced": true,
+    "arima": {
+      "aux": {
+        "fits": 1200,
+        "share_d1": 0.223333,
+        "mean_p": 0.888333,
+        "mean_q": 0.851667,
+        "share_white_noise_000": 0.0,
+        "top_orders": {
+          "(1,0,0)": 472,
+          "(0,0,2)": 114,
+          "(2,0,0)": 103,
+          "(0,0,3)": 90,
+          "(0,0,1)": 64,
+          "(0,1,0)": 59,
+          "(1,0,1)": 47,
+          "(0,1,2)": 29
+        },
+        "fallbacks": 143,
+        "none_converged": 0,
+        "fallback_rank_max": 8,
+        "nonconverged_order_fits": 5914,
+        "failed_order_fits": 0,
+        "n_obs_range": [
+          25,
+          72
+        ]
+      },
+      "main": {
+        "fits": 2050,
+        "share_d1": 0.187317,
+        "mean_p": 1.159024,
+        "mean_q": 0.734146,
+        "share_white_noise_000": 0.0,
+        "top_orders": {
+          "(1,0,0)": 1104,
+          "(2,0,0)": 135,
+          "(0,1,3)": 135,
+          "(1,0,1)": 113,
+          "(1,1,1)": 84,
+          "(0,1,2)": 64,
+          "(3,0,0)": 64,
+          "(3,0,1)": 48
+        },
+        "fallbacks": 263,
+        "none_converged": 0,
+        "fallback_rank_max": 3,
+        "nonconverged_order_fits": 5098,
+        "failed_order_fits": 2,
+        "n_obs_range": [
+          73,
+          154
+        ]
+      }
+    },
+    "results": {
+      "main": {
+        "mae": [
+          {
+            "model": "ARIMA",
+            "label": "ARIMA",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.41056,
+            "rmse_pp": 0.591629,
+            "hit_rate": 0.88439
+          },
+          {
+            "model": "ARIMA",
+            "label": "ARIMA",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.425059,
+            "rmse_pp": 1.925434,
+            "hit_rate": 0.847
+          },
+          {
+            "model": "F+",
+            "label": "F+ 릿지",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.258472,
+            "rmse_pp": 0.386962,
+            "hit_rate": 0.922927
+          },
+          {
+            "model": "F+",
+            "label": "F+ 릿지",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.200999,
+            "rmse_pp": 1.586595,
+            "hit_rate": 0.88
+          },
+          {
+            "model": "G0",
+            "label": "G0 릿지(가격만)",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.388216,
+            "rmse_pp": 0.559664,
+            "hit_rate": 0.887805
+          },
+          {
+            "model": "G0",
+            "label": "G0 릿지(가격만)",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.386101,
+            "rmse_pp": 1.857179,
+            "hit_rate": 0.8465
+          },
+          {
+            "model": "N+",
+            "label": "N+ 릿지(뉴스)",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.251466,
+            "rmse_pp": 0.372511,
+            "hit_rate": 0.925366
+          },
+          {
+            "model": "N+",
+            "label": "N+ 릿지(뉴스)",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.122597,
+            "rmse_pp": 1.515044,
+            "hit_rate": 0.8915
+          },
+          {
+            "model": "Prophet",
+            "label": "Prophet",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.722998,
+            "rmse_pp": 0.982386,
+            "hit_rate": 0.72439
+          },
+          {
+            "model": "Prophet",
+            "label": "Prophet",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 2.11958,
+            "rmse_pp": 2.818962,
+            "hit_rate": 0.7185
+          },
+          {
+            "model": "S+",
+            "label": "S+ 릿지(설문)",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.24641,
+            "rmse_pp": 0.364409,
+            "hit_rate": 0.934634
+          },
+          {
+            "model": "S+",
+            "label": "S+ 릿지(설문)",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.122133,
+            "rmse_pp": 1.527311,
+            "hit_rate": 0.915
+          },
+          {
+            "model": "S+_wide",
+            "label": "S+_wide",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.157534,
+            "rmse_pp": 1.556022,
+            "hit_rate": 0.901
+          },
+          {
+            "model": "gu_mean",
+            "label": "구별 과거 평균",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.70858,
+            "rmse_pp": 0.946039,
+            "hit_rate": 0.736585
+          },
+          {
+            "model": "gu_mean",
+            "label": "구별 과거 평균",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 2.09863,
+            "rmse_pp": 2.677398,
+            "hit_rate": 0.747
+          },
+          {
+            "model": "zero",
+            "label": "0 변화",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.785834,
+            "rmse_pp": 1.064777,
+            "hit_rate": 0.001951
+          },
+          {
+            "model": "zero",
+            "label": "0 변화",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 2.335444,
+            "rmse_pp": 3.011983,
+            "hit_rate": 0.0
+          }
+        ],
+        "tests": {
+          "H4a": {
+            "name": "H4a S+ − ARIMA (h=3, 홀름)",
+            "horizon": 3,
+            "b": "S+",
+            "a": "ARIMA",
+            "paired_rows": 2000,
+            "months": 80,
+            "mae_a": 1.425059,
+            "mae_b": 1.122133,
+            "diff_b_minus_a": -0.302926,
+            "ci_95": [
+              -0.480654,
+              -0.163301
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.000418,
+            "dm_one_sided_p": 0.000209,
+            "holm_p": 0.000221,
+            "reject_5pct_holm": true,
+            "subperiods": {
+              "clean_2020_2021": -0.293127,
+              "exploratory_2022_on": -0.307125
+            }
+          },
+          "H4b": {
+            "name": "H4b S+ − Prophet (h=3, 홀름)",
+            "horizon": 3,
+            "b": "S+",
+            "a": "Prophet",
+            "paired_rows": 2000,
+            "months": 80,
+            "mae_a": 2.11958,
+            "mae_b": 1.122133,
+            "diff_b_minus_a": -0.997447,
+            "ci_95": [
+              -1.546369,
+              -0.542394
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.000221,
+            "dm_one_sided_p": 0.000111,
+            "holm_p": 0.000221,
+            "reject_5pct_holm": true,
+            "subperiods": {
+              "clean_2020_2021": -0.140776,
+              "exploratory_2022_on": -1.364591
+            }
+          },
+          "H4c_h1": {
+            "name": "H4c G0 − ARIMA (h=1, 보조)",
+            "horizon": 1,
+            "b": "G0",
+            "a": "ARIMA",
+            "paired_rows": 2050,
+            "months": 82,
+            "mae_a": 0.41056,
+            "mae_b": 0.388216,
+            "diff_b_minus_a": -0.022344,
+            "ci_95": [
+              -0.032997,
+              -0.011503
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.000112,
+            "dm_one_sided_p": 5.58e-05,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": -0.039361,
+              "exploratory_2022_on": -0.015303
+            }
+          },
+          "H4c_h3": {
+            "name": "H4c G0 − ARIMA (h=3, 보조)",
+            "horizon": 3,
+            "b": "G0",
+            "a": "ARIMA",
+            "paired_rows": 2000,
+            "months": 80,
+            "mae_a": 1.425059,
+            "mae_b": 1.386101,
+            "diff_b_minus_a": -0.038959,
+            "ci_95": [
+              -0.11805,
+              0.03007
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.337643,
+            "dm_one_sided_p": 0.168821,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": -0.059432,
+              "exploratory_2022_on": -0.030185
+            }
+          }
+        },
+        "sensitivity": {
+          "H4a_wide": {
+            "name": "민감도: 넓힌 α S+ − ARIMA (h=3)",
+            "horizon": 3,
+            "b": "S+_wide",
+            "a": "ARIMA",
+            "paired_rows": 2000,
+            "months": 80,
+            "mae_a": 1.425059,
+            "mae_b": 1.157534,
+            "diff_b_minus_a": -0.267525,
+            "ci_95": [
+              -0.436347,
+              -0.13473
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.000933,
+            "dm_one_sided_p": 0.000466,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": -0.219158,
+              "exploratory_2022_on": -0.288254
+            }
+          },
+          "H4b_wide": {
+            "name": "민감도: 넓힌 α S+ − Prophet (h=3)",
+            "horizon": 3,
+            "b": "S+_wide",
+            "a": "Prophet",
+            "paired_rows": 2000,
+            "months": 80,
+            "mae_a": 2.11958,
+            "mae_b": 1.157534,
+            "diff_b_minus_a": -0.962046,
+            "ci_95": [
+              -1.504408,
+              -0.508083
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.000307,
+            "dm_one_sided_p": 0.000153,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": -0.066807,
+              "exploratory_2022_on": -1.34572
+            }
+          }
+        }
+      },
+      "aux": {
+        "mae": [
+          {
+            "model": "ARIMA",
+            "label": "ARIMA",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.392515,
+            "rmse_pp": 0.716188,
+            "hit_rate": 0.868333
+          },
+          {
+            "model": "ARIMA",
+            "label": "ARIMA",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.373423,
+            "rmse_pp": 2.38439,
+            "hit_rate": 0.9
+          },
+          {
+            "model": "F+",
+            "label": "F+ 릿지",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.179604,
+            "rmse_pp": 0.273158,
+            "hit_rate": 0.898333
+          },
+          {
+            "model": "F+",
+            "label": "F+ 릿지",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.191002,
+            "rmse_pp": 1.669068,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "G0",
+            "label": "G0 릿지(가격만)",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.370079,
+            "rmse_pp": 0.651089,
+            "hit_rate": 0.87
+          },
+          {
+            "model": "G0",
+            "label": "G0 릿지(가격만)",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.205951,
+            "rmse_pp": 1.703685,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "Prophet",
+            "label": "Prophet",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.586449,
+            "rmse_pp": 0.789975,
+            "hit_rate": 0.866667
+          },
+          {
+            "model": "Prophet",
+            "label": "Prophet",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.466552,
+            "rmse_pp": 1.881321,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "S+",
+            "label": "S+ 릿지(설문)",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.170008,
+            "rmse_pp": 0.27369,
+            "hit_rate": 0.920833
+          },
+          {
+            "model": "S+",
+            "label": "S+ 릿지(설문)",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.123962,
+            "rmse_pp": 1.617304,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "gu_mean",
+            "label": "구별 과거 평균",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.415056,
+            "rmse_pp": 0.68867,
+            "hit_rate": 0.875833
+          },
+          {
+            "model": "gu_mean",
+            "label": "구별 과거 평균",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.171812,
+            "rmse_pp": 1.713231,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "zero",
+            "label": "0 변화",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.530201,
+            "rmse_pp": 0.840349,
+            "hit_rate": 0.005
+          },
+          {
+            "model": "zero",
+            "label": "0 변화",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.601868,
+            "rmse_pp": 2.230341,
+            "hit_rate": 0.000833
+          }
+        ],
+        "tests": {
+          "H4a": {
+            "name": "H4a S+ − ARIMA (h=3, 홀름)",
+            "horizon": 3,
+            "b": "S+",
+            "a": "ARIMA",
+            "paired_rows": 1200,
+            "months": 48,
+            "mae_a": 1.373423,
+            "mae_b": 1.123962,
+            "diff_b_minus_a": -0.249461,
+            "ci_95": [
+              -0.672361,
+              -0.007428
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.2126,
+            "dm_one_sided_p": 0.1063,
+            "holm_p": 0.1063,
+            "reject_5pct_holm": false,
+            "subperiods": {
+              "clean_2020_2021": -0.249461,
+              "exploratory_2022_on": null
+            }
+          },
+          "H4b": {
+            "name": "H4b S+ − Prophet (h=3, 홀름)",
+            "horizon": 3,
+            "b": "S+",
+            "a": "Prophet",
+            "paired_rows": 1200,
+            "months": 48,
+            "mae_a": 1.466552,
+            "mae_b": 1.123962,
+            "diff_b_minus_a": -0.34259,
+            "ci_95": [
+              -0.620764,
+              -0.048871
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.028506,
+            "dm_one_sided_p": 0.014253,
+            "holm_p": 0.028506,
+            "reject_5pct_holm": true,
+            "subperiods": {
+              "clean_2020_2021": -0.34259,
+              "exploratory_2022_on": null
+            }
+          },
+          "H4c_h1": {
+            "name": "H4c G0 − ARIMA (h=1, 보조)",
+            "horizon": 1,
+            "b": "G0",
+            "a": "ARIMA",
+            "paired_rows": 1200,
+            "months": 48,
+            "mae_a": 0.392515,
+            "mae_b": 0.370079,
+            "diff_b_minus_a": -0.022436,
+            "ci_95": [
+              -0.068922,
+              0.01401
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.290068,
+            "dm_one_sided_p": 0.145034,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": -0.022436,
+              "exploratory_2022_on": null
+            }
+          },
+          "H4c_h3": {
+            "name": "H4c G0 − ARIMA (h=3, 보조)",
+            "horizon": 3,
+            "b": "G0",
+            "a": "ARIMA",
+            "paired_rows": 1200,
+            "months": 48,
+            "mae_a": 1.373423,
+            "mae_b": 1.205951,
+            "diff_b_minus_a": -0.167471,
+            "ci_95": [
+              -0.570262,
+              0.066884
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.366384,
+            "dm_one_sided_p": 0.183192,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": -0.167471,
+              "exploratory_2022_on": null
+            }
+          }
+        },
+        "sensitivity": {}
+      }
+    },
+    "sensitivity_full_history": {
+      "main": {
+        "mae": [
+          {
+            "model": "ARIMA",
+            "label": "ARIMA",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.408607,
+            "rmse_pp": 0.592369,
+            "hit_rate": 0.877073
+          },
+          {
+            "model": "ARIMA",
+            "label": "ARIMA",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.383622,
+            "rmse_pp": 1.883593,
+            "hit_rate": 0.8425
+          },
+          {
+            "model": "F+",
+            "label": "F+ 릿지",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.258472,
+            "rmse_pp": 0.386962,
+            "hit_rate": 0.922927
+          },
+          {
+            "model": "F+",
+            "label": "F+ 릿지",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.200999,
+            "rmse_pp": 1.586595,
+            "hit_rate": 0.88
+          },
+          {
+            "model": "G0",
+            "label": "G0 릿지(가격만)",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.388216,
+            "rmse_pp": 0.559664,
+            "hit_rate": 0.887805
+          },
+          {
+            "model": "G0",
+            "label": "G0 릿지(가격만)",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.386101,
+            "rmse_pp": 1.857179,
+            "hit_rate": 0.8465
+          },
+          {
+            "model": "N+",
+            "label": "N+ 릿지(뉴스)",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.251466,
+            "rmse_pp": 0.372511,
+            "hit_rate": 0.925366
+          },
+          {
+            "model": "N+",
+            "label": "N+ 릿지(뉴스)",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.122597,
+            "rmse_pp": 1.515044,
+            "hit_rate": 0.8915
+          },
+          {
+            "model": "Prophet",
+            "label": "Prophet",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.719961,
+            "rmse_pp": 0.964077,
+            "hit_rate": 0.73122
+          },
+          {
+            "model": "Prophet",
+            "label": "Prophet",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 2.121344,
+            "rmse_pp": 2.746609,
+            "hit_rate": 0.743
+          },
+          {
+            "model": "S+",
+            "label": "S+ 릿지(설문)",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.24641,
+            "rmse_pp": 0.364409,
+            "hit_rate": 0.934634
+          },
+          {
+            "model": "S+",
+            "label": "S+ 릿지(설문)",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 1.122133,
+            "rmse_pp": 1.527311,
+            "hit_rate": 0.915
+          },
+          {
+            "model": "gu_mean",
+            "label": "구별 과거 평균",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.70858,
+            "rmse_pp": 0.946039,
+            "hit_rate": 0.736585
+          },
+          {
+            "model": "gu_mean",
+            "label": "구별 과거 평균",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 2.09863,
+            "rmse_pp": 2.677398,
+            "hit_rate": 0.747
+          },
+          {
+            "model": "zero",
+            "label": "0 변화",
+            "horizon": 1,
+            "rows": 2050,
+            "months": 82,
+            "mae_pp": 0.785834,
+            "rmse_pp": 1.064777,
+            "hit_rate": 0.001951
+          },
+          {
+            "model": "zero",
+            "label": "0 변화",
+            "horizon": 3,
+            "rows": 2000,
+            "months": 80,
+            "mae_pp": 2.335444,
+            "rmse_pp": 3.011983,
+            "hit_rate": 0.0
+          }
+        ],
+        "tests": {
+          "H4a": {
+            "name": "H4a S+ − ARIMA (h=3, 홀름)",
+            "horizon": 3,
+            "b": "S+",
+            "a": "ARIMA",
+            "paired_rows": 2000,
+            "months": 80,
+            "mae_a": 1.383622,
+            "mae_b": 1.122133,
+            "diff_b_minus_a": -0.261489,
+            "ci_95": [
+              -0.43867,
+              -0.107105
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.002735,
+            "dm_one_sided_p": 0.001368,
+            "holm_p": 0.001368,
+            "reject_5pct_holm": true,
+            "subperiods": {
+              "clean_2020_2021": -0.237006,
+              "exploratory_2022_on": -0.271981
+            }
+          },
+          "H4b": {
+            "name": "H4b S+ − Prophet (h=3, 홀름)",
+            "horizon": 3,
+            "b": "S+",
+            "a": "Prophet",
+            "paired_rows": 2000,
+            "months": 80,
+            "mae_a": 2.121344,
+            "mae_b": 1.122133,
+            "diff_b_minus_a": -0.99921,
+            "ci_95": [
+              -1.437547,
+              -0.648652
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 6.03e-06,
+            "dm_one_sided_p": 3.01e-06,
+            "holm_p": 6.03e-06,
+            "reject_5pct_holm": true,
+            "subperiods": {
+              "clean_2020_2021": -0.507736,
+              "exploratory_2022_on": -1.209842
+            }
+          },
+          "H4c_h1": {
+            "name": "H4c G0 − ARIMA (h=1, 보조)",
+            "horizon": 1,
+            "b": "G0",
+            "a": "ARIMA",
+            "paired_rows": 2050,
+            "months": 82,
+            "mae_a": 0.408607,
+            "mae_b": 0.388216,
+            "diff_b_minus_a": -0.020391,
+            "ci_95": [
+              -0.03322,
+              -0.007903
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.002542,
+            "dm_one_sided_p": 0.001271,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": -0.034819,
+              "exploratory_2022_on": -0.014421
+            }
+          },
+          "H4c_h3": {
+            "name": "H4c G0 − ARIMA (h=3, 보조)",
+            "horizon": 3,
+            "b": "G0",
+            "a": "ARIMA",
+            "paired_rows": 2000,
+            "months": 80,
+            "mae_a": 1.383622,
+            "mae_b": 1.386101,
+            "diff_b_minus_a": 0.002478,
+            "ci_95": [
+              -0.070008,
+              0.073933
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.948493,
+            "dm_one_sided_p": 0.525753,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": -0.00331,
+              "exploratory_2022_on": 0.004959
+            }
+          }
+        },
+        "sensitivity": {}
+      },
+      "aux": {
+        "mae": [
+          {
+            "model": "ARIMA",
+            "label": "ARIMA",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.331822,
+            "rmse_pp": 0.580947,
+            "hit_rate": 0.878333
+          },
+          {
+            "model": "ARIMA",
+            "label": "ARIMA",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.100126,
+            "rmse_pp": 1.671193,
+            "hit_rate": 0.905833
+          },
+          {
+            "model": "F+",
+            "label": "F+ 릿지",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.179604,
+            "rmse_pp": 0.273158,
+            "hit_rate": 0.898333
+          },
+          {
+            "model": "F+",
+            "label": "F+ 릿지",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.191002,
+            "rmse_pp": 1.669068,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "G0",
+            "label": "G0 릿지(가격만)",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.370079,
+            "rmse_pp": 0.651089,
+            "hit_rate": 0.87
+          },
+          {
+            "model": "G0",
+            "label": "G0 릿지(가격만)",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.205951,
+            "rmse_pp": 1.703685,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "Prophet",
+            "label": "Prophet",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.540823,
+            "rmse_pp": 0.806444,
+            "hit_rate": 0.589167
+          },
+          {
+            "model": "Prophet",
+            "label": "Prophet",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.569763,
+            "rmse_pp": 2.102844,
+            "hit_rate": 0.6325
+          },
+          {
+            "model": "S+",
+            "label": "S+ 릿지(설문)",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.170008,
+            "rmse_pp": 0.27369,
+            "hit_rate": 0.920833
+          },
+          {
+            "model": "S+",
+            "label": "S+ 릿지(설문)",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.123962,
+            "rmse_pp": 1.617304,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "gu_mean",
+            "label": "구별 과거 평균",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.415056,
+            "rmse_pp": 0.68867,
+            "hit_rate": 0.875833
+          },
+          {
+            "model": "gu_mean",
+            "label": "구별 과거 평균",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.171812,
+            "rmse_pp": 1.713231,
+            "hit_rate": 0.9025
+          },
+          {
+            "model": "zero",
+            "label": "0 변화",
+            "horizon": 1,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 0.530201,
+            "rmse_pp": 0.840349,
+            "hit_rate": 0.005
+          },
+          {
+            "model": "zero",
+            "label": "0 변화",
+            "horizon": 3,
+            "rows": 1200,
+            "months": 48,
+            "mae_pp": 1.601868,
+            "rmse_pp": 2.230341,
+            "hit_rate": 0.000833
+          }
+        ],
+        "tests": {
+          "H4a": {
+            "name": "H4a S+ − ARIMA (h=3, 홀름)",
+            "horizon": 3,
+            "b": "S+",
+            "a": "ARIMA",
+            "paired_rows": 1200,
+            "months": 48,
+            "mae_a": 1.100126,
+            "mae_b": 1.123962,
+            "diff_b_minus_a": 0.023835,
+            "ci_95": [
+              -0.142626,
+              0.18836
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.786307,
+            "dm_one_sided_p": 0.606847,
+            "holm_p": 0.606847,
+            "reject_5pct_holm": false,
+            "subperiods": {
+              "clean_2020_2021": 0.023835,
+              "exploratory_2022_on": null
+            }
+          },
+          "H4b": {
+            "name": "H4b S+ − Prophet (h=3, 홀름)",
+            "horizon": 3,
+            "b": "S+",
+            "a": "Prophet",
+            "paired_rows": 1200,
+            "months": 48,
+            "mae_a": 1.569763,
+            "mae_b": 1.123962,
+            "diff_b_minus_a": -0.445801,
+            "ci_95": [
+              -0.719706,
+              -0.14251
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.004998,
+            "dm_one_sided_p": 0.002499,
+            "holm_p": 0.004998,
+            "reject_5pct_holm": true,
+            "subperiods": {
+              "clean_2020_2021": -0.445801,
+              "exploratory_2022_on": null
+            }
+          },
+          "H4c_h1": {
+            "name": "H4c G0 − ARIMA (h=1, 보조)",
+            "horizon": 1,
+            "b": "G0",
+            "a": "ARIMA",
+            "paired_rows": 1200,
+            "months": 48,
+            "mae_a": 0.331822,
+            "mae_b": 0.370079,
+            "diff_b_minus_a": 0.038257,
+            "ci_95": [
+              -0.002826,
+              0.101384
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.157477,
+            "dm_one_sided_p": 0.921261,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": 0.038257,
+              "exploratory_2022_on": null
+            }
+          },
+          "H4c_h3": {
+            "name": "H4c G0 − ARIMA (h=3, 보조)",
+            "horizon": 3,
+            "b": "G0",
+            "a": "ARIMA",
+            "paired_rows": 1200,
+            "months": 48,
+            "mae_a": 1.100126,
+            "mae_b": 1.205951,
+            "diff_b_minus_a": 0.105825,
+            "ci_95": [
+              -0.039177,
+              0.262468
+            ],
+            "bootstrap_status": "computed",
+            "p_value": 0.183497,
+            "dm_one_sided_p": 0.908251,
+            "holm_p": null,
+            "reject_5pct_holm": null,
+            "subperiods": {
+              "clean_2020_2021": 0.105825,
+              "exploratory_2022_on": null
+            }
+          }
+        },
+        "sensitivity": {}
+      }
+    },
+    "arima_full_history": {
+      "aux": {
+        "fits": 1200,
+        "share_d1": 0.2575,
+        "mean_p": 1.515833,
+        "mean_q": 1.9125,
+        "share_white_noise_000": 0.0,
+        "top_orders": {
+          "(0,0,3)": 158,
+          "(1,0,1)": 134,
+          "(3,0,2)": 128,
+          "(1,0,2)": 99,
+          "(0,1,3)": 99,
+          "(1,0,0)": 89,
+          "(3,0,3)": 89,
+          "(2,0,1)": 73
+        },
+        "fallbacks": 247,
+        "none_converged": 0,
+        "fallback_rank_max": 8,
+        "nonconverged_order_fits": 2135,
+        "failed_order_fits": 0,
+        "n_obs_range": [
+          157,
+          204
+        ]
+      },
+      "main": {
+        "fits": 2050,
+        "share_d1": 0.184878,
+        "mean_p": 1.661463,
+        "mean_q": 1.62439,
+        "share_white_noise_000": 0.0,
+        "top_orders": {
+          "(1,0,0)": 463,
+          "(3,0,2)": 337,
+          "(3,0,3)": 216,
+          "(1,0,1)": 163,
+          "(0,0,3)": 137,
+          "(1,0,2)": 126,
+          "(3,1,1)": 85,
+          "(1,0,3)": 84
+        },
+        "fallbacks": 489,
+        "none_converged": 0,
+        "fallback_rank_max": 3,
+        "nonconverged_order_fits": 3708,
+        "failed_order_fits": 1,
+        "n_obs_range": [
+          205,
+          286
+        ]
+      }
+    },
+    "dbscan": {
+      "features": [
+        "mean_price_per_m2",
+        "mean_jeonse_ratio",
+        "mean_trade_cnt",
+        "return_volatility"
+      ],
+      "training_end": "2021-12",
+      "districts": 25,
+      "min_samples": 3,
+      "eps_rule": "3번째 최근접(자기 제외) 거리 정렬 곡선에서 첫·끝 점 현과 가장 먼 점",
+      "eps": 1.254509,
+      "knee_rank": 17,
+      "clusters": 1,
+      "cluster_sizes": {
+        "0": 19
+      },
+      "noise": 6,
+      "usable": false,
+      "verdict": "25개 구에서 DBSCAN은 쓸 만한 유형을 만들지 못함",
+      "kmeans_k": 3,
+      "ari_vs_kmeans_all": 0.551387,
+      "ari_vs_kmeans_non_noise": 0.0,
+      "pca_explained_variance_ratio": [
+        0.541614,
+        0.286867
+      ],
+      "k_distance_curve": [
+        0.558446,
+        0.561101,
+        0.617982,
+        0.652286,
+        0.662139,
+        0.710462,
+        0.710462,
+        0.718096,
+        0.734863,
+        0.734863,
+        0.902073,
+        0.945914,
+        0.960403,
+        0.992717,
+        1.097404,
+        1.148589,
+        1.19241,
+        1.254509,
+        1.397444,
+        2.483627,
+        2.527209,
+        2.739714,
+        3.01896,
+        3.028285,
+        3.035955
+      ],
+      "assignments": [
+        {
+          "gu_code": "11110",
+          "gu": "종로구",
+          "dbscan_label": -1,
+          "kmeans_type": "유형2",
+          "pc1": 0.752869,
+          "pc2": -3.136144
+        },
+        {
+          "gu_code": "11140",
+          "gu": "중구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형2",
+          "pc1": -0.257695,
+          "pc2": -1.506469
+        },
+        {
+          "gu_code": "11170",
+          "gu": "용산구",
+          "dbscan_label": -1,
+          "kmeans_type": "유형2",
+          "pc1": 2.227984,
+          "pc2": -1.422048
+        },
+        {
+          "gu_code": "11200",
+          "gu": "성동구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": 0.271422,
+          "pc2": 0.325129
+        },
+        {
+          "gu_code": "11215",
+          "gu": "광진구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형2",
+          "pc1": 0.66245,
+          "pc2": -0.848158
+        },
+        {
+          "gu_code": "11230",
+          "gu": "동대문구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -1.020538,
+          "pc2": -0.039448
+        },
+        {
+          "gu_code": "11260",
+          "gu": "중랑구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -1.476416,
+          "pc2": -0.111171
+        },
+        {
+          "gu_code": "11290",
+          "gu": "성북구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -1.259855,
+          "pc2": 0.837398
+        },
+        {
+          "gu_code": "11305",
+          "gu": "강북구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -1.223094,
+          "pc2": -0.762555
+        },
+        {
+          "gu_code": "11320",
+          "gu": "도봉구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -1.626458,
+          "pc2": 0.648186
+        },
+        {
+          "gu_code": "11350",
+          "gu": "노원구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.967193,
+          "pc2": 1.744041
+        },
+        {
+          "gu_code": "11380",
+          "gu": "은평구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.394993,
+          "pc2": -0.184463
+        },
+        {
+          "gu_code": "11410",
+          "gu": "서대문구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.692306,
+          "pc2": -0.369851
+        },
+        {
+          "gu_code": "11440",
+          "gu": "마포구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": 0.016895,
+          "pc2": 0.138197
+        },
+        {
+          "gu_code": "11470",
+          "gu": "양천구",
+          "dbscan_label": -1,
+          "kmeans_type": "유형1",
+          "pc1": -0.439826,
+          "pc2": -0.501304
+        },
+        {
+          "gu_code": "11500",
+          "gu": "강서구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.681616,
+          "pc2": 1.236186
+        },
+        {
+          "gu_code": "11530",
+          "gu": "구로구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.928818,
+          "pc2": 1.094419
+        },
+        {
+          "gu_code": "11545",
+          "gu": "금천구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -1.500091,
+          "pc2": -1.293204
+        },
+        {
+          "gu_code": "11560",
+          "gu": "영등포구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.063909,
+          "pc2": 0.501842
+        },
+        {
+          "gu_code": "11590",
+          "gu": "동작구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.137301,
+          "pc2": 0.552647
+        },
+        {
+          "gu_code": "11620",
+          "gu": "관악구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.977629,
+          "pc2": -0.353386
+        },
+        {
+          "gu_code": "11650",
+          "gu": "서초구",
+          "dbscan_label": -1,
+          "kmeans_type": "유형3",
+          "pc1": 3.239461,
+          "pc2": 0.291834
+        },
+        {
+          "gu_code": "11680",
+          "gu": "강남구",
+          "dbscan_label": -1,
+          "kmeans_type": "유형3",
+          "pc1": 3.907499,
+          "pc2": 0.884423
+        },
+        {
+          "gu_code": "11710",
+          "gu": "송파구",
+          "dbscan_label": -1,
+          "kmeans_type": "유형3",
+          "pc1": 2.648058,
+          "pc2": 1.166829
+        },
+        {
+          "gu_code": "11740",
+          "gu": "강동구",
+          "dbscan_label": 0,
+          "kmeans_type": "유형1",
+          "pc1": -0.0789,
+          "pc2": 1.10707
+        }
+      ],
+      "rq3_rerun": null
+    },
+    "deviations": [
+      "ARIMA·Prophet 계열은 v2 모델 표본과 같은 2014-01부터의 구별 월 로그 변화율(×100)입니다(§2 '기간' 규칙, 릿지와 같은 정보 창). KB 구 지수는 2002-12부터 있으므로 전체 이력(2003-01~)으로 적합한 결과를 계획에 없던 민감도로 함께 보고합니다.",
+      "ARIMA는 statsmodels ARIMA 기본값(d=0이면 상수 포함, d=1이면 상수 없음, 정상성·가역성 강제)입니다. d=0과 d=1의 AIC는 같은 계열의 상태공간 우도로 계산돼 그대로 비교했습니다. 최소 AIC 차수가 수렴하지 않거나(ConvergenceWarning·mle_retvals) AIC가 유한하지 않으면 다음 AIC 차수를 쓰고 그 횟수를 셉니다.",
+      "Prophet은 yearly_seasonality=True 외 기본값이며, 예측 구간 표본(uncertainty_samples)은 점예측에 영향이 없어 0으로 껐습니다. 월 자료라 주·일 계절성은 기본 규칙(auto)으로 꺼집니다.",
+      "S+·F+·N+(원점 2020-01~)는 §8에 저장된 예측(좁은 α 격자 logspace(-3,3,13))을, G0·0 변화·구별 과거 평균은 §5 저장 예측을 그대로 씁니다. §9.4 넓힌 격자 S+(h=3)는 민감도로 보고합니다.",
+      "보조 기간(원점 2016-01~2019-12)은 §9 C2 표와 넓힌 α 격자(logspace(-3,6,19))로 G0·F+·S+를 h=1·3에서 새로 적합했습니다(h=3 F+·S+는 저장된 C2 예측과 일치하는지 확인). 이 기간에는 뉴스가 없어 N+가 없습니다. 0 변화·구별 과거 평균도 같은 행에서 계산했습니다.",
+      "H4c는 방향을 정하지 않은 보고 항목이라 G0 − ARIMA 차이에 양측 DM-HLN p와 단측(G0 개선 방향) p를 함께 적고 홀름 가족에는 넣지 않습니다.",
+      "DBSCAN eps의 3-최근접 거리는 자기 자신을 뺀 세 번째 이웃까지의 거리이고, 무릎점은 정렬 곡선을 [0,1]로 정규화했을 때 첫 점–끝 점 현에서 가장 먼 점(최대 곡률 근사)입니다. 잡음 구는 상호작용 회귀에서 뺍니다."
+    ]
   }
 }

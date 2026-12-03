@@ -101,6 +101,13 @@ def _youtube_expanded() -> dict | None:
     return youtube_expanded()
 
 
+def _classic() -> dict | None:
+    """§11 classic time-series baselines and DBSCAN; see the sibling script."""
+    from package_study_v2_classic import classic
+
+    return classic()
+
+
 EXTENSIONS = Path("data/processed/study-v2/dl_extensions.json")
 
 
@@ -440,6 +447,7 @@ def main() -> None:
     payload["extensions"] = _extensions()
     payload["youtube"] = _youtube()
     payload["youtube_expanded"] = _youtube_expanded()
+    payload["classic"] = _classic()
     OUTPUT.write_text(json.dumps(_round(payload), ensure_ascii=False, indent=2) + "\n")
     print(f"wrote {OUTPUT}")
 

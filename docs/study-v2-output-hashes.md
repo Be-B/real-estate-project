@@ -40,3 +40,22 @@ d0a03e95d2d81cf831789c80e7bb8f0a54acfd9c9cc4a8704ad62af68793e3b2 data/raw/youtub
 3b8eaf5805e7036dab2d7caee3d0296cbc1987eefd7a497ca15a2419b669043c data/processed/study-v2/youtube_x_index_summary.json
 e313e4108f374e8688524e07bcbf48e5c450e125b6deacdeb7542b86ff87784d data/processed/study-v2/youtube_x_results.json
 ```
+
+## §12 outputs (recorded 2026-12-03, after the runs; protocol 53848ce, code freeze 525469a + fix ecbae9e)
+
+Inputs unchanged from the code-freeze table above (`kb_monthly.csv` bf40fc49…, `kb_weekly.csv` 657e4c8c…).
+The label-kit files were written at 21:16 KST, between the protocol commit and the code freeze (sampling only, no labels).
+The workbook hash changes once people fill in labels; the value below is the blank kit.
+
+```
+b71cd534ab474d40d1370eb4af79f45f72b50c02fca40ed51e009365f55a1bef data/processed/study-v2/more_items_predictions.csv
+e1028081b2c12d8f869cbe59d961bc66d81696b5f843acd710e72c32975b673d data/processed/study-v2/more_items_results.json
+2e5b69f9421f865e1fe1bf5a42d96e1f10765b774ca3e96bed3e54fe8af984ef data/processed/study-v2/more_direction_results.json
+348851ccd852149ca069977782c6f66b09e4aa5bf41964595e398fbfbcda2660 data/processed/study-v2/more_combine_results.json
+dea36cd01f1028700dbe511ffe5cebf3698cbf18c9fb850c19c06da0f3bab1a8 public_artifacts/current/study_v2_prospective_2026-11.csv
+933b40a9b9a890576ede0d7441889d6239e57a614bf46195a26504cf24379255 public_artifacts/current/study_v2_prospective_2026-11.json
+db75b1daa93668a9837b4bb814c8e7a109b70a127d35fd70d54e0273eb94cae1 data/processed/label-kit-v2/key_private.csv
+7d861b2780cc12f04c5b5ec927d5021d0d51a425d45c04ce859a41b0960399c2 data/processed/label-kit-v2/sheet.csv
+95bea472b6a3d74dc3b808c6c94320ea649d70f00e42a6bd1d2afb293d886d94 data/processed/label-kit-v2/뉴스제목-라벨링.xlsx
+fe2e227e4e4f04f08fb88723ffbd47f8da80b74ab0ba27a833198c3b959722d5 data/processed/label-kit-v2/kit_summary.json
+```

@@ -59,3 +59,52 @@ db75b1daa93668a9837b4bb814c8e7a109b70a127d35fd70d54e0273eb94cae1 data/processed/
 95bea472b6a3d74dc3b808c6c94320ea649d70f00e42a6bd1d2afb293d886d94 data/processed/label-kit-v2/뉴스제목-라벨링.xlsx
 fe2e227e4e4f04f08fb88723ffbd47f8da80b74ab0ba27a833198c3b959722d5 data/processed/label-kit-v2/kit_summary.json
 ```
+
+## §13 outputs (recorded 2026-12-04, after the runs; protocol 4001cd2, code freeze 938f77e + fix in this commit)
+
+Raw re-download: 155 monthly files in git-ignored `data/raw/bigkinds-wide-v2` (per-file sha256 in each sidecar JSON).
+Workspaces `tmp/x13-ws/{T,D,B}` hold the v2 outputs for each measure. The label-kit workbook hash is the blank kit.
+Fixes after the freeze: the RQ3 result key used in a print statement and in the packager (`joint_wald`), and the packager's JSON indent (2, as in the other study_v2 packagers); no computed value changed.
+
+```
+c8484e4a1ec199a3d19298b53f5e9f6b672cdfc2b902d025ec46e973cc123e6a data/processed/x13/corpus_check.json
+80a5e0ad955ff40cdec3b03d532592b3e356d000dba912ed5993ed65ad6f0a13 data/processed/direction-x13-tfidf/summary.json
+cae90dc36eafb5eed24b3d9b21b37cd89c420f73b395490163a01a92ea390876 data/processed/direction-x13-tfidf/district_month_index.csv
+6a42da5383714172bd36692fd511d197e2876e2ab3708a9826c20c3ae008a20b data/processed/direction-x13-tfidf/title_scores_private.csv
+95d21bbf2acc567a88e52d1c37ae0f7d74efb96cf34af433a68154ec02a6efff data/processed/direction-x13-tfidf/model_private.joblib
+113eae1e1675c3f46dc764f15320b1247d3bc0c213ce0c168c233fab12f1b472 data/processed/direction-x13-tfidf15/summary.json
+61c3638d800492b36692a5afa024c1e3026686dcfa4ea95e3f2fc51ebc061fe5 data/processed/direction-x13-tfidf15/district_month_index.csv
+764d63de60244fe6a6d75d1d67f2d478553990adc1dabea939aec53cca572ab8 data/processed/direction-x13-dl/summary.json
+7ee3f916aa45a4bf95df07e4aaef8039f1e9131126045727a8569fb966238f92 data/processed/direction-x13-dl/district_month_index.csv
+4ae1ce2a64e468f3afdbad0e976c64b560795d22d2adef77e03caedd6d48a082 data/processed/direction-x13-dl/title_scores_private.csv
+3fe8e34ad7e591c77cc8b736343d85b10daca1ad88df3f53548b9e821ac626a8 data/processed/direction-x13-dl/training.json
+dfbb47f6de7e649575185e89beefd22a24ad7e2eaf15fe722614690b6e214a27 data/processed/direction-x13-dl/model_private/model.safetensors
+bd8f376b53e60aede14b5e0cc79f78d6144734fd385d2a51c21bfc64d3dae41f data/processed/direction-x13-bridge/summary.json
+bf7dd1c2df813f6bd37f3f9ed9a5dcf0bb4d1b7addf7fdb6d3d592a4d46924dc data/processed/direction-x13-bridge/district_month_index.csv
+6e455e4a0ff55196582338434e6e8ab31b11046e710486438afa084bdf78abad tmp/x13-ws/T/data/processed/study-v2/results.json
+b2e55b7043c123580aa2b388c0b26c99ad0a2fdb02949b9462de3723a2557b83 tmp/x13-ws/T/data/processed/study-v2/robustness_results.json
+9f071f421e7464e9ad816f7b92c80bd60d366331cdfa44ca41c197a9b358cadc tmp/x13-ws/T/data/processed/study-v2/replication_results.json
+d9422f23801c33a5bbe9b2b3d543ed0de1591b6a1fae7238f65fba59565624a0 tmp/x13-ws/T/data/processed/study-v2/dl_q2_results.json
+5a30605239841f2b4bccf75ea4353d3836ba74a6677b9d2914e53404079a48c4 tmp/x13-ws/T/data/processed/study-v2/dl_weekly_timing.json
+4679ee32fd93999d898f3650c0d0b54fbd06ba3adcb5cb1c3f3fc3d6f2e1b28c tmp/x13-ws/D/data/processed/study-v2/results.json
+c7de7f0dae3f463002837516b40b73c86445d78c6c075f0c3cc801f5afaadad6 tmp/x13-ws/D/data/processed/study-v2/robustness_results.json
+44984c96020f1d18ff777c04b605626cd64bac074b63b94ea8e8aed1602858b6 tmp/x13-ws/D/data/processed/study-v2/replication_results.json
+c6ee52526f9046afa408fc3671aa57467d9615f1bd6635fac3cb593458bc0de8 tmp/x13-ws/D/data/processed/study-v2/dl_q2_results.json
+6db071cba85aa54e8649165b3ad10b6f4b4d32ece67e3fc436f3606c4e118967 tmp/x13-ws/D/data/processed/study-v2/dl_weekly_timing.json
+f6824993dfa65721bb9f301df18d98ab48f584bdd04b08d4043eabdbef2ac4fa tmp/x13-ws/B/data/processed/study-v2/results.json
+88e78a18a4a61bd84068737132562266b348801657fcfae0c966366df22eecc2 tmp/x13-ws/B/data/processed/study-v2/robustness_results.json
+2e152cf6fbbe0932446794756457bf80ad700b2ac2ae86e66e438552242cd278 tmp/x13-ws/B/data/processed/study-v2/replication_results.json
+b15edb3ab3b49363133b1ed63710157bc53e272fd1433b58cc108a3ef4fba7bc tmp/x13-ws/B/data/processed/study-v2/dl_q2_results.json
+dbe6fbd2329eb18e2c262c8b12a953ccd33eab417286c99a94475470779d61d6 tmp/x13-ws/B/data/processed/study-v2/dl_weekly_timing.json
+33e09057a511171ab67a9638aff85c2e880ab7fe7b72ec54858b6dc9f46dbeee data/processed/x13/c2news_results.json
+fdfb1423be5f1fc2b141f1bc8293b84dd2021e47440062e563f87ff17411bcd4 data/processed/x13/v1_rq3.json
+eb982a6fa2b67b2fd9db22be8a1d9e8f1115e9a9ce0c26caa309d2ca81644c1c data/processed/x13/v1_placebo_h6.json
+e6fdc41ddcf3e2d95b6ecdaabd649a5bf58e0493c9a743978908a97e309b2f8b artifacts/seoul-x13t-v1-panel/district_month.csv
+85337c32b14d0b3a67b8d2f8deba5dfc90c47a902eef78b094869451e1433616 artifacts/seoul-x13t-h6-models/predictions.csv
+cf9bb7d88a567ece473729ce4318738cd8cb79561a2412f67ae6eaec51a5ed36 artifacts/seoul-x13t-h12-models/predictions.csv
+0b85a555bb8e1665984ccf94c080e8ac0def9f672323c3ecab4ac19057feb710 artifacts/seoul-x13t-h24-models/predictions.csv
+b2a71a82327df248c7b01bbf255efbb0bd4fe96fd3aee100c98d8ab8bbee765c data/processed/label-kit-v3/key_private.csv
+ce296a5cba1b8849f8dc31d825693f197a172913ccd6e99e0f9cfbe4e9d8b12b data/processed/label-kit-v3/sheet.csv
+834bd8e2b613a0228a44f1e630bb7aaf17abef2fc9b47dfee2dd55457622eb66 data/processed/label-kit-v3/kit_summary.json
+024f960f1170aed4ce0ab686183f71e813ea5590cc1c2c42e979df6e846ac72d data/processed/label-kit-v3/뉴스제목+발췌-라벨링.xlsx
+```

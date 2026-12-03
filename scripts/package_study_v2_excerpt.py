@@ -205,7 +205,7 @@ def excerpt() -> dict:
         "v2": side_by_side(original, new),
         "v1": side_by_side(v1_original, v1_new),
         "v1_rq3": {
-            name: {k: run.get(k) for k in ("wald", "sample", "slopes") if k in run}
+            name: {k: run.get(k) for k in ("joint_wald", "sample", "news_tone_slopes") if k in run}
             for name, run in (rq3 or {}).get("runs", {}).items()
         },
         "c2_news_arm": None
@@ -255,7 +255,7 @@ def excerpt() -> dict:
 def main() -> None:
     payload = json.loads(OUTPUT.read_text())
     payload["excerpt"] = _round(excerpt())
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     print(
         f"excerpt: {len(payload['excerpt']['v2'])} v2 rows, {len(payload['excerpt']['v1'])} v1 rows"
     )

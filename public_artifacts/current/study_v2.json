@@ -9682,5 +9682,5059 @@
       "scores": null,
       "status": "사람 라벨 대기 중"
     }
+  },
+  "excerpt": {
+    "protocol": "docs/study-v2-protocol.md §13",
+    "label": "재분석·탐색적: 원래 결과를 모두 본 뒤 등록. 원래 판정을 대체하지 않음",
+    "verdict_rule": "원래와 같음 = 부호와 원래 기준(홀름 5% → BH 10% → CI)의 유의 여부가 같음",
+    "corpus": {
+      "created_at": "2026-12-03T15:19:00.043053+00:00",
+      "protocol": "docs/study-v2-protocol.md §13",
+      "files": 155,
+      "analysis_files": 154,
+      "months_missing": [],
+      "all_ui_counts_match": true,
+      "rows_total": 827094,
+      "rows_analysis_months": 819027,
+      "rows_with_excerpt": 827094,
+      "previous_rows_total": 819010,
+      "months_with_row_change": 4,
+      "previous_ids_missing_from_new": 0,
+      "ids_only_in_new": 18
+    },
+    "bridge": {
+      "protocol": "docs/study-v2-protocol.md §13.1 (다리 측정)",
+      "unique_titles": 770564,
+      "index_stats": {
+        "in_coverage_months": 784117,
+        "scored": 784117,
+        "unscored": 0,
+        "seoul_fallback_share": 0.00026,
+        "seoul_fallback_rows": 1,
+        "district_rows": 3849,
+        "missing_rows": 0
+      },
+      "identical_to_original_index": false,
+      "max_abs_tone_difference": 0.00723,
+      "rows_with_count_change": 7,
+      "created_at": "2026-12-03T16:32:24.087941+00:00"
+    },
+    "classifiers": {
+      "T": {
+        "measure": "T",
+        "method": "TfidfVectorizer(char_wb 2-4gram) + multinomial LogisticRegression on title + ' ' + 200-char excerpt; score = P(낙관) - P(비관)",
+        "chosen_C": 4,
+        "holdout_window": [
+          "2020-01",
+          "2026-10"
+        ],
+        "holdout_metrics": {
+          "n": 260228,
+          "accuracy": 0.70399,
+          "macro_f1": 0.68133,
+          "cohen_kappa": 0.529185,
+          "confusion_matrix": {
+            "labels": [
+              "낙관",
+              "중립",
+              "비관"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                57555,
+                22932,
+                8087
+              ],
+              [
+                12403,
+                94883,
+                7636
+              ],
+              [
+                8164,
+                17808,
+                30760
+              ]
+            ]
+          },
+          "per_class": {
+            "낙관": {
+              "precision": 0.736732,
+              "recall": 0.649796,
+              "f1": 0.690538,
+              "support": 88574
+            },
+            "중립": {
+              "precision": 0.699608,
+              "recall": 0.82563,
+              "f1": 0.757413,
+              "support": 114922
+            },
+            "비관": {
+              "precision": 0.661747,
+              "recall": 0.542198,
+              "f1": 0.596037,
+              "support": 56732
+            }
+          }
+        },
+        "title_only_reference": {
+          "chosen_C": 4,
+          "n": 260228,
+          "accuracy": 0.716168,
+          "macro_f1": 0.694683,
+          "cohen_kappa": 0.550983,
+          "confusion_matrix": {
+            "labels": [
+              "낙관",
+              "중립",
+              "비관"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                59593,
+                19992,
+                8989
+              ],
+              [
+                12221,
+                94478,
+                8223
+              ],
+              [
+                8368,
+                16068,
+                32296
+              ]
+            ]
+          },
+          "per_class": {
+            "낙관": {
+              "precision": 0.743222,
+              "recall": 0.672805,
+              "f1": 0.706262,
+              "support": 88574
+            },
+            "중립": {
+              "precision": 0.723759,
+              "recall": 0.822105,
+              "f1": 0.769804,
+              "support": 114922
+            },
+            "비관": {
+              "precision": 0.652339,
+              "recall": 0.569273,
+              "f1": 0.607982,
+              "support": 56732
+            }
+          }
+        },
+        "baseline": {
+          "train_majority_class": "중립",
+          "accuracy_with_train_majority": 0.44162,
+          "holdout_majority_share": 0.44162
+        },
+        "counts": {
+          "unique_titles": 770564,
+          "labeled_train": 148776,
+          "labeled_holdout": 260228,
+          "train_label_counts": {
+            "중립": 74616,
+            "낙관": 48095,
+            "비관": 26065
+          },
+          "holdout_label_counts": {
+            "중립": 114922,
+            "낙관": 88574,
+            "비관": 56732
+          },
+          "vocabulary": 552871,
+          "train_texts_without_excerpt": 0
+        },
+        "index_stats": {
+          "in_coverage_months": 784117,
+          "scored": 784117,
+          "unscored": 0,
+          "seoul_fallback_share": 0.00026,
+          "seoul_fallback_rows": 1,
+          "district_rows": 3849,
+          "missing_rows": 0
+        },
+        "articles_scored": 784117,
+        "articles_without_excerpt": 0,
+        "corr_with_original_title_index": {
+          "district_month_tone": 0.982964,
+          "seoul_monthly_tone": 0.995302,
+          "news_count_equal": false
+        }
+      },
+      "D": {
+        "measure": "D",
+        "method": "klue/roberta-base@02f94ba5e3fc fine-tuned on title + excerpt (max 160 tokens); score = P(낙관) - P(비관)",
+        "holdout_metrics": {
+          "n": 260228,
+          "accuracy": 0.812399,
+          "macro_f1": 0.807217,
+          "cohen_kappa": 0.708419,
+          "confusion_matrix": {
+            "labels": [
+              "낙관",
+              "중립",
+              "비관"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                71850,
+                11716,
+                5008
+              ],
+              [
+                10869,
+                94297,
+                9756
+              ],
+              [
+                3207,
+                8263,
+                45262
+              ]
+            ]
+          },
+          "per_class": {
+            "낙관": {
+              "precision": 0.836185,
+              "recall": 0.811186,
+              "f1": 0.823496,
+              "support": 88574
+            },
+            "중립": {
+              "precision": 0.825169,
+              "recall": 0.82053,
+              "f1": 0.822843,
+              "support": 114922
+            },
+            "비관": {
+              "precision": 0.75404,
+              "recall": 0.797821,
+              "f1": 0.775313,
+              "support": 56732
+            }
+          }
+        },
+        "title_only_reference": {
+          "n": 260228,
+          "accuracy": 0.800971,
+          "macro_f1": 0.794157,
+          "cohen_kappa": 0.689763,
+          "confusion_matrix": {
+            "labels": [
+              "낙관",
+              "중립",
+              "비관"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                70015,
+                12934,
+                5625
+              ],
+              [
+                10816,
+                94843,
+                9263
+              ],
+              [
+                3782,
+                9373,
+                43577
+              ]
+            ]
+          },
+          "per_class": {
+            "낙관": {
+              "precision": 0.827473,
+              "recall": 0.790469,
+              "f1": 0.808548,
+              "support": 88574
+            },
+            "중립": {
+              "precision": 0.809586,
+              "recall": 0.825281,
+              "f1": 0.817358,
+              "support": 114922
+            },
+            "비관": {
+              "precision": 0.745352,
+              "recall": 0.76812,
+              "f1": 0.756565,
+              "support": 56732
+            }
+          }
+        },
+        "baseline": {
+          "train_majority_class": "중립",
+          "accuracy_with_train_majority": 0.44162,
+          "holdout_majority_share": 0.44162
+        },
+        "index_stats": {
+          "in_coverage_months": 784117,
+          "scored": 784117,
+          "unscored": 0,
+          "seoul_fallback_share": 0.00026,
+          "seoul_fallback_rows": 1,
+          "district_rows": 3849,
+          "missing_rows": 0
+        },
+        "articles_scored": 784117,
+        "articles_without_excerpt": 0,
+        "corr_with_original_title_index": {
+          "district_month_tone": 0.965998,
+          "seoul_monthly_tone": 0.984873,
+          "news_count_equal": false
+        },
+        "training": {
+          "hyperparameters": {
+            "input": "title + ' ' + 200-char excerpt",
+            "max_length": 160,
+            "epochs": 2,
+            "learning_rate": 2e-05,
+            "batch_size": 32,
+            "warmup_share": 0.06,
+            "weight_decay": 0.01,
+            "max_grad_norm": 1.0,
+            "seed": 42,
+            "device": "mps",
+            "validation": "10% of 2019 training titles (§9.4 rule)"
+          },
+          "counts": {
+            "unique_titles": 770564,
+            "labeled_train": 148776,
+            "fit": 146022,
+            "validation": 2754,
+            "labeled_holdout": 260228
+          },
+          "best_step": 9128,
+          "best_valid_macro_f1": 0.838465,
+          "train_seconds": 6731.6
+        }
+      },
+      "T15": {
+        "measure": "T15",
+        "method": "TfidfVectorizer(char_wb 2-4gram) + multinomial LogisticRegression on title + ' ' + 200-char excerpt; score = P(낙관) - P(비관)",
+        "chosen_C": 16,
+        "holdout_window": [
+          "2016-01",
+          "2019-12"
+        ],
+        "holdout_metrics": {
+          "n": 92164,
+          "accuracy": 0.658902,
+          "macro_f1": 0.628305,
+          "cohen_kappa": 0.455995,
+          "confusion_matrix": {
+            "labels": [
+              "낙관",
+              "중립",
+              "비관"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                19026,
+                8151,
+                2025
+              ],
+              [
+                6083,
+                32523,
+                2620
+              ],
+              [
+                4991,
+                7567,
+                9178
+              ]
+            ]
+          },
+          "per_class": {
+            "낙관": {
+              "precision": 0.632093,
+              "recall": 0.651531,
+              "f1": 0.641665,
+              "support": 29202
+            },
+            "중립": {
+              "precision": 0.674178,
+              "recall": 0.788895,
+              "f1": 0.727039,
+              "support": 41226
+            },
+            "비관": {
+              "precision": 0.663966,
+              "recall": 0.422249,
+              "f1": 0.516212,
+              "support": 21736
+            }
+          }
+        },
+        "title_only_reference": null,
+        "baseline": {
+          "train_majority_class": "중립",
+          "accuracy_with_train_majority": 0.447311,
+          "holdout_majority_share": 0.447311
+        },
+        "counts": {
+          "unique_titles": 770564,
+          "labeled_train": 56612,
+          "labeled_holdout": 92164,
+          "train_label_counts": {
+            "중립": 33390,
+            "낙관": 18893,
+            "비관": 4329
+          },
+          "holdout_label_counts": {
+            "중립": 41226,
+            "낙관": 29202,
+            "비관": 21736
+          },
+          "vocabulary": 314373,
+          "train_texts_without_excerpt": 0
+        },
+        "index_stats": {
+          "in_coverage_months": 784117,
+          "scored": 784117,
+          "unscored": 0,
+          "seoul_fallback_share": 0.00026,
+          "seoul_fallback_rows": 1,
+          "district_rows": 3849,
+          "missing_rows": 0
+        },
+        "articles_scored": 784117,
+        "articles_without_excerpt": 0,
+        "corr_with_original_title_index": {
+          "district_month_tone": 0.938483,
+          "seoul_monthly_tone": 0.957835,
+          "news_count_equal": false
+        }
+      }
+    },
+    "v2": [
+      {
+        "test": "Q1 ridge h=1 (주)",
+        "original": {
+          "test": "Q1 ridge h=1",
+          "diff": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "p": 0.031756,
+          "bh_q": null,
+          "holm_p": 0.031756,
+          "placebo_p": 0.047619,
+          "mae_a": 0.38714,
+          "mae_b": 0.361529
+        },
+        "T": {
+          "test": "Q1 ridge h=1",
+          "diff": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "p": 0.031756,
+          "bh_q": null,
+          "holm_p": 0.031756,
+          "placebo_p": 0.047619,
+          "mae_a": 0.38714,
+          "mae_b": 0.361529
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 ridge h=1",
+          "diff": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "p": 0.031756,
+          "bh_q": null,
+          "holm_p": 0.031756,
+          "placebo_p": 0.047619,
+          "mae_a": 0.38714,
+          "mae_b": 0.361529
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 ridge h=1",
+          "diff": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "p": 0.031756,
+          "bh_q": null,
+          "holm_p": 0.031756,
+          "placebo_p": 0.047619,
+          "mae_a": 0.38714,
+          "mae_b": 0.361529
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 ridge h=1 (주)",
+        "original": {
+          "test": "Q2 ridge h=1",
+          "diff": -0.023126,
+          "ci_95": [
+            -0.039923,
+            -0.006704
+          ],
+          "p": 0.008929,
+          "bh_q": null,
+          "holm_p": 0.017858,
+          "placebo_p": 0.047619,
+          "mae_a": 0.38714,
+          "mae_b": 0.364014
+        },
+        "T": {
+          "test": "Q2 ridge h=1",
+          "diff": -0.022741,
+          "ci_95": [
+            -0.04002,
+            -0.006091
+          ],
+          "p": 0.011255,
+          "bh_q": null,
+          "holm_p": 0.022509,
+          "placebo_p": 0.047619,
+          "mae_a": 0.38714,
+          "mae_b": 0.364399
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2 ridge h=1",
+          "diff": -0.028346,
+          "ci_95": [
+            -0.047829,
+            -0.009247
+          ],
+          "p": 0.005783,
+          "bh_q": null,
+          "holm_p": 0.011567,
+          "placebo_p": 0.047619,
+          "mae_a": 0.38714,
+          "mae_b": 0.358794
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2 ridge h=1",
+          "diff": -0.023128,
+          "ci_95": [
+            -0.039928,
+            -0.006707
+          ],
+          "p": 0.008927,
+          "bh_q": null,
+          "holm_p": 0.017854,
+          "placebo_p": 0.047619,
+          "mae_a": 0.38714,
+          "mae_b": 0.364012
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b ridge h=1",
+        "original": {
+          "test": "Q2b ridge h=1",
+          "diff": -0.004929,
+          "ci_95": [
+            -0.012572,
+            0.002823
+          ],
+          "p": 0.20157,
+          "bh_q": 0.297973,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "Q2b ridge h=1",
+          "diff": -0.003748,
+          "ci_95": [
+            -0.011678,
+            0.004079
+          ],
+          "p": 0.343039,
+          "bh_q": 0.416548,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2b ridge h=1",
+          "diff": -0.005895,
+          "ci_95": [
+            -0.015358,
+            0.003475
+          ],
+          "p": 0.216122,
+          "bh_q": 0.293925,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2b ridge h=1",
+          "diff": -0.004929,
+          "ci_95": [
+            -0.012575,
+            0.002821
+          ],
+          "p": 0.20163,
+          "bh_q": 0.298061,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q1 ridge h=3",
+        "original": {
+          "test": "Q1 ridge h=3",
+          "diff": -0.095217,
+          "ci_95": [
+            -0.168759,
+            -0.033128
+          ],
+          "p": 0.009666,
+          "bh_q": 0.0448,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q1 ridge h=3",
+          "diff": -0.095217,
+          "ci_95": [
+            -0.168759,
+            -0.033128
+          ],
+          "p": 0.009666,
+          "bh_q": 0.04108,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 ridge h=3",
+          "diff": -0.095217,
+          "ci_95": [
+            -0.168759,
+            -0.033128
+          ],
+          "p": 0.009666,
+          "bh_q": 0.04108,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 ridge h=3",
+          "diff": -0.095217,
+          "ci_95": [
+            -0.168759,
+            -0.033128
+          ],
+          "p": 0.009666,
+          "bh_q": 0.044748,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 ridge h=3",
+        "original": {
+          "test": "Q2 ridge h=3",
+          "diff": -0.102548,
+          "ci_95": [
+            -0.165888,
+            -0.049082
+          ],
+          "p": 0.001251,
+          "bh_q": 0.007088,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2 ridge h=3",
+          "diff": -0.105571,
+          "ci_95": [
+            -0.171167,
+            -0.048164
+          ],
+          "p": 0.001413,
+          "bh_q": 0.008005,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2 ridge h=3",
+          "diff": -0.138265,
+          "ci_95": [
+            -0.215085,
+            -0.068437
+          ],
+          "p": 0.000544,
+          "bh_q": 0.004031,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2 ridge h=3",
+          "diff": -0.102566,
+          "ci_95": [
+            -0.165913,
+            -0.049094
+          ],
+          "p": 0.00125,
+          "bh_q": 0.007084,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b ridge h=3",
+        "original": {
+          "test": "Q2b ridge h=3",
+          "diff": -0.031164,
+          "ci_95": [
+            -0.063903,
+            0.002618
+          ],
+          "p": 0.071867,
+          "bh_q": 0.174535,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2b ridge h=3",
+          "diff": -0.034139,
+          "ci_95": [
+            -0.069686,
+            0.003378
+          ],
+          "p": 0.066924,
+          "bh_q": 0.126412,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2b ridge h=3",
+          "diff": -0.050738,
+          "ci_95": [
+            -0.099703,
+            -0.002305
+          ],
+          "p": 0.041803,
+          "bh_q": 0.101522,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2b ridge h=3",
+          "diff": -0.03118,
+          "ci_95": [
+            -0.063945,
+            0.002609
+          ],
+          "p": 0.071824,
+          "bh_q": 0.162801,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q1 ridge h=6",
+        "original": {
+          "test": "Q1 ridge h=6",
+          "diff": -0.087121,
+          "ci_95": [
+            -0.192112,
+            0.006374
+          ],
+          "p": 0.111684,
+          "bh_q": 0.205714,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q1 ridge h=6",
+          "diff": -0.087121,
+          "ci_95": [
+            -0.192112,
+            0.006374
+          ],
+          "p": 0.111684,
+          "bh_q": 0.180822,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 ridge h=6",
+          "diff": -0.087121,
+          "ci_95": [
+            -0.192112,
+            0.006374
+          ],
+          "p": 0.111684,
+          "bh_q": 0.210959,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 ridge h=6",
+          "diff": -0.087121,
+          "ci_95": [
+            -0.192112,
+            0.006374
+          ],
+          "p": 0.111684,
+          "bh_q": 0.205514,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 ridge h=6",
+        "original": {
+          "test": "Q2 ridge h=6",
+          "diff": -0.034084,
+          "ci_95": [
+            -0.095832,
+            0.006936
+          ],
+          "p": 0.248574,
+          "bh_q": 0.325059,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2 ridge h=6",
+          "diff": -0.034953,
+          "ci_95": [
+            -0.101491,
+            0.007782
+          ],
+          "p": 0.271326,
+          "bh_q": 0.354811,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2 ridge h=6",
+          "diff": -0.063257,
+          "ci_95": [
+            -0.164041,
+            -0.001933
+          ],
+          "p": 0.17329,
+          "bh_q": 0.245494,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2 ridge h=6",
+          "diff": -0.034102,
+          "ci_95": [
+            -0.095841,
+            0.006923
+          ],
+          "p": 0.248387,
+          "bh_q": 0.324814,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b ridge h=6",
+        "original": {
+          "test": "Q2b ridge h=6",
+          "diff": -0.027487,
+          "ci_95": [
+            -0.060657,
+            0.000255
+          ],
+          "p": 0.114958,
+          "bh_q": 0.205714,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2b ridge h=6",
+          "diff": -0.016433,
+          "ci_95": [
+            -0.052941,
+            0.012305
+          ],
+          "p": 0.369085,
+          "bh_q": 0.43272,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2b ridge h=6",
+          "diff": -0.032079,
+          "ci_95": [
+            -0.091603,
+            0.007834
+          ],
+          "p": 0.260261,
+          "bh_q": 0.327736,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2b ridge h=6",
+          "diff": -0.027495,
+          "ci_95": [
+            -0.060669,
+            0.000214
+          ],
+          "p": 0.114846,
+          "bh_q": 0.205514,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q1 rf h=1",
+        "original": {
+          "test": "Q1 rf h=1",
+          "diff": -0.057712,
+          "ci_95": [
+            -0.091968,
+            -0.025697
+          ],
+          "p": 0.001187,
+          "bh_q": 0.007088,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q1 rf h=1",
+          "diff": -0.057712,
+          "ci_95": [
+            -0.091968,
+            -0.025697
+          ],
+          "p": 0.001187,
+          "bh_q": 0.008005,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 rf h=1",
+          "diff": -0.057712,
+          "ci_95": [
+            -0.091968,
+            -0.025697
+          ],
+          "p": 0.001187,
+          "bh_q": 0.006726,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 rf h=1",
+          "diff": -0.057712,
+          "ci_95": [
+            -0.091968,
+            -0.025697
+          ],
+          "p": 0.001187,
+          "bh_q": 0.007084,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 rf h=1",
+        "original": {
+          "test": "Q2 rf h=1",
+          "diff": -0.013728,
+          "ci_95": [
+            -0.04994,
+            0.027133
+          ],
+          "p": 0.492271,
+          "bh_q": 0.557907,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2 rf h=1",
+          "diff": -0.01368,
+          "ci_95": [
+            -0.050221,
+            0.027324
+          ],
+          "p": 0.502403,
+          "bh_q": 0.56939,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2 rf h=1",
+          "diff": -0.007849,
+          "ci_95": [
+            -0.046268,
+            0.034966
+          ],
+          "p": 0.710142,
+          "bh_q": 0.754526,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2 rf h=1",
+          "diff": -0.013946,
+          "ci_95": [
+            -0.049832,
+            0.026812
+          ],
+          "p": 0.48349,
+          "bh_q": 0.547955,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b rf h=1",
+        "original": {
+          "test": "Q2b rf h=1",
+          "diff": 0.00177,
+          "ci_95": [
+            -0.007971,
+            0.01281
+          ],
+          "p": 0.735053,
+          "bh_q": 0.780994,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2b rf h=1",
+          "diff": -0.002039,
+          "ci_95": [
+            -0.009858,
+            0.007494
+          ],
+          "p": 0.6446,
+          "bh_q": 0.664133,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q2b rf h=1",
+          "diff": 0.000584,
+          "ci_95": [
+            -0.008219,
+            0.011567
+          ],
+          "p": 0.904957,
+          "bh_q": 0.904957,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2b rf h=1",
+          "diff": 0.001776,
+          "ci_95": [
+            -0.007956,
+            0.012806
+          ],
+          "p": 0.734187,
+          "bh_q": 0.780073,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q1 rf h=3",
+        "original": {
+          "test": "Q1 rf h=3",
+          "diff": -0.258984,
+          "ci_95": [
+            -0.492058,
+            -0.073352
+          ],
+          "p": 0.018816,
+          "bh_q": 0.063973,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q1 rf h=3",
+          "diff": -0.258984,
+          "ci_95": [
+            -0.492058,
+            -0.073352
+          ],
+          "p": 0.018816,
+          "bh_q": 0.052329,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 rf h=3",
+          "diff": -0.258984,
+          "ci_95": [
+            -0.492058,
+            -0.073352
+          ],
+          "p": 0.018816,
+          "bh_q": 0.053311,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 rf h=3",
+          "diff": -0.258984,
+          "ci_95": [
+            -0.492058,
+            -0.073352
+          ],
+          "p": 0.018816,
+          "bh_q": 0.063973,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 rf h=3",
+        "original": {
+          "test": "Q2 rf h=3",
+          "diff": -0.089019,
+          "ci_95": [
+            -0.228434,
+            0.029521
+          ],
+          "p": 0.194609,
+          "bh_q": 0.297973,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2 rf h=3",
+          "diff": -0.119205,
+          "ci_95": [
+            -0.239096,
+            -0.023993
+          ],
+          "p": 0.040084,
+          "bh_q": 0.090858,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q2 rf h=3",
+          "diff": -0.101749,
+          "ci_95": [
+            -0.240066,
+            0.021505
+          ],
+          "p": 0.150568,
+          "bh_q": 0.243513,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2 rf h=3",
+          "diff": -0.088994,
+          "ci_95": [
+            -0.228369,
+            0.029529
+          ],
+          "p": 0.194605,
+          "bh_q": 0.298061,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b rf h=3",
+        "original": {
+          "test": "Q2b rf h=3",
+          "diff": 0.002955,
+          "ci_95": [
+            -0.033917,
+            0.048847
+          ],
+          "p": 0.892675,
+          "bh_q": 0.919726,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2b rf h=3",
+          "diff": -0.019209,
+          "ci_95": [
+            -0.04585,
+            0.004504
+          ],
+          "p": 0.153072,
+          "bh_q": 0.208178,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q2b rf h=3",
+          "diff": 0.030099,
+          "ci_95": [
+            -0.026406,
+            0.099742
+          ],
+          "p": 0.390624,
+          "bh_q": 0.457973,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2b rf h=3",
+          "diff": 0.003254,
+          "ci_95": [
+            -0.033511,
+            0.049104
+          ],
+          "p": 0.881925,
+          "bh_q": 0.881925,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q1 rf h=6",
+        "original": {
+          "test": "Q1 rf h=6",
+          "diff": -0.287741,
+          "ci_95": [
+            -0.667918,
+            -0.005299
+          ],
+          "p": 0.108881,
+          "bh_q": 0.205714,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q1 rf h=6",
+          "diff": -0.287741,
+          "ci_95": [
+            -0.667918,
+            -0.005299
+          ],
+          "p": 0.108881,
+          "bh_q": 0.180822,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 rf h=6",
+          "diff": -0.287741,
+          "ci_95": [
+            -0.667918,
+            -0.005299
+          ],
+          "p": 0.108881,
+          "bh_q": 0.210959,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 rf h=6",
+          "diff": -0.287741,
+          "ci_95": [
+            -0.667918,
+            -0.005299
+          ],
+          "p": 0.108881,
+          "bh_q": 0.205514,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 rf h=6",
+        "original": {
+          "test": "Q2 rf h=6",
+          "diff": -0.278636,
+          "ci_95": [
+            -0.657538,
+            -0.07907
+          ],
+          "p": 0.097304,
+          "bh_q": 0.205714,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2 rf h=6",
+          "diff": -0.388622,
+          "ci_95": [
+            -0.724011,
+            -0.184443
+          ],
+          "p": 0.009559,
+          "bh_q": 0.04108,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q2 rf h=6",
+          "diff": -0.268094,
+          "ci_95": [
+            -0.643813,
+            -0.066828
+          ],
+          "p": 0.104916,
+          "bh_q": 0.210959,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2 rf h=6",
+          "diff": -0.278636,
+          "ci_95": [
+            -0.657538,
+            -0.07907
+          ],
+          "p": 0.097304,
+          "bh_q": 0.205514,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b rf h=6",
+        "original": {
+          "test": "Q2b rf h=6",
+          "diff": -0.156293,
+          "ci_95": [
+            -0.440639,
+            0.003378
+          ],
+          "p": 0.213127,
+          "bh_q": 0.301929,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2b rf h=6",
+          "diff": -0.275732,
+          "ci_95": [
+            -0.591542,
+            -0.086226
+          ],
+          "p": 0.044415,
+          "bh_q": 0.094382,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q2b rf h=6",
+          "diff": -0.102892,
+          "ci_95": [
+            -0.44831,
+            0.118461
+          ],
+          "p": 0.49239,
+          "bh_q": 0.54004,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2b rf h=6",
+          "diff": -0.156434,
+          "ci_95": [
+            -0.440776,
+            0.0031
+          ],
+          "p": 0.212637,
+          "bh_q": 0.301236,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q1 xgb h=1",
+        "original": {
+          "test": "Q1 xgb h=1",
+          "diff": -0.054638,
+          "ci_95": [
+            -0.083863,
+            -0.024735
+          ],
+          "p": 0.000593,
+          "bh_q": 0.005039,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q1 xgb h=1",
+          "diff": -0.054638,
+          "ci_95": [
+            -0.083863,
+            -0.024735
+          ],
+          "p": 0.000593,
+          "bh_q": 0.005039,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 xgb h=1",
+          "diff": -0.054638,
+          "ci_95": [
+            -0.083863,
+            -0.024735
+          ],
+          "p": 0.000593,
+          "bh_q": 0.004031,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 xgb h=1",
+          "diff": -0.054638,
+          "ci_95": [
+            -0.083863,
+            -0.024735
+          ],
+          "p": 0.000593,
+          "bh_q": 0.005039,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 xgb h=1",
+        "original": {
+          "test": "Q2 xgb h=1",
+          "diff": -0.017309,
+          "ci_95": [
+            -0.057676,
+            0.026164
+          ],
+          "p": 0.430714,
+          "bh_q": 0.52301,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2 xgb h=1",
+          "diff": -0.013486,
+          "ci_95": [
+            -0.058567,
+            0.036983
+          ],
+          "p": 0.580729,
+          "bh_q": 0.617024,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2 xgb h=1",
+          "diff": -0.017757,
+          "ci_95": [
+            -0.062896,
+            0.029794
+          ],
+          "p": 0.457029,
+          "bh_q": 0.517966,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2 xgb h=1",
+          "diff": -0.016517,
+          "ci_95": [
+            -0.057295,
+            0.027205
+          ],
+          "p": 0.455257,
+          "bh_q": 0.545191,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b xgb h=1",
+        "original": {
+          "test": "Q2b xgb h=1",
+          "diff": 0.003615,
+          "ci_95": [
+            -0.007355,
+            0.016553
+          ],
+          "p": 0.561485,
+          "bh_q": 0.615822,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2b xgb h=1",
+          "diff": -0.000763,
+          "ci_95": [
+            -0.009851,
+            0.009415
+          ],
+          "p": 0.876432,
+          "bh_q": 0.876432,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q2b xgb h=1",
+          "diff": -0.001236,
+          "ci_95": [
+            -0.01258,
+            0.010311
+          ],
+          "p": 0.830209,
+          "bh_q": 0.855367,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "달라짐",
+        "B": {
+          "test": "Q2b xgb h=1",
+          "diff": 0.00345,
+          "ci_95": [
+            -0.007133,
+            0.01551
+          ],
+          "p": 0.560571,
+          "bh_q": 0.61482,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q1 xgb h=3",
+        "original": {
+          "test": "Q1 xgb h=3",
+          "diff": -0.220324,
+          "ci_95": [
+            -0.40568,
+            -0.057682
+          ],
+          "p": 0.016754,
+          "bh_q": 0.063294,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q1 xgb h=3",
+          "diff": -0.220324,
+          "ci_95": [
+            -0.40568,
+            -0.057682
+          ],
+          "p": 0.016754,
+          "bh_q": 0.052329,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 xgb h=3",
+          "diff": -0.220324,
+          "ci_95": [
+            -0.40568,
+            -0.057682
+          ],
+          "p": 0.016754,
+          "bh_q": 0.051786,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 xgb h=3",
+          "diff": -0.220324,
+          "ci_95": [
+            -0.40568,
+            -0.057682
+          ],
+          "p": 0.016754,
+          "bh_q": 0.063294,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 xgb h=3",
+        "original": {
+          "test": "Q2 xgb h=3",
+          "diff": -0.158018,
+          "ci_95": [
+            -0.325375,
+            0.00252
+          ],
+          "p": 0.07761,
+          "bh_q": 0.175916,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2 xgb h=3",
+          "diff": -0.174445,
+          "ci_95": [
+            -0.32943,
+            -0.042872
+          ],
+          "p": 0.026585,
+          "bh_q": 0.064564,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q2 xgb h=3",
+          "diff": -0.202432,
+          "ci_95": [
+            -0.389093,
+            -0.037694
+          ],
+          "p": 0.034274,
+          "bh_q": 0.08964,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "달라짐",
+        "B": {
+          "test": "Q2 xgb h=3",
+          "diff": -0.162882,
+          "ci_95": [
+            -0.330862,
+            -0.002061
+          ],
+          "p": 0.069177,
+          "bh_q": 0.162801,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b xgb h=3",
+        "original": {
+          "test": "Q2b xgb h=3",
+          "diff": -0.001073,
+          "ci_95": [
+            -0.041778,
+            0.041579
+          ],
+          "p": 0.961965,
+          "bh_q": 0.961965,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2b xgb h=3",
+          "diff": -0.010103,
+          "ci_95": [
+            -0.041719,
+            0.023272
+          ],
+          "p": 0.556437,
+          "bh_q": 0.610285,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2b xgb h=3",
+          "diff": -0.045239,
+          "ci_95": [
+            -0.109853,
+            0.015238
+          ],
+          "p": 0.164729,
+          "bh_q": 0.243513,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2b xgb h=3",
+          "diff": -0.003591,
+          "ci_95": [
+            -0.044519,
+            0.039113
+          ],
+          "p": 0.872018,
+          "bh_q": 0.881925,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q1 xgb h=6",
+        "original": {
+          "test": "Q1 xgb h=6",
+          "diff": -0.241964,
+          "ci_95": [
+            -0.590067,
+            0.018877
+          ],
+          "p": 0.14304,
+          "bh_q": 0.243168,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q1 xgb h=6",
+          "diff": -0.241964,
+          "ci_95": [
+            -0.590067,
+            0.018877
+          ],
+          "p": 0.14304,
+          "bh_q": 0.20264,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q1 xgb h=6",
+          "diff": -0.241964,
+          "ci_95": [
+            -0.590067,
+            0.018877
+          ],
+          "p": 0.14304,
+          "bh_q": 0.243168,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q1 xgb h=6",
+          "diff": -0.241964,
+          "ci_95": [
+            -0.590067,
+            0.018877
+          ],
+          "p": 0.14304,
+          "bh_q": 0.243168,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 xgb h=6",
+        "original": {
+          "test": "Q2 xgb h=6",
+          "diff": -0.151416,
+          "ci_95": [
+            -0.416034,
+            0.059748
+          ],
+          "p": 0.231686,
+          "bh_q": 0.315094,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2 xgb h=6",
+          "diff": -0.232374,
+          "ci_95": [
+            -0.480302,
+            -0.029579
+          ],
+          "p": 0.056708,
+          "bh_q": 0.113415,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2 xgb h=6",
+          "diff": -0.203376,
+          "ci_95": [
+            -0.515804,
+            0.023269
+          ],
+          "p": 0.162991,
+          "bh_q": 0.243513,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2 xgb h=6",
+          "diff": -0.153223,
+          "ci_95": [
+            -0.417857,
+            0.059455
+          ],
+          "p": 0.22717,
+          "bh_q": 0.308951,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2b xgb h=6",
+        "original": {
+          "test": "Q2b xgb h=6",
+          "diff": -0.065169,
+          "ci_95": [
+            -0.250424,
+            0.094369
+          ],
+          "p": 0.483083,
+          "bh_q": 0.557907,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q2b xgb h=6",
+          "diff": -0.125785,
+          "ci_95": [
+            -0.295609,
+            0.022722
+          ],
+          "p": 0.139366,
+          "bh_q": 0.20264,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q2b xgb h=6",
+          "diff": -0.080893,
+          "ci_95": [
+            -0.218993,
+            0.022719
+          ],
+          "p": 0.240082,
+          "bh_q": 0.313953,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q2b xgb h=6",
+          "diff": -0.068793,
+          "ci_95": [
+            -0.25691,
+            0.092659
+          ],
+          "p": 0.465016,
+          "bh_q": 0.545191,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "weekly Q1",
+        "original": {
+          "test": "weekly Q1",
+          "diff": -0.003602,
+          "ci_95": [
+            -0.009815,
+            0.003794
+          ],
+          "p": 0.313665,
+          "bh_q": 0.394985,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "weekly Q1",
+          "diff": -0.003602,
+          "ci_95": [
+            -0.009815,
+            0.003794
+          ],
+          "p": 0.313665,
+          "bh_q": 0.394985,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "weekly Q1",
+          "diff": -0.003602,
+          "ci_95": [
+            -0.009815,
+            0.003794
+          ],
+          "p": 0.313665,
+          "bh_q": 0.380879,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "weekly Q1",
+          "diff": -0.003602,
+          "ci_95": [
+            -0.009815,
+            0.003794
+          ],
+          "p": 0.313665,
+          "bh_q": 0.394985,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "weekly Q2",
+        "original": {
+          "test": "weekly Q2",
+          "diff": -0.009504,
+          "ci_95": [
+            -0.017143,
+            -0.003124
+          ],
+          "p": 0.010541,
+          "bh_q": 0.0448,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "weekly Q2",
+          "diff": -0.008705,
+          "ci_95": [
+            -0.016292,
+            -0.002383
+          ],
+          "p": 0.020008,
+          "bh_q": 0.052329,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "weekly Q2",
+          "diff": -0.011419,
+          "ci_95": [
+            -0.019803,
+            -0.004186
+          ],
+          "p": 0.006634,
+          "bh_q": 0.032222,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "weekly Q2",
+          "diff": -0.009505,
+          "ci_95": [
+            -0.017144,
+            -0.003125
+          ],
+          "p": 0.010529,
+          "bh_q": 0.044748,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "weekly Q2b",
+        "original": {
+          "test": "weekly Q2b",
+          "diff": -0.006641,
+          "ci_95": [
+            -0.013696,
+            -0.000234
+          ],
+          "p": 0.057638,
+          "bh_q": 0.150745,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "weekly Q2b",
+          "diff": -0.00591,
+          "ci_95": [
+            -0.013212,
+            0.000502
+          ],
+          "p": 0.095784,
+          "bh_q": 0.171403,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "weekly Q2b",
+          "diff": -0.007808,
+          "ci_95": [
+            -0.016394,
+            -5.04e-05
+          ],
+          "p": 0.062987,
+          "bh_q": 0.142771,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "weekly Q2b",
+          "diff": -0.006641,
+          "ci_95": [
+            -0.013695,
+            -0.000234
+          ],
+          "p": 0.057635,
+          "bh_q": 0.150739,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q3 level buyer_superiority",
+        "original": {
+          "test": "Q3 level buyer_superiority",
+          "diff": 0.274697,
+          "ci_95": null,
+          "p": 0.167892,
+          "bh_q": 0.271825,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q3 level buyer_superiority",
+          "diff": 0.298218,
+          "ci_95": null,
+          "p": 0.132691,
+          "bh_q": 0.20264,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q3 level buyer_superiority",
+          "diff": 0.296194,
+          "ci_95": null,
+          "p": 0.124324,
+          "bh_q": 0.222475,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q3 level buyer_superiority",
+          "diff": 0.274666,
+          "ci_95": null,
+          "p": 0.167946,
+          "bh_q": 0.271912,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q3 change buyer_superiority",
+        "original": {
+          "test": "Q3 change buyer_superiority",
+          "diff": 0.165632,
+          "ci_95": null,
+          "p": 0.044971,
+          "bh_q": 0.139,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q3 change buyer_superiority",
+          "diff": 0.197038,
+          "ci_95": null,
+          "p": 0.017401,
+          "bh_q": 0.052329,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q3 change buyer_superiority",
+          "diff": 0.198562,
+          "ci_95": null,
+          "p": 0.016141,
+          "bh_q": 0.051786,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "달라짐",
+        "B": {
+          "test": "Q3 change buyer_superiority",
+          "diff": 0.165554,
+          "ci_95": null,
+          "p": 0.045085,
+          "bh_q": 0.139352,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q3 level price_outlook",
+        "original": {
+          "test": "Q3 level price_outlook",
+          "diff": 0.685975,
+          "ci_95": null,
+          "p": 5.84e-06,
+          "bh_q": 9.93e-05,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q3 level price_outlook",
+          "diff": 0.718967,
+          "ci_95": null,
+          "p": 1.31e-06,
+          "bh_q": 2.22e-05,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q3 level price_outlook",
+          "diff": 0.725824,
+          "ci_95": null,
+          "p": 5.68e-07,
+          "bh_q": 9.66e-06,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q3 level price_outlook",
+          "diff": 0.68595,
+          "ci_95": null,
+          "p": 5.85e-06,
+          "bh_q": 9.94e-05,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q3 change price_outlook",
+        "original": {
+          "test": "Q3 change price_outlook",
+          "diff": 0.464172,
+          "ci_95": null,
+          "p": 2.47e-09,
+          "bh_q": 8.38e-08,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q3 change price_outlook",
+          "diff": 0.491999,
+          "ci_95": null,
+          "p": 2.44e-10,
+          "bh_q": 8.29e-09,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q3 change price_outlook",
+          "diff": 0.497054,
+          "ci_95": null,
+          "p": 1.48e-10,
+          "bh_q": 5.03e-09,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q3 change price_outlook",
+          "diff": 0.464128,
+          "ci_95": null,
+          "p": 2.48e-09,
+          "bh_q": 8.43e-08,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q3 level trade_activity",
+        "original": {
+          "test": "Q3 level trade_activity",
+          "diff": 0.549116,
+          "ci_95": null,
+          "p": 7.6e-05,
+          "bh_q": 0.000861,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q3 level trade_activity",
+          "diff": 0.565657,
+          "ci_95": null,
+          "p": 4.13e-05,
+          "bh_q": 0.000468,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "Q3 level trade_activity",
+          "diff": 0.539301,
+          "ci_95": null,
+          "p": 8.12e-05,
+          "bh_q": 0.00092,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "Q3 level trade_activity",
+          "diff": 0.5491,
+          "ci_95": null,
+          "p": 7.61e-05,
+          "bh_q": 0.000862,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q3 change trade_activity",
+        "original": {
+          "test": "Q3 change trade_activity",
+          "diff": 0.163062,
+          "ci_95": null,
+          "p": 0.050701,
+          "bh_q": 0.143653,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "Q3 change trade_activity",
+          "diff": 0.195015,
+          "ci_95": null,
+          "p": 0.019,
+          "bh_q": 0.052329,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "Q3 change trade_activity",
+          "diff": 0.199566,
+          "ci_95": null,
+          "p": 0.015155,
+          "bh_q": 0.051786,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "달라짐",
+        "B": {
+          "test": "Q3 change trade_activity",
+          "diff": 0.163022,
+          "ci_95": null,
+          "p": 0.050764,
+          "bh_q": 0.143831,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "Q2 구별 안정성",
+        "original": {
+          "test": "Q2 districts",
+          "diff": null,
+          "ci_95": null,
+          "p": 0.585441,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "districts_improving": 24,
+          "stability_spearman": -0.048462,
+          "districts_fdr_10pct": 2,
+          "placebo_share_at_least_real": 0.55
+        },
+        "T": {
+          "test": "Q2 districts",
+          "diff": null,
+          "ci_95": null,
+          "p": 0.80392,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "districts_improving": 24,
+          "stability_spearman": -0.18,
+          "districts_fdr_10pct": 1,
+          "placebo_share_at_least_real": 0.8
+        },
+        "D": {
+          "test": "Q2 districts",
+          "diff": null,
+          "ci_95": null,
+          "p": 0.470453,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "districts_improving": 24,
+          "stability_spearman": 0.009231,
+          "districts_fdr_10pct": 5,
+          "placebo_share_at_least_real": 0.55
+        },
+        "B": {
+          "test": "Q2 districts",
+          "diff": null,
+          "ci_95": null,
+          "p": 0.585441,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "districts_improving": 24,
+          "stability_spearman": -0.048462,
+          "districts_fdr_10pct": 2,
+          "placebo_share_at_least_real": 0.55
+        }
+      },
+      {
+        "test": "§8 R1 F+ − F h=1",
+        "original": {
+          "test": "§8 R1 F+ − F h=1",
+          "diff": -0.128668,
+          "ci_95": [
+            -0.161613,
+            -0.097362
+          ],
+          "p": 1.27e-11,
+          "bh_q": 1.52e-10,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R1 F+ − F h=1",
+          "diff": -0.128668,
+          "ci_95": [
+            -0.161613,
+            -0.097362
+          ],
+          "p": 1.27e-11,
+          "bh_q": 1.52e-10,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R1 F+ − F h=1",
+          "diff": -0.128668,
+          "ci_95": [
+            -0.161613,
+            -0.097362
+          ],
+          "p": 1.27e-11,
+          "bh_q": 1.52e-10,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R1 F+ − F h=1",
+          "diff": -0.128668,
+          "ci_95": [
+            -0.161613,
+            -0.097362
+          ],
+          "p": 1.27e-11,
+          "bh_q": 1.52e-10,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R1 F+ − F h=3",
+        "original": {
+          "test": "§8 R1 F+ − F h=3",
+          "diff": -0.135069,
+          "ci_95": [
+            -0.198184,
+            -0.074482
+          ],
+          "p": 0.000103,
+          "bh_q": 0.000619,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R1 F+ − F h=3",
+          "diff": -0.135069,
+          "ci_95": [
+            -0.198184,
+            -0.074482
+          ],
+          "p": 0.000103,
+          "bh_q": 0.000619,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R1 F+ − F h=3",
+          "diff": -0.135069,
+          "ci_95": [
+            -0.198184,
+            -0.074482
+          ],
+          "p": 0.000103,
+          "bh_q": 0.000619,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R1 F+ − F h=3",
+          "diff": -0.135069,
+          "ci_95": [
+            -0.198184,
+            -0.074482
+          ],
+          "p": 0.000103,
+          "bh_q": 0.000619,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R1 S+ − F+ h=1",
+        "original": {
+          "test": "§8 R1 S+ − F+ h=1",
+          "diff": -0.012062,
+          "ci_95": [
+            -0.026056,
+            0.001256
+          ],
+          "p": 0.088234,
+          "bh_q": 0.117646,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R1 S+ − F+ h=1",
+          "diff": -0.012062,
+          "ci_95": [
+            -0.026056,
+            0.001256
+          ],
+          "p": 0.088234,
+          "bh_q": 0.105881,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R1 S+ − F+ h=1",
+          "diff": -0.012062,
+          "ci_95": [
+            -0.026056,
+            0.001256
+          ],
+          "p": 0.088234,
+          "bh_q": 0.096256,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "달라짐",
+        "B": {
+          "test": "§8 R1 S+ − F+ h=1",
+          "diff": -0.012062,
+          "ci_95": [
+            -0.026056,
+            0.001256
+          ],
+          "p": 0.088234,
+          "bh_q": 0.117646,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R1 S+ − F+ h=3",
+        "original": {
+          "test": "§8 R1 S+ − F+ h=3",
+          "diff": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "p": 0.006331,
+          "bh_q": 0.01458,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R1 S+ − F+ h=3",
+          "diff": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "p": 0.006331,
+          "bh_q": 0.015194,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R1 S+ − F+ h=3",
+          "diff": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "p": 0.006331,
+          "bh_q": 0.010853,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R1 S+ − F+ h=3",
+          "diff": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "p": 0.006331,
+          "bh_q": 0.01458,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R1 N+ − F+ h=1",
+        "original": {
+          "test": "§8 R1 N+ − F+ h=1",
+          "diff": -0.007006,
+          "ci_95": [
+            -0.017599,
+            0.003154
+          ],
+          "p": 0.189935,
+          "bh_q": 0.207202,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R1 N+ − F+ h=1",
+          "diff": -0.00675,
+          "ci_95": [
+            -0.017508,
+            0.003586
+          ],
+          "p": 0.217776,
+          "bh_q": 0.237574,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R1 N+ − F+ h=1",
+          "diff": -0.010128,
+          "ci_95": [
+            -0.021708,
+            0.001629
+          ],
+          "p": 0.088023,
+          "bh_q": 0.096256,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "달라짐",
+        "B": {
+          "test": "§8 R1 N+ − F+ h=1",
+          "diff": -0.007003,
+          "ci_95": [
+            -0.017599,
+            0.003162
+          ],
+          "p": 0.190178,
+          "bh_q": 0.207467,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R1 N+ − F+ h=3",
+        "original": {
+          "test": "§8 R1 N+ − F+ h=3",
+          "diff": -0.078402,
+          "ci_95": [
+            -0.129338,
+            -0.035722
+          ],
+          "p": 0.001429,
+          "bh_q": 0.005484,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R1 N+ − F+ h=3",
+          "diff": -0.079027,
+          "ci_95": [
+            -0.131786,
+            -0.033469
+          ],
+          "p": 0.001906,
+          "bh_q": 0.005778,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R1 N+ − F+ h=3",
+          "diff": -0.110018,
+          "ci_95": [
+            -0.173067,
+            -0.054797
+          ],
+          "p": 0.000378,
+          "bh_q": 0.001514,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R1 N+ − F+ h=3",
+          "diff": -0.07841,
+          "ci_95": [
+            -0.12934,
+            -0.035722
+          ],
+          "p": 0.001429,
+          "bh_q": 0.005482,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R2 N_r2 − F h=1",
+        "original": {
+          "test": "§8 R2 N_r2 − F h=1",
+          "diff": -0.011894,
+          "ci_95": [
+            -0.027576,
+            0.004607
+          ],
+          "p": 0.155643,
+          "bh_q": 0.186771,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R2 N_r2 − F h=1",
+          "diff": -0.014194,
+          "ci_95": [
+            -0.029783,
+            0.002328
+          ],
+          "p": 0.083332,
+          "bh_q": 0.105881,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R2 N_r2 − F h=1",
+          "diff": -0.022575,
+          "ci_95": [
+            -0.041113,
+            -0.003278
+          ],
+          "p": 0.019952,
+          "bh_q": 0.026603,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "달라짐",
+        "B": {
+          "test": "§8 R2 N_r2 − F h=1",
+          "diff": -0.011894,
+          "ci_95": [
+            -0.027576,
+            0.004607
+          ],
+          "p": 0.155643,
+          "bh_q": 0.186771,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R2 N_r2 − F h=3",
+        "original": {
+          "test": "§8 R2 N_r2 − F h=3",
+          "diff": -0.045335,
+          "ci_95": [
+            -0.083487,
+            -0.010605
+          ],
+          "p": 0.023745,
+          "bh_q": 0.035618,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R2 N_r2 − F h=3",
+          "diff": -0.047986,
+          "ci_95": [
+            -0.089563,
+            -0.009846
+          ],
+          "p": 0.024716,
+          "bh_q": 0.037074,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R2 N_r2 − F h=3",
+          "diff": -0.082055,
+          "ci_95": [
+            -0.134599,
+            -0.033706
+          ],
+          "p": 0.003324,
+          "bh_q": 0.006647,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R2 N_r2 − F h=3",
+          "diff": -0.045335,
+          "ci_95": [
+            -0.083487,
+            -0.010605
+          ],
+          "p": 0.023745,
+          "bh_q": 0.035618,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R2 N+_r2 − F+ h=1",
+        "original": {
+          "test": "§8 R2 N+_r2 − F+ h=1",
+          "diff": -0.003583,
+          "ci_95": [
+            -0.011678,
+            0.004791
+          ],
+          "p": 0.386346,
+          "bh_q": 0.386346,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R2 N+_r2 − F+ h=1",
+          "diff": -0.003182,
+          "ci_95": [
+            -0.011453,
+            0.005262
+          ],
+          "p": 0.453007,
+          "bh_q": 0.453007,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R2 N+_r2 − F+ h=1",
+          "diff": -0.007686,
+          "ci_95": [
+            -0.017157,
+            0.002346
+          ],
+          "p": 0.121562,
+          "bh_q": 0.121562,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R2 N+_r2 − F+ h=1",
+          "diff": -0.003583,
+          "ci_95": [
+            -0.011678,
+            0.004791
+          ],
+          "p": 0.386346,
+          "bh_q": 0.386346,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R2 N+_r2 − F+ h=3",
+        "original": {
+          "test": "§8 R2 N+_r2 − F+ h=3",
+          "diff": -0.040042,
+          "ci_95": [
+            -0.070143,
+            -0.013704
+          ],
+          "p": 0.00729,
+          "bh_q": 0.01458,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R2 N+_r2 − F+ h=3",
+          "diff": -0.041665,
+          "ci_95": [
+            -0.073401,
+            -0.013488
+          ],
+          "p": 0.007887,
+          "bh_q": 0.015774,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R2 N+_r2 − F+ h=3",
+          "diff": -0.066389,
+          "ci_95": [
+            -0.103187,
+            -0.029402
+          ],
+          "p": 0.00077,
+          "bh_q": 0.001849,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R2 N+_r2 − F+ h=3",
+          "diff": -0.040042,
+          "ci_95": [
+            -0.070143,
+            -0.013704
+          ],
+          "p": 0.00729,
+          "bh_q": 0.01458,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R3 N_r3 − F h=1",
+        "original": {
+          "test": "§8 R3 N_r3 − F h=1",
+          "diff": -0.021766,
+          "ci_95": [
+            -0.0388,
+            -0.005414
+          ],
+          "p": 0.011861,
+          "bh_q": 0.020332,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R3 N_r3 − F h=1",
+          "diff": -0.022077,
+          "ci_95": [
+            -0.039195,
+            -0.005581
+          ],
+          "p": 0.012687,
+          "bh_q": 0.02175,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R3 N_r3 − F h=1",
+          "diff": -0.027145,
+          "ci_95": [
+            -0.047018,
+            -0.008254
+          ],
+          "p": 0.007651,
+          "bh_q": 0.011476,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R3 N_r3 − F h=1",
+          "diff": -0.021768,
+          "ci_95": [
+            -0.038803,
+            -0.005417
+          ],
+          "p": 0.011863,
+          "bh_q": 0.020336,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§8 R3 N_r3 − F h=3",
+        "original": {
+          "test": "§8 R3 N_r3 − F h=3",
+          "diff": -0.097583,
+          "ci_95": [
+            -0.160366,
+            -0.044311
+          ],
+          "p": 0.001828,
+          "bh_q": 0.005484,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "T": {
+          "test": "§8 R3 N_r3 − F h=3",
+          "diff": -0.100814,
+          "ci_95": [
+            -0.165353,
+            -0.044886
+          ],
+          "p": 0.001926,
+          "bh_q": 0.005778,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§8 R3 N_r3 − F h=3",
+          "diff": -0.134154,
+          "ci_95": [
+            -0.210919,
+            -0.064618
+          ],
+          "p": 0.000748,
+          "bh_q": 0.001849,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§8 R3 N_r3 − F h=3",
+          "diff": -0.097605,
+          "ci_95": [
+            -0.160395,
+            -0.04433
+          ],
+          "p": 0.001827,
+          "bh_q": 0.005482,
+          "holm_p": null,
+          "placebo_p": 0.047619
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 C2 wide",
+        "original": {
+          "test": "§9 C2 wide",
+          "diff": -0.06704,
+          "ci_95": [
+            -0.112658,
+            -0.020362
+          ],
+          "p": 0.00541,
+          "bh_q": null,
+          "holm_p": 0.00541,
+          "placebo_p": 0.004975
+        },
+        "T": {
+          "test": "§9 C2 wide",
+          "diff": -0.06704,
+          "ci_95": [
+            -0.112658,
+            -0.020362
+          ],
+          "p": 0.00541,
+          "bh_q": null,
+          "holm_p": 0.00541,
+          "placebo_p": 0.004975
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 C2 wide",
+          "diff": -0.06704,
+          "ci_95": [
+            -0.112658,
+            -0.020362
+          ],
+          "p": 0.00541,
+          "bh_q": null,
+          "holm_p": 0.00541,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 C2 wide",
+          "diff": -0.06704,
+          "ci_95": [
+            -0.112658,
+            -0.020362
+          ],
+          "p": 0.00541,
+          "bh_q": null,
+          "holm_p": 0.00541,
+          "placebo_p": 0.004975
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 Q1 original",
+        "original": {
+          "test": "§9 Q1 original",
+          "diff": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "p": 0.015878,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "T": {
+          "test": "§9 Q1 original",
+          "diff": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "p": 0.015878,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 Q1 original",
+          "diff": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "p": 0.015878,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 Q1 original",
+          "diff": -0.025611,
+          "ci_95": [
+            -0.050103,
+            -0.003789
+          ],
+          "p": 0.015878,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 Q1 wide",
+        "original": {
+          "test": "§9 Q1 wide",
+          "diff": -0.024051,
+          "ci_95": [
+            -0.04904,
+            -0.001461
+          ],
+          "p": 0.023641,
+          "bh_q": 0.031521,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "T": {
+          "test": "§9 Q1 wide",
+          "diff": -0.024051,
+          "ci_95": [
+            -0.04904,
+            -0.001461
+          ],
+          "p": 0.023641,
+          "bh_q": 0.031521,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 Q1 wide",
+          "diff": -0.024051,
+          "ci_95": [
+            -0.04904,
+            -0.001461
+          ],
+          "p": 0.023641,
+          "bh_q": 0.023641,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 Q1 wide",
+          "diff": -0.024051,
+          "ci_95": [
+            -0.04904,
+            -0.001461
+          ],
+          "p": 0.023641,
+          "bh_q": 0.031521,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 Q2 original",
+        "original": {
+          "test": "§9 Q2 original",
+          "diff": -0.023126,
+          "ci_95": [
+            -0.039923,
+            -0.006704
+          ],
+          "p": 0.004464,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "T": {
+          "test": "§9 Q2 original",
+          "diff": -0.022741,
+          "ci_95": [
+            -0.04002,
+            -0.006091
+          ],
+          "p": 0.005627,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 Q2 original",
+          "diff": -0.028346,
+          "ci_95": [
+            -0.047829,
+            -0.009247
+          ],
+          "p": 0.002892,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 Q2 original",
+          "diff": -0.023128,
+          "ci_95": [
+            -0.039928,
+            -0.006707
+          ],
+          "p": 0.004463,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 Q2 wide",
+        "original": {
+          "test": "§9 Q2 wide",
+          "diff": -0.024227,
+          "ci_95": [
+            -0.041257,
+            -0.007665
+          ],
+          "p": 0.003364,
+          "bh_q": 0.013456,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "T": {
+          "test": "§9 Q2 wide",
+          "diff": -0.0239,
+          "ci_95": [
+            -0.041477,
+            -0.006808
+          ],
+          "p": 0.004241,
+          "bh_q": 0.016966,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 Q2 wide",
+          "diff": -0.029788,
+          "ci_95": [
+            -0.050148,
+            -0.010247
+          ],
+          "p": 0.002049,
+          "bh_q": 0.007411,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 Q2 wide",
+          "diff": -0.024229,
+          "ci_95": [
+            -0.04126,
+            -0.007667
+          ],
+          "p": 0.003363,
+          "bh_q": 0.013452,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 R8_S+ original",
+        "original": {
+          "test": "§9 R8_S+ original",
+          "diff": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "p": 0.003165,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "T": {
+          "test": "§9 R8_S+ original",
+          "diff": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "p": 0.003165,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 R8_S+ original",
+          "diff": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "p": 0.003165,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 R8_S+ original",
+          "diff": -0.078866,
+          "ci_95": [
+            -0.136609,
+            -0.030837
+          ],
+          "p": 0.003165,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 R8_S+ wide",
+        "original": {
+          "test": "§9 R8_S+ wide",
+          "diff": -0.059376,
+          "ci_95": [
+            -0.116738,
+            -0.013905
+          ],
+          "p": 0.016821,
+          "bh_q": 0.031521,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "T": {
+          "test": "§9 R8_S+ wide",
+          "diff": -0.059376,
+          "ci_95": [
+            -0.116738,
+            -0.013905
+          ],
+          "p": 0.016821,
+          "bh_q": 0.031521,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 R8_S+ wide",
+          "diff": -0.059376,
+          "ci_95": [
+            -0.116738,
+            -0.013905
+          ],
+          "p": 0.016821,
+          "bh_q": 0.022428,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 R8_S+ wide",
+          "diff": -0.059376,
+          "ci_95": [
+            -0.116738,
+            -0.013905
+          ],
+          "p": 0.016821,
+          "bh_q": 0.031521,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 R8_N+ original",
+        "original": {
+          "test": "§9 R8_N+ original",
+          "diff": -0.078402,
+          "ci_95": [
+            -0.129338,
+            -0.035722
+          ],
+          "p": 0.000715,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "T": {
+          "test": "§9 R8_N+ original",
+          "diff": -0.079027,
+          "ci_95": [
+            -0.131786,
+            -0.033469
+          ],
+          "p": 0.000953,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 R8_N+ original",
+          "diff": -0.110018,
+          "ci_95": [
+            -0.173067,
+            -0.054797
+          ],
+          "p": 0.000189,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 R8_N+ original",
+          "diff": -0.07841,
+          "ci_95": [
+            -0.12934,
+            -0.035722
+          ],
+          "p": 0.000714,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9 R8_N+ wide",
+        "original": {
+          "test": "§9 R8_N+ wide",
+          "diff": -0.046435,
+          "ci_95": [
+            -0.099136,
+            0.000532
+          ],
+          "p": 0.034077,
+          "bh_q": 0.034077,
+          "holm_p": null,
+          "placebo_p": 0.00995
+        },
+        "T": {
+          "test": "§9 R8_N+ wide",
+          "diff": -0.047684,
+          "ci_95": [
+            -0.101426,
+            0.001732
+          ],
+          "p": 0.034811,
+          "bh_q": 0.034811,
+          "holm_p": null,
+          "placebo_p": 0.00995
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9 R8_N+ wide",
+          "diff": -0.08389,
+          "ci_95": [
+            -0.14632,
+            -0.025755
+          ],
+          "p": 0.003706,
+          "bh_q": 0.007411,
+          "holm_p": null,
+          "placebo_p": 0.004975
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9 R8_N+ wide",
+          "diff": -0.046441,
+          "ci_95": [
+            -0.099145,
+            0.000529
+          ],
+          "p": 0.03406,
+          "bh_q": 0.03406,
+          "holm_p": null,
+          "placebo_p": 0.00995
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 wide α N − F h=1",
+        "original": {
+          "test": "§9.4 wide α N − F h=1",
+          "diff": -0.024227,
+          "ci_95": [
+            -0.041257,
+            -0.007665
+          ],
+          "p": 0.006728,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 wide α N − F h=1",
+          "diff": -0.0239,
+          "ci_95": [
+            -0.041477,
+            -0.006808
+          ],
+          "p": 0.008483,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 wide α N − F h=1",
+          "diff": -0.029788,
+          "ci_95": [
+            -0.050148,
+            -0.010247
+          ],
+          "p": 0.004099,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 wide α N − F h=1",
+          "diff": -0.024229,
+          "ci_95": [
+            -0.04126,
+            -0.007667
+          ],
+          "p": 0.006726,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 wide α N+ − F+ h=1",
+        "original": {
+          "test": "§9.4 wide α N+ − F+ h=1",
+          "diff": -0.007006,
+          "ci_95": [
+            -0.017599,
+            0.003154
+          ],
+          "p": 0.189935,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 wide α N+ − F+ h=1",
+          "diff": -0.00675,
+          "ci_95": [
+            -0.017508,
+            0.003586
+          ],
+          "p": 0.217776,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 wide α N+ − F+ h=1",
+          "diff": -0.010128,
+          "ci_95": [
+            -0.021708,
+            0.001629
+          ],
+          "p": 0.088023,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 wide α N+ − F+ h=1",
+          "diff": -0.007003,
+          "ci_95": [
+            -0.017599,
+            0.003162
+          ],
+          "p": 0.190178,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 wide α N+ − F+ h=3",
+        "original": {
+          "test": "§9.4 wide α N+ − F+ h=3",
+          "diff": -0.046435,
+          "ci_95": [
+            -0.099136,
+            0.000532
+          ],
+          "p": 0.068153,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 wide α N+ − F+ h=3",
+          "diff": -0.047684,
+          "ci_95": [
+            -0.101426,
+            0.001732
+          ],
+          "p": 0.069622,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 wide α N+ − F+ h=3",
+          "diff": -0.08389,
+          "ci_95": [
+            -0.14632,
+            -0.025755
+          ],
+          "p": 0.007411,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "달라짐",
+        "B": {
+          "test": "§9.4 wide α N+ − F+ h=3",
+          "diff": -0.046441,
+          "ci_95": [
+            -0.099145,
+            0.000529
+          ],
+          "p": 0.06812,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 weekly all_articles_narrow Q2",
+        "original": {
+          "test": "§9.4 weekly all_articles_narrow Q2",
+          "diff": -0.009504,
+          "ci_95": [
+            -0.017143,
+            -0.003124
+          ],
+          "p": 0.010541,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 weekly all_articles_narrow Q2",
+          "diff": -0.008705,
+          "ci_95": [
+            -0.016292,
+            -0.002383
+          ],
+          "p": 0.020008,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 weekly all_articles_narrow Q2",
+          "diff": -0.011419,
+          "ci_95": [
+            -0.019803,
+            -0.004186
+          ],
+          "p": 0.006634,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 weekly all_articles_narrow Q2",
+          "diff": -0.009505,
+          "ci_95": [
+            -0.017144,
+            -0.003125
+          ],
+          "p": 0.010529,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 weekly all_articles_narrow Q2b",
+        "original": {
+          "test": "§9.4 weekly all_articles_narrow Q2b",
+          "diff": -0.006641,
+          "ci_95": [
+            -0.013696,
+            -0.000234
+          ],
+          "p": 0.057638,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 weekly all_articles_narrow Q2b",
+          "diff": -0.00591,
+          "ci_95": [
+            -0.013212,
+            0.000502
+          ],
+          "p": 0.095784,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "§9.4 weekly all_articles_narrow Q2b",
+          "diff": -0.007808,
+          "ci_95": [
+            -0.016394,
+            -5.04e-05
+          ],
+          "p": 0.062987,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 weekly all_articles_narrow Q2b",
+          "diff": -0.006641,
+          "ci_95": [
+            -0.013695,
+            -0.000234
+          ],
+          "p": 0.057635,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 weekly all_articles_wide Q2",
+        "original": {
+          "test": "§9.4 weekly all_articles_wide Q2",
+          "diff": -0.011853,
+          "ci_95": [
+            -0.020361,
+            -0.004741
+          ],
+          "p": 0.003797,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 weekly all_articles_wide Q2",
+          "diff": -0.01123,
+          "ci_95": [
+            -0.019752,
+            -0.004067
+          ],
+          "p": 0.006384,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 weekly all_articles_wide Q2",
+          "diff": -0.013966,
+          "ci_95": [
+            -0.023183,
+            -0.006153
+          ],
+          "p": 0.001825,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 weekly all_articles_wide Q2",
+          "diff": -0.011853,
+          "ci_95": [
+            -0.020363,
+            -0.004742
+          ],
+          "p": 0.003792,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 weekly all_articles_wide Q2b",
+        "original": {
+          "test": "§9.4 weekly all_articles_wide Q2b",
+          "diff": -0.006587,
+          "ci_95": [
+            -0.0136,
+            -0.000454
+          ],
+          "p": 0.052688,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 weekly all_articles_wide Q2b",
+          "diff": -0.006501,
+          "ci_95": [
+            -0.013433,
+            -0.000609
+          ],
+          "p": 0.049342,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 weekly all_articles_wide Q2b",
+          "diff": -0.008656,
+          "ci_95": [
+            -0.016756,
+            -0.001561
+          ],
+          "p": 0.024805,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 weekly all_articles_wide Q2b",
+          "diff": -0.006587,
+          "ci_95": [
+            -0.013599,
+            -0.000454
+          ],
+          "p": 0.052685,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 weekly before_reference_narrow Q2",
+        "original": {
+          "test": "§9.4 weekly before_reference_narrow Q2",
+          "diff": -0.008631,
+          "ci_95": [
+            -0.015859,
+            -0.002821
+          ],
+          "p": 0.014277,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 weekly before_reference_narrow Q2",
+          "diff": -0.008162,
+          "ci_95": [
+            -0.015468,
+            -0.002294
+          ],
+          "p": 0.023133,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 weekly before_reference_narrow Q2",
+          "diff": -0.010849,
+          "ci_95": [
+            -0.019003,
+            -0.004149
+          ],
+          "p": 0.007235,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 weekly before_reference_narrow Q2",
+          "diff": -0.008631,
+          "ci_95": [
+            -0.015856,
+            -0.002823
+          ],
+          "p": 0.01426,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 weekly before_reference_narrow Q2b",
+        "original": {
+          "test": "§9.4 weekly before_reference_narrow Q2b",
+          "diff": -0.006001,
+          "ci_95": [
+            -0.012666,
+            -0.000249
+          ],
+          "p": 0.061996,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 weekly before_reference_narrow Q2b",
+          "diff": -0.005563,
+          "ci_95": [
+            -0.012323,
+            0.000389
+          ],
+          "p": 0.094206,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "달라짐",
+        "D": {
+          "test": "§9.4 weekly before_reference_narrow Q2b",
+          "diff": -0.007642,
+          "ci_95": [
+            -0.015646,
+            -0.000398
+          ],
+          "p": 0.052814,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 weekly before_reference_narrow Q2b",
+          "diff": -0.006001,
+          "ci_95": [
+            -0.012665,
+            -0.00025
+          ],
+          "p": 0.061975,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 weekly before_reference_wide Q2",
+        "original": {
+          "test": "§9.4 weekly before_reference_wide Q2",
+          "diff": -0.010951,
+          "ci_95": [
+            -0.019291,
+            -0.004159
+          ],
+          "p": 0.005392,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 weekly before_reference_wide Q2",
+          "diff": -0.010572,
+          "ci_95": [
+            -0.01907,
+            -0.003776
+          ],
+          "p": 0.008163,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 weekly before_reference_wide Q2",
+          "diff": -0.013178,
+          "ci_95": [
+            -0.022111,
+            -0.005722
+          ],
+          "p": 0.00234,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 weekly before_reference_wide Q2",
+          "diff": -0.010951,
+          "ci_95": [
+            -0.019289,
+            -0.00416
+          ],
+          "p": 0.005385,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      },
+      {
+        "test": "§9.4 weekly before_reference_wide Q2b",
+        "original": {
+          "test": "§9.4 weekly before_reference_wide Q2b",
+          "diff": -0.006447,
+          "ci_95": [
+            -0.012912,
+            -0.000914
+          ],
+          "p": 0.035104,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "T": {
+          "test": "§9.4 weekly before_reference_wide Q2b",
+          "diff": -0.006149,
+          "ci_95": [
+            -0.012844,
+            -0.000476
+          ],
+          "p": 0.050856,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_T": "원래와 같음",
+        "D": {
+          "test": "§9.4 weekly before_reference_wide Q2b",
+          "diff": -0.008306,
+          "ci_95": [
+            -0.016131,
+            -0.001625
+          ],
+          "p": 0.02409,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_D": "원래와 같음",
+        "B": {
+          "test": "§9.4 weekly before_reference_wide Q2b",
+          "diff": -0.006447,
+          "ci_95": [
+            -0.01291,
+            -0.000915
+          ],
+          "p": 0.035102,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null
+        },
+        "verdict_B": "원래와 같음"
+      }
+    ],
+    "v1": [
+      {
+        "test": "v1 RQ2 XGBoost B1−B0 h=6",
+        "original": {
+          "test": "v1 RQ2 XGBoost B1−B0 h=6",
+          "diff": -0.406752,
+          "ci_95": [
+            -0.973086,
+            0.054475
+          ],
+          "p": 0.179581,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed",
+          "placebo_shuffles": [
+            -0.362959,
+            -0.779838,
+            -0.50497,
+            -0.433458,
+            -0.301318
+          ],
+          "placebo_beats_real": 3
+        },
+        "T": {
+          "test": "v1 RQ2 XGBoost B1−B0 h=6",
+          "diff": -1.079226,
+          "ci_95": [
+            -2.167245,
+            -0.288318
+          ],
+          "p": 0.044203,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed",
+          "placebo_shuffles": [
+            -0.193255,
+            -0.514343,
+            -0.106874,
+            -0.495957,
+            0.078479
+          ],
+          "placebo_beats_real": 0
+        },
+        "verdict_T": "달라짐"
+      },
+      {
+        "test": "v1 RQ2 랜덤포레스트 B1−B0 h=6",
+        "original": {
+          "test": "v1 RQ2 랜덤포레스트 B1−B0 h=6",
+          "diff": -0.258777,
+          "ci_95": [
+            -0.565678,
+            -0.036424
+          ],
+          "p": 0.091686,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed",
+          "placebo_shuffles": [
+            0.051088,
+            -0.153698,
+            -0.071193,
+            0.074812,
+            0.014362
+          ],
+          "placebo_beats_real": 0
+        },
+        "T": {
+          "test": "v1 RQ2 랜덤포레스트 B1−B0 h=6",
+          "diff": -0.397469,
+          "ci_95": [
+            -0.976442,
+            0.075437
+          ],
+          "p": 0.178247,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed",
+          "placebo_shuffles": [
+            -0.076078,
+            -0.125361,
+            -0.045996,
+            0.052609,
+            0.027785
+          ],
+          "placebo_beats_real": 0
+        },
+        "verdict_T": "달라짐"
+      },
+      {
+        "test": "v1 RQ2 선형회귀 B1−B0 h=6",
+        "original": {
+          "test": "v1 RQ2 선형회귀 B1−B0 h=6",
+          "diff": -0.062045,
+          "ci_95": [
+            -0.411535,
+            0.282205
+          ],
+          "p": 0.77148,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed",
+          "placebo_shuffles": [
+            -0.005647,
+            -0.015748,
+            0.032859,
+            -0.018546,
+            -0.012714
+          ],
+          "placebo_beats_real": 0
+        },
+        "T": {
+          "test": "v1 RQ2 선형회귀 B1−B0 h=6",
+          "diff": 0.24548,
+          "ci_95": [
+            -0.331968,
+            0.912383
+          ],
+          "p": 0.487852,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed",
+          "placebo_shuffles": [
+            0.007215,
+            -0.007793,
+            0.031131,
+            -0.017857,
+            -0.01446
+          ],
+          "placebo_beats_real": 5
+        },
+        "verdict_T": "달라짐"
+      },
+      {
+        "test": "v1 RQ2 XGBoost B2−B0 h=6",
+        "original": {
+          "test": "v1 RQ2 XGBoost B2−B0 h=6",
+          "diff": 0.5074,
+          "ci_95": [
+            -0.496143,
+            1.429211
+          ],
+          "p": 0.341496,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed"
+        },
+        "T": {
+          "test": "v1 RQ2 XGBoost B2−B0 h=6",
+          "diff": 1.19719,
+          "ci_95": [
+            -0.05012,
+            2.063456
+          ],
+          "p": 0.042015,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 랜덤포레스트 B2−B0 h=6",
+        "original": {
+          "test": "v1 RQ2 랜덤포레스트 B2−B0 h=6",
+          "diff": 0.479528,
+          "ci_95": [
+            0.024894,
+            0.835442
+          ],
+          "p": 0.032049,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed"
+        },
+        "T": {
+          "test": "v1 RQ2 랜덤포레스트 B2−B0 h=6",
+          "diff": 0.952009,
+          "ci_95": [
+            0.499729,
+            1.368079
+          ],
+          "p": 0.000155,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 선형회귀 B2−B0 h=6",
+        "original": {
+          "test": "v1 RQ2 선형회귀 B2−B0 h=6",
+          "diff": -0.442037,
+          "ci_95": [
+            -1.284509,
+            0.451789
+          ],
+          "p": 0.384907,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed"
+        },
+        "T": {
+          "test": "v1 RQ2 선형회귀 B2−B0 h=6",
+          "diff": -0.508246,
+          "ci_95": [
+            -1.363452,
+            0.38711
+          ],
+          "p": 0.329151,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "computed"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ1 h=6",
+        "original": {
+          "test": "v1 RQ1 h=6",
+          "diff": -4.052777,
+          "ci_95": [
+            -6.989318,
+            -1.261493
+          ],
+          "p": null,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "positive_months": 92,
+          "negative_months": 56,
+          "positive_mean_pct": 3.775152,
+          "negative_mean_pct": 7.827929,
+          "difference_pp": -4.052777,
+          "block_ci_95": [
+            -6.989318,
+            -1.261493
+          ],
+          "status": "computed_exploratory_proxy"
+        },
+        "T": {
+          "test": "v1 RQ1 h=6",
+          "diff": -1.736876,
+          "ci_95": [
+            -7.392006,
+            2.923834
+          ],
+          "p": null,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "positive_months": 123,
+          "negative_months": 25,
+          "positive_mean_pct": 5.015244,
+          "negative_mean_pct": 6.75212,
+          "difference_pp": -1.736876,
+          "block_ci_95": [
+            -7.392006,
+            2.923834
+          ],
+          "status": "computed_exploratory_proxy"
+        },
+        "verdict_T": "달라짐"
+      },
+      {
+        "test": "v1 RQ2 XGBoost B1−B0 h=12",
+        "original": {
+          "test": "v1 RQ2 XGBoost B1−B0 h=12",
+          "diff": -0.253097,
+          "ci_95": null,
+          "p": 0.358327,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 XGBoost B1−B0 h=12",
+          "diff": -0.500221,
+          "ci_95": null,
+          "p": 0.044134,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 랜덤포레스트 B1−B0 h=12",
+        "original": {
+          "test": "v1 RQ2 랜덤포레스트 B1−B0 h=12",
+          "diff": -0.082283,
+          "ci_95": null,
+          "p": 0.30604,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 랜덤포레스트 B1−B0 h=12",
+          "diff": -0.070254,
+          "ci_95": null,
+          "p": 0.412585,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 선형회귀 B1−B0 h=12",
+        "original": {
+          "test": "v1 RQ2 선형회귀 B1−B0 h=12",
+          "diff": -0.136215,
+          "ci_95": null,
+          "p": 0.661354,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 선형회귀 B1−B0 h=12",
+          "diff": 0.312355,
+          "ci_95": null,
+          "p": 0.350034,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "달라짐"
+      },
+      {
+        "test": "v1 RQ2 XGBoost B2−B0 h=12",
+        "original": {
+          "test": "v1 RQ2 XGBoost B2−B0 h=12",
+          "diff": -0.071785,
+          "ci_95": null,
+          "p": 0.939403,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 XGBoost B2−B0 h=12",
+          "diff": -0.091551,
+          "ci_95": null,
+          "p": 0.833285,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 랜덤포레스트 B2−B0 h=12",
+        "original": {
+          "test": "v1 RQ2 랜덤포레스트 B2−B0 h=12",
+          "diff": 4.603135,
+          "ci_95": null,
+          "p": 0.03209,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 랜덤포레스트 B2−B0 h=12",
+          "diff": 1.066391,
+          "ci_95": null,
+          "p": 8.12e-05,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 선형회귀 B2−B0 h=12",
+        "original": {
+          "test": "v1 RQ2 선형회귀 B2−B0 h=12",
+          "diff": -1.292456,
+          "ci_95": null,
+          "p": 0.06083,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 선형회귀 B2−B0 h=12",
+          "diff": -1.359189,
+          "ci_95": null,
+          "p": 0.014794,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ1 h=12",
+        "original": {
+          "test": "v1 RQ1 h=12",
+          "diff": -1.100806,
+          "ci_95": [
+            -6.357821,
+            4.423016
+          ],
+          "p": null,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "positive_months": 89,
+          "negative_months": 53,
+          "positive_mean_pct": 9.796311,
+          "negative_mean_pct": 10.897117,
+          "difference_pp": -1.100806,
+          "block_ci_95": [
+            -6.357821,
+            4.423016
+          ],
+          "status": "computed_exploratory_proxy"
+        },
+        "T": {
+          "test": "v1 RQ1 h=12",
+          "diff": 2.568607,
+          "ci_95": [
+            -5.740612,
+            7.674145
+          ],
+          "p": null,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "positive_months": 117,
+          "negative_months": 25,
+          "positive_mean_pct": 10.659395,
+          "negative_mean_pct": 8.090787,
+          "difference_pp": 2.568607,
+          "block_ci_95": [
+            -5.740612,
+            7.674145
+          ],
+          "status": "computed_exploratory_proxy"
+        },
+        "verdict_T": "달라짐"
+      },
+      {
+        "test": "v1 RQ2 XGBoost B1−B0 h=24",
+        "original": {
+          "test": "v1 RQ2 XGBoost B1−B0 h=24",
+          "diff": -1.1795,
+          "ci_95": null,
+          "p": 0.125673,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 XGBoost B1−B0 h=24",
+          "diff": -0.735749,
+          "ci_95": null,
+          "p": 4.98e-05,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 랜덤포레스트 B1−B0 h=24",
+        "original": {
+          "test": "v1 RQ2 랜덤포레스트 B1−B0 h=24",
+          "diff": -0.105286,
+          "ci_95": null,
+          "p": 0.81231,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 랜덤포레스트 B1−B0 h=24",
+          "diff": -0.687553,
+          "ci_95": null,
+          "p": 0.105864,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 선형회귀 B1−B0 h=24",
+        "original": {
+          "test": "v1 RQ2 선형회귀 B1−B0 h=24",
+          "diff": -2.590761,
+          "ci_95": null,
+          "p": 0.013424,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 선형회귀 B1−B0 h=24",
+          "diff": -2.39727,
+          "ci_95": null,
+          "p": 0.025921,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 XGBoost B2−B0 h=24",
+        "original": {
+          "test": "v1 RQ2 XGBoost B2−B0 h=24",
+          "diff": -1.840985,
+          "ci_95": null,
+          "p": 0.224686,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 XGBoost B2−B0 h=24",
+          "diff": -1.783817,
+          "ci_95": null,
+          "p": 0.004673,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 랜덤포레스트 B2−B0 h=24",
+        "original": {
+          "test": "v1 RQ2 랜덤포레스트 B2−B0 h=24",
+          "diff": -0.516943,
+          "ci_95": null,
+          "p": 0.448158,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 랜덤포레스트 B2−B0 h=24",
+          "diff": -0.77485,
+          "ci_95": null,
+          "p": 0.076095,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ2 선형회귀 B2−B0 h=24",
+        "original": {
+          "test": "v1 RQ2 선형회귀 B2−B0 h=24",
+          "diff": -5.3117,
+          "ci_95": null,
+          "p": 0.047728,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "T": {
+          "test": "v1 RQ2 선형회귀 B2−B0 h=24",
+          "diff": -5.081139,
+          "ci_95": null,
+          "p": 0.022497,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "ci_status": "insufficient_blocks"
+        },
+        "verdict_T": "원래와 같음"
+      },
+      {
+        "test": "v1 RQ1 h=24",
+        "original": {
+          "test": "v1 RQ1 h=24",
+          "diff": -0.582615,
+          "ci_95": [
+            -13.030095,
+            9.305954
+          ],
+          "p": null,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "positive_months": 83,
+          "negative_months": 47,
+          "positive_mean_pct": 21.551782,
+          "negative_mean_pct": 22.134397,
+          "difference_pp": -0.582615,
+          "block_ci_95": [
+            -13.030095,
+            9.305954
+          ],
+          "status": "computed_exploratory_proxy"
+        },
+        "T": {
+          "test": "v1 RQ1 h=24",
+          "diff": -2.220486,
+          "ci_95": [
+            -24.846802,
+            10.214658
+          ],
+          "p": null,
+          "bh_q": null,
+          "holm_p": null,
+          "placebo_p": null,
+          "positive_months": 106,
+          "negative_months": 24,
+          "positive_mean_pct": 21.352484,
+          "negative_mean_pct": 23.572969,
+          "difference_pp": -2.220486,
+          "block_ci_95": [
+            -24.846802,
+            10.214658
+          ],
+          "status": "computed_exploratory_proxy"
+        },
+        "verdict_T": "원래와 같음"
+      }
+    ],
+    "v1_rq3": {
+      "original_lexicon": {
+        "joint_wald": {
+          "terms": [
+            "news_tone:type[유형2]",
+            "news_tone:type[유형3]"
+          ],
+          "statistic": 3.71541,
+          "df": 2,
+          "distribution": "chi2",
+          "p_value": 0.15603,
+          "alpha": 0.05,
+          "reject_null": false
+        },
+        "sample": {
+          "rows": 2709,
+          "months": 118,
+          "districts": 25,
+          "first_month": "2015-01",
+          "last_month": "2024-10",
+          "seoul_fallback_share": 0.980436
+        },
+        "news_tone_slopes": [
+          {
+            "cluster_name": "유형1",
+            "districts": 18,
+            "rows": 2036,
+            "news_tone_slope": -12.244364,
+            "se": 7.746237,
+            "ci_95": [
+              -27.42671,
+              2.937983
+            ],
+            "p_value": 0.11395
+          },
+          {
+            "cluster_name": "유형2",
+            "districts": 4,
+            "rows": 343,
+            "news_tone_slope": -21.866056,
+            "se": 8.055266,
+            "ci_95": [
+              -37.654088,
+              -6.078024
+            ],
+            "p_value": 0.006638
+          },
+          {
+            "cluster_name": "유형3",
+            "districts": 3,
+            "rows": 330,
+            "news_tone_slope": -5.698421,
+            "se": 3.893516,
+            "ci_95": [
+              -13.329573,
+              1.932731
+            ],
+            "p_value": 0.143312
+          }
+        ]
+      },
+      "j1_title_classifier": {
+        "joint_wald": {
+          "terms": [
+            "news_tone:type[유형2]",
+            "news_tone:type[유형3]"
+          ],
+          "statistic": 4.7835,
+          "df": 2,
+          "distribution": "chi2",
+          "p_value": 0.091469,
+          "alpha": 0.05,
+          "reject_null": false
+        },
+        "sample": {
+          "rows": 2757,
+          "months": 118,
+          "districts": 25,
+          "first_month": "2015-01",
+          "last_month": "2024-10",
+          "seoul_fallback_share": 0.000363
+        },
+        "news_tone_slopes": [
+          {
+            "cluster_name": "유형1",
+            "districts": 18,
+            "rows": 2061,
+            "news_tone_slope": -10.704961,
+            "se": 8.78903,
+            "ci_95": [
+              -27.931144,
+              6.521221
+            ],
+            "p_value": 0.223227
+          },
+          {
+            "cluster_name": "유형2",
+            "districts": 4,
+            "rows": 345,
+            "news_tone_slope": -34.678101,
+            "se": 16.407118,
+            "ci_95": [
+              -66.835462,
+              -2.520741
+            ],
+            "p_value": 0.034549
+          },
+          {
+            "cluster_name": "유형3",
+            "districts": 3,
+            "rows": 351,
+            "news_tone_slope": -26.854262,
+            "se": 16.427047,
+            "ci_95": [
+              -59.050681,
+              5.342158
+            ],
+            "p_value": 0.1021
+          }
+        ]
+      },
+      "x13_title_excerpt": {
+        "joint_wald": {
+          "terms": [
+            "news_tone:type[유형2]",
+            "news_tone:type[유형3]"
+          ],
+          "statistic": 2.306213,
+          "df": 2,
+          "distribution": "chi2",
+          "p_value": 0.315655,
+          "alpha": 0.05,
+          "reject_null": false
+        },
+        "sample": {
+          "rows": 2757,
+          "months": 118,
+          "districts": 25,
+          "first_month": "2015-01",
+          "last_month": "2024-10",
+          "seoul_fallback_share": 0.000363
+        },
+        "news_tone_slopes": [
+          {
+            "cluster_name": "유형1",
+            "districts": 18,
+            "rows": 2061,
+            "news_tone_slope": -17.34401,
+            "se": 14.13771,
+            "ci_95": [
+              -45.053412,
+              10.365391
+            ],
+            "p_value": 0.219901
+          },
+          {
+            "cluster_name": "유형2",
+            "districts": 4,
+            "rows": 345,
+            "news_tone_slope": -30.46782,
+            "se": 20.313764,
+            "ci_95": [
+              -70.282066,
+              9.346426
+            ],
+            "p_value": 0.13365
+          },
+          {
+            "cluster_name": "유형3",
+            "districts": 3,
+            "rows": 351,
+            "news_tone_slope": -26.784752,
+            "se": 12.738052,
+            "ci_95": [
+              -51.750875,
+              -1.818629
+            ],
+            "p_value": 0.035489
+          }
+        ]
+      }
+    },
+    "c2_news_arm": {
+      "classifier_holdout_2016_2019": {
+        "n": 92164,
+        "accuracy": 0.658902,
+        "macro_f1": 0.628305,
+        "cohen_kappa": 0.455995,
+        "confusion_matrix": {
+          "labels": [
+            "낙관",
+            "중립",
+            "비관"
+          ],
+          "rows_true_cols_predicted": [
+            [
+              19026,
+              8151,
+              2025
+            ],
+            [
+              6083,
+              32523,
+              2620
+            ],
+            [
+              4991,
+              7567,
+              9178
+            ]
+          ]
+        },
+        "per_class": {
+          "낙관": {
+            "precision": 0.632093,
+            "recall": 0.651531,
+            "f1": 0.641665,
+            "support": 29202
+          },
+          "중립": {
+            "precision": 0.674178,
+            "recall": 0.788895,
+            "f1": 0.727039,
+            "support": 41226
+          },
+          "비관": {
+            "precision": 0.663966,
+            "recall": 0.422249,
+            "f1": 0.516212,
+            "support": 21736
+          }
+        }
+      },
+      "classifier_chosen_C": 16,
+      "c2_reproduced_mae_s_plus": 1.123962,
+      "c2_stored_mae_s_plus": 1.123962,
+      "note": "2014-01~2015-12 학습 행의 뉴스 점수는 T15의 학습 표본 안 점수입니다. 원점 2016-01 이후 시험 행은 학습 밖 점수입니다.",
+      "comparisons": {
+        "C2_N+": {
+          "mae_a": 1.191002,
+          "mae_b": 1.174623,
+          "diff_b_minus_a": -0.016378,
+          "ci_95": [
+            -0.042278,
+            0.017844
+          ],
+          "dm_one_sided_p": 0.161768,
+          "bh_q": 0.323536,
+          "significant_fdr_10pct": false,
+          "strong_placebo_p": 0.114428
+        },
+        "C2_SN+": {
+          "mae_a": 1.123962,
+          "mae_b": 1.133624,
+          "diff_b_minus_a": 0.009662,
+          "ci_95": [
+            -0.010891,
+            0.04141
+          ],
+          "dm_one_sided_p": 0.755363,
+          "bh_q": 0.755363,
+          "significant_fdr_10pct": false,
+          "strong_placebo_p": 0.776119
+        }
+      }
+    },
+    "label_kit": {
+      "pool_unique_titles": 477177,
+      "population_by_predicted_class": {
+        "중립": 309918,
+        "낙관": 108129,
+        "비관": 59130
+      },
+      "sample_by_predicted_class": {
+        "낙관": 67,
+        "중립": 67,
+        "비관": 66
+      },
+      "seed": 42,
+      "llm_used": false,
+      "labels_filled": false
+    },
+    "label_scores": null,
+    "unchanged": "Q1·C2(설문), RQ4(§11), RQ5–RQ8(§12), §10 유튜브는 뉴스 지수를 입력으로 쓰지 않아 다시 계산하지 않았습니다."
   }
 }

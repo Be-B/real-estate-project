@@ -705,7 +705,7 @@ def _stage_v1_rq3(args) -> None:
         runs[name] = rq3_interaction_test(
             panel, assignments, horizon=24, as_of_month=panel_as_of_month(manifest)
         )
-        print(name, runs[name]["wald"]["p_value"])
+        print(name, runs[name]["joint_wald"]["p_value"])
     v2._write_json(
         X13 / "v1_rq3.json",
         {

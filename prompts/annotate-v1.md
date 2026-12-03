@@ -1,4 +1,4 @@
-# LLM 주석 프롬프트 v1 (실행 전 고정, 아직 호출하지 않음)
+# LLM 주석 프롬프트 v1 (실행 전 고정; 2026-12-04 파일럿부터 사용)
 
 - **역할 제한:** LLM은 학습·검증 라벨만 만듭니다. 지수는 로컬 모델 예측으로만 만듭니다(protocol §4).
 - **모델·경로:** `claude-sonnet-5-5`, Message Batches API, 한 요청에 기사 1건(항목 간 간섭 방지). 구조화 출력(`output_config.format`, 아래 JSON 스키마)으로 형식을 강제합니다. 사고(thinking)는 끄고(`thinking: {"type": "between_tools"}`, effort `low`) 파일럿에서 사고 켠 설정과 일치도를 비교해 고릅니다(protocol §4.3). Batches API는 `fallbacks`를 받지 않으므로 거절(`stop_reason: "refusal"`)·오류 항목은 따로 모아 한 번 재요청하고, 그래도 실패하면 라벨 없음으로 둡니다.
@@ -94,3 +94,9 @@ Q3. (포함일 때) 기사가 전하는 서울 주택시장의 방향은? (가�
 ```
 
 후처리: relevance가 제외인데 time/sentiment가 채워졌거나, 포함인데 비었으면 형식 오류로 세고 재요청 대상에 넣습니다.
+
+## 개정 2026-12-04 (파일럿 실행 전)
+
+- 예시는 골드 학습기간 항목 대신 가상 예시 `prompts/examples-v1.json`(세트 1·2 각 12건)을 씁니다. 변형 D의 유사 예시는 이 24건 풀에서 고릅니다. 이유와 범위: `docs/protocol.md` §11.
+- 위 스키마의 nullable enum은 API에 같은 의미의 `anyOf`로 보냅니다(`src/housing_nsi/annotate.py`). 이 문서의 코드 블록 다섯 개(표 형식 시스템 프롬프트, 예시 형식, 질문 순서, 사용자 메시지, 스키마)는 코드가 순서대로 읽어 쓰므로 고칠 때 순서를 지킵니다.
+- 실행 코드: `src/housing_nsi/annotate.py`(프롬프트·요청), `src/housing_nsi/llm.py`(토큰 계산·배치·비용), `src/housing_nsi/agreement.py`(일치도·골드 채점).

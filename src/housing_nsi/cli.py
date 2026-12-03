@@ -4,6 +4,7 @@ housing-nsi status                 # is the term_project re-download complete?
 housing-nsi goldset [--copy-to P]  # human gold-set workbook (refuses until complete)
 housing-nsi llm-sample             # LLM-annotation sample manifest + size statistics
 housing-nsi cost                   # cost scenarios from the manifest statistics
+housing-nsi pilot calibrate|smoke|submit|wait|analyze|score   # annotator pilot (paid, approved)
 """
 
 from __future__ import annotations
@@ -102,6 +103,67 @@ def _cost(args) -> None:
                       "scenarios": rows}, ensure_ascii=False, indent=1))  # fmt: skip
 
 
+def _pilot(args) -> None:
+    from housing_nsi import agreement, llm
+
+    out = llm.PILOT_DIR
+    if args.action == "calibrate":
+        result = llm.calibrate()
+    elif args.action == "smoke":
+        result = llm.smoke(llm.gold_items())
+    elif args.action == "submit":
+        if (out / "batch.json").is_file():
+            raise SystemExit("이미 제출한 배치가 있습니다 (data/pilot-v1/batch.json).")
+        result = llm.submit(llm.pilot_requests(llm.gold_items()), cap_usd=args.cap_usd)
+    elif args.action == "retry":
+        labels = llm.load_results()
+        failed = set(zip(labels.loc[labels.relevance.isna(), "id"],
+                         labels.loc[labels.relevance.isna(), "variant"], strict=True))  # fmt: skip
+        reqs = [r for r in llm.pilot_requests(llm.gold_items())
+                if tuple(r["custom_id"].rsplit("-", 1)) in failed]  # fmt: skip
+        if not reqs:
+            raise SystemExit("재요청할 항목이 없습니다.")
+        result = llm.submit(reqs, cap_usd=args.cap_usd, name="retry")
+    elif args.action == "wait":
+        result = llm.wait_and_collect(name=args.name, interval=args.interval)
+    elif args.action == "analyze":
+        labels = llm.load_results()
+        labels.to_csv(out / "labels_private.csv", index=False, encoding="utf-8-sig")
+        majority = agreement.majority_vote(labels)
+        majority.to_csv(out / "majority_private.csv", index=False, encoding="utf-8-sig")
+        result = {
+            "requests": len(labels),
+            "parsed": int(labels.relevance.notna().sum()),
+            "errors": {k: int(v) for k, v in labels.error.value_counts().items()},
+            "distributions": agreement.distributions(labels),
+            "inter_prompt": agreement.inter_prompt(labels),
+            "majority": agreement.majority_summary(majority),
+            "cost": llm.actual_cost(),
+            "main_batch_projection": llm.main_batch_projection(),
+        }
+        import pandas as pd
+
+        key = pd.read_csv(config.GOLD_DIR / "key_private.csv", dtype=str)
+        population = json.loads((config.GOLD_DIR / "summary.json").read_text())
+        result["include_share"] = agreement.include_by_stratum(
+            majority, key[["id", "period", "stratum"]], population["population_by_period_stratum"]
+        )
+        (out / "analysis.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
+    elif args.action == "score":
+        import pandas as pd
+
+        gold = agreement.read_gold(args.workbook)
+        labelled = int(gold.relevance.isin(agreement.RELEVANCE).sum())
+        if labelled == 0:
+            raise SystemExit(f"{args.workbook}: 관련성 라벨이 하나도 없습니다.")
+        if labelled < len(gold):
+            print(f"주의: {len(gold)}건 중 {labelled}건만 라벨됨 — 라벨된 항목만 채점합니다.")
+        key = pd.read_csv(config.GOLD_DIR / "key_private.csv", dtype=str)[["id", "period"]]
+        result = agreement.score_pilot(gold, llm.load_results(), key)
+        (out / "gold_score.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
+    print(json.dumps(result, ensure_ascii=False, indent=1))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="housing-nsi")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -114,6 +176,15 @@ def main(argv: list[str] | None = None) -> int:
     estimate.add_argument("--tokens-per-char", type=float, default=1.0)
     estimate.add_argument("--pilot-items", type=int, default=300)
     estimate.set_defaults(run=_cost)
+    pilot = commands.add_parser("pilot")
+    pilot.add_argument("action", choices=["calibrate", "smoke", "submit", "retry", "wait",
+                                          "analyze", "score"])  # fmt: skip
+    pilot.add_argument("--cap-usd", type=float, default=15.0)
+    pilot.add_argument("--name", default="batch", choices=["batch", "retry"])
+    pilot.add_argument("--interval", type=int, default=300)
+    pilot.add_argument("--workbook", type=Path,
+                       default=Path.home() / "Desktop" / "부동산NSI-골드라벨.xlsx")  # fmt: skip
+    pilot.set_defaults(run=_pilot)
     args = parser.parse_args(argv)
     args.run(args)
     return 0

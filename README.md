@@ -4,12 +4,13 @@
 
 - 계획서(사전 등록): [`docs/protocol.md`](docs/protocol.md)
 - 라벨 가이드라인(서울 주택시장판 Box 1): [`docs/labeling-guideline.md`](docs/labeling-guideline.md)
-- LLM 주석 프롬프트(아직 호출하지 않음): [`prompts/annotate-v1.md`](prompts/annotate-v1.md)
+- LLM 주석 프롬프트: [`prompts/annotate-v1.md`](prompts/annotate-v1.md), 가상 예시 [`prompts/examples-v1.json`](prompts/examples-v1.json)
+- LLM 파일럿 보고(집계만): [`docs/pilot-report.md`](docs/pilot-report.md)
 - LLM 라벨 비용 추정: [`docs/cost-estimate.md`](docs/cost-estimate.md)
 
 ## 원칙
 
-- 지수는 **로컬 모형**(KLUE-RoBERTa 미세조정, 맥 MPS)으로만 만듭니다. LLM은 학습·검증 라벨 생성에만 쓰고, 유료 호출은 사용자 승인 후에만 합니다.
+- 지수는 **로컬 모형**(KLUE-RoBERTa 미세조정, 맥 MPS)으로만 만듭니다. LLM은 학습·검증 라벨 생성에만 쓰고, 유료 호출은 사용자 승인 후에만 합니다(파일럿 승인 2026-12-04, 상한 $15; 본 배치는 미승인).
 - 결과를 계산하기 전에 계획과 코드를 커밋합니다. 계획 변경은 날짜를 붙여 덧붙입니다.
 - 기사 원문·제목·식별자·라벨·KB 원 값은 git에 넣지 않습니다(`data/`, `artifacts/`는 git 제외).
 
@@ -27,6 +28,15 @@ uv run housing-nsi status    # term_project 재수집(bigkinds-wide-v2)이 끝�
 uv run housing-nsi goldset --copy-to ~/Desktop/부동산NSI-골드라벨.xlsx   # 사람 골드 워크북
 uv run housing-nsi llm-sample   # LLM 주석 표본 목록 + 길이 통계 (API 호출 없음)
 uv run housing-nsi cost         # 비용 시나리오 (API 호출 없음)
+
+# LLM 파일럿 (승인된 유료 호출; uv sync --extra llm --extra analysis)
+# 키: ANTHROPIC_API_KEY 환경변수, 또는 git 제외 .env(이 저장소 → ../term_project 순)
+uv run housing-nsi pilot calibrate   # 무료 count_tokens로 글자당 토큰 실측
+uv run housing-nsi pilot smoke       # 변형별 1회 표준 호출로 요청 형식 확인
+uv run housing-nsi pilot submit --cap-usd 15   # 전 요청 토큰 계산 → 최대 비용이 상한 넘으면 중단
+uv run housing-nsi pilot wait        # 5분 간격 폴링 → 결과 저장(data/pilot-v1/)
+uv run housing-nsi pilot analyze     # 파싱률·분포·프롬프트 간 κ·다수결·실제 비용
+uv run housing-nsi pilot score --workbook ~/Desktop/부동산NSI-골드라벨.xlsx   # 사람 골드 대비 채점·관문
 ```
 
 `goldset`과 `llm-sample`은 재수집이 끝나기 전에는 실행을 거부하고, 이미 만든 폴더를 덮어쓰지 않습니다.
@@ -42,4 +52,7 @@ src/housing_nsi/
   goldset.py     블라인드 골드 워크북(드롭다운)
   index.py       ⑦ (긍정−부정)/(긍정+부정+중립), 평균 100·표준편차 10
   cost.py        배치 비용 계산 (공식 가격표 기준)
+  annotate.py    LLM 프롬프트 변형 A–D, 요청 본문, 출력 파싱
+  llm.py         Anthropic API: 토큰 계산, 배치 제출·수거, 비용 상한
+  agreement.py   프롬프트 간 κ, 다수결, 사람 골드 채점(관문)
 ```

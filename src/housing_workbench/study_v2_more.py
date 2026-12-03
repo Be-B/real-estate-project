@@ -493,10 +493,11 @@ def prospective_table(kb_monthly, kb_weekly, panel, news, history) -> tuple[pd.D
     return table, info
 
 
-def check_table(table: pd.DataFrame, stored: pd.DataFrame) -> int:
-    """Rebuilt rows must equal model_table.csv wherever both exist (protects the extension)."""
+def check_table(table: pd.DataFrame, stored: pd.DataFrame, skip_months=()) -> int:
+    """Rebuilt rows must equal model_table.csv outside the appended (carried) months."""
     columns = [*v2.GROUPS["SN"], "target_1", "target_3"]
     paired = table.merge(stored, on=["gu_code", "month"], suffixes=("", "_s"))
+    paired = paired.loc[~paired.month.isin(list(skip_months))]
     for column in columns:
         a, b = paired[column].to_numpy(float), paired[f"{column}_s"].to_numpy(float)
         if not np.allclose(a, b, equal_nan=True):
@@ -907,7 +908,7 @@ def _stage_forecast(args) -> None:
     weekly = pd.read_csv(v2.KB_WEEKLY, dtype={"gu_code": str})
     panel, news, history = v2._read(v2.PANEL), v2._read(v2.NEWS_INDEX), v2._read(v2.PANEL_HISTORY)
     table, info = prospective_table(kb, weekly, panel, news, history)
-    checked = check_table(table, v2._read(OUT / "model_table.csv"))
+    checked = check_table(table, v2._read(OUT / "model_table.csv"), info["carried_months"])
     origin = info["origin"]
     csv_path, meta_path = prospective_paths(origin)
     if csv_path.exists():

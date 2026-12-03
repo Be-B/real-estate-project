@@ -227,3 +227,13 @@ def test_read_labels_csv(tmp_path):
     labels = more.read_labels(path)
     assert labels.label_1.tolist() == ["상승", None]
     assert labels.label_2.isna().all()
+
+
+def test_check_table_skips_appended_months():
+    columns = [*more.v2.GROUPS["SN"], "target_1", "target_3"]
+    base = pd.DataFrame({"gu_code": "11110", "month": ["2026-10", "2026-11"]})
+    stored = base.assign(**{c: [1.0, np.nan] for c in columns})
+    rebuilt = base.assign(**{c: [1.0, 2.0] for c in columns})
+    assert more.check_table(rebuilt, stored, ["2026-11"]) == 1
+    with pytest.raises(ValueError):
+        more.check_table(rebuilt, stored)

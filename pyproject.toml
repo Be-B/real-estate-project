@@ -40,6 +40,10 @@ llm = [
 classic = [
     "prophet>=1.5.0",
 ]
+# Human label kit workbook (docs/study-v2-protocol.md §12.5).
+labeling = [
+    "openpyxl>=3.1,<4",
+]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]

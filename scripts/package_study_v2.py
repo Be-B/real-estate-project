@@ -108,6 +108,13 @@ def _classic() -> dict | None:
     return classic()
 
 
+def _more() -> dict | None:
+    """§12 RQ5–RQ8 and the human label kit; see the sibling script."""
+    from package_study_v2_more import more
+
+    return more()
+
+
 EXTENSIONS = Path("data/processed/study-v2/dl_extensions.json")
 
 
@@ -448,6 +455,7 @@ def main() -> None:
     payload["youtube"] = _youtube()
     payload["youtube_expanded"] = _youtube_expanded()
     payload["classic"] = _classic()
+    payload["more"] = _more()
     OUTPUT.write_text(json.dumps(_round(payload), ensure_ascii=False, indent=2) + "\n")
     print(f"wrote {OUTPUT}")
 

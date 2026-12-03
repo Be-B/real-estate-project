@@ -6,11 +6,12 @@
 - 라벨 가이드라인(서울 주택시장판 Box 1): [`docs/labeling-guideline.md`](docs/labeling-guideline.md)
 - LLM 주석 프롬프트: [`prompts/annotate-v1.md`](prompts/annotate-v1.md), 가상 예시 [`prompts/examples-v1.json`](prompts/examples-v1.json)
 - LLM 파일럿 보고(집계만): [`docs/pilot-report.md`](docs/pilot-report.md)
+- LLM 본 배치 보고(집계만): [`docs/main-batch-report.md`](docs/main-batch-report.md)
 - LLM 라벨 비용 추정: [`docs/cost-estimate.md`](docs/cost-estimate.md)
 
 ## 원칙
 
-- 지수는 **로컬 모형**(KLUE-RoBERTa 미세조정, 맥 MPS)으로만 만듭니다. LLM은 학습·검증 라벨 생성에만 쓰고, 유료 호출은 사용자 승인 후에만 합니다(파일럿 승인 2026-12-04, 상한 $15; 본 배치는 미승인).
+- 지수는 **로컬 모형**(KLUE-RoBERTa 미세조정, 맥 MPS)으로만 만듭니다. LLM은 학습·검증 라벨 생성에만 쓰고, 유료 호출은 사용자 승인 후에만 합니다(파일럿·본 배치 2026-12-04 실행, 누적 $27.75; 라벨은 사람 골드 관문 통과 후에만 학습에 씀).
 - 결과를 계산하기 전에 계획과 코드를 커밋합니다. 계획 변경은 날짜를 붙여 덧붙입니다.
 - 기사 원문·제목·식별자·라벨·KB 원 값은 git에 넣지 않습니다(`data/`, `artifacts/`는 git 제외).
 
@@ -37,6 +38,9 @@ uv run housing-nsi pilot submit --cap-usd 15   # 전 요청 토큰 계산 → �
 uv run housing-nsi pilot wait        # 5분 간격 폴링 → 결과 저장(data/pilot-v1/)
 uv run housing-nsi pilot analyze     # 파싱률·분포·프롬프트 간 κ·다수결·실제 비용
 uv run housing-nsi pilot score --workbook ~/Desktop/부동산NSI-골드라벨.xlsx   # 사람 골드 대비 채점·관문
+uv run housing-nsi main run --cap-usd 300   # 본 배치: 청크 제출·수거, 재실행하면 이어서(미완료 항목만)
+uv run housing-nsi main status       # 완료·진행 중·남은 항목, 누적 비용
+uv run housing-nsi main analyze      # 파싱률·변형별/기간별 분포·변형 간 분포 검정·비용
 ```
 
 `goldset`과 `llm-sample`은 재수집이 끝나기 전에는 실행을 거부하고, 이미 만든 폴더를 덮어쓰지 않습니다.
@@ -55,4 +59,5 @@ src/housing_nsi/
   annotate.py    LLM 프롬프트 변형 A–D, 요청 본문, 출력 파싱
   llm.py         Anthropic API: 토큰 계산, 배치 제출·수거, 비용 상한
   agreement.py   프롬프트 간 κ, 다수결, 사람 골드 채점(관문)
+  mainbatch.py   본 배치: 청크·원장·상한 검사·결제 오류 중단, 분석
 ```

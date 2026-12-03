@@ -164,6 +164,30 @@ def _pilot(args) -> None:
     print(json.dumps(result, ensure_ascii=False, indent=1))
 
 
+def _main_batch(args) -> None:
+    from housing_nsi import mainbatch
+
+    if args.action == "run":
+        try:
+            result = mainbatch.run(cap_usd=args.cap_usd, chunk_size=args.chunk_size,
+                                   max_in_flight=args.max_in_flight, interval=args.interval)  # fmt: skip
+        except mainbatch.StopSubmitting as err:
+            info = mainbatch.record_stop(err)
+            print("STOPPED " + json.dumps(info, ensure_ascii=False), flush=True)
+            raise SystemExit(3) from None
+    elif args.action == "status":
+        ledger = mainbatch.load_ledger()
+        items = mainbatch.build_items()
+        st = mainbatch.status(list(items.custom_id), ledger, mainbatch.result_rows())
+        result = {k: len(v) for k, v in st.items()} | {
+            "spent_usd_incl_pilot": round(mainbatch.spent_usd(), 4),
+            "chunks": {c["name"]: c["status"] for c in ledger["chunks"]},
+            "stopped": ledger.get("stopped")}  # fmt: skip
+    elif args.action == "analyze":
+        result = mainbatch.analyze()
+    print(json.dumps(result, ensure_ascii=False, indent=1))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="housing-nsi")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -185,6 +209,13 @@ def main(argv: list[str] | None = None) -> int:
     pilot.add_argument("--workbook", type=Path,
                        default=Path.home() / "Desktop" / "부동산NSI-골드라벨.xlsx")  # fmt: skip
     pilot.set_defaults(run=_pilot)
+    main_batch = commands.add_parser("main")
+    main_batch.add_argument("action", choices=["run", "status", "analyze"])
+    main_batch.add_argument("--cap-usd", type=float, default=300.0)
+    main_batch.add_argument("--chunk-size", type=int, default=3300)
+    main_batch.add_argument("--max-in-flight", type=int, default=3)
+    main_batch.add_argument("--interval", type=int, default=120)
+    main_batch.set_defaults(run=_main_batch)
     args = parser.parse_args(argv)
     args.run(args)
     return 0

@@ -156,3 +156,106 @@ def test_read_gold_and_score_pilot_roundtrip(tmp_path):
     assert score["gold_labelled"] == 2 and score["majority"]["n"] == 2
     assert score["by_variant"]["A"]["relevance"]["accuracy"] == 1.0
     assert set(score["majority"]["by_period"]) == {"train", "oot"}
+
+
+# ------------------------------------------------------------------ main batch ledger
+
+
+def test_stop_error_detection_and_classify():
+    from housing_nsi import mainbatch
+
+    billing = {"type": "error", "error": {"type": "invalid_request_error",
+                                          "message": "Your credit balance is too low"}}  # fmt: skip
+    assert mainbatch.is_stop_error(billing)
+    assert mainbatch.is_stop_error({"type": "error", "error": {"type": "authentication_error"}})
+    assert not mainbatch.is_stop_error({"type": "error", "error": {"type": "overloaded_error",
+                                                                     "message": "Overloaded"}})  # fmt: skip
+    ok = {"custom_id": "M1-A", "type": "succeeded",
+          "text": '{"relevance": "제외", "time": null, "sentiment": null}'}  # fmt: skip
+    assert mainbatch.classify(ok)[0] == "ok"
+    assert (
+        mainbatch.classify({"custom_id": "M1-A", "type": "errored", "error": billing})[0] == "stop"
+    )
+    assert mainbatch.classify({"custom_id": "M1-A", "type": "expired"})[0] == "fail"
+    assert mainbatch.classify({"custom_id": "M1-A", "type": "succeeded", "text": "x"})[0] == "fail"
+
+
+def test_status_resubmits_only_missing_and_retries_once():
+    from housing_nsi import mainbatch
+
+    ids = ["M1-A", "M2-B", "M3-C", "M4-D", "M5-A", "M6-B"]
+    ledger = {"chunks": [{"name": "c01", "status": "collected", "custom_ids": ids[:4]},
+                         {"name": "c02", "status": "in_flight", "custom_ids": ["M5-A"]}]}  # fmt: skip
+    good = '{"relevance": "제외", "time": null, "sentiment": null}'
+    billing = {"type": "error", "error": {"type": "billing_error", "message": "credit"}}
+    rows = [{"custom_id": "M1-A", "type": "succeeded", "text": good},
+            {"custom_id": "M2-B", "type": "expired"},
+            {"custom_id": "M3-C", "type": "errored", "error": billing},
+            {"custom_id": "M4-D", "type": "expired"}, {"custom_id": "M4-D", "type": "expired"}]  # fmt: skip
+    st = mainbatch.status(ids, ledger, rows)
+    assert st["done"] == {"M1-A"} and st["in_flight"] == {"M5-A"}
+    assert st["first"] == ["M3-C", "M6-B"]  # billing failures are not attempts
+    assert st["retry"] == ["M2-B"] and st["given_up"] == ["M4-D"]
+
+
+def _fake_run_env(monkeypatch, tmp_path, ledger, collect_plan):
+    """run() with every API/corpus call faked: 4 items; each item costs $0.10 once collected;
+    worst case $2.50 per item; ``collect_plan[name]`` = number of polls before a chunk ends."""
+    import json as _json
+
+    from housing_nsi import mainbatch
+
+    items = pd.DataFrame({"custom_id": [f"M{i}-A" for i in range(4)], "item_id": [f"M{i}" for i in range(4)],
+                          "variant": "A", "title": "t", "excerpt": "e"})  # fmt: skip
+    good = '{"relevance": "제외", "time": null, "sentiment": null}'
+    calls = {"create": [], "sleep": 0, "polls": {}}
+
+    def collect(api, chunk, out):
+        n = calls["polls"][chunk["name"]] = calls["polls"].get(chunk["name"], 0) + 1
+        if n < collect_plan.get(chunk["name"], 1):
+            return False
+        path = out / "results" / f"{chunk['name']}.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(_json.dumps({"custom_id": c, "type": "succeeded", "text": good})
+                                  for c in chunk["custom_ids"]) + "\n")  # fmt: skip
+        chunk.update(status="collected", request_counts={})
+        return True
+
+    def create(api, requests):
+        calls["create"].append([c["status"] for c in mainbatch.load_ledger(tmp_path)["chunks"]])
+        return type("Batch", (), {"id": f"b{len(calls['create'])}"})()
+
+    def sleep(_):
+        calls["sleep"] += 1
+
+    mainbatch.save_ledger(ledger, tmp_path)
+    monkeypatch.setattr(mainbatch, "build_items", lambda out: items)
+    monkeypatch.setattr(mainbatch, "fixed_tokens_by_variant", lambda: {"A": 0})
+    monkeypatch.setattr(mainbatch.annotate, "SimilarExamples", lambda: None)
+    monkeypatch.setattr(mainbatch.llm, "client", lambda: None)
+    monkeypatch.setattr(mainbatch, "requests_for", lambda items, similar: [])
+    monkeypatch.setattr(mainbatch, "worst_case_usd", lambda items, fixed: 2.5 * len(items))
+    monkeypatch.setattr(mainbatch, "spent_usd",
+                        lambda out, include_pilot=True: 0.1 * len(mainbatch.result_rows(out)))  # fmt: skip
+    monkeypatch.setattr(mainbatch, "_collect", collect)
+    monkeypatch.setattr(mainbatch, "_create", create)
+    monkeypatch.setattr(mainbatch.time, "sleep", sleep)
+    return mainbatch, calls
+
+
+def test_run_waits_for_in_flight_chunks_when_cap_would_be_exceeded(monkeypatch, tmp_path):
+    ledger = {"chunks": [{"name": "c01", "status": "in_flight", "custom_ids": ["M0-A", "M1-A"],
+                          "max_cost_usd": 5.0}]}  # fmt: skip
+    mainbatch, calls = _fake_run_env(monkeypatch, tmp_path, ledger, {"c01": 3})
+    # cap 8: spent 0 + in-flight worst 5 + next worst 5 > 8 → wait (old code raised); once c01
+    # is collected (spent 0.2), 0.2 + 0 + 5 ≤ 8 → submit.
+    summary = mainbatch.run(cap_usd=8.0, chunk_size=2, out=tmp_path)
+    assert calls["create"] == [["collected"]]  # submitted only after c01 was collected
+    assert calls["sleep"] >= 2 and summary["done"] == 4
+
+
+def test_run_stops_on_cap_when_nothing_is_in_flight(monkeypatch, tmp_path):
+    mainbatch, calls = _fake_run_env(monkeypatch, tmp_path, {"chunks": []}, {})
+    with pytest.raises(mainbatch.StopSubmitting) as err:
+        mainbatch.run(cap_usd=4.0, chunk_size=2, out=tmp_path)  # next worst 5 > 4
+    assert err.value.kind == "cap" and calls["create"] == []

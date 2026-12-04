@@ -34,7 +34,7 @@ def _style():
         "ytick.color": MUTED, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
         "axes.spines.top": False, "axes.spines.right": False, "font.size": 10,
         "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlecolor": INK,
-        "lines.linewidth": 2, "legend.frameon": False, "savefig.dpi": 200,
+        "lines.linewidth": 2, "legend.frameon": False, "savefig.dpi": 200, "axes.axisbelow": True,
     })  # fmt: skip
     return plt
 
@@ -84,7 +84,7 @@ def fig_leadcorr(plt) -> str:
         ax.set_title(SURVEY_KO[s])
         ax.set_xlabel("뉴스 시차 i (개월)")
         ax.set_xticks(list(v.LAGS))
-    axes[0].set_ylabel("corr(설문ₜ, 뉴스ₜ₋ᵢ), 95% 블록 부트스트랩")
+    axes[0].set_ylabel("corr(설문 t, 뉴스 t−i)")
     axes[0].legend(loc="lower left", fontsize=8)
     fig.suptitle(
         "뉴스지수와 KB 설문 심리의 시차 상관 (정상성 변환 후)", fontweight="bold", color=INK
@@ -139,7 +139,7 @@ def fig_forecast(plt) -> str:
         ax.axhline(0, color=MUTED, linewidth=0.8)
         ax.set_xticks(range(len(models)), list(models.values()))
         ax.set_title(f"h = {h}" + (" (나우캐스트, 탐색적)" if h == 0 else "개월"), fontsize=10)
-    axes[0].set_ylabel("RMSE 개선율 % (1 − RMSE_뉴스/RMSE_기준) × 100")
+    axes[0].set_ylabel("RMSE 개선율 (%)")
     axes[0].legend(loc="lower left", fontsize=8)
     fig.suptitle("구별 아파트 가격 표본 외 예측: 뉴스 추가 효과 (95% 블록 부트스트랩)",
                  fontweight="bold", color=INK)  # fmt: skip

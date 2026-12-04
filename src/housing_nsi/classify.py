@@ -363,7 +363,9 @@ def _collate(ids: list[list[int]], pad_id: int):
     return input_ids, mask
 
 
-def predict_logits(model, tokenizer, texts=None, ids=None, batch_size: int = PREDICT_BATCH):
+def predict_logits(
+    model, tokenizer, texts=None, ids=None, batch_size: int = PREDICT_BATCH, fp16=True
+):
     """Logits in input order; length-sorted batches, fp16 autocast on MPS (§13-3)."""
     import torch
 
@@ -378,7 +380,9 @@ def predict_logits(model, tokenizer, texts=None, ids=None, batch_size: int = PRE
         for start in range(0, len(order), batch_size):
             rows = order[start : start + batch_size]
             input_ids, mask = _collate([ids[i] for i in rows], tokenizer.pad_token_id)
-            with torch.autocast(device.type, dtype=torch.float16, enabled=device.type == "mps"):
+            with torch.autocast(
+                device.type, dtype=torch.float16, enabled=fp16 and device.type == "mps"
+            ):
                 logits = model(input_ids=input_ids.to(device), attention_mask=mask.to(device))
             logits = logits.logits.float().cpu().numpy()
             if out is None:

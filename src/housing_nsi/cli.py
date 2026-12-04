@@ -257,6 +257,19 @@ def _classify(args) -> None:
     print(json.dumps(result, ensure_ascii=False, indent=1, default=str)[:4000])
 
 
+def _score(args) -> None:
+    from housing_nsi import classify, evaluate, score
+
+    classify.setup_logging(f"score-{args.action}")
+    if args.action == "prepare":
+        result = score.prepare_corpus()
+    elif args.action == "run":
+        result = score.score_corpus(evaluate.load_freeze())
+    elif args.action == "index":
+        result = score.build_index(evaluate.load_freeze())
+    print(json.dumps(result, ensure_ascii=False, indent=1, default=str))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="housing-nsi")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -295,6 +308,9 @@ def main(argv: list[str] | None = None) -> int:
     clf.add_argument("--task", choices=["relevance", "time", "sentiment"])
     clf.add_argument("--loss")
     clf.set_defaults(run=_classify)
+    sc = commands.add_parser("score")
+    sc.add_argument("action", choices=["prepare", "run", "index"])
+    sc.set_defaults(run=_score)
     args = parser.parse_args(argv)
     args.run(args)
     return 0

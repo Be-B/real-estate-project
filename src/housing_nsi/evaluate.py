@@ -225,3 +225,15 @@ def freeze() -> dict:
 
 def load_freeze(path: Path = FREEZE_FILE) -> dict:
     return json.loads(Path(path).read_text())
+
+
+def tau_preview(run: str = "relevance-ce") -> dict:
+    """τ by the §4 ③ rule on the validation split, before the full evaluation (used to start the
+    time pass early; ``run_evaluation`` recomputes it and the score merge checks they agree)."""
+    frame = classify.load_labelled()
+    valid = frame.loc[frame.split.eq("validation")].reset_index(drop=True)
+    model, tok = classify.load_finetuned(classify.MODELS_DIR / run)
+    p = classify.to_proba("relevance", classify.predict_logits(model, tok, valid.text))[:, 1]
+    result = classify.choose_tau(valid.relevance.eq("포함").to_numpy(), p)
+    (classify.MODELS_DIR / "tau_preview.json").write_text(json.dumps(result, indent=1))
+    return result

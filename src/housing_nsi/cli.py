@@ -254,6 +254,8 @@ def _classify(args) -> None:
         result = evaluate.run_evaluation()
     elif args.action == "freeze":
         result = evaluate.freeze()
+    elif args.action == "tau":
+        result = evaluate.tau_preview()
     print(json.dumps(result, ensure_ascii=False, indent=1, default=str)[:4000])
 
 
@@ -266,7 +268,7 @@ def _score(args) -> None:
     elif args.action == "run":
         result = score.score_corpus(evaluate.load_freeze())
     elif args.action == "task":
-        result = score.score_task(args.task, args.run_name)
+        result = score.score_task(args.task, args.run_name, args.tau)
     elif args.action == "index":
         result = score.build_index(evaluate.load_freeze())
     print(json.dumps(result, ensure_ascii=False, indent=1, default=str))
@@ -321,13 +323,14 @@ def main(argv: list[str] | None = None) -> int:
     main_batch.add_argument("--interval", type=int, default=120)
     main_batch.set_defaults(run=_main_batch)
     clf = commands.add_parser("classify")
-    clf.add_argument("action", choices=["train", "evaluate", "freeze"])
+    clf.add_argument("action", choices=["train", "evaluate", "freeze", "tau"])
     clf.add_argument("--task", choices=["relevance", "time", "sentiment"])
     clf.add_argument("--loss")
     clf.set_defaults(run=_classify)
     sc = commands.add_parser("score")
     sc.add_argument("action", choices=["prepare", "run", "task", "index"])
-    sc.add_argument("--task", choices=["relevance", "sentiment"])
+    sc.add_argument("--task", choices=["relevance", "sentiment", "time"])
+    sc.add_argument("--tau", type=float, help="task time: 관련성 τ (동결 시 같은 값인지 검사)")
     sc.add_argument("--run-name", help="task: data/models-v1 아래 실행 이름 (동결 전 선행 점수)")
     sc.set_defaults(run=_score)
     val = commands.add_parser("validate")

@@ -117,6 +117,11 @@ def score_corpus(freeze: dict) -> dict:
     tau = float(freeze["tau"])
     for task in ("relevance", "sentiment", "time"):
         score_task(task, freeze["models"][task]["run"], tau if task == "time" else None)
+    return merge_scores(freeze)
+
+
+def merge_scores(freeze: dict) -> dict:
+    tau = float(freeze["tau"])
     texts = pd.read_parquet(CORPUS_FILE, columns=["article_id"])
     n_chunks = int(np.ceil(len(texts) / CHUNK))
     merged = None
@@ -125,6 +130,8 @@ def score_corpus(freeze: dict) -> dict:
         frozen = freeze["models"][task]
         if meta["run"] != frozen["run"] or meta["sha256"] != frozen["sha256"]:
             raise ValueError(f"{task} 점수가 동결된 모형과 다릅니다.")
+        if task == "time" and meta["tau"] != tau:
+            raise ValueError("시점 점수의 τ가 동결된 τ와 다릅니다.")
         part = pd.concat([pd.read_parquet(chunk_path(task, k)) for k in range(n_chunks)],
                          ignore_index=True)  # fmt: skip
         if not part.article_id.equals(texts.article_id):

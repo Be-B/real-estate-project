@@ -119,3 +119,46 @@ Labels by `claude-opus-5-5` in-session subagents (not human). The blank kit file
 e38738ee0e066db69228b62e7212d6ef4c649b7f847d1aa9cdc76e7c9a13d5ac data/processed/label-kit-v3/뉴스제목+발췌-라벨링_AI라벨-opus.xlsx
 c89f82f17895dc8e7252a8d9ca5074db11f97a2f3fac97fee1c79f8ef32f6530 data/processed/x13/label_scores_ai-claude-opus-5-5.json
 ```
+
+## §14 bridge outputs (recorded 2026-12-05, after the runs; protocol 3153fb2 + b1bc176 + 831f1e3, code freeze a6c818e + 6f4da5b)
+
+housing-nsi inputs (read-only, commit 0a91b44) were verified against the protocol hashes before the measures were built.
+Workspaces `tmp/nsi-ws/{NSI,NSIU,ENSI}` hold the v2 outputs for each measure. The packaged `bridge` key is in `public_artifacts/current/study_v2.json`.
+
+```
+91f9f4fe9b2619a66cde32e58f24e8970ffa0b9160bf38a06044a1c6ff2263bd  ../housing-nsi/data/scores-v1/scores_private.parquet
+a6c33011396db3a19ea76e0996a71a91746d1c87cc85207c13042de8614335e0  ../housing-nsi/data/scores-v1/summary.json
+8cdc6be44fd888f82a55f661f68cda785d56e39eb4a4c1a51712ee70985a1091  ../housing-nsi/data/scores-v1/corpus_private.parquet
+056ef50dc670f40f011a3050fdc436817dedf8ee350e75813b9b1d6f12191938  ../housing-nsi/data/index-v1/monthly_private.csv
+55e3117b889f1565f95a257aa9fd63a53a9e71bc367081d21daaff8af80356d8  ../housing-nsi/data/index-v1/gu_monthly_private.csv
+db114580fcec8177854d0457e411a8136dc404de37e436f1d58f1dd1aa8fb980  data/processed/direction-nsi-nsi/summary.json
+e37fda0ae02a51494c4b3938594e87d68c792f5ebd5075ab8d15e8593c9706d8  data/processed/direction-nsi-nsi/district_month_index.csv
+1db906f4afa5f502fc3b71070132be33f5fb747b56792ab30ac6462763d135dd  data/processed/direction-nsi-nsi/scope_private.parquet
+d03e4224a7416209583d39aa25d33b07219365610c00d874b936c862b6a4274d  data/processed/direction-nsi-nsiu/summary.json
+9ad0c93b3a56abc6aef8695ec7167e63c0da04ae92cbb7ae49cf11354219546f  data/processed/direction-nsi-nsiu/district_month_index.csv
+62a23c7c47521bba0e535cefa9e0b690facf64c818406d5c85db2ce74dfb2bcf  data/processed/direction-nsi-nsiu/scope_private.parquet
+13d4874e5969e9beb2b0519c4daa152468a38dd9cebc40fac3ff4a5fd46cec94  data/processed/direction-nsi-ensi/summary.json
+b41f608c9de292c228f433b35876e28d3720c6e027d1107895060620faf7e350  data/processed/direction-nsi-ensi/district_month_index.csv
+875b6a57a06d46fa5394c69f6eeac9f121c045bc11aee7e8e047f79be69683a7  data/processed/direction-nsi-ensi/scope_private.parquet
+d1d6bb6de72c4fb19840dc4c76dee161d34d382cb67efcba9c18ea4d21464a83  tmp/nsi-ws/NSI/data/processed/study-v2/model_table.csv
+0c6d52af098efba1b0bce87b0536de6e8c75e56c667061b989e7befa4d5de087  tmp/nsi-ws/NSI/data/processed/study-v2/bridge_checks.json
+a6c16c87a309a259de2ebd182e0410b830540df81c4d90b72b7449b164cd3b17  tmp/nsi-ws/NSI/data/processed/study-v2/results.json
+c8006248b899b8e54d7a53c658d99ceccc3ba198f82c8a6b981abd267743ae05  tmp/nsi-ws/NSI/data/processed/study-v2/robustness_results.json
+263a4ae3a7c35aab4a401684665167a29d1d6233d854510845fbb7254557dbf7  tmp/nsi-ws/NSI/data/processed/study-v2/replication_results.json
+83fa2b392d5fc857d1c72f7b9e0cbb90f71b649d706b445a36bf0c3da19881f9  tmp/nsi-ws/NSI/data/processed/study-v2/dl_q2_results.json
+faadbfd8efdbb6d203b448b5d2b2eae8ba54a84c6d0aacb551f77e44bb836c88  tmp/nsi-ws/NSI/data/processed/study-v2/dl_weekly_timing.json
+d46f6f043758875a5b4403598da7670e8bca40a88be30cacb86a84023ab995b8  tmp/nsi-ws/NSIU/data/processed/study-v2/model_table.csv
+9872c132f10c6ed937d7fc88af857b087135c2d6dd0ffdd82515df1eddb3c8d4  tmp/nsi-ws/NSIU/data/processed/study-v2/bridge_checks.json
+ca95503934da7a697398ee802ecff98ef86027d04185baf667ae8c30a4c8d199  tmp/nsi-ws/NSIU/data/processed/study-v2/results.json
+6b4b7cecf2b6f2349dd06b87ea1da4791534515cf4e858d4a4b69835fd11d67e  tmp/nsi-ws/NSIU/data/processed/study-v2/robustness_results.json
+58e82134b85597ae5ab9ac1ae956e0c7490edda7cf97f6bf7f72b118fd519260  tmp/nsi-ws/NSIU/data/processed/study-v2/replication_results.json
+5a8061dabe22eaa876e9d228718312e9b8bd1a51fc36bf26344868c8b457ba05  tmp/nsi-ws/NSIU/data/processed/study-v2/dl_q2_results.json
+0e49bf717c2858a629c1f93bfd7b3af02f646ebb8c80836ddc0ad21a54902fcd  tmp/nsi-ws/NSIU/data/processed/study-v2/dl_weekly_timing.json
+9b5ecc7ad53b8b820da8dc293db28fe72ed1869ecf822e3e9409addccf305e25  tmp/nsi-ws/ENSI/data/processed/study-v2/model_table.csv
+1abf91bcb4903bfcfb4b5c8091cfde2321dcefbde40232eea375f7be5abe3d93  tmp/nsi-ws/ENSI/data/processed/study-v2/bridge_checks.json
+aae665ed70eef6a980ed1d037cb377a1dff58d18dbd691b812215e93cf1dbae6  tmp/nsi-ws/ENSI/data/processed/study-v2/results.json
+a9f36a5bdedf8f39dac10e8f40ee732262d8c5516d07ec9f5eb3ae726b37ad52  tmp/nsi-ws/ENSI/data/processed/study-v2/robustness_results.json
+4fe9d5d08bcfe7e6bf3eb00996556ed8f29fca74eb60875d3f7bb5be69b95416  tmp/nsi-ws/ENSI/data/processed/study-v2/replication_results.json
+c1a66f22a638e028d37f82878631569e761a4d52aea7d87039f7fdfebd33707a  tmp/nsi-ws/ENSI/data/processed/study-v2/dl_q2_results.json
+ba610c53a9ea2cce57384465670b1d0f58fcaf1ccf07c8f891903bb634204d25  tmp/nsi-ws/ENSI/data/processed/study-v2/dl_weekly_timing.json
+```

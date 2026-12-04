@@ -1,7 +1,7 @@
 """Study v2 §12: RQ5–RQ8 and the human label kit (exploratory; docs/study-v2-protocol.md §12).
 
     python -m housing_workbench.study_v2_more label-kit --files-list F [--copy-to PATH]
-    python -m housing_workbench.study_v2_more label-score [--sheet XLSX|CSV] [--sheet2 XLSX|CSV]
+    python -m housing_workbench.study_v2_more label-score --labeler human|ai:<model> [--sheet XLSX|CSV] [--sheet2 XLSX|CSV]
     python -m housing_workbench.study_v2_more items       # RQ5 survey-item decomposition
     python -m housing_workbench.study_v2_more direction   # RQ6 direction and turning points
     python -m housing_workbench.study_v2_more combine     # RQ7 equal-weight combinations
@@ -702,6 +702,231 @@ def read_labels(path: Path) -> pd.DataFrame:
     return frame[["id", "label_1", "label_2", "adjudicated"]]
 
 
+# ---------------------------------------------------------------------------- labeler kind
+
+LABELER_SHEET = "라벨러"
+AI_MODEL_CHARS = set("abcdefghijklmnopqrstuvwxyz0123456789.-_")
+AI_PART_COLUMNS = ["id", "label", "memo"]
+
+
+def parse_labeler(value: str) -> str:
+    """``human`` or ``ai:<model>`` (lower-case model id). Every score output records it."""
+    value = (value or "").strip()
+    if value == "human":
+        return value
+    model = value.removeprefix("ai:")
+    if value.startswith("ai:") and model and set(model) <= AI_MODEL_CHARS:
+        return value
+    raise ValueError(f"--labeler는 human 또는 ai:<모델 id>여야 합니다: {value!r}")
+
+
+def labeler_basis(labeler: str) -> str:
+    """Korean basis wording: '사람 기준' only for human labels."""
+    labeler = parse_labeler(labeler)
+    return "사람 기준" if labeler == "human" else f"AI({labeler.removeprefix('ai:')}) 기준"
+
+
+def labeler_fields(labeler: str) -> dict:
+    labeler = parse_labeler(labeler)
+    ai = labeler != "human"
+    return {
+        "labeler": labeler,
+        "labeler_kind": "ai" if ai else "human",
+        "basis": labeler_basis(labeler),
+        "metric_wording": f"{labeler_basis(labeler)} 일치도" if ai else "사람 기준 정확도",
+        "human_validation": not ai,
+    }
+
+
+def labeler_slug(labeler: str) -> str:
+    return parse_labeler(labeler).replace(":", "-")
+
+
+def sheet_labeler(path: Path) -> str:
+    """Labeler recorded in a label file: the workbook's 라벨러 sheet (A1), else ``human``."""
+    path = Path(path)
+    if path.suffix.lower() != ".xlsx":
+        return "human"
+    from openpyxl import load_workbook
+
+    book = load_workbook(path, read_only=True, data_only=True)
+    if LABELER_SHEET not in book.sheetnames:
+        return "human"
+    return parse_labeler(str(book[LABELER_SHEET]["A1"].value or ""))
+
+
+def check_sheet_labeler(path: Path, labeler: str) -> None:
+    found = sheet_labeler(path)
+    if found != parse_labeler(labeler):
+        raise ValueError(
+            f"{Path(path).name}의 라벨러는 {found}인데 --labeler {labeler}로 채점하려 했습니다."
+        )
+
+
+def read_ai_parts(paths, ids, allowed=HUMAN_LABELS) -> pd.DataFrame:
+    """AI part files (id,label,memo) → one frame. Refuses missing/extra/duplicate ids or values."""
+    frames = []
+    for path in paths:
+        frame = pd.read_csv(path, dtype=str, encoding="utf-8-sig", keep_default_na=False)
+        frame.columns = [c.strip() for c in frame.columns]
+        if list(frame.columns[:2]) != AI_PART_COLUMNS[:2] or "memo" not in frame:
+            raise ValueError(f"{Path(path).name}: 열이 {AI_PART_COLUMNS}가 아닙니다.")
+        frame = frame.map(lambda v: v.strip() if isinstance(v, str) else v)
+        frames.append(frame[AI_PART_COLUMNS].assign(part=Path(path).name))
+    merged = pd.concat(frames, ignore_index=True)
+    problems = []
+    duplicated = sorted(set(merged.id[merged.id.duplicated()]))
+    if duplicated:
+        problems.append(f"중복 id {len(duplicated)}개")
+    missing, extra = sorted(set(ids) - set(merged.id)), sorted(set(merged.id) - set(ids))
+    if missing:
+        problems.append(f"빠진 id {len(missing)}개")
+    if extra:
+        problems.append(f"키에 없는 id {len(extra)}개")
+    bad = merged.loc[~merged.label.isin(allowed)]
+    if len(bad):
+        problems.append(f"허용되지 않는 라벨 {len(bad)}개({sorted(set(bad.label))})")
+    if problems:
+        raise ValueError("AI 라벨 파일 오류: " + "; ".join(problems))
+    return merged.drop(columns="part").reset_index(drop=True)
+
+
+def write_ai_workbook(original: Path, labels: pd.DataFrame, dest: Path, labeler: str,
+                      label_columns: dict, memo_column: str) -> None:  # fmt: skip
+    """Copy of a blank kit workbook with AI labels filled, marked by a 라벨러 sheet.
+
+    ``label_columns`` maps the workbook header to the ``labels`` column. Never writes to the
+    original or to a name without ``AI라벨``; refuses a source that already has labels."""
+    from openpyxl import load_workbook
+
+    labeler = parse_labeler(labeler)
+    if labeler == "human":
+        raise ValueError("AI 라벨 사본에는 ai:<모델> 라벨러가 필요합니다.")
+    original, dest = Path(original), Path(dest)
+    if dest.resolve() == original.resolve() or "AI라벨" not in dest.name:
+        raise ValueError(f"AI 라벨은 원본이 아닌 'AI라벨' 사본에만 씁니다: {dest.name}")
+    book = load_workbook(original)
+    sheet = book["라벨링"]
+    header = [c.value for c in sheet[1]]
+    columns = {name: header.index(name) + 1 for name in [*label_columns, memo_column]}
+    by_id = labels.set_index("id")
+    filled = set()
+    for row in range(2, sheet.max_row + 1):
+        item = sheet.cell(row=row, column=1).value
+        if item is None:
+            continue
+        for name in [*label_columns, memo_column]:
+            if sheet.cell(row=row, column=columns[name]).value not in (None, ""):
+                raise ValueError(
+                    f"{original.name}에 이미 라벨이 있습니다. 빈 원본에서만 사본을 만듭니다."
+                )
+        if item not in by_id.index:
+            raise ValueError(f"{original.name}의 id가 AI 라벨에 없습니다.")
+        for name, source in label_columns.items():
+            value = by_id.at[item, source]
+            sheet.cell(row=row, column=columns[name]).value = value or None
+        memo = by_id.at[item, "memo"] if "memo" in by_id else ""
+        sheet.cell(row=row, column=columns[memo_column]).value = memo or None
+        filled.add(item)
+    if filled != set(by_id.index):
+        raise ValueError("워크북 id와 AI 라벨 id가 다릅니다.")
+    marker = book.create_sheet(LABELER_SHEET, 0)
+    marker["A1"] = labeler
+    marker["A2"] = (
+        f"이 파일의 라벨은 사람이 아니라 AI({labeler.removeprefix('ai:')})가 붙였습니다. "
+        "채점 결과는 AI 기준 일치도이며 사람 기준 정확도가 아닙니다."
+    )
+    marker.column_dimensions["A"].width = 110
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    book.save(dest)
+
+
+def _strata(key: pd.DataFrame):
+    strata = key.stratum.to_numpy()
+    population = key.drop_duplicates("stratum").set_index("stratum").stratum_population
+    share = (population / population.sum()).to_dict()
+    names = sorted(set(strata))
+    return names, [np.flatnonzero(strata == s) for s in names], share
+
+
+def _weighted(correct: np.ndarray, names, groups, share) -> float:
+    return float(sum(share[s] * correct[g].mean() for s, g in zip(names, groups, strict=True)))
+
+
+def bootstrap_scores(truth: pd.Series, predicted: pd.Series, key: pd.DataFrame, *,
+                     seed: int = v2.SEED, repetitions: int = 2000) -> dict:  # fmt: skip
+    """Percentile 95% CIs, resampling items within each sampling stratum (seed 42)."""
+    from sklearn.metrics import cohen_kappa_score, f1_score
+
+    from housing_workbench.direction_classifier import CLASSES
+
+    truth, predicted = np.asarray(truth, dtype=object), np.asarray(predicted, dtype=object)
+    names, groups, share = _strata(key)
+    rng = np.random.default_rng(seed)
+    draws = {"accuracy": [], "accuracy_population_weighted": [], "cohen_kappa": [], "macro_f1": []}
+    for _ in range(repetitions):
+        picks = [rng.choice(g, size=len(g), replace=True) for g in groups]
+        idx = np.concatenate(picks)
+        t, p = truth[idx], predicted[idx]
+        draws["accuracy"].append((t == p).mean())
+        draws["accuracy_population_weighted"].append(
+            _weighted(truth == predicted, names, picks, share)
+        )
+        draws["cohen_kappa"].append(cohen_kappa_score(t, p, labels=CLASSES))
+        draws["macro_f1"].append(f1_score(t, p, labels=CLASSES, average="macro", zero_division=0))
+    out = {
+        k: [float(np.nanpercentile(v, 2.5)), float(np.nanpercentile(v, 97.5))]
+        for k, v in draws.items()
+    }
+    out.update(
+        method="층 안 복원 재추출 부트스트랩, 백분위 95% CI", seed=seed, repetitions=repetitions
+    )
+    return out
+
+
+def compare_models(truth: pd.Series, first: pd.Series, second: pd.Series, key: pd.DataFrame,
+                   names=("T", "D"), *, seed: int = v2.SEED, repetitions: int = 2000) -> dict:  # fmt: skip
+    """Paired comparison of two classifiers on the same items: agreement, exact McNemar on
+    correctness, and a stratified bootstrap CI of the accuracy differences (second − first)."""
+    from sklearn.metrics import cohen_kappa_score
+
+    from housing_workbench.direction_classifier import CLASSES
+
+    truth, a, b = (np.asarray(x, dtype=object) for x in (truth, first, second))
+    ca, cb = truth == a, truth == b
+    only_a, only_b = int((ca & ~cb).sum()), int((~ca & cb).sum())
+    discordant = only_a + only_b
+    p_value = float(stats.binomtest(only_a, discordant, 0.5).pvalue) if discordant else 1.0
+    names_sorted, groups, share = _strata(key)
+
+    def weighted(correct, idx_groups):
+        return _weighted(correct, names_sorted, idx_groups, share)
+
+    rng = np.random.default_rng(seed)
+    diff, wdiff = [], []
+    for _ in range(repetitions):
+        picks = [rng.choice(g, size=len(g), replace=True) for g in groups]
+        idx = np.concatenate(picks)
+        diff.append(cb[idx].mean() - ca[idx].mean())
+        wdiff.append(weighted(cb, picks) - weighted(ca, picks))
+    first_name, second_name = names
+    return {
+        "prediction_agreement": float((a == b).mean()),
+        "prediction_kappa": float(cohen_kappa_score(a, b, labels=CLASSES)),
+        "both_correct": int((ca & cb).sum()),
+        "both_wrong": int((~ca & ~cb).sum()),
+        f"only_{first_name}_correct": only_a,
+        f"only_{second_name}_correct": only_b,
+        "mcnemar_exact_p": p_value,
+        f"accuracy_diff_{second_name}_minus_{first_name}": float(cb.mean() - ca.mean()),
+        "accuracy_diff_ci_95": [float(np.percentile(diff, 2.5)), float(np.percentile(diff, 97.5))],
+        f"weighted_accuracy_diff_{second_name}_minus_{first_name}":
+            float(weighted(cb, groups) - weighted(ca, groups)),
+        "weighted_accuracy_diff_ci_95": [float(np.percentile(wdiff, 2.5)), float(np.percentile(wdiff, 97.5))],
+        "bootstrap": {"method": "층 안 복원 재추출", "seed": seed, "repetitions": repetitions},
+    }  # fmt: skip
+
+
 def _agreement(truth: pd.Series, predicted: pd.Series, key: pd.DataFrame) -> dict:
     from housing_workbench.direction_classifier import CLASSES, metrics
 
@@ -721,7 +946,7 @@ def _agreement(truth: pd.Series, predicted: pd.Series, key: pd.DataFrame) -> dic
     return block
 
 
-def score_labels(labels: pd.DataFrame, key: pd.DataFrame) -> dict:
+def score_labels(labels: pd.DataFrame, key: pd.DataFrame, *, bootstrap: bool = False) -> dict:
     from sklearn.metrics import cohen_kappa_score
 
     merged = key.merge(labels, on="id", how="left", validate="one_to_one")
@@ -747,6 +972,10 @@ def score_labels(labels: pd.DataFrame, key: pd.DataFrame) -> dict:
         "inter_annotator": None,
         "vs_adjudicated": None,
     }
+    if bootstrap:
+        out["vs_label_1"]["bootstrap_ci_95"] = bootstrap_scores(
+            merged.label_1.map(TO_CLASSIFIER), predicted, merged
+        )
     if not filled_2:
         out["inter_annotator_status"] = "라벨_2 없음: 사람 간 κ를 계산할 수 없음"
         return out
@@ -818,16 +1047,28 @@ def _stage_label_kit(args) -> None:
     print(f"kit: {len(sample)} titles, population {population}")
 
 
+def label_scores_path(base: Path, labeler: str) -> Path:
+    """Human scores keep the original file name; AI scores get a labeler-suffixed name."""
+    labeler = parse_labeler(labeler)
+    return (
+        base if labeler == "human" else base.with_name(f"{base.stem}_{labeler_slug(labeler)}.json")
+    )
+
+
 def _stage_label_score(args) -> None:
+    labeler = parse_labeler(args.labeler)
+    for sheet in (args.sheet, args.sheet2):
+        if sheet:
+            check_sheet_labeler(sheet, labeler)
     key = pd.read_csv(KEY, dtype=str, encoding="utf-8-sig").astype({"stratum_population": int})
     labels = read_labels(args.sheet)
     if args.sheet2:
         second = read_labels(args.sheet2)[["id", "label_2"]]
         labels = labels.drop(columns="label_2").merge(second, on="id", how="left")
-    result = score_labels(labels, key)
-    result.update(created_at=v2._now(), protocol=f"{PROTOCOL}.5", llm_used=False)
+    result = {**labeler_fields(labeler), **score_labels(labels, key)}
+    result.update(created_at=v2._now(), protocol=f"{PROTOCOL}.5", llm_used=labeler != "human")
     result["sheets"] = {str(p): _sha(p) for p in (args.sheet, args.sheet2) if p}
-    v2._write_json(LABEL_SCORES, result)
+    v2._write_json(label_scores_path(LABEL_SCORES, labeler), result)
     print(json.dumps({k: result[k] for k in ("n", "annotators")}, ensure_ascii=False),
           result["vs_label_1"]["accuracy"], (result["inter_annotator"] or {}).get("cohen_kappa"))  # fmt: skip
 
@@ -979,6 +1220,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("label-score")
     p.add_argument("--sheet", type=Path, default=WORKBOOK)
     p.add_argument("--sheet2", type=Path)
+    p.add_argument("--labeler", required=True, help="human 또는 ai:<모델 id> (출력에 기록)")
     for name in ("items", "direction", "combine", "forecast"):
         sub.add_parser(name)
     p = sub.add_parser("score")

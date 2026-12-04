@@ -229,6 +229,116 @@ def test_read_labels_csv(tmp_path):
     assert labels.label_2.isna().all()
 
 
+def test_labeler_parsing_and_wording():
+    assert more.parse_labeler("human") == "human"
+    assert more.parse_labeler("ai:claude-opus-5-5") == "ai:claude-opus-5-5"
+    for bad in ("", "ai:", "AI:Claude", "opus", "ai:claude opus"):
+        with pytest.raises(ValueError):
+            more.parse_labeler(bad)
+    ai = more.labeler_fields("ai:claude-opus-5-5")
+    assert ai["basis"] == "AI(claude-opus-5-5) 기준" and ai["labeler_kind"] == "ai"
+    assert "사람" not in ai["metric_wording"] and not ai["human_validation"]
+    assert more.labeler_fields("human")["basis"] == "사람 기준"
+    base = more.LABEL_SCORES
+    assert more.label_scores_path(base, "human") == base
+    assert more.label_scores_path(base, "ai:claude-opus-5-5").name == (
+        "more_label_scores_ai-claude-opus-5-5.json"
+    )
+
+
+def _parts(tmp_path, rows_per_part):
+    paths = []
+    for k, rows in enumerate(rows_per_part, start=1):
+        path = tmp_path / f"opus_part{k}.csv"
+        pd.DataFrame(rows, columns=["id", "label", "memo"]).to_csv(path, index=False)
+        paths.append(path)
+    return paths
+
+
+def test_read_ai_parts_validates_ids_and_values(tmp_path):
+    ids = {"L001", "L002", "L003"}
+    good = _parts(
+        tmp_path, [[("L001", "상승", ""), ("L002", " 하락 ", "x")], [("L003", "중립", "")]]
+    )
+    merged = more.read_ai_parts(good, ids)
+    assert merged.label.tolist() == ["상승", "하락", "중립"]
+    with pytest.raises(ValueError, match="빠진 id 1개"):
+        more.read_ai_parts(good[:1], ids)
+    dup = _parts(tmp_path, [[("L001", "상승", ""), ("L001", "상승", ""), ("L002", "하락", "")],
+                            [("L003", "중립", "")]])  # fmt: skip
+    with pytest.raises(ValueError, match="중복 id"):
+        more.read_ai_parts(dup, ids)
+    bad = _parts(tmp_path, [[("L001", "낙관", ""), ("L002", "", ""), ("L003", "중립", "")]])
+    with pytest.raises(ValueError, match="허용되지 않는 라벨 2개"):
+        more.read_ai_parts(bad, ids)
+
+
+def test_ai_workbook_copy_is_marked_and_scoring_checks_labeler(tmp_path):
+    pytest.importorskip("openpyxl")
+    from openpyxl import load_workbook
+
+    sample = more.stratified_sample(_scored_titles(60), {"낙관": 2, "중립": 2, "비관": 2})
+    original = tmp_path / "kit.xlsx"
+    more.write_workbook(sample, original)
+    before = original.read_bytes()
+    labels = pd.DataFrame({"id": sample.id, "label": "중립", "memo": "m"})
+    with pytest.raises(ValueError, match="AI라벨"):
+        more.write_ai_workbook(
+            original, labels, original, "ai:claude-opus-5-5", {"라벨_1": "label"}, "메모"
+        )
+    with pytest.raises(ValueError, match="AI라벨"):
+        more.write_ai_workbook(original, labels, tmp_path / "copy.xlsx", "ai:claude-opus-5-5",
+                               {"라벨_1": "label"}, "메모")  # fmt: skip
+    with pytest.raises(ValueError, match="ai:"):
+        more.write_ai_workbook(original, labels, tmp_path / "kit_AI라벨-opus.xlsx", "human",
+                               {"라벨_1": "label"}, "메모")  # fmt: skip
+    copy = tmp_path / "kit_AI라벨-opus.xlsx"
+    more.write_ai_workbook(
+        original, labels, copy, "ai:claude-opus-5-5", {"라벨_1": "label"}, "메모"
+    )
+    assert original.read_bytes() == before
+    assert more.sheet_labeler(original) == "human"
+    assert more.sheet_labeler(copy) == "ai:claude-opus-5-5"
+    assert load_workbook(copy).sheetnames[0] == more.LABELER_SHEET
+    more.check_sheet_labeler(copy, "ai:claude-opus-5-5")
+    with pytest.raises(ValueError, match="라벨러는 ai:claude-opus-5-5"):
+        more.check_sheet_labeler(copy, "human")
+    with pytest.raises(ValueError, match="라벨러는 human"):
+        more.check_sheet_labeler(original, "ai:claude-opus-5-5")
+    read = more.read_labels(copy)
+    assert read.label_1.eq("중립").all() and read.label_2.isna().all()
+    with pytest.raises(ValueError, match="이미 라벨"):
+        more.write_ai_workbook(copy, labels, tmp_path / "again_AI라벨.xlsx", "ai:claude-opus-5-5",
+                               {"라벨_1": "label"}, "메모")  # fmt: skip
+
+
+def test_label_score_cli_requires_labeler():
+    with pytest.raises(SystemExit):
+        more.main(["label-score"])
+
+
+def test_bootstrap_scores_and_compare_models():
+    key = pd.DataFrame({"stratum": ["낙관"] * 4 + ["비관"] * 4,
+                        "stratum_population": [75] * 4 + [25] * 4})  # fmt: skip
+    truth = pd.Series(["낙관"] * 4 + ["비관"] * 4)
+    perfect = more.bootstrap_scores(truth, truth, key, repetitions=50)
+    assert perfect["accuracy"] == [1.0, 1.0] and perfect["accuracy_population_weighted"] == [
+        1.0,
+        1.0,
+    ]
+    first = pd.Series(["낙관", "낙관", "중립", "중립", "비관", "비관", "비관", "비관"])
+    second = truth
+    a = more.bootstrap_scores(truth, first, key, repetitions=200, seed=42)
+    b = more.bootstrap_scores(truth, first, key, repetitions=200, seed=42)
+    assert a == b and a["accuracy"][0] <= 0.75 <= a["accuracy"][1]
+    cmp = more.compare_models(truth, first, second, key, repetitions=200)
+    assert cmp["only_D_correct"] == 2 and cmp["only_T_correct"] == 0
+    assert cmp["accuracy_diff_D_minus_T"] == pytest.approx(0.25)
+    # weighted: T = 0.75*0.5 + 0.25*1 = 0.625, D = 1
+    assert cmp["weighted_accuracy_diff_D_minus_T"] == pytest.approx(0.375)
+    assert cmp["mcnemar_exact_p"] == pytest.approx(0.5)
+
+
 def test_check_table_skips_appended_months():
     columns = [*more.v2.GROUPS["SN"], "target_1", "target_3"]
     base = pd.DataFrame({"gu_code": "11110", "month": ["2026-10", "2026-11"]})

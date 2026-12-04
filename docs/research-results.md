@@ -853,7 +853,7 @@ uv run --all-extras python -m housing_workbench.study_v2_more combine
 uv run --all-extras python -m housing_workbench.study_v2_more forecast   # 한 번만(이미 있으면 거부)
 uv run --all-extras python -m housing_workbench.study_v2_more score      # 새 KB 파일 정리 후
 uv run --all-extras python -m housing_workbench.study_v2_more label-kit --files-list <넓힌 검색어 기사 파일 목록>
-uv run --all-extras python -m housing_workbench.study_v2_more label-score [--sheet2 <2번 라벨러 파일>]
+uv run --all-extras python -m housing_workbench.study_v2_more label-score --labeler human [--sheet2 <2번 라벨러 파일>]
 uv run --all-extras python scripts/package_study_v2.py   # → public_artifacts/current/study_v2.json
 # §13 제목 + 발췌 재분석(재수집한 비공개 발췌 필요, 로컬 학습만)
 bash scripts/run_study_v2_excerpt.sh measures      # 대조, T, T15, 다리 측정

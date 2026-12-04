@@ -18,7 +18,8 @@ there (``scripts/run_study_v2_excerpt.sh``).
     python -m housing_workbench.study_v2_excerpt c2news --jobs 8
     python -m housing_workbench.study_v2_excerpt v1-rq3
     python -m housing_workbench.study_v2_excerpt label-kit [--copy-to PATH]
-    python -m housing_workbench.study_v2_excerpt label-score --sheet PATH [--sheet2 PATH]
+    python -m housing_workbench.study_v2_excerpt ai-labels --labeler ai:<model> --parts CSV...
+    python -m housing_workbench.study_v2_excerpt label-score --labeler human|ai:<model> --sheet PATH [--sheet2 PATH]
 
 Titles, ids and excerpts stay in git-ignored ``data/`` and ``tmp/``; public outputs are
 aggregates only. No LLM, no paid API; the DL stage downloads only the pinned public weights.
@@ -850,21 +851,59 @@ def _stage_label_kit(args) -> None:
     print(f"kit: {len(sample)} articles, population {population}")
 
 
+def ai_workbook_path(labeler: str) -> Path:
+    model = labeler.removeprefix("ai:")
+    short = model.split("-")[1] if model.startswith("claude-") and "-" in model else model
+    return KIT / f"{WORKBOOK.stem}_AI라벨-{short}.xlsx"
+
+
+def _stage_ai_labels(args) -> None:
+    """Merge AI part files into a marked COPY of the blank kit workbook (protocol §13.6)."""
+    from housing_workbench import study_v2_more as more
+
+    labeler = more.parse_labeler(args.labeler)
+    if labeler == "human":
+        raise ValueError("ai-labels는 ai:<모델> 라벨러만 받습니다.")
+    key = pd.read_csv(KIT / "key_private.csv", dtype=str, encoding="utf-8-sig")
+    labels = more.read_ai_parts(args.parts, set(key.id))
+    dest = ai_workbook_path(labeler)
+    more.write_ai_workbook(WORKBOOK, labels, dest, labeler, {"라벨_1": "label"}, "메모")
+    print(json.dumps({"labeler": labeler, "items": len(labels), "workbook": dest.name,
+                      "label_counts": labels.label.value_counts().to_dict(),
+                      "sha256": v2._sha(dest)}, ensure_ascii=False))  # fmt: skip
+
+
 def _stage_label_score(args) -> None:
     from housing_workbench import study_v2_more as more
 
+    labeler = more.parse_labeler(args.labeler)
+    for sheet in (args.sheet, args.sheet2):
+        if sheet:
+            more.check_sheet_labeler(sheet, labeler)
     key = pd.read_csv(KIT / "key_private.csv", dtype=str, encoding="utf-8-sig")
     key = key.astype({"stratum_population": int})
     labels = more.read_labels(args.sheet)
     if args.sheet2:
         second = more.read_labels(args.sheet2)[["id", "label_2"]]
         labels = labels.drop(columns="label_2").merge(second, on="id", how="left")
-    result = {"T": more.score_labels(labels, key)}
+    result = {**more.labeler_fields(labeler), "label_input": "제목 + 본문 발췌(앞 200자)"}
+    result["T"] = more.score_labels(labels, key, bootstrap=True)
     if "predicted_d" in key:
-        result["D"] = more.score_labels(labels, key.assign(predicted=key.predicted_d))
-    result.update(created_at=v2._now(), protocol=PROTOCOL + ".5", llm_used=False)
-    v2._write_json(X13 / "label_scores.json", result)
-    print(json.dumps({m: result[m]["vs_label_1"]["accuracy"] for m in ("T", "D") if m in result}))
+        result["D"] = more.score_labels(
+            labels, key.assign(predicted=key.predicted_d), bootstrap=True
+        )
+        merged = key.merge(labels, on="id", how="left", validate="one_to_one")
+        result["T_vs_D"] = more.compare_models(
+            merged.label_1.map(more.TO_CLASSIFIER), merged.predicted, merged.predicted_d, merged
+        )
+    result.update(created_at=v2._now(), protocol=PROTOCOL + ".5", llm_used=labeler != "human")
+    if labeler != "human":
+        result["protocol_amendment"] = PROTOCOL + ".6"
+    result["sheets"] = {str(p): v2._sha(p) for p in (args.sheet, args.sheet2) if p}
+    out = more.label_scores_path(X13 / "label_scores.json", labeler)
+    v2._write_json(out, result)
+    print(result["basis"], out.name,
+          json.dumps({m: result[m]["vs_label_1"]["accuracy"] for m in ("T", "D") if m in result}))  # fmt: skip
 
 
 # ---------------------------------------------------------------------------- CLI
@@ -889,9 +928,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("v1-rq3")
     p = sub.add_parser("label-kit")
     p.add_argument("--copy-to", type=Path)
+    p = sub.add_parser("ai-labels")
+    p.add_argument("--labeler", required=True, help="ai:<모델 id>")
+    p.add_argument("--parts", type=Path, nargs="+", required=True)
     p = sub.add_parser("label-score")
     p.add_argument("--sheet", type=Path, required=True)
     p.add_argument("--sheet2", type=Path)
+    p.add_argument("--labeler", required=True, help="human 또는 ai:<모델 id> (출력에 기록)")
     args = parser.parse_args(argv)
     if args.command == "tfidf" and args.name == "T15":
         args.train_end = T15_TRAIN_END
@@ -906,6 +949,7 @@ def main(argv: list[str] | None = None) -> int:
         "c2news": _stage_c2news,
         "v1-rq3": _stage_v1_rq3,
         "label-kit": _stage_label_kit,
+        "ai-labels": _stage_ai_labels,
         "label-score": _stage_label_score,
     }
     try:

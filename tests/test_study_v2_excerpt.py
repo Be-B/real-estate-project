@@ -73,3 +73,13 @@ def test_kit_guide_mentions_excerpt_and_c2_features():
         "news_count_log",
         "seoul_tone",
     }
+
+
+def test_ai_workbook_path_is_a_marked_copy_and_label_score_needs_labeler():
+    import pytest
+
+    path = x.ai_workbook_path("ai:claude-opus-5-5")
+    assert path.name == "뉴스제목+발췌-라벨링_AI라벨-opus.xlsx"
+    assert path != x.WORKBOOK and path.parent == x.KIT
+    with pytest.raises(SystemExit):
+        x.main(["label-score", "--sheet", "x.xlsx"])

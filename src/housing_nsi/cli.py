@@ -236,6 +236,27 @@ def _main_batch(args) -> None:
     print(json.dumps(result, ensure_ascii=False, indent=1))
 
 
+def _classify(args) -> None:
+    from housing_nsi import classify, evaluate
+
+    classify.setup_logging(f"classify-{args.action}")
+    if args.action == "train":
+        frame = classify.load_labelled()
+        for task, losses in classify.LOSSES.items():
+            if args.task and task != args.task:
+                continue
+            for loss in losses:
+                if args.loss and loss != args.loss:
+                    continue
+                classify.train_run(task, loss, frame)
+        result = {"done": [p.parent.name for p in classify.MODELS_DIR.glob("*/done.json")]}
+    elif args.action == "evaluate":
+        result = evaluate.run_evaluation()
+    elif args.action == "freeze":
+        result = evaluate.freeze()
+    print(json.dumps(result, ensure_ascii=False, indent=1, default=str)[:4000])
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="housing-nsi")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -269,6 +290,11 @@ def main(argv: list[str] | None = None) -> int:
     main_batch.add_argument("--max-in-flight", type=int, default=3)
     main_batch.add_argument("--interval", type=int, default=120)
     main_batch.set_defaults(run=_main_batch)
+    clf = commands.add_parser("classify")
+    clf.add_argument("action", choices=["train", "evaluate", "freeze"])
+    clf.add_argument("--task", choices=["relevance", "time", "sentiment"])
+    clf.add_argument("--loss")
+    clf.set_defaults(run=_classify)
     args = parser.parse_args(argv)
     args.run(args)
     return 0

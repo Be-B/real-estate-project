@@ -20,6 +20,7 @@ analysis = [
   "scikit-learn>=1.6,<2",
   "scipy>=1.15,<2",
   "statsmodels>=0.14,<1",
+  "matplotlib>=3.9,<4",
 ]
 # Local classifiers (docs/protocol.md §5). The index is computed only from these.
 models = [

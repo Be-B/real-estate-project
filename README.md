@@ -8,10 +8,13 @@
 - LLM 파일럿 보고(집계만): [`docs/pilot-report.md`](docs/pilot-report.md)
 - LLM 본 배치 보고(집계만): [`docs/main-batch-report.md`](docs/main-batch-report.md)
 - LLM 라벨 비용 추정: [`docs/cost-estimate.md`](docs/cost-estimate.md)
+- AI 골드 채점(AI 기준): [`docs/gold-score-report.md`](docs/gold-score-report.md)
+- 로컬 분류모형 보고·동결(AI·LLM 기준): [`docs/classifier-report.md`](docs/classifier-report.md)
+- **결과(지수·RQ1–RQ6, 탐색적): [`docs/results.md`](docs/results.md)**
 
 ## 원칙
 
-- 지수는 **로컬 모형**(KLUE-RoBERTa 미세조정, 맥 MPS)으로만 만듭니다. LLM은 학습·검증 라벨 생성에만 쓰고, 유료 호출은 사용자 승인 후에만 합니다(파일럿·본 배치 2026-12-04 실행, 누적 $27.75; 라벨은 사람 골드 관문 통과 후에만 학습에 씀).
+- 지수는 **로컬 모형**(KLUE-RoBERTa 미세조정, 맥 MPS)으로만 만듭니다. LLM은 학습·검증 라벨 생성에만 쓰고, 유료 호출은 사용자 승인 후에만 합니다(파일럿·본 배치 2026-12-04 실행, 누적 $27.75; 라벨은 AI 골드 관문(§12) 통과 후 학습에 씀).
 - 결과를 계산하기 전에 계획과 코드를 커밋합니다. 계획 변경은 날짜를 붙여 덧붙입니다.
 - 기사 원문·제목·식별자·라벨·KB 원 값은 git에 넣지 않습니다(`data/`, `artifacts/`는 git 제외).
 
@@ -43,6 +46,12 @@ uv run housing-nsi pilot score --labeler ai:claude-opus-5-5 --workbook data/gold
 uv run housing-nsi main run --cap-usd 300   # 본 배치: 청크 제출·수거, 재실행하면 이어서(미완료 항목만)
 uv run housing-nsi main status       # 완료·진행 중·남은 항목, 누적 비용
 uv run housing-nsi main analyze      # 파싱률·변형별/기간별 분포·변형 간 분포 검정·비용
+
+# 로컬 모형·지수·검증 (유료 호출 없음; 순서는 docs/results.md §12)
+uv run housing-nsi score prepare
+uv run housing-nsi classify train|evaluate|freeze
+uv run housing-nsi score run && uv run housing-nsi score index
+uv run housing-nsi validate rq2|rq5|weekly|rq6|summary|figures
 ```
 
 `goldset`과 `llm-sample`은 재수집이 끝나기 전에는 실행을 거부하고, 이미 만든 폴더를 덮어쓰지 않습니다.
@@ -62,4 +71,13 @@ src/housing_nsi/
   llm.py         Anthropic API: 토큰 계산, 배치 제출·수거, 비용 상한
   agreement.py   프롬프트 간 κ, 다수결, 사람 골드 채점(관문)
   mainbatch.py   본 배치: 청크·원장·상한 검사·결제 오류 중단, 분석
+  classify.py    ③④⑥ KLUE-RoBERTa 학습(MiLe·focal·CE), τ 규칙, 지표, TF-IDF 기준선
+  evaluate.py    OOT 평가(AI·LLM 기준), 동결 기록
+  score.py       코퍼스 과제별 청크 점수, 지수 산출
+  districts.py   구 배정(term_project 부록 F 주 규칙)
+  market.py      KB·거래량·기준금리 읽기(읽기 전용)
+  validate.py    §7 통계: 선행 상관·그레인저·LP·확장창 예측·DM-HLN·위약
+  analysis.py    RQ2–RQ6 실행기
+  figures.py     발표용 그림(집계만)
+  report.py      집계 JSON → 마크다운 표
 ```

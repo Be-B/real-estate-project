@@ -266,7 +266,9 @@ def weekly() -> dict:
     news["week_end"] = pd.to_datetime(news.week_end)
     kb = market.kb_weekly_seoul()
     # KB survey dated d (Monday) ↔ the news week ending the day before (Sunday).
-    kb_week_end = (kb.index - pd.Timedelta(days=1)).normalize()
+    # (Survey dates are Mondays, a few Tuesdays: take the last Sunday before the survey date.)
+    day_before = (kb.index - pd.Timedelta(days=1)).normalize()
+    kb_week_end = day_before - pd.to_timedelta((day_before.dayofweek + 1) % 7, unit="D")
     survey = pd.Series(kb.buyer_superiority.to_numpy(), index=kb_week_end)
     frame = news.set_index("week_end")[["nsi"]].join(survey.rename("buyer"), how="inner")
     frame = frame.loc["2014-01-01":"2026-11-30"].dropna()

@@ -48,7 +48,8 @@ HEADLINE = [
     "§9 R8_N+ wide",
 ]
 MEASURE_KEYS = ("measure", "article_rule", "tau", "labels", "scope_articles", "measure_articles",
-                "share_of_scope", "months", "index_stats", "seoul_reproduction",
+                "share_of_scope", "months", "index_stats", "reproduction_on_housing_nsi_set",
+                "article_set_check", "original_set_vs_housing_nsi_monthly",
                 "gu_comparison_with_housing_nsi", "inputs_sha256")  # fmt: skip
 
 

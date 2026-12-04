@@ -183,3 +183,21 @@ def test_filter_contrast_is_nsi_minus_nsiu_error():
     out = b.filter_contrast(nsi, nsiu, "N", 1)
     assert out["nsi_minus_nsiu"] == pytest.approx(-0.2)
     assert out["mae_nsi"] == pytest.approx(0.1) and out["mae_nsiu"] == pytest.approx(0.3)
+
+
+def test_own_set_reproduction_and_article_set_check(monkeypatch):
+    labels = b.article_labels(_scores(), tau=0.8)
+    corpus = pd.DataFrame({"article_id": list("abcde"), "month": ["2020-01"] * 3 + ["2020-02"] * 2})
+    # NSI: 2020-01 relevant a(+1), b(-1); 2020-02 relevant d(-1), e(+1).
+    monthly = pd.DataFrame({"month": ["2020-01", "2020-02"], "nsi_raw": [0.0, 0.0],
+                            "nsi_n": [2, 2]})  # fmt: skip
+    months = ["2020-01", "2020-02"]
+    assert b.own_set_reproduction(labels, corpus, monthly, "NSI", months)["passed"]
+    monthly.loc[0, "nsi_raw"] = 0.1
+    assert not b.own_set_reproduction(labels, corpus, monthly, "NSI", months)["passed"]
+    monkeypatch.setattr(b, "EXPECTED_DROPPED_MONTHS", ["2020-02"])
+    scope = corpus.iloc[:4]
+    assert b.article_set_check(scope, corpus, months)["passed"]
+    shifted = scope.assign(month=["2020-01", "2020-01", "2020-02", "2020-02"])
+    assert not b.article_set_check(shifted, corpus, months)["passed"]
+    assert not b.article_set_check(corpus, corpus, months)["passed"]

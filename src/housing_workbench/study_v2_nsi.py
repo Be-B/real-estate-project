@@ -45,13 +45,17 @@ SCORES = NSI_REPO / "data/scores-v1/scores_private.parquet"
 SCORES_SUMMARY = NSI_REPO / "data/scores-v1/summary.json"
 NSI_MONTHLY = NSI_REPO / "data/index-v1/monthly_private.csv"
 NSI_GU = NSI_REPO / "data/index-v1/gu_monthly_private.csv"
+NSI_CORPUS = NSI_REPO / "data/scores-v1/corpus_private.parquet"
 # §14.1: sha256 recorded in the protocol; a different file stops the run.
 INPUT_SHA256 = {
     SCORES: "91f9f4fe9b2619a66cde32e58f24e8970ffa0b9160bf38a06044a1c6ff2263bd",
     SCORES_SUMMARY: "a6c33011396db3a19ea76e0996a71a91746d1c87cc85207c13042de8614335e0",
     NSI_MONTHLY: "056ef50dc670f40f011a3050fdc436817dedf8ee350e75813b9b1d6f12191938",
     NSI_GU: "55e3117b889f1565f95a257aa9fd63a53a9e71bc367081d21daaff8af80356d8",
+    NSI_CORPUS: "8cdc6be44fd888f82a55f661f68cda785d56e39eb4a4c1a51712ee70985a1091",  # §14.10
 }
+# §14.10: the near-duplicate articles housing-nsi keeps and the original v2 loader drops.
+EXPECTED_DROPPED_MONTHS = ["2014-07", "2014-12", "2014-12", "2015-01"]
 FILES_LIST = Path("tmp/x13_files.txt")
 DICTIONARY = Path("data/reference/seoul_dong_to_gu.csv")
 MEASURES = {
@@ -159,7 +163,8 @@ def measure_scope(scope: pd.DataFrame, labels: pd.DataFrame, name: str) -> pd.Da
 
 
 def seoul_reproduction(index: pd.DataFrame, monthly: pd.DataFrame, name: str) -> dict:
-    """Rebuilt Seoul raw index and counts vs housing-nsi ``monthly_private.csv`` (§14.4)."""
+    """Rebuilt Seoul raw index and counts vs housing-nsi ``monthly_private.csv`` (§14.4;
+    reported only since §14.10, the original set lacks 4 near-duplicate articles)."""
     raw_col, n_col = REFERENCE_COLUMNS[name]
     seoul = index.groupby("month")[["seoul_tone", "seoul_count"]].first()
     reference = monthly.set_index("month").reindex(seoul.index)
@@ -173,6 +178,53 @@ def seoul_reproduction(index: pd.DataFrame, monthly: pd.DataFrame, name: str) ->
         "passed": bool(
             reference[raw_col].notna().all() and diff.max() <= TOLERANCE and counts_equal
         ),  # fmt: skip
+    }
+
+
+def own_set_reproduction(
+    labels: pd.DataFrame, corpus: pd.DataFrame, monthly: pd.DataFrame, name: str, months
+) -> dict:
+    """§14.10 check 1: the label rule and formula on housing-nsi's own article set
+    (``corpus``: article_id, month) reproduce ``monthly_private.csv`` exactly."""
+    raw_col, n_col = REFERENCE_COLUMNS[name]
+    frame = corpus.loc[corpus.month.isin(months), ["article_id", "month"]].merge(
+        labels, on="article_id", how="left", validate="one_to_one"
+    )
+    if frame.s.isna().any():
+        raise ValueError("housing-nsi 코퍼스에 점수가 없는 기사가 있습니다.")
+    part = frame.loc[measure_mask(frame, name)]
+    own = part.groupby("month").s.agg(["mean", "size"]).reindex(months)
+    reference = monthly.set_index("month").reindex(months)
+    diff = (own["mean"] - reference[raw_col]).abs()
+    counts_equal = bool((own["size"].to_numpy() == reference[n_col].to_numpy()).all())
+    return {
+        "months": len(months),
+        "reference_columns": [raw_col, n_col],
+        "max_abs_raw_difference": float(diff.max()),
+        "counts_equal": counts_equal,
+        "passed": bool(diff.notna().all() and diff.max() <= TOLERANCE and counts_equal),
+    }
+
+
+def article_set_check(scope: pd.DataFrame, corpus: pd.DataFrame, months) -> dict:
+    """§14.10 check 2: original set = housing-nsi set minus the 4 near-duplicates, same months."""
+    reference = corpus.loc[corpus.month.isin(months), ["article_id", "month"]]
+    merged = scope[["article_id", "month"]].merge(
+        reference, on="article_id", how="outer", suffixes=("", "_nsi"), indicator=True
+    )
+    only_original = int(merged._merge.eq("left_only").sum())
+    dropped = sorted(merged.loc[merged._merge.eq("right_only"), "month_nsi"].tolist())
+    both = merged.loc[merged._merge.eq("both")]
+    month_mismatch = int((both.month != both.month_nsi).sum())
+    return {
+        "original_articles": int(len(scope)),
+        "housing_nsi_articles": int(len(reference)),
+        "only_in_original": only_original,
+        "only_in_housing_nsi_months": dropped,
+        "shared_month_mismatches": month_mismatch,
+        "passed": bool(
+            only_original == 0 and month_mismatch == 0 and dropped == EXPECTED_DROPPED_MONTHS
+        ),
     }
 
 
@@ -222,13 +274,18 @@ def _stage_measures(args) -> None:
     scope = assigned_scope(FILES_LIST, DICTIONARY)
     monthly = pd.read_csv(NSI_MONTHLY, dtype={"month": str})
     gu = pd.read_csv(NSI_GU, dtype={"gu_code": str, "month": str})
+    corpus = pd.read_parquet(NSI_CORPUS, columns=["article_id", "month"])
     months = _months()
+    set_check = article_set_check(scope, corpus, months)
+    if not set_check["passed"]:
+        raise ValueError(f"기사 묶음 점검(§14.10-2) 실패: {set_check}")
     for name in args.names:
+        own = own_set_reproduction(labels, corpus, monthly, name, months)
+        if not own["passed"]:
+            raise ValueError(f"{name} 라벨·산식 점검(§14.10-1) 실패: {own}")
         part = measure_scope(scope, labels, name)
         index, stats = build_index(part, months)
-        check = seoul_reproduction(index, monthly, name)
-        if not check["passed"]:
-            raise ValueError(f"{name} 서울 원계열이 housing-nsi 월 지수와 다릅니다: {check}")
+        check = seoul_reproduction(index, monthly, name)  # reported, not enforced (§14.10)
         output = MEASURES[name]
         output.mkdir(parents=True)
         index.to_csv(output / "district_month_index.csv", index=False)
@@ -247,7 +304,9 @@ def _stage_measures(args) -> None:
             "share_of_scope": float(len(part) / len(scope)),
             "months": [months[0], months[-1]],
             "index_stats": stats,
-            "seoul_reproduction": check,
+            "reproduction_on_housing_nsi_set": own,
+            "article_set_check": set_check,
+            "original_set_vs_housing_nsi_monthly": check,
             "gu_comparison_with_housing_nsi": gu_comparison(index, gu, name),
             "files_list_sha256": sha256(FILES_LIST),
             "dictionary_sha256": sha256(DICTIONARY),
@@ -260,7 +319,8 @@ def _stage_measures(args) -> None:
         }
         v2._write_json(output / "summary.json", summary)
         print(name, json.dumps({k: summary[k] for k in ("measure_articles", "index_stats",
-              "seoul_reproduction", "gu_comparison_with_housing_nsi")}, ensure_ascii=False))  # fmt: skip
+              "reproduction_on_housing_nsi_set", "original_set_vs_housing_nsi_monthly",
+              "gu_comparison_with_housing_nsi")}, ensure_ascii=False))  # fmt: skip
 
 
 # ---------------------------------------------------------------------------- stages in a workspace

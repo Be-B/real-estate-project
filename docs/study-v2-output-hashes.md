@@ -108,3 +108,14 @@ ce296a5cba1b8849f8dc31d825693f197a172913ccd6e99e0f9cfbe4e9d8b12b data/processed/
 834bd8e2b613a0228a44f1e630bb7aaf17abef2fc9b47dfee2dd55457622eb66 data/processed/label-kit-v3/kit_summary.json
 024f960f1170aed4ce0ab686183f71e813ea5590cc1c2c42e979df6e846ac72d data/processed/label-kit-v3/뉴스제목+발췌-라벨링.xlsx
 ```
+
+## §13.6 AI-label scoring (recorded 2026-12-04; amendment 5cef2bb/760a4f1, scorer e242541)
+
+Labels by `claude-opus-5-5` in-session subagents (not human). The blank kit files above are unchanged (same hashes). The scores JSON records `labeler: ai:claude-opus-5-5`; its bootstrap CIs use seed 42.
+
+```
+99afe4e60fb72a5c3810c8b9c2d3bf5dd467f2690971d4cc988f13ccf45b30f9 data/processed/label-kit-v3/ai_labels/opus_part1.csv
+9bf834acfc1df7956f336b4207aedad681014eb6dcf5ca0249c4248b1687691a data/processed/label-kit-v3/ai_labels/opus_part2.csv
+e38738ee0e066db69228b62e7212d6ef4c649b7f847d1aa9cdc76e7c9a13d5ac data/processed/label-kit-v3/뉴스제목+발췌-라벨링_AI라벨-opus.xlsx
+c89f82f17895dc8e7252a8d9ca5074db11f97a2f3fac97fee1c79f8ef32f6530 data/processed/x13/label_scores_ai-claude-opus-5-5.json
+```

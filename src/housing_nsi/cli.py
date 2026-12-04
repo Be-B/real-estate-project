@@ -265,6 +265,8 @@ def _score(args) -> None:
         result = score.prepare_corpus()
     elif args.action == "run":
         result = score.score_corpus(evaluate.load_freeze())
+    elif args.action == "task":
+        result = score.score_task(args.task, args.run_name)
     elif args.action == "index":
         result = score.build_index(evaluate.load_freeze())
     print(json.dumps(result, ensure_ascii=False, indent=1, default=str))
@@ -324,7 +326,9 @@ def main(argv: list[str] | None = None) -> int:
     clf.add_argument("--loss")
     clf.set_defaults(run=_classify)
     sc = commands.add_parser("score")
-    sc.add_argument("action", choices=["prepare", "run", "index"])
+    sc.add_argument("action", choices=["prepare", "run", "task", "index"])
+    sc.add_argument("--task", choices=["relevance", "sentiment"])
+    sc.add_argument("--run-name", help="task: data/models-v1 아래 실행 이름 (동결 전 선행 점수)")
     sc.set_defaults(run=_score)
     val = commands.add_parser("validate")
     val.add_argument("action", choices=["rq2", "rq5", "rq6", "weekly", "summary", "figures"])

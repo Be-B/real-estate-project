@@ -270,6 +270,21 @@ def _score(args) -> None:
     print(json.dumps(result, ensure_ascii=False, indent=1, default=str))
 
 
+def _validate(args) -> None:
+    from housing_nsi import analysis, classify, evaluate, figures
+
+    classify.setup_logging(f"validate-{args.action}")
+    if not evaluate.FREEZE_FILE.is_file():
+        raise SystemExit("모형 동결 기록이 없습니다 (protocol §5: 동결 커밋 후에만 KB 결합).")
+    runs = {"rq2": analysis.rq2, "rq5": analysis.rq5, "weekly": analysis.weekly,
+            "summary": analysis.summary, "figures": figures.make_all}  # fmt: skip
+    if args.action == "rq6":
+        result = analysis.rq6(n_jobs=args.jobs, placebo=not args.no_placebo)
+    else:
+        result = runs[args.action]()
+    print(json.dumps(result, ensure_ascii=False, default=str)[:3000])
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="housing-nsi")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -311,6 +326,11 @@ def main(argv: list[str] | None = None) -> int:
     sc = commands.add_parser("score")
     sc.add_argument("action", choices=["prepare", "run", "index"])
     sc.set_defaults(run=_score)
+    val = commands.add_parser("validate")
+    val.add_argument("action", choices=["rq2", "rq5", "rq6", "weekly", "summary", "figures"])
+    val.add_argument("--jobs", type=int, default=6)
+    val.add_argument("--no-placebo", action="store_true")
+    val.set_defaults(run=_validate)
     args = parser.parse_args(argv)
     args.run(args)
     return 0

@@ -4,8 +4,12 @@ Inter-prompt agreement (no human labels needed): Fleiss κ over the four prompt 
 pairwise Cohen κ, for each task. Time and sentiment are only defined for 포함 items, so their
 κ is computed on items every compared variant labelled 포함 (reported with n).
 
-Gold scorer: LLM labels (each variant and the majority vote) against the human gold workbook.
+Gold scorer: LLM labels (each variant and the majority vote) against the gold workbook.
 Gates (protocol §4.3): relevance κ ≥ 0.6 and sentiment κ ≥ 0.5, else stop before the main batch.
+
+Labeler kind (protocol §12): the gold may be human or AI (``ai:<model>``). Every score records
+it; AI gold lives only in a marked copy (``…_AI라벨-….xlsx`` with a 라벨러 sheet) and its scores
+are "AI(<model>) 기준 일치도", never "사람 기준 정확도".
 """
 
 from __future__ import annotations
@@ -133,7 +137,170 @@ def majority_summary(majority: pd.DataFrame) -> dict:
     }
 
 
-# ------------------------------------------------------------------ human gold scorer
+# ------------------------------------------------------------------ labeler kind
+
+LABELER_SHEET = "라벨러"
+_MODEL_CHARS = set("abcdefghijklmnopqrstuvwxyz0123456789.-_")
+AI_PART_COLUMNS = ["id", "relevance", "time", "sentiment", "memo"]
+
+
+def parse_labeler(value: str) -> str:
+    """``human`` or ``ai:<model>`` (lower-case model id)."""
+    value = (value or "").strip()
+    model = value.removeprefix("ai:")
+    if value == "human" or (value.startswith("ai:") and model and set(model) <= _MODEL_CHARS):
+        return value
+    raise ValueError(f"--labeler는 human 또는 ai:<모델 id>여야 합니다: {value!r}")
+
+
+def labeler_fields(labeler: str) -> dict:
+    labeler = parse_labeler(labeler)
+    ai = labeler != "human"
+    basis = f"AI({labeler.removeprefix('ai:')}) 기준" if ai else "사람 기준"
+    out = {
+        "labeler": labeler,
+        "labeler_kind": "ai" if ai else "human",
+        "basis": basis,
+        "metric_wording": f"{basis} 일치도" if ai else "사람 기준 정확도",
+        "human_validation": not ai,
+    }
+    if ai:
+        out["gate_note"] = (
+            "관문 기준은 §4.3 그대로지만 AI 골드로 통과한 것은 사람 골드보다 약한 근거입니다 "
+            "(같은 회사 계열 모델이라 오류가 상관되어 일치도가 부풀려질 수 있음, protocol §12)."
+        )
+    return out
+
+
+def labeler_slug(labeler: str) -> str:
+    return parse_labeler(labeler).replace(":", "-")
+
+
+def workbook_labeler(path: Path) -> str:
+    """The labeler written in the workbook's 라벨러 sheet (A1); ``human`` when there is none."""
+    from openpyxl import load_workbook
+
+    book = load_workbook(path, read_only=True, data_only=True)
+    if LABELER_SHEET not in book.sheetnames:
+        return "human"
+    return parse_labeler(str(book[LABELER_SHEET]["A1"].value or ""))
+
+
+def check_workbook_labeler(path: Path, labeler: str) -> None:
+    found = workbook_labeler(path)
+    if found != parse_labeler(labeler):
+        raise ValueError(
+            f"{Path(path).name}의 라벨러는 {found}인데 --labeler {labeler}로 채점하려 했습니다."
+        )
+
+
+def read_ai_parts(paths, ids) -> tuple[pd.DataFrame, dict]:
+    """AI gold part files → one frame of id/relevance/time/sentiment/memo.
+
+    Refuses missing/extra/duplicate ids, unknown values, and 포함 rows without time or
+    sentiment. Time/sentiment written on 제외 rows are blanked (the guideline leaves them empty)
+    and counted in the returned notes."""
+    frames = []
+    for path in paths:
+        frame = pd.read_csv(path, dtype=str, encoding="utf-8-sig", keep_default_na=False)
+        frame.columns = [c.strip() for c in frame.columns]
+        if not set(AI_PART_COLUMNS) <= set(frame.columns):
+            raise ValueError(f"{Path(path).name}: 열이 {AI_PART_COLUMNS}가 아닙니다.")
+        frame = frame[AI_PART_COLUMNS].map(lambda v: v.strip() if isinstance(v, str) else v)
+        frames.append(frame)
+    df = pd.concat(frames, ignore_index=True)
+    problems = []
+    if df.id.duplicated().any():
+        problems.append(f"중복 id {int(df.id.duplicated().sum())}개")
+    missing, extra = set(ids) - set(df.id), set(df.id) - set(ids)
+    if missing:
+        problems.append(f"빠진 id {len(missing)}개")
+    if extra:
+        problems.append(f"키에 없는 id {len(extra)}개")
+    if (~df.relevance.isin(RELEVANCE)).any():
+        problems.append(f"관련성 값 오류 {int((~df.relevance.isin(RELEVANCE)).sum())}개")
+    inc = df.relevance == "포함"
+    for task, cats in (("time", TIME), ("sentiment", SENTIMENT)):
+        bad = inc & ~df[task].isin(cats)
+        bad |= ~inc & (df[task] != "") & ~df[task].isin(cats)
+        if bad.any():
+            problems.append(f"{task} 값 오류 {int(bad.sum())}개")
+    if problems:
+        raise ValueError("AI 골드 라벨 파일 오류: " + "; ".join(problems))
+    excluded_filled = int((~inc & ((df.time != "") | (df.sentiment != ""))).sum())
+    df.loc[~inc, ["time", "sentiment"]] = ""
+    df = df.where(df != "", None)
+    return df.reset_index(drop=True), {
+        "excluded_rows_with_time_or_sentiment_blanked": excluded_filled
+    }
+
+
+AI_WORKBOOK_COLUMNS = {"관련성": "relevance", "시점": "time", "감성": "sentiment", "메모": "memo"}
+
+
+def write_ai_workbook(original: Path, labels: pd.DataFrame, dest: Path, labeler: str) -> None:
+    """Copy of the blank gold workbook with AI labels and a 라벨러 marker sheet.
+
+    Never writes the original or a file without ``AI라벨`` in its name; refuses a source that
+    already holds labels (so human labels are never mixed with AI labels)."""
+    from openpyxl import load_workbook
+
+    labeler = parse_labeler(labeler)
+    if labeler == "human":
+        raise ValueError("AI 골드 사본에는 ai:<모델> 라벨러가 필요합니다.")
+    original, dest = Path(original), Path(dest)
+    if dest.resolve() == original.resolve() or "AI라벨" not in dest.name:
+        raise ValueError(f"AI 라벨은 원본이 아닌 'AI라벨' 사본에만 씁니다: {dest.name}")
+    book = load_workbook(original)
+    if LABELER_SHEET in book.sheetnames:
+        raise ValueError(f"{original.name}은 이미 라벨러 표시가 있는 사본입니다.")
+    sheet = book["라벨링"]
+    header = [c.value for c in sheet[1]]
+    cols = {name: header.index(name) + 1 for name in AI_WORKBOOK_COLUMNS}
+    by_id = labels.set_index("id")
+    seen = set()
+    for row in range(2, sheet.max_row + 1):
+        item = sheet.cell(row=row, column=1).value
+        if item is None:
+            continue
+        if any(sheet.cell(row=row, column=c).value not in (None, "") for c in cols.values()):
+            raise ValueError(
+                f"{original.name}에 이미 라벨이 있습니다. 빈 원본에서만 사본을 만듭니다."
+            )
+        if item not in by_id.index:
+            raise ValueError(f"{original.name}의 id가 AI 라벨에 없습니다.")
+        for name, source in AI_WORKBOOK_COLUMNS.items():
+            value = by_id.at[item, source]
+            sheet.cell(row=row, column=cols[name]).value = (
+                value if isinstance(value, str) and value else None
+            )
+        seen.add(item)
+    if seen != set(by_id.index):
+        raise ValueError("워크북 id와 AI 라벨 id가 다릅니다.")
+    marker = book.create_sheet(LABELER_SHEET, 0)
+    marker["A1"] = labeler
+    marker["A2"] = (
+        f"이 파일의 골드 라벨은 사람이 아니라 AI({labeler.removeprefix('ai:')})가 붙였습니다. "
+        "채점 결과는 AI 기준 일치도이며 사람 기준 정확도가 아닙니다(protocol §12)."
+    )
+    marker.column_dimensions["A"].width = 110
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    book.save(dest)
+
+
+def ai_workbook_path(original: Path, labeler: str) -> Path:
+    model = parse_labeler(labeler).removeprefix("ai:")
+    short = model.split("-")[1] if model.startswith("claude-") and "-" in model else model
+    return Path(original).with_name(f"{Path(original).stem}_AI라벨-{short}.xlsx")
+
+
+def gold_score_path(directory: Path, labeler: str) -> Path:
+    labeler = parse_labeler(labeler)
+    name = "gold_score.json" if labeler == "human" else f"gold_score_{labeler_slug(labeler)}.json"
+    return Path(directory) / name
+
+
+# ------------------------------------------------------------------ gold scorer
 
 GOLD_COLUMNS = {
     "id": "id",
@@ -215,9 +382,12 @@ def _binary_acc(frame: pd.DataFrame, part: str) -> float | None:
     return round(float((g == p).mean()), 3)
 
 
-def score_pilot(gold: pd.DataFrame, labels: pd.DataFrame, key: pd.DataFrame | None = None) -> dict:
+def score_pilot(
+    gold: pd.DataFrame, labels: pd.DataFrame, key: pd.DataFrame | None = None, *, labeler: str
+) -> dict:
     labelled = gold[gold.relevance.isin(RELEVANCE)]
-    result = {"gold_labelled": len(labelled), "gates": GATES, "by_variant": {}}
+    result = {**labeler_fields(labeler), "gold_labelled": len(labelled), "gates": GATES,
+              "by_variant": {}}  # fmt: skip
     for v in VARIANTS:
         pred = labels.loc[labels.variant == v, ["id", "relevance", "time", "sentiment"]]
         result["by_variant"][v] = score_against_gold(gold, pred, key)

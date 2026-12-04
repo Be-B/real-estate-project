@@ -152,10 +152,105 @@ def test_read_gold_and_score_pilot_roundtrip(tmp_path):
     rows = [(i, v, "포함", "현재", "긍정") for i in ("G1", "G3") for v in "ABCD"]
     rows += [("G2", v, "제외", None, None) for v in "ABCD"]
     key = pd.DataFrame({"id": ["G1", "G2", "G3"], "period": ["train", "oot", "oot"]})
-    score = agreement.score_pilot(gold, _labels(rows), key)
+    with pytest.raises(TypeError):
+        agreement.score_pilot(gold, _labels(rows), key)  # labeler is required
+    score = agreement.score_pilot(gold, _labels(rows), key, labeler="human")
+    assert score["labeler"] == "human" and score["basis"] == "사람 기준"
     assert score["gold_labelled"] == 2 and score["majority"]["n"] == 2
     assert score["by_variant"]["A"]["relevance"]["accuracy"] == 1.0
     assert set(score["majority"]["by_period"]) == {"train", "oot"}
+
+
+def test_labeler_fields_and_paths(tmp_path):
+    for bad in ("", "ai:", "AI:x", "sonnet", "ai:a b"):
+        with pytest.raises(ValueError):
+            agreement.parse_labeler(bad)
+    ai = agreement.labeler_fields("ai:claude-opus-5-5")
+    assert ai["basis"] == "AI(claude-opus-5-5) 기준" and ai["labeler_kind"] == "ai"
+    assert "사람" not in ai["metric_wording"] and "약한 근거" in ai["gate_note"]
+    assert "gate_note" not in agreement.labeler_fields("human")
+    assert agreement.gold_score_path(tmp_path, "human").name == "gold_score.json"
+    assert agreement.gold_score_path(tmp_path, "ai:claude-opus-5-5").name == (
+        "gold_score_ai-claude-opus-5-5.json"
+    )
+    assert agreement.ai_workbook_path(tmp_path / "골드.xlsx", "ai:claude-opus-5-5").name == (
+        "골드_AI라벨-opus.xlsx"
+    )
+
+
+def _write_parts(tmp_path, chunks):
+    paths = []
+    for k, rows in enumerate(chunks, start=1):
+        path = tmp_path / f"opus_part{k}.csv"
+        pd.DataFrame(rows, columns=agreement.AI_PART_COLUMNS).to_csv(path, index=False)
+        paths.append(path)
+    return paths
+
+
+def test_read_ai_parts_validates(tmp_path):
+    ids = {"G1", "G2", "G3"}
+    good = _write_parts(tmp_path, [[("G1", "포함", "현재", "긍정", ""), ("G2", "제외", "", "중립", "")],
+                                   [("G3", "포함", "현재+미래", "부정", "애매")]])  # fmt: skip
+    labels, notes = agreement.read_ai_parts(good, ids)
+    assert notes["excluded_rows_with_time_or_sentiment_blanked"] == 1
+    assert pd.isna(labels.set_index("id").loc["G2", "sentiment"])
+    assert labels.set_index("id").loc["G3", "time"] == "현재+미래"
+    with pytest.raises(ValueError, match="빠진 id 1개"):
+        agreement.read_ai_parts(good[:1], ids)
+    bad = _write_parts(tmp_path, [[("G1", "포함", "", "긍정", ""), ("G2", "포함?", "", "", ""),
+                                   ("G3", "포함", "현재", "좋음", ""), ("G4", "제외", "", "", "")]])  # fmt: skip
+    with pytest.raises(ValueError) as err:
+        agreement.read_ai_parts(bad, ids)
+    for part in (
+        "키에 없는 id 1개",
+        "관련성 값 오류 1개",
+        "time 값 오류 1개",
+        "sentiment 값 오류 1개",
+    ):
+        assert part in str(err.value)
+
+
+def test_ai_workbook_copy_marked_and_score_checks_labeler(tmp_path):
+    from openpyxl import Workbook
+
+    book = Workbook()
+    sheet = book.active
+    sheet.title = "라벨링"
+    sheet.append(["id", "날짜", "제목", "본문 발췌", "관련성", "시점", "감성", "메모"])
+    for i in ("G1", "G2"):
+        sheet.append([i, "2021-01-01", "t", "e", None, None, None, None])
+    original = tmp_path / "골드.xlsx"
+    book.save(original)
+    before = original.read_bytes()
+    labels = pd.DataFrame({"id": ["G1", "G2"], "relevance": ["포함", "제외"], "time": ["미래", None],
+                           "sentiment": ["부정", None], "memo": [None, "m"]})  # fmt: skip
+    with pytest.raises(ValueError, match="AI라벨"):
+        agreement.write_ai_workbook(original, labels, original, "ai:claude-opus-5-5")
+    with pytest.raises(ValueError, match="AI라벨"):
+        agreement.write_ai_workbook(original, labels, tmp_path / "copy.xlsx", "ai:claude-opus-5-5")
+    dest = agreement.ai_workbook_path(original, "ai:claude-opus-5-5")
+    agreement.write_ai_workbook(original, labels, dest, "ai:claude-opus-5-5")
+    assert original.read_bytes() == before
+    assert agreement.workbook_labeler(original) == "human"
+    assert agreement.workbook_labeler(dest) == "ai:claude-opus-5-5"
+    agreement.check_workbook_labeler(dest, "ai:claude-opus-5-5")
+    with pytest.raises(ValueError, match="라벨러는 ai:claude-opus-5-5"):
+        agreement.check_workbook_labeler(dest, "human")
+    with pytest.raises(ValueError, match="라벨러는 human"):
+        agreement.check_workbook_labeler(original, "ai:claude-opus-5-5")
+    gold = agreement.read_gold(dest)
+    assert gold.relevance.tolist() == ["포함", "제외"] and gold.time[0] == "미래"
+    with pytest.raises(ValueError, match="이미"):
+        agreement.write_ai_workbook(dest, labels, tmp_path / "x_AI라벨.xlsx", "ai:claude-opus-5-5")
+
+
+def test_pilot_score_requires_labeler():
+    from housing_nsi import cli
+
+    with pytest.raises(SystemExit, match="--labeler"):
+        cli.main(["pilot", "score"])
+    with pytest.raises(SystemExit):
+        cli.main(["ai-gold", "--parts", "x.csv"])
 
 
 # ------------------------------------------------------------------ main batch ledger

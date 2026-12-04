@@ -37,7 +37,9 @@ uv run housing-nsi pilot smoke       # 변형별 1회 표준 호출로 요청 �
 uv run housing-nsi pilot submit --cap-usd 15   # 전 요청 토큰 계산 → 최대 비용이 상한 넘으면 중단
 uv run housing-nsi pilot wait        # 5분 간격 폴링 → 결과 저장(data/pilot-v1/)
 uv run housing-nsi pilot analyze     # 파싱률·분포·프롬프트 간 κ·다수결·실제 비용
-uv run housing-nsi pilot score --workbook ~/Desktop/부동산NSI-골드라벨.xlsx   # 사람 골드 대비 채점·관문
+uv run housing-nsi pilot score --labeler human --workbook ~/Desktop/부동산NSI-골드라벨.xlsx   # 사람 골드 대비 채점·관문
+uv run housing-nsi ai-gold --labeler ai:claude-opus-5-5 --parts data/goldset-v1/ai_labels/opus_part{1,2,3}.csv   # AI 골드 → 표시된 워크북 사본(§12)
+uv run housing-nsi pilot score --labeler ai:claude-opus-5-5 --workbook data/goldset-v1/부동산NSI-골드라벨_AI라벨-opus.xlsx   # AI 기준 일치도(사람 기준 아님)
 uv run housing-nsi main run --cap-usd 300   # 본 배치: 청크 제출·수거, 재실행하면 이어서(미완료 항목만)
 uv run housing-nsi main status       # 완료·진행 중·남은 항목, 누적 비용
 uv run housing-nsi main analyze      # 파싱률·변형별/기간별 분포·변형 간 분포 검정·비용

@@ -4,7 +4,9 @@ housing-nsi status                 # is the term_project re-download complete?
 housing-nsi goldset [--copy-to P]  # human gold-set workbook (refuses until complete)
 housing-nsi llm-sample             # LLM-annotation sample manifest + size statistics
 housing-nsi cost                   # cost scenarios from the manifest statistics
-housing-nsi pilot calibrate|smoke|submit|wait|analyze|score   # annotator pilot (paid, approved)
+housing-nsi pilot calibrate|smoke|submit|wait|analyze   # annotator pilot (paid, approved)
+housing-nsi pilot score --labeler human|ai:<model> [--workbook P]   # LLM vs gold (no API call)
+housing-nsi ai-gold --labeler ai:<model> --parts CSV...   # AI gold → marked workbook copy
 """
 
 from __future__ import annotations
@@ -152,16 +154,62 @@ def _pilot(args) -> None:
     elif args.action == "score":
         import pandas as pd
 
+        if not args.labeler:
+            raise SystemExit("pilot score에는 --labeler human 또는 ai:<모델>이 필요합니다.")
+        try:
+            labeler = agreement.parse_labeler(args.labeler)
+            agreement.check_workbook_labeler(args.workbook, labeler)
+        except ValueError as err:
+            raise SystemExit(str(err)) from None
         gold = agreement.read_gold(args.workbook)
         labelled = int(gold.relevance.isin(agreement.RELEVANCE).sum())
         if labelled == 0:
             raise SystemExit(f"{args.workbook}: 관련성 라벨이 하나도 없습니다.")
         if labelled < len(gold):
             print(f"주의: {len(gold)}건 중 {labelled}건만 라벨됨 — 라벨된 항목만 채점합니다.")
-        key = pd.read_csv(config.GOLD_DIR / "key_private.csv", dtype=str)[["id", "period"]]
-        result = agreement.score_pilot(gold, llm.load_results(), key)
-        (out / "gold_score.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
+        key = pd.read_csv(config.GOLD_DIR / "key_private.csv", dtype=str)
+        labels = llm.load_results()
+        result = agreement.score_pilot(gold, labels, key[["id", "period"]], labeler=labeler)
+        population = json.loads((config.GOLD_DIR / "summary.json").read_text())
+        strata = key[["id", "period", "stratum"]]
+        cells = population["population_by_period_stratum"]
+        labelled = gold[gold.relevance.isin(agreement.RELEVANCE)]
+        result["include_share"] = {
+            "gold": agreement.include_by_stratum(labelled, strata, cells),
+            "llm_majority": agreement.include_by_stratum(
+                agreement.majority_vote(labels), strata, cells
+            ),
+        }
+        result["workbook_sha256"] = goldset._sha(args.workbook)
+        path = agreement.gold_score_path(out, labeler)
+        path.write_text(json.dumps(result, ensure_ascii=False, indent=1))
+        print(f"{result['basis']} → {path}")
     print(json.dumps(result, ensure_ascii=False, indent=1))
+
+
+def _ai_gold(args) -> None:
+    import pandas as pd
+
+    from housing_nsi import agreement
+
+    try:
+        labeler = agreement.parse_labeler(args.labeler)
+        if labeler == "human":
+            raise ValueError("ai-gold는 ai:<모델> 라벨러만 받습니다.")
+        key = pd.read_csv(config.GOLD_DIR / "key_private.csv", dtype=str)
+        labels, notes = agreement.read_ai_parts(args.parts, set(key.id))
+        dest = agreement.ai_workbook_path(config.GOLD_WORKBOOK, labeler)
+        agreement.write_ai_workbook(config.GOLD_WORKBOOK, labels, dest, labeler)
+    except ValueError as err:
+        raise SystemExit(str(err)) from None
+    inc = labels[labels.relevance == "포함"]
+    print(json.dumps({
+        "labeler": labeler, "items": len(labels), "workbook": dest.name,
+        "relevance": labels.relevance.value_counts().to_dict(),
+        "time": inc.time.value_counts().to_dict(),
+        "sentiment": inc.sentiment.value_counts().to_dict(),
+        "notes": notes, "sha256": goldset._sha(dest),
+    }, ensure_ascii=False))  # fmt: skip
 
 
 def _main_batch(args) -> None:
@@ -208,7 +256,12 @@ def main(argv: list[str] | None = None) -> int:
     pilot.add_argument("--interval", type=int, default=300)
     pilot.add_argument("--workbook", type=Path,
                        default=Path.home() / "Desktop" / "부동산NSI-골드라벨.xlsx")  # fmt: skip
+    pilot.add_argument("--labeler", help="score: human 또는 ai:<모델 id> (필수, 출력에 기록)")
     pilot.set_defaults(run=_pilot)
+    ai_gold = commands.add_parser("ai-gold")
+    ai_gold.add_argument("--labeler", required=True, help="ai:<모델 id>")
+    ai_gold.add_argument("--parts", type=Path, nargs="+", required=True)
+    ai_gold.set_defaults(run=_ai_gold)
     main_batch = commands.add_parser("main")
     main_batch.add_argument("action", choices=["run", "status", "analyze"])
     main_batch.add_argument("--cap-usd", type=float, default=300.0)

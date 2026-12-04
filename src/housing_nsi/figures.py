@@ -49,11 +49,17 @@ def fig_index(plt) -> str:
     fig, ax = plt.subplots(figsize=(10, 4.2))
     styles = [("nsi", "NSI (관련 기사 전체)", "-"), ("ensi", "ENSI (미래 시점)", "-"),
               ("cnsi", "CNSI (현재 시점)", "--"), ("nsi_u", "NSI-U (필터 없음)", ":")]  # fmt: skip
+    ends = []
     for (col, label, ls), color in zip(styles, SERIES, strict=True):
         y = monthly[col].rolling(3, min_periods=1).mean()
         ax.plot(x, y, color=color, linestyle=ls, label=label)
-        ax.annotate(label.split(" ")[0], (x.iloc[-1], y.iloc[-1]), xytext=(4, 0),
-                    textcoords="offset points", color=INK, fontsize=8, va="center")  # fmt: skip
+        ends.append([float(y.iloc[-1]), label.split(" ")[0]])
+    ends.sort()
+    for k in range(1, len(ends)):  # keep end labels at least 2.2 points apart
+        ends[k][0] = max(ends[k][0], ends[k - 1][0] + 2.2)
+    for yv, name in ends:
+        ax.annotate(name, (x.iloc[-1], yv), xytext=(4, 0), textcoords="offset points",
+                    color=INK, fontsize=8, va="center")  # fmt: skip
     ax.axhline(100, color=MUTED, linewidth=0.8)
     ax.axvspan(pd.Timestamp("2014-01-01"), pd.Timestamp("2019-12-31"), color=GRID, alpha=0.35,
                linewidth=0)  # fmt: skip
@@ -85,11 +91,11 @@ def fig_leadcorr(plt) -> str:
         ax.set_xlabel("뉴스 시차 i (개월)")
         ax.set_xticks(list(v.LAGS))
     axes[0].set_ylabel("corr(설문 t, 뉴스 t−i)")
-    axes[0].legend(loc="lower left", fontsize=8)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2, fontsize=8)
     fig.suptitle(
         "뉴스지수와 KB 설문 심리의 시차 상관 (정상성 변환 후)", fontweight="bold", color=INK
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     path = FIG_DIR / "lead_correlation.png"
     fig.savefig(path)
     plt.close(fig)
@@ -140,10 +146,10 @@ def fig_forecast(plt) -> str:
         ax.set_xticks(range(len(models)), list(models.values()))
         ax.set_title(f"h = {h}" + (" (나우캐스트, 탐색적)" if h == 0 else "개월"), fontsize=10)
     axes[0].set_ylabel("RMSE 개선율 (%)")
-    axes[0].legend(loc="lower left", fontsize=8)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=8)
     fig.suptitle("구별 아파트 가격 표본 외 예측: 뉴스 추가 효과 (95% 블록 부트스트랩)",
                  fontweight="bold", color=INK)  # fmt: skip
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     path = FIG_DIR / "forecast_improvement.png"
     fig.savefig(path)
     plt.close(fig)

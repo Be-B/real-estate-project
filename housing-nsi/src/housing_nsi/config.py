@@ -1,7 +1,7 @@
 """Paths and fixed constants (docs/protocol.md §3, §9).
 
-The source corpus lives in the sibling ``term_project`` repository and is read only: nothing in
-this package writes there. Private outputs go to this repository's git-ignored ``data/``.
+The source corpus lives in the parent ``term_project`` repository (this package sits in its
+``housing-nsi/`` folder since 2026-12-05) and is read only: nothing in this package writes there. Private outputs go to this repository's git-ignored ``data/``.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SOURCE = Path(os.environ.get("HOUSING_NSI_SOURCE", REPO.parent / "term_project")).resolve()
+SOURCE = Path(os.environ.get("HOUSING_NSI_SOURCE", REPO.parent)).resolve()
 WIDE_V2 = SOURCE / "data" / "raw" / "bigkinds-wide-v2"
 KB_DIR = SOURCE / "data" / "raw" / "kb"
 POLICY_EVENTS = SOURCE / "data" / "reference" / "policy_events.csv"

@@ -20,7 +20,7 @@
 
 ## 자료
 
-뉴스와 KB 자료는 형제 저장소 `../term_project`에서 **읽기만** 합니다(경로는 `HOUSING_NSI_SOURCE`로 바꿀 수 있음). 이 저장소는 그쪽에 아무것도 쓰지 않습니다.
+뉴스와 KB 자료는 상위 저장소(`term_project`, 2026-12-05부터 이 폴더는 그 안의 `housing-nsi/`)에서 **읽기만** 합니다(경로는 `HOUSING_NSI_SOURCE`로 바꿀 수 있음). 이 저장소는 그쪽에 아무것도 쓰지 않습니다.
 
 ## 사용
 
@@ -34,7 +34,7 @@ uv run housing-nsi llm-sample   # LLM 주석 표본 목록 + 길이 통계 (API 
 uv run housing-nsi cost         # 비용 시나리오 (API 호출 없음)
 
 # LLM 파일럿 (승인된 유료 호출; uv sync --extra llm --extra analysis)
-# 키: ANTHROPIC_API_KEY 환경변수, 또는 git 제외 .env(이 저장소 → ../term_project 순)
+# 키: ANTHROPIC_API_KEY 환경변수, 또는 git 제외 .env(이 폴더 → 상위 term_project 순)
 uv run housing-nsi pilot calibrate   # 무료 count_tokens로 글자당 토큰 실측
 uv run housing-nsi pilot smoke       # 변형별 1회 표준 호출로 요청 형식 확인
 uv run housing-nsi pilot submit --cap-usd 15   # 전 요청 토큰 계산 → 최대 비용이 상한 넘으면 중단

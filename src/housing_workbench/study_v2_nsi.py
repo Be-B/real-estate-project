@@ -2,7 +2,7 @@
 
 docs/study-v2-protocol.md §14 was committed before any stage below ran. The v2 design is
 unchanged; only the news measure is replaced by an index rebuilt from the housing-nsi
-article scores (read-only, ``../housing-nsi/data/scores-v1``):
+article scores (read-only, ``housing-nsi/data/scores-v1``):
 
 * NSI   relevant articles (p_rel >= tau), score +1/0/-1 for 긍정/중립/부정
 * NSIU  every article (no relevance filter, same sentiment model)
@@ -40,7 +40,7 @@ from housing_workbench import study_v2 as v2
 PROTOCOL = "docs/study-v2-protocol.md §14"
 LABEL = "사후·탐색적 (§14, v2·§13·housing-nsi 결과를 모두 본 뒤 등록)"
 ROOT = Path(__file__).resolve().parents[2]
-NSI_REPO = ROOT.parent / "housing-nsi"
+NSI_REPO = ROOT / "housing-nsi"
 SCORES = NSI_REPO / "data/scores-v1/scores_private.parquet"
 SCORES_SUMMARY = NSI_REPO / "data/scores-v1/summary.json"
 NSI_MONTHLY = NSI_REPO / "data/index-v1/monthly_private.csv"

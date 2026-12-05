@@ -4,6 +4,21 @@
 
 현재는 **서울 전체 실데이터·클릭 가능한 구 지도·고정 모델 비교·분석 진단·비용 시뮬레이션이 동작하는 로컬 웹 앱**입니다. 기본 실행은 검토한 `public_artifacts/current`(`seoul-full-research-v2`)를 읽습니다. 국토부 상세 매매·전월세 7,700개 구·월 조회와 BigKinds 2014-01~2026-10의 154개월 수집을 완료했습니다. 공개 패키지는 25개 구 × 154개월의 집계 3,850행, 415,685건의 정제 기사에서 만든 월 집계·토픽, 14개 고정 모델 설정의 평가 결과만 포함합니다. 기사 원문과 인증값은 포함하지 않습니다. 유튜브 지표는 v1 보조 분석과 연구 v2 §10(Q4)에서 탐색적으로만 분석했고, 공개 산출물에는 집계 통계만 둡니다. 외부 호스팅 배포는 하지 않았습니다.
 
+## 저장소 구성 (두 연구 통합, 2026-12-05)
+
+이 저장소에는 발표의 두 부분이 함께 들어 있습니다.
+
+| 부분 | 위치 | 내용 | 결과 문서 |
+|---|---|---|---|
+| 1부: 설문·뉴스·유튜브 심리와 구별 집값 예측 | 루트 (`src/housing_workbench`) | 연구 v1·v2, §13 제목+발췌, §14 연결 분석 | [`docs/research-results.md`](docs/research-results.md) |
+| 2부: 한국은행 新NSI 재현 | [`housing-nsi/`](housing-nsi/README.md) (`src/housing_nsi`) | 관련성·시점·감성 분류(KLUE-RoBERTa) → 서울 NSI, RQ1–RQ6 | [`housing-nsi/docs/results.md`](housing-nsi/docs/results.md) |
+| 연결 분석(§14) | 루트 `study_v2_nsi.py` | 1부 v2 Ridge 파이프라인에 NSI·NSI-U·ENSI를 넣어 비교 | `docs/research-results.md` §14 |
+
+- `housing-nsi/`는 원래 별도 저장소였습니다. `git subtree`로 합쳤고 **원래 커밋 해시를 그대로 보존**했습니다. 그래서 계획서와 보고서에 적힌 사전 등록 커밋(예: `3a004b3`, `22f5ccb`)을 이 저장소에서 `git show`로 확인할 수 있습니다. 2부의 이력만 보려면 `git log 5e4f2d5^2`를 씁니다.
+- 두 부분은 의존성이 달라서(torch·transformers 버전) 가상환경을 따로 씁니다. 2부는 `cd housing-nsi && uv sync --all-extras && uv run pytest`로 실행합니다.
+- 2부는 루트의 `data/raw`(BigKinds·KB)를 읽기만 합니다. 연결 분석은 `housing-nsi/data/scores-v1`·`index-v1`을 읽기만 하고, 입력 해시를 계획서 §14.1과 대조합니다. 두 `data/` 폴더는 모두 git에서 제외됩니다.
+- 통합 전에 작성된 문서에는 `../housing-nsi`, `../term_project` 같은 옛 경로가 남아 있습니다. 당시 기록이라 고치지 않았고, 지금은 각각 `housing-nsi/`와 루트를 뜻합니다.
+
 ## 실행
 
 Python 3.12와 uv를 기준으로 검증했습니다. 의존성 버전은 `uv.lock`으로 고정합니다.

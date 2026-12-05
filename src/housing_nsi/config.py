@@ -1,7 +1,10 @@
 """Paths and fixed constants (docs/protocol.md §3, §9).
 
-The source corpus lives in the parent ``term_project`` repository (this package sits in its
-``housing-nsi/`` folder since 2026-12-05) and is read only: nothing in this package writes there. Private outputs go to this repository's git-ignored ``data/``.
+Since 2026-12-05 this package lives in the term_project repository (``src/housing_nsi``, one
+pyproject and env with ``housing_workbench``). The source corpus is term_project's own ``data/``
+and is read only: nothing in this package writes there. ``REPO`` is still the ``housing-nsi/``
+folder, which keeps the pre-registered docs, prompts and the git-ignored private ``data/`` and
+``artifacts/`` at the paths the protocol records.
 """
 
 from __future__ import annotations
@@ -9,8 +12,9 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
-SOURCE = Path(os.environ.get("HOUSING_NSI_SOURCE", REPO.parent)).resolve()
+ROOT = Path(__file__).resolve().parents[2]  # term_project
+REPO = ROOT / "housing-nsi"  # docs, prompts, data/, artifacts/ (pre-merge paths kept)
+SOURCE = Path(os.environ.get("HOUSING_NSI_SOURCE", ROOT)).resolve()
 WIDE_V2 = SOURCE / "data" / "raw" / "bigkinds-wide-v2"
 KB_DIR = SOURCE / "data" / "raw" / "kb"
 POLICY_EVENTS = SOURCE / "data" / "reference" / "policy_events.csv"

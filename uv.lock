@@ -534,8 +534,11 @@ name = "housing-workbench"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "numpy" },
+    { name = "openpyxl" },
     { name = "pandas" },
     { name = "plotly" },
+    { name = "pyarrow" },
     { name = "python-dotenv" },
     { name = "requests" },
     { name = "streamlit" },
@@ -543,6 +546,7 @@ dependencies = [
 
 [package.optional-dependencies]
 analysis = [
+    { name = "matplotlib" },
     { name = "scikit-learn" },
     { name = "scipy" },
     { name = "shap" },
@@ -557,6 +561,10 @@ labeling = [
 ]
 llm = [
     { name = "anthropic" },
+]
+models = [
+    { name = "torch" },
+    { name = "transformers" },
 ]
 sentiment = [
     { name = "torch" },
@@ -578,11 +586,16 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "anthropic", marker = "extra == 'llm'", specifier = ">=2.14.0" },
+    { name = "housing-workbench", extras = ["sentiment"], marker = "extra == 'models'" },
     { name = "kiwipiepy", marker = "extra == 'text'", specifier = ">=0.20,<1" },
+    { name = "matplotlib", marker = "extra == 'analysis'", specifier = ">=3.9,<4" },
+    { name = "numpy", specifier = ">=2,<3" },
+    { name = "openpyxl", specifier = ">=3.1,<4" },
     { name = "openpyxl", marker = "extra == 'labeling'", specifier = ">=3.1,<4" },
     { name = "pandas", specifier = ">=2.2,<4" },
     { name = "plotly", specifier = ">=5.24,<8" },
     { name = "prophet", marker = "extra == 'classic'", specifier = ">=1.5.0" },
+    { name = "pyarrow", specifier = ">=17" },
     { name = "python-dotenv", specifier = ">=1,<2" },
     { name = "requests", specifier = ">=2.32,<3" },
     { name = "scikit-learn", marker = "extra == 'analysis'", specifier = ">=1.6,<2" },
@@ -595,7 +608,7 @@ requires-dist = [
     { name = "xgboost", marker = "extra == 'analysis'", specifier = ">=2,<4" },
     { name = "youtube-transcript-api", marker = "extra == 'youtube-content'", specifier = "==1.2.5" },
 ]
-provides-extras = ["youtube-content", "analysis", "text", "sentiment", "llm", "classic", "labeling"]
+provides-extras = ["youtube-content", "analysis", "text", "sentiment", "models", "llm", "classic", "labeling"]
 
 [package.metadata.requires-dev]
 dev = [

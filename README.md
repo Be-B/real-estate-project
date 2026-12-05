@@ -11,11 +11,12 @@
 | 부분 | 위치 | 내용 | 결과 문서 |
 |---|---|---|---|
 | 1부: 설문·뉴스·유튜브 심리와 구별 집값 예측 | 루트 (`src/housing_workbench`) | 연구 v1·v2, §13 제목+발췌, §14 연결 분석 | [`docs/research-results.md`](docs/research-results.md) |
-| 2부: 한국은행 新NSI 재현 | [`housing-nsi/`](housing-nsi/README.md) (`src/housing_nsi`) | 관련성·시점·감성 분류(KLUE-RoBERTa) → 서울 NSI, RQ1–RQ6 | [`housing-nsi/docs/results.md`](housing-nsi/docs/results.md) |
+| 2부: 한국은행 新NSI 재현 | 루트 `src/housing_nsi` + [`housing-nsi/`](housing-nsi/README.md)(문서·프롬프트·비공개 자료) | 관련성·시점·감성 분류(KLUE-RoBERTa) → 서울 NSI, RQ1–RQ6 | [`housing-nsi/docs/results.md`](housing-nsi/docs/results.md) |
 | 연결 분석(§14) | 루트 `study_v2_nsi.py` | 1부 v2 Ridge 파이프라인에 NSI·NSI-U·ENSI를 넣어 비교 | `docs/research-results.md` §14 |
 
 - `housing-nsi/`는 원래 별도 저장소였습니다. `git subtree`로 합쳤고 **원래 커밋 해시를 그대로 보존**했습니다. 그래서 계획서와 보고서에 적힌 사전 등록 커밋(예: `3a004b3`, `22f5ccb`)을 이 저장소에서 `git show`로 확인할 수 있습니다. 2부의 이력만 보려면 `git log 5e4f2d5^2`를 씁니다.
-- 두 부분은 의존성이 달라서(torch·transformers 버전) 가상환경을 따로 씁니다. 2부는 `cd housing-nsi && uv sync --all-extras && uv run pytest`로 실행합니다.
+- 2026-12-05부터 **pyproject·uv.lock·가상환경이 하나**입니다. `housing_workbench`와 `housing_nsi` 두 패키지가 같은 배포본에 들어 있고, `uv sync --all-extras` 한 번이면 두 부분이 모두 실행됩니다. 테스트도 `uv run --all-extras pytest` 한 번(2부 테스트는 `tests/housing_nsi/`)입니다. 2부 명령은 루트에서 `uv run housing-nsi …`로 실행합니다. 통합으로 2부 결과가 바뀌지 않았음을 재실행으로 확인한 기록은 [`docs/repo-merge-verification.md`](docs/repo-merge-verification.md)에 있습니다.
+- 2부의 계획서·보고서·프롬프트와 git 제외 자료(`housing-nsi/data`, `housing-nsi/artifacts`)는 계획서에 적힌 경로 그대로 `housing-nsi/` 폴더에 둡니다(`housing_nsi.config.REPO`).
 - 2부는 루트의 `data/raw`(BigKinds·KB)를 읽기만 합니다. 연결 분석은 `housing-nsi/data/scores-v1`·`index-v1`을 읽기만 하고, 입력 해시를 계획서 §14.1과 대조합니다. 두 `data/` 폴더는 모두 git에서 제외됩니다.
 - 통합 전에 작성된 문서에는 `../housing-nsi`, `../term_project` 같은 옛 경로가 남아 있습니다. 당시 기록이라 고치지 않았고, 지금은 각각 `housing-nsi/`와 루트를 뜻합니다.
 

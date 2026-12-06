@@ -339,3 +339,36 @@ def test_speaker_and_type_tables():
     speakers = ys.speaker_table(scored, final)
     assert len(speakers) == 1 and speakers[0]["n"] == 48 and speakers[0]["label"] == "출연자 1"
     assert set(ys.group_rates(scored, final, "type")) == {"인터뷰·토크", "1인 분석가"}
+
+
+def test_transcripts_stop_on_first_block_and_resume(tmp_path):
+    from housing_workbench import youtube_transcripts as yt
+
+    class RequestBlocked(Exception):
+        pass
+
+    class NoTranscriptFound(Exception):
+        pass
+
+    def fetcher(vid):
+        if vid == "none":
+            raise NoTranscriptFound()
+        if vid == "blocked":
+            raise RequestBlocked()
+        return {
+            "language": "ko",
+            "is_generated": True,
+            "segments": [{"start": 0.0, "text": "내년 집값 하락"}],
+        }
+
+    sleeps = []
+    out = yt.fetch_all(["a", "none", "blocked", "b"], tmp_path, fetcher=fetcher, sleep=sleeps.append,
+                       log_path=tmp_path / "l")  # fmt: skip
+    assert out["stopped"] == "RequestBlocked" and out["ok"] == 1 and out["none"] == 1
+    assert sleeps == [yt.DELAY, yt.DELAY]  # paced, and no retry after the block
+    assert not (yt.out_dir(tmp_path) / "b.json").exists()
+    again = yt.fetch_all(
+        ["a", "none", "b"], tmp_path, fetcher=fetcher, sleep=sleeps.append, log_path=tmp_path / "l"
+    )
+    assert again["skipped"] == 2 and again["ok"] == 1
+    assert yt.load_transcripts(tmp_path)["a"]["chars"] == len("내년 집값 하락")

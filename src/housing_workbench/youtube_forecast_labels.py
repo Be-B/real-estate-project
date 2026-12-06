@@ -4,7 +4,7 @@
     python -m housing_workbench.youtube_forecast_labels submit --cap 20 # paid, after approval
     python -m housing_workbench.youtube_forecast_labels collect         # download results
 
-The prompt and schema are read verbatim from ``prompts/youtube-predictions-v1.md``. Inputs are
+The prompt and schema are read verbatim from ``prompts/youtube-predictions-v2.md`` (§17.7). Inputs are
 the publish date, title, tags and the first 1,500 characters of the description (no channel
 name). Everything written goes to git-ignored ``data/processed/youtube-predictions-v1/`` and is
 deleted with the raw data by 2027-01-06. These are AI labels, never human judgements.
@@ -24,7 +24,7 @@ import pandas as pd
 
 from housing_workbench import youtube_forecasts as yf
 
-PROMPT = Path("prompts/youtube-predictions-v1.md")
+PROMPT = Path("prompts/youtube-predictions-v2.md")
 OUT = Path("data/processed/youtube-predictions-v1")
 MODEL = "claude-sonnet-5-5"
 MAX_TOKENS = 200
@@ -42,9 +42,11 @@ def prompt_blocks(path: Path = PROMPT) -> dict:
 
 
 def build_items(raw: Path = yf.DEFAULT_DIR) -> pd.DataFrame:
-    """Title candidates (§17.2) among in-window videos of the collected corpus."""
+    """Title candidates (§17.2) among in-window search videos and screened-channel uploads (§17.7)."""
     rows, _ = yf.search_videos(raw)
-    corpus = {r["video_id"] for r in rows} | set(yf.upload_ids(raw))
+    searched = {r["video_id"] for r in rows}
+    corpus = searched | set(yf.upload_ids(raw, candidates_only=True))
+    final = set(yf.final_channel_ids(raw))
     details = yf.load_details(raw)
     items = []
     for vid in sorted(corpus):
@@ -62,7 +64,8 @@ def build_items(raw: Path = yf.DEFAULT_DIR) -> pd.DataFrame:
                 "title": d["title"],
                 "tags": ", ".join(d.get("tags") or []) or "없음",
                 "description": (d.get("description") or "")[:DESCRIPTION_CHARS] or "없음",
-                "from_search": vid in {r["video_id"] for r in rows},
+                "from_search": vid in searched,
+                "screened_channel": d["channel_id"] in final,
             }
         )
     return pd.DataFrame(items)
@@ -106,7 +109,15 @@ def parse_label(text: str | None) -> tuple[dict | None, str | None]:
         return None, "json"
     if not isinstance(data, dict) or not isinstance(data.get("is_forecast"), bool):
         return None, "is_forecast"
-    keys = ("region", "district", "direction", "horizon_months", "magnitude_pct", "stance")
+    keys = (
+        "region",
+        "district",
+        "direction",
+        "horizon_months",
+        "magnitude_pct",
+        "stance",
+        "speaker",
+    )
     if not data["is_forecast"]:
         return {"is_forecast": False, **{k: None for k in keys}}, None
     if data.get("region") not in REGIONS:

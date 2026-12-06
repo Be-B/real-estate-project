@@ -6,9 +6,9 @@
 Stages (protocol §17.1):
 1. ``search.list`` for 4 queries x 22 half-years (2015H1..2025H2), one page of 50, relevance order.
 2. ``videos.list`` details (title, description, tags) for the non-news, de-duplicated results.
-3. Channels with >= 3 title candidates (§17.2) in >= 2 half-years, top 40: ``channels.list``
-   uploads playlist -> ``playlistItems.list`` (<= 40 pages) -> ``videos.list`` details for
-   uploads published 2015-01-01..2025-12-31.
+3. (§17.7 amendment) channels are screened and reviewed in ``youtube_channels``; after
+   ``channels_final.json`` exists, ``videos.list`` details for the title candidates among the
+   screened channels' 2015-01-01..2025-12-31 uploads.
 
 No transcripts, captions, comments, scraping or downloads. The key is a request parameter only;
 it is never printed, logged or written. Raw files are git-ignored and must be deleted by
@@ -42,8 +42,6 @@ QUERIES = ("집값 전망", "부동산 전망", "서울 아파트 전망", "집�
 FIRST_YEAR, LAST_YEAR = 2015, 2025
 PER_PAGE = 50
 MAX_UPLOAD_PAGES = 40
-MAX_CHANNELS = 40
-MIN_CANDIDATES, MIN_HALVES = 3, 2
 PAUSE_SECONDS = 3.0
 DELETE_BY = "2027-01-06T00:00:00+09:00"
 UNITS = {"search": 100, "videos": 1, "channels": 1, "playlistItems": 1}
@@ -279,91 +277,32 @@ def load_details(root: Path) -> dict[str, dict]:
     return out
 
 
-def select_channels(search_rows: list[dict], details: dict[str, dict]) -> list[dict]:
-    """§17.1 stage 3 rule: >= 3 candidate titles in >= 2 half-years; top 40."""
-    per = {}
-    for row in search_rows:
-        item = details.get(row["video_id"], row)
-        title = item.get("title", row["title"])
-        entry = per.setdefault(row["channel_id"], {"channel_id": row["channel_id"],
-                                                   "videos": 0, "candidates": 0, "halves": set()})  # fmt: skip
-        entry["videos"] += 1
-        if is_candidate(title):
-            entry["candidates"] += 1
-            entry["halves"].add(half_of(_parse(row["published_at"])))
-    eligible = [
-        e
-        for e in per.values()
-        if e["candidates"] >= MIN_CANDIDATES and len(e["halves"]) >= MIN_HALVES
+def final_channel_ids(root: Path) -> list[str]:
+    """Channels fixed by the §17.7 screening and review (empty until finalized)."""
+    path = Path(root) / "channels_final.json"
+    if not path.exists():
+        return []
+    return [c["channel_id"] for c in json.loads(path.read_text(encoding="utf-8"))["channels"]]
+
+
+def upload_rows(root: Path) -> list[dict]:
+    """In-window uploads (with titles) of the screened channels, from the §17.7 pool files."""
+    rows = []
+    for cid in final_channel_ids(root):
+        for path in sorted((Path(root) / "pool" / "uploads").glob(f"{cid}_p*.json")):
+            for row in _load(path)["rows"]:
+                if (
+                    row.get("published_at")
+                    and WINDOW_START <= _parse(row["published_at"]) < WINDOW_END
+                ):
+                    rows.append({**row, "channel_id": cid})
+    return list({r["video_id"]: r for r in rows}.values())
+
+
+def upload_ids(root: Path, candidates_only: bool = False) -> list[str]:
+    return [
+        r["video_id"] for r in upload_rows(root) if not candidates_only or is_candidate(r["title"])
     ]
-    eligible.sort(key=lambda e: (-e["candidates"], -e["videos"], e["channel_id"]))
-    return [{**e, "halves": sorted(e["halves"])} for e in eligible[:MAX_CHANNELS]]
-
-
-def collect_uploads(client: Client, root: Path, channel_ids: list[str]) -> None:
-    path = root / "channels.json"
-    saved = _load(path)
-    if saved is None or saved["ids"] != channel_ids:
-        playlists = {}
-        for start in range(0, len(channel_ids), PER_PAGE):
-            batch = channel_ids[start : start + PER_PAGE]
-            payload = client.call(
-                "channels",
-                {
-                    "part": "contentDetails",
-                    "id": ",".join(batch),
-                    "maxResults": PER_PAGE,
-                    "fields": "items(id,contentDetails(relatedPlaylists(uploads)))",
-                },  # fmt: skip
-                f"channels ids={len(batch)}",
-            )
-            for item in payload.get("items", []):
-                uploads = item.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
-                if uploads:
-                    playlists[item["id"]] = uploads
-        saved = _save(path, {"ids": channel_ids, "uploads": playlists})
-    for cid in channel_ids:
-        playlist = saved["uploads"].get(cid)
-        if not playlist:
-            continue
-        token, page = None, 1
-        while page <= MAX_UPLOAD_PAGES:
-            ppath = root / "uploads" / f"{cid}_p{page:02d}.json"
-            existing = _load(ppath)
-            if existing is None:
-                params = {
-                    "part": "contentDetails",
-                    "playlistId": playlist,
-                    "maxResults": PER_PAGE,
-                    "fields": "nextPageToken,items(contentDetails(videoId,videoPublishedAt))",
-                }
-                if token:
-                    params["pageToken"] = token
-                payload = client.call("playlistItems", params, f"uploads ch={cid[-4:]} page={page}")
-                rows = [
-                    {
-                        "video_id": i["contentDetails"]["videoId"],
-                        "published_at": i["contentDetails"].get("videoPublishedAt"),
-                    }  # fmt: skip
-                    for i in payload.get("items", [])
-                    if i.get("contentDetails", {}).get("videoId")
-                ]
-                existing = _save(ppath, {"channel_id": cid, "page": page, "rows": rows,
-                                         "next_page_token": payload.get("nextPageToken")})  # fmt: skip
-            dates = [_parse(r["published_at"]) for r in existing["rows"] if r.get("published_at")]
-            token = existing["next_page_token"]
-            if not token or (dates and min(dates) < WINDOW_START):
-                break
-            page += 1
-
-
-def upload_ids(root: Path) -> list[str]:
-    ids = []
-    for path in sorted((Path(root) / "uploads").glob("*.json")):
-        for row in _load(path)["rows"]:
-            if row.get("published_at") and WINDOW_START <= _parse(row["published_at"]) < WINDOW_END:
-                ids.append(row["video_id"])
-    return list(dict.fromkeys(ids))
 
 
 # -- orchestration ---------------------------------------------------------------------------
@@ -373,12 +312,13 @@ def write_manifest(root: Path, client: Client | None = None, stop: QuotaStop | N
     root = Path(root)
     rows, stats = search_videos(root)
     details = load_details(root)
-    channels = _load(root / "channels.json")
-    uploads = upload_ids(root) if channels else []
-    corpus = {r["video_id"] for r in rows} | set(uploads)
-    have = [details[v] for v in corpus if v in details]
-    in_window = [d for d in have if d.get("published_at")
-                 and WINDOW_START <= _parse(d["published_at"]) < WINDOW_END]  # fmt: skip
+    final = final_channel_ids(root)
+    uploads = upload_rows(root)
+    upload_cands = [r["video_id"] for r in uploads if is_candidate(r["title"])]
+    search_cands = [
+        r["video_id"] for r in rows if is_candidate(details.get(r["video_id"], r)["title"])
+    ]
+    need = set(search_cands) | set(upload_cands)
     manifest = {
         "source": SOURCE,
         "method": METHOD,
@@ -388,16 +328,16 @@ def write_manifest(root: Path, client: Client | None = None, stop: QuotaStop | N
             "pages_expected": len(QUERIES) * len(halves()),
             **stats,
             "videos_unique": len(rows),
+            "title_candidates": len(search_cands),
         },  # fmt: skip
-        "channels_selected": len(channels["ids"]) if channels else 0,
+        "channels_final": len(final),
         "upload_videos_in_window": len(uploads),
-        "corpus_videos": len(corpus),
-        "details_found": len(have),
-        "details_in_window": len(in_window),
-        "title_candidates": sum(is_candidate(d["title"]) for d in in_window),
-        "complete": bool(channels)
-        and len(have) == len(corpus)
-        and stats.get("missing_pages", 0) == 0,
+        "upload_title_candidates": len(upload_cands),
+        "title_candidates": len(need),
+        "candidate_details_missing": sum(v not in details for v in need),
+        "complete": bool(final)
+        and stats.get("missing_pages", 0) == 0
+        and all(v in details for v in need),
         "delete_or_refresh_by": DELETE_BY,
         "written_at": datetime.now(UTC).isoformat(),
     }
@@ -412,6 +352,7 @@ def write_manifest(root: Path, client: Client | None = None, stop: QuotaStop | N
 
 def collect(api_key: str, *, root: Path = DEFAULT_DIR, session=None, sleep=time.sleep,
             log_path: Path = LOG) -> dict:  # fmt: skip
+    """Stages 1–2, then (after §17.7 finalize) tags/descriptions for screened-channel candidates."""
     root = Path(root)
     client = Client(api_key, session=session, sleep=sleep, log_path=log_path)
     client.log(f"run start root={root}")
@@ -419,19 +360,17 @@ def collect(api_key: str, *, root: Path = DEFAULT_DIR, session=None, sleep=time.
         collect_search(client, root)
         rows, _ = search_videos(root)
         collect_details(client, root, [r["video_id"] for r in rows], "search")
-        chosen = select_channels(rows, load_details(root))
-        _atomic_json(root / "channels_selected.json",
-                     {"source": SOURCE, "rule": "§17.1", "channels": chosen})  # fmt: skip
-        collect_uploads(client, root, [c["channel_id"] for c in chosen])
         known = load_details(root)
-        collect_details(client, root, [v for v in upload_ids(root) if v not in known], "uploads")
+        collect_details(
+            client, root, [v for v in upload_ids(root, True) if v not in known], "final"
+        )
     except QuotaStop as stop:
         manifest = write_manifest(root, client, stop)
         client.log(f"run stopped reason={stop.reason} units={client.units}")
         return manifest
     manifest = write_manifest(root, client)
-    client.log(f"run end units={client.units} corpus={manifest['corpus_videos']} "
-               f"candidates={manifest['title_candidates']} complete={manifest['complete']}")  # fmt: skip
+    client.log(f"run end units={client.units} candidates={manifest['title_candidates']} "
+               f"complete={manifest['complete']}")  # fmt: skip
     return manifest
 
 
@@ -447,8 +386,8 @@ def main(argv: list[str] | None = None) -> int:
 
         load_credentials()
         manifest = collect(os.environ.get("YOUTUBE_API_KEY", ""), root=args.dir)
-    keys = ("search", "channels_selected", "corpus_videos", "details_in_window",
-            "title_candidates", "complete", "stopped")  # fmt: skip
+    keys = ("search", "channels_final", "upload_title_candidates", "title_candidates",
+            "candidate_details_missing", "complete", "stopped")  # fmt: skip
     print(json.dumps({k: manifest.get(k) for k in keys}, ensure_ascii=False))
     return 0 if manifest["complete"] else 2
 

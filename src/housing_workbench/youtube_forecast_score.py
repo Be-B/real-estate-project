@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -195,27 +196,64 @@ def summarize(scored: pd.DataFrame) -> dict:
     return out
 
 
-def channel_table(scored: pd.DataFrame) -> list[dict]:
-    s = scored[scored["status"] == "scored"]
-    rows = []
-    for cid, g in s.groupby("channel_id"):
-        if len(g) < MIN_CHANNEL:
-            continue
-        hit, mom = g["hit"].astype(bool), g["base_momentum"].astype(bool)
-        better, worse = int((hit & ~mom).sum()), int((~hit & mom).sum())
-        rows.append({"channel_id": cid, "n": int(len(g)), "hits": int(hit.sum()),
-                     "hit_rate": round(float(hit.mean()), 4), "wilson95": wilson(int(hit.sum()), len(g)),
-                     "momentum_rate": round(float(mom.mean()), 4),
-                     "share_down_calls": round(float((g["direction"] == "하락").mean()), 4),
-                     "better": better, "worse": worse,
-                     "p_one_sided": mcnemar_one_sided(better, worse)})  # fmt: skip
-    rows.sort(key=lambda r: (-r["n"], r["channel_id"]))
+def _track_record(g: pd.DataFrame) -> dict:
+    hit, mom = g["hit"].astype(bool), g["base_momentum"].astype(bool)
+    better, worse = int((hit & ~mom).sum()), int((~hit & mom).sum())
+    return {"n": int(len(g)), "hits": int(hit.sum()), "hit_rate": round(float(hit.mean()), 4),
+            "wilson95": wilson(int(hit.sum()), len(g)), "momentum_rate": round(float(mom.mean()), 4),
+            "share_down_calls": round(float((g["direction"] == "하락").mean()), 4),
+            "better": better, "worse": worse, "p_one_sided": mcnemar_one_sided(better, worse)}  # fmt: skip
+
+
+def _label_rows(rows: list[dict], prefix: str, letters: bool) -> list[dict]:
+    rows.sort(key=lambda r: (-r["n"], r["key"]))
     for rank, (row, adj) in enumerate(
         zip(rows, holm([r["p_one_sided"] for r in rows]), strict=True)
     ):
         row["holm_p"] = round(adj, 4)
-        row["label"] = f"채널 {chr(ord('A') + rank)}" if rank < 26 else f"채널 {rank + 1}"
+        row["label"] = (
+            f"{prefix} {chr(ord('A') + rank)}" if letters and rank < 26 else f"{prefix} {rank + 1}"
+        )
     return rows
+
+
+def channel_table(scored: pd.DataFrame, final: dict[str, dict] | None = None) -> list[dict]:
+    """Screened channels (§17.7) with >= 10 scored forecasts; type and size tier attached."""
+    s = scored[scored["status"] == "scored"]
+    rows = []
+    for cid, g in s.groupby("channel_id"):
+        if (final is not None and cid not in final) or len(g) < MIN_CHANNEL:
+            continue
+        meta = (final or {}).get(cid, {})
+        rows.append({"key": cid, "channel_id": cid, "type": meta.get("type"), "tier": meta.get("tier"),
+                     **_track_record(g)})  # fmt: skip
+    return _label_rows(rows, "채널", letters=True)
+
+
+def normalize_speaker(name) -> str | None:
+    if not isinstance(name, str) or not name.strip():
+        return None
+    return re.sub(r"\s+", "", name).casefold()
+
+
+def speaker_table(scored: pd.DataFrame, final: dict[str, dict]) -> list[dict]:
+    """Guests on interview·talk channels (§17.7) with >= 10 scored forecasts."""
+    s = scored[(scored["status"] == "scored")].copy()
+    talk = {cid for cid, meta in final.items() if meta.get("type") == "인터뷰·토크"}
+    s = s[s["channel_id"].isin(talk)]
+    s["speaker_key"] = s["speaker"].map(normalize_speaker) if "speaker" in s else None
+    rows = [{"key": key, "speaker": key, **_track_record(g)}
+            for key, g in s.dropna(subset=["speaker_key"]).groupby("speaker_key") if len(g) >= MIN_CHANNEL]  # fmt: skip
+    return _label_rows(rows, "출연자", letters=False)
+
+
+def group_rates(scored: pd.DataFrame, final: dict[str, dict], field: str) -> dict:
+    s = scored[(scored["status"] == "scored") & scored["channel_id"].isin(final)].copy()
+    s[field] = s["channel_id"].map(lambda c: final[c].get(field))
+    return {str(k): {"channels": int(g["channel_id"].nunique()), "n": int(len(g)),
+                     "hit": round(float(g["hit"].astype(float).mean()), 4),
+                     "momentum": round(float(g["base_momentum"].astype(float).mean()), 4)}
+            for k, g in s.groupby(field)}  # fmt: skip
 
 
 def magnitude(scored: pd.DataFrame) -> dict:
@@ -274,9 +312,16 @@ def run(out: Path = yl.OUT) -> dict:
     scored6 = score_rows(forecasts, index, outlook, default_h=SENSITIVITY_H)
     raw = Path(yf.DEFAULT_DIR)
     manifest = json.loads((raw / "manifest.json").read_text())
-    channels = channel_table(scored)
-    titles = {d["channel_id"]: d.get("channel_title", "") for d in yf.load_details(raw).values()}
-    private = [{**c, "channel_title": titles.get(c["channel_id"], "")} for c in channels]
+    final_path = raw / "channels_final.json"
+    final = {
+        c["channel_id"]: c for c in json.loads(final_path.read_text(encoding="utf-8"))["channels"]
+    }
+    channels = channel_table(scored, final)
+    speakers = speaker_table(scored, final)
+    private = [{**c, "channel_title": final[c["channel_id"]]["title"]} for c in channels]
+    (out / "speakers_private.json").write_text(
+        json.dumps(speakers, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     scored.to_parquet(out / "scored_private.parquet", index=False)
     (out / "channels_private.json").write_text(
         json.dumps(private, ensure_ascii=False, indent=1), encoding="utf-8"
@@ -289,9 +334,9 @@ def run(out: Path = yl.OUT) -> dict:
                 "queries",
                 "halves",
                 "search",
-                "channels_selected",
-                "corpus_videos",
-                "details_in_window",
+                "channels_final",
+                "upload_videos_in_window",
+                "upload_title_candidates",
                 "title_candidates",
             )
         },  # fmt: skip
@@ -307,7 +352,12 @@ def run(out: Path = yl.OUT) -> dict:
         "sensitivity_default_h6": {
             k: v for k, v in summarize(scored6).items() if k.startswith("vs_") or k == "scored"
         },
-        "channels": [{k: v for k, v in c.items() if k != "channel_id"} for c in channels],
+        "channels": [
+            {k: v for k, v in c.items() if k not in ("channel_id", "key")} for c in channels
+        ],
+        "speakers": [{k: v for k, v in c.items() if k not in ("speaker", "key")} for c in speakers],
+        "by_channel_type": group_rates(scored, final, "type"),
+        "by_channel_tier": group_rates(scored, final, "tier"),
         "magnitude": magnitude(scored),
         "aggregate_signal": aggregate_signal(scored, index),
     }

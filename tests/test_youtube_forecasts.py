@@ -1,5 +1,6 @@
 import json
 
+from housing_workbench import youtube_channels as yc
 from housing_workbench import youtube_forecasts as yf
 
 
@@ -11,8 +12,32 @@ class _Response:
         return self._payload
 
 
+SUBS = {"UCpred": "50000", "UCother": "500", "UCbig": "200000", "UCtalk": "30000"}
+
+
+def _uploads(playlist, token):
+    cid = "UC" + playlist[2:]
+    if cid == "UCpred":
+        if token is None:
+            items = [
+                (f"p{y}{k}", f"{y}-0{k + 1}-10T00:00:00Z", "내년 집값 폭락 전망")
+                for y in range(2016, 2022)
+                for k in range(2)
+            ]
+            return items, "next"
+        return [("pold", "2014-05-01T00:00:00Z", "집값 전망")], "more"
+    if cid == "UCtalk":
+        items = [
+            (f"t{y}{k}", f"{y}-03-0{k + 1}T00:00:00Z", f"집값 하락 온다ㅣ홍길동 {k + 1}부")
+            for y in (2019, 2020, 2021, 2022)
+            for k in range(3)
+        ]
+        return items, None
+    return [(f"b{k}", "2020-01-01T00:00:00Z", "부동산 투자 강의") for k in range(12)], None
+
+
 class FakeSession:
-    """Answers the four endpoints from tiny fixtures; quota error after `limit` searches."""
+    """Answers the endpoints from tiny fixtures; quota error after `limit` searches."""
 
     def __init__(self, limit=None):
         self.calls, self.limit, self.searches = [], limit, 0
@@ -20,6 +45,19 @@ class FakeSession:
     def get(self, url, timeout, params):
         kind = url.rsplit("/", 1)[-1]
         self.calls.append((kind, dict(params)))
+        if kind == "search" and params["type"] == "channel":
+            return _Response(
+                {
+                    "items": [
+                        {"snippet": {"channelId": c, "channelTitle": t}}
+                        for c, t in (
+                            ("UCbig", "부동산연구소"),
+                            ("UCtalk", "집톡"),
+                            ("UCn", "YTN 뉴스"),
+                        )
+                    ]
+                }
+            )
         if kind == "search":
             self.searches += 1
             if self.limit is not None and self.searches > self.limit:
@@ -42,26 +80,61 @@ class FakeSession:
             return _Response({"items": items, "pageInfo": {"totalResults": 3}})
         if kind == "videos":
             ids = params["id"].split(",")
-            return _Response({"items": [
-                {"id": i, "snippet": {"publishedAt": "2020-03-01T00:00:00Z", "channelId": "UCpred",
-                                      "channelTitle": "부동산TV", "title": "집값 상승 예측", "description": "d",
-                                      "tags": ["집값"]}} for i in ids]})  # fmt: skip
+            return _Response(
+                {
+                    "items": [
+                        {
+                            "id": i,
+                            "snippet": {
+                                "publishedAt": "2020-03-01T00:00:00Z",
+                                "channelId": "UCpred",
+                                "channelTitle": "부동산TV",
+                                "title": "집값 상승 예측",
+                                "description": "d",
+                                "tags": ["집값"],
+                            },
+                        }
+                        for i in ids
+                    ]
+                }
+            )
         if kind == "channels":
             return _Response(
                 {
                     "items": [
                         {
-                            "id": "UCpred",
-                            "contentDetails": {"relatedPlaylists": {"uploads": "UUpred"}},
+                            "id": c,
+                            "snippet": {
+                                "title": {"UCbig": "부동산연구소", "UCtalk": "집톡"}.get(
+                                    c, "부동산TV"
+                                ),
+                                "publishedAt": "2014-01-01T00:00:00Z",
+                            },
+                            "statistics": {
+                                "subscriberCount": SUBS.get(c, "0"),
+                                "videoCount": "100",
+                                "viewCount": "1",
+                            },
+                            "contentDetails": {"relatedPlaylists": {"uploads": "UU" + c[2:]}},
                         }
+                        for c in params["id"].split(",")
                     ]
                 }
             )
         if kind == "playlistItems":
-            return _Response({"items": [
-                {"contentDetails": {"videoId": "up1", "videoPublishedAt": "2021-05-01T00:00:00Z"}},
-                {"contentDetails": {"videoId": "up2", "videoPublishedAt": "2014-05-01T00:00:00Z"}},
-            ], "nextPageToken": "next"})  # fmt: skip
+            items, nxt = _uploads(params["playlistId"], params.get("pageToken"))
+            return _Response(
+                {
+                    "items": [
+                        {
+                            "snippet": {"title": t, "description": ""},
+                            "contentDetails": {"videoId": v, "videoPublishedAt": d},
+                        }
+                        for v, d, t in items
+                    ],
+                    **({"nextPageToken": nxt} if nxt else {}),
+                }
+            )
         raise AssertionError(kind)
 
 
@@ -72,34 +145,71 @@ def test_halves_and_candidate_rule():
     assert not yf.is_candidate("인테리어 꿀팁")
 
 
-def test_collect_end_to_end_and_key_never_written(tmp_path):
+def test_search_then_screen_then_final_details_and_key_never_written(tmp_path):
+    root, log = tmp_path / "raw", tmp_path / "log.txt"
     session = FakeSession()
-    log = tmp_path / "log.txt"
-    manifest = yf.collect("SECRETKEY", root=tmp_path / "raw", session=session,
-                          sleep=lambda s: None, log_path=log)  # fmt: skip
-    assert manifest["search"]["pages_expected"] == 88
-    assert manifest["search"]["news_excluded"] > 0
-    assert manifest["channels_selected"] == 1
-    # uploads paging stops once a page reaches before 2015; only the in-window upload is kept
-    assert sum(1 for k, _ in session.calls if k == "playlistItems") == 1
-    assert "up1" in yf.upload_ids(tmp_path / "raw") and "up2" not in yf.upload_ids(tmp_path / "raw")
-    assert manifest["complete"] is True
-    for path in list((tmp_path / "raw").rglob("*.json")) + [log]:
-        assert "SECRETKEY" not in path.read_text(encoding="utf-8")
+    first = yf.collect("SECRETKEY", root=root, session=session, sleep=lambda s: None, log_path=log)
+    assert first["search"]["pages_expected"] == 88 and first["search"]["news_excluded"] > 0
+    assert first["complete"] is False and first["channels_final"] == 0  # waits for §17.7
+    out = yc.collect("SECRETKEY", root=root, session=session, sleep=lambda s: None)
+    funnel = out["funnel"]
+    # UCother fails subscribers, UCn is news, UCbig has no candidates; UCpred and UCtalk pass
+    assert funnel["subscribers_10k"] == 3 and funnel["candidates_10_years_2"] == 2
+    screening = json.loads((root / "pool" / "screening.json").read_text())
+    kinds = {e["channel_id"]: e["suggested_type"] for e in screening["eligible"]}
+    assert kinds == {"UCpred": "1인 분석가", "UCtalk": "인터뷰·토크"}
+    # uploads paging for UCpred stops at the page that reaches before 2015
+    assert (
+        sum(1 for k, p in session.calls if k == "playlistItems" and p["playlistId"] == "UUpred")
+        == 3
+    )
+    final = yc.finalize(root)
+    assert len(final["channels"]) == 2 and final["reviewed"] is False
+    second = yf.collect("SECRETKEY", root=root, session=session, sleep=lambda s: None, log_path=log)
+    assert second["channels_final"] == 2 and second["complete"] is True
+    assert "pold" not in yf.upload_ids(root) and "p20160" in yf.upload_ids(
+        root, candidates_only=True
+    )
+    for path in list(root.rglob("*.json")) + [
+        log,
+        tmp_path.parent / "tmp/logs/youtube_channels.log",
+    ]:
+        if path.exists():
+            assert "SECRETKEY" not in path.read_text(encoding="utf-8")
+
+
+def test_review_workbook_roundtrip(tmp_path):
+    from openpyxl import load_workbook
+
+    root = tmp_path / "raw"
+    session = FakeSession()
+    yf.collect("k", root=root, session=session, sleep=lambda s: None, log_path=tmp_path / "l")
+    yc.collect("k", root=root, session=session, sleep=lambda s: None)
+    xlsx = yc.write_review(yc.screen(root), tmp_path / "review.xlsx")
+    wb = load_workbook(xlsx)
+    ws = wb["채널목록"]
+    header = [c.value for c in ws[1]]
+    for row in ws.iter_rows(min_row=2):
+        if row[header.index("channel_id")].value == "UCtalk":
+            row[header.index("포함(O/X)")].value = "X"
+        else:
+            row[header.index("유형(확정)")].value = "개인 투자자"
+    wb.save(xlsx)
+    final = yc.finalize(root, xlsx)
+    assert [c["channel_id"] for c in final["channels"]] == ["UCpred"]
+    assert final["channels"][0]["type"] == "개인 투자자" and final["type_changed"] == 1
+    assert final["removed"] == {"review": 1}
 
 
 def test_quota_stop_saves_progress_and_resumes(tmp_path):
     root = tmp_path / "raw"
-    first = yf.collect("k", root=root, session=FakeSession(limit=5), sleep=lambda s: None,
-                       log_path=tmp_path / "l")  # fmt: skip
+    first = yf.collect(
+        "k", root=root, session=FakeSession(limit=5), sleep=lambda s: None, log_path=tmp_path / "l"
+    )
     assert first["stopped"]["reason"] == "quotaExceeded" and first["complete"] is False
     session = FakeSession()
-    second = yf.collect(
-        "k", root=root, session=session, sleep=lambda s: None, log_path=tmp_path / "l"
-    )
-    assert sum(1 for k, _ in session.calls if k == "search") == 88 - 5
-    assert second["complete"] is True
-    assert json.loads((root / "manifest.json").read_text())["complete"] is True
+    yf.collect("k", root=root, session=session, sleep=lambda s: None, log_path=tmp_path / "l")
+    assert sum(1 for k, p in session.calls if k == "search") == 88 - 5
 
 
 def test_prompt_blocks_and_label_parsing():
@@ -118,7 +228,7 @@ def test_prompt_blocks_and_label_parsing():
     params = yl.request_params(item, blocks)
     assert params["model"] == "claude-sonnet-5-5" and "부동산TV" not in json.dumps(params)
     ok = json.dumps({"is_forecast": True, "region": "서울", "district": None, "direction": "상승",
-                     "horizon_months": 20, "magnitude_pct": None, "stance": "단정"})  # fmt: skip
+                     "horizon_months": 20, "magnitude_pct": None, "stance": "단정", "speaker": "홍길동"})  # fmt: skip
     assert yl.parse_label(ok)[1] is None
     no = json.dumps({"is_forecast": False, "region": "서울", "district": None, "direction": "상승",
                      "horizon_months": None, "magnitude_pct": None, "stance": None})  # fmt: skip
@@ -202,3 +312,30 @@ def test_summary_channel_and_aggregate_run_on_synthetic_forecasts():
     )
     assert ys.magnitude(scored)["n"] == 60
     assert ys.aggregate_signal(scored, index)["months"] == 60
+
+
+def test_speaker_and_type_tables():
+    import pandas as pd
+
+    from housing_workbench import youtube_forecast_score as ys
+
+    index, outlook = _kb()
+    rows = []
+    for k in range(24):
+        month = ys.month_add("2017-01", k)
+        for j, (cid, spk) in enumerate(
+            (("talk", "홍 길동"), ("talk", "홍길동"), ("solo", None), ("other", None))
+        ):
+            rows.append({"video_id": f"x{k}{j}", "channel_id": cid, "published": month + "-02", "region": "서울",
+                         "district": None, "direction": "상승", "horizon_months": 6, "magnitude_pct": None,
+                         "stance": "단정", "speaker": spk})  # fmt: skip
+    scored = ys.score_rows(pd.DataFrame(rows), index, outlook)
+    final = {
+        "talk": {"type": "인터뷰·토크", "tier": "1만–10만"},
+        "solo": {"type": "1인 분석가", "tier": "50만 이상"},
+    }
+    channels = ys.channel_table(scored, final)
+    assert {c["channel_id"] for c in channels} == {"talk", "solo"}  # unscreened channel left out
+    speakers = ys.speaker_table(scored, final)
+    assert len(speakers) == 1 and speakers[0]["n"] == 48 and speakers[0]["label"] == "출연자 1"
+    assert set(ys.group_rates(scored, final, "type")) == {"인터뷰·토크", "1인 분석가"}

@@ -162,3 +162,15 @@ a9f36a5bdedf8f39dac10e8f40ee732262d8c5516d07ec9f5eb3ae726b37ad52  tmp/nsi-ws/ENS
 c1a66f22a638e028d37f82878631569e761a4d52aea7d87039f7fdfebd33707a  tmp/nsi-ws/ENSI/data/processed/study-v2/dl_q2_results.json
 ba610c53a9ea2cce57384465670b1d0f58fcaf1ccf07c8f891903bb634204d25  tmp/nsi-ws/ENSI/data/processed/study-v2/dl_weekly_timing.json
 ```
+
+## §15 channel clustering outputs (recorded 2026-12-06, after the runs; protocol 81005e9, code freeze 804087f)
+
+```
+8cf2c3a7925e80db40330f37a346d4273f10dbf0b9fdc0aa315623d6905d601b data/processed/study-v2/channels_features_private.csv
+70c3caa04c93e89f4ba282942298121b6e52fb8b431bbf491b786a7862e777ed data/processed/study-v2/channels_monthly_index_private.csv
+4875ae05915046dc2b13fc4758842fdd5ea1c246b20a47c336b5389d05f30f8e data/processed/study-v2/channels_clusters.json
+c72ce321bdc9e9358317aea59844540fc6026d82f5d3b7bb47d74dc12e597252 data/processed/study-v2/channels_predictions.csv
+e3094daa46d54cc6fc2f0bfe2ce9d8895bd5b712e9ab3b8d72df52b77460c0b9 data/processed/study-v2/channels_placebo.csv
+a10fb2dfa0ba6331941b4acb2bbbecd682ea4d107538413d0d8c39c6a15e6e12 data/processed/study-v2/channels_ar1_private.json
+8cf301d1d9870f607a5d9df6ac4cc1f7ae0f7b28f1e63275ba51316bfdc2fe67 data/processed/study-v2/channels_results.json
+```

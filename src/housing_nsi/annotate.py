@@ -14,11 +14,11 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from housing_nsi.config import REPO
+from housing_nsi.config import PROMPTS
 
 MODEL = "claude-sonnet-5-5"
-PROMPT_FILE = REPO / "prompts" / "annotate-v1.md"
-EXAMPLES_FILE = REPO / "prompts" / "examples-v1.json"
+PROMPT_FILE = PROMPTS / "annotate-v1.md"
+EXAMPLES_FILE = PROMPTS / "examples-v1.json"
 VARIANTS = ("A", "B", "C", "D")
 SIMILAR_EXAMPLES = 6
 MAX_TOKENS = 256  # the JSON label is ~30 tokens; thinking is off (between_tools)

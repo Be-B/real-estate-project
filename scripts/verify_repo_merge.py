@@ -1,6 +1,6 @@
 """Check that merging housing-nsi into one package/env left its results unchanged.
 
-Runs only housing_nsi code, never writes into housing-nsi/data or artifacts, never calls an
+Runs only housing_nsi code, never writes into data/nsi or artifacts/nsi, never calls an
 API, never trains. Records hashes and aggregate numbers only (no article text or ids).
 
   python scripts/verify_repo_merge.py hashes OUT.json            # SHA-256 of the frozen outputs
@@ -43,7 +43,7 @@ def sha256(path: Path) -> str:
 
 def frozen_dirs() -> dict[str, Path]:
     return {"index-v1": config.DATA / "index-v1", "validation-v1": config.DATA / "validation-v1",
-            "figures": config.REPO / "artifacts" / "figures"}  # fmt: skip
+            "figures": config.ARTIFACTS / "figures"}  # fmt: skip
 
 
 def content_sha256(path: Path) -> str:
@@ -78,8 +78,8 @@ def rerun(out: Path) -> dict:
     from housing_nsi import validate as v
 
     out = out.resolve()
-    if out.is_relative_to(config.REPO.resolve()):
-        raise SystemExit("재실행 출력은 housing-nsi 밖의 임시 폴더여야 합니다.")
+    if any(out.is_relative_to(d.resolve()) for d in (config.DATA, config.ARTIFACTS)):
+        raise SystemExit("재실행 출력은 data/nsi·artifacts/nsi 밖의 임시 폴더여야 합니다.")
     dirs = {"index-v1": out / "index-v1", "validation-v1": out / "validation-v1",
             "figures": out / "figures"}  # fmt: skip
     score.INDEX_DIR, v.OUT_DIR, figures.FIG_DIR = dirs["index-v1"], dirs["validation-v1"], dirs["figures"]

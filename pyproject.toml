@@ -30,7 +30,7 @@ analysis = [
   "shap>=0.54.1",
   "statsmodels>=0.14,<1",
   "xgboost>=2,<4",
-  # housing_nsi validation figures (housing-nsi/docs/protocol.md §7).
+  # housing_nsi validation figures (docs/nsi/protocol.md §7).
   "matplotlib>=3.9,<4",
 ]
 text = [
@@ -40,7 +40,7 @@ sentiment = [
     "torch==2.15.0",
     "transformers==5.24.1",
 ]
-# housing_nsi local classifiers (housing-nsi/docs/protocol.md §5): same pins as `sentiment`.
+# housing_nsi local classifiers (docs/nsi/protocol.md §5): same pins as `sentiment`.
 models = [
     "housing-workbench[sentiment]",
 ]

@@ -23,6 +23,8 @@ tmp/
 data/raw/
 data/interim/
 data/processed/
+# housing_nsi private data (gold sets, LLM labels, models, scores, index; docs/nsi/protocol.md §9).
+data/nsi/
 artifacts/
 outputs/
 *.joblib

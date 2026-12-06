@@ -1,7 +1,7 @@
 """Paid/free Anthropic API calls for the annotator pilot (protocol §4.3, user-approved 2026-12-04).
 
 Everything written here goes to git-ignored ``data/pilot-v1/``. The API key is read from the
-environment or from a git-ignored ``.env`` (this repository's, then term_project's); it is never
+environment or from a git-ignored ``.env`` (the repository root's, then HOUSING_NSI_SOURCE's); it is never
 printed, logged or written anywhere.
 """
 

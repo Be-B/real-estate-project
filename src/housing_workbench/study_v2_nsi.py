@@ -2,7 +2,7 @@
 
 docs/study-v2-protocol.md §14 was committed before any stage below ran. The v2 design is
 unchanged; only the news measure is replaced by an index rebuilt from the housing-nsi
-article scores (read-only, ``housing-nsi/data/scores-v1``):
+article scores (read-only, ``data/nsi/scores-v1``; ``housing-nsi/data/scores-v1`` in the protocol):
 
 * NSI   relevant articles (p_rel >= tau), score +1/0/-1 for 긍정/중립/부정
 * NSIU  every article (no relevance filter, same sentiment model)
@@ -40,12 +40,13 @@ from housing_workbench import study_v2 as v2
 PROTOCOL = "docs/study-v2-protocol.md §14"
 LABEL = "사후·탐색적 (§14, v2·§13·housing-nsi 결과를 모두 본 뒤 등록)"
 ROOT = Path(__file__).resolve().parents[2]
-NSI_REPO = ROOT / "housing-nsi"
-SCORES = NSI_REPO / "data/scores-v1/scores_private.parquet"
-SCORES_SUMMARY = NSI_REPO / "data/scores-v1/summary.json"
-NSI_MONTHLY = NSI_REPO / "data/index-v1/monthly_private.csv"
-NSI_GU = NSI_REPO / "data/index-v1/gu_monthly_private.csv"
-NSI_CORPUS = NSI_REPO / "data/scores-v1/corpus_private.parquet"
+# housing_nsi private data (protocol §14.1 cites them under ``housing-nsi/data``; moved 2026-12-06).
+NSI_DATA = ROOT / "data/nsi"
+SCORES = NSI_DATA / "scores-v1/scores_private.parquet"
+SCORES_SUMMARY = NSI_DATA / "scores-v1/summary.json"
+NSI_MONTHLY = NSI_DATA / "index-v1/monthly_private.csv"
+NSI_GU = NSI_DATA / "index-v1/gu_monthly_private.csv"
+NSI_CORPUS = NSI_DATA / "scores-v1/corpus_private.parquet"
 # §14.1: sha256 recorded in the protocol; a different file stops the run.
 INPUT_SHA256 = {
     SCORES: "91f9f4fe9b2619a66cde32e58f24e8970ffa0b9160bf38a06044a1c6ff2263bd",

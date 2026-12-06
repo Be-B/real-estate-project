@@ -1,10 +1,12 @@
-"""Paths and fixed constants (docs/protocol.md §3, §9).
+"""Paths and fixed constants (docs/nsi/protocol.md §3, §9).
 
 Since 2026-12-05 this package lives in the term_project repository (``src/housing_nsi``, one
 pyproject and env with ``housing_workbench``). The source corpus is term_project's own ``data/``
-and is read only: nothing in this package writes there. ``REPO`` is still the ``housing-nsi/``
-folder, which keeps the pre-registered docs, prompts and the git-ignored private ``data/`` and
-``artifacts/`` at the paths the protocol records.
+and is read only: nothing in this package writes there except its own ``data/nsi/``.
+
+Since 2026-12-06 everything sits in the root layout. The protocol and reports still cite the
+older paths (``housing-nsi/data/...``, ``docs/...``); the path map is in docs/nsi/README.md:
+docs → ``docs/nsi``, prompts → ``prompts/nsi``, data → ``data/nsi``, artifacts → ``artifacts/nsi``.
 """
 
 from __future__ import annotations
@@ -13,7 +15,9 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]  # term_project
-REPO = ROOT / "housing-nsi"  # docs, prompts, data/, artifacts/ (pre-merge paths kept)
+REPO = ROOT  # .env lookup (llm.py)
+PROMPTS = ROOT / "prompts" / "nsi"
+ARTIFACTS = ROOT / "artifacts" / "nsi"
 SOURCE = Path(os.environ.get("HOUSING_NSI_SOURCE", ROOT)).resolve()
 WIDE_V2 = SOURCE / "data" / "raw" / "bigkinds-wide-v2"
 KB_DIR = SOURCE / "data" / "raw" / "kb"
@@ -24,7 +28,7 @@ EARLIER_KITS = [
     SOURCE / "data" / "processed" / "label-kit-v3" / "sheet.csv",
 ]
 
-DATA = REPO / "data"
+DATA = ROOT / "data" / "nsi"
 GOLD_DIR = DATA / "goldset-v1"
 GOLD_WORKBOOK = GOLD_DIR / "부동산NSI-골드라벨.xlsx"
 LLM_SAMPLE_DIR = DATA / "llm-sample-v1"

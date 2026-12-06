@@ -127,3 +127,78 @@ def test_prompt_blocks_and_label_parsing():
     bad = json.dumps({"is_forecast": True, "region": "부산", "district": None, "direction": "상승",
                       "horizon_months": None, "magnitude_pct": None, "stance": "단정"})  # fmt: skip
     assert yl.parse_label(bad)[1] == "region"
+
+
+def _kb():
+    from housing_workbench import youtube_forecast_score as ys
+
+    months = [ys.month_add("2014-01", k) for k in range(155)]
+    # Seoul rises until 2021-12, then falls; 강남구 always rises
+    seoul = {}
+    level = 100.0
+    for m in months:
+        level *= 1.01 if m <= "2021-12" else 0.99
+        seoul[m] = level
+    gangnam = {m: 100 * 1.005**k for k, m in enumerate(months)}
+    outlook = {m: 110.0 for m in months}
+    return {"서울": seoul, "강남구": gangnam}, outlook
+
+
+def test_score_rows_rules():
+    import pandas as pd
+
+    from housing_workbench import youtube_forecast_score as ys
+
+    index, outlook = _kb()
+    base = {"channel_id": "c", "district": None, "magnitude_pct": None, "stance": "단정"}
+    frame = pd.DataFrame([
+        {**base, "video_id": "a", "published": "2021-03-10", "region": "서울", "direction": "하락", "horizon_months": None},
+        {**base, "video_id": "b", "published": "2021-03-10", "region": "서울_구", "district": "강남",
+         "direction": "상승", "horizon_months": 6},
+        {**base, "video_id": "c", "published": "2026-01-05", "region": "서울", "direction": "상승", "horizon_months": 12},
+        {**base, "video_id": "d", "published": "2020-01-05", "region": "기타지역", "direction": "상승", "horizon_months": 12},
+        {**base, "video_id": "e", "published": "2020-01-05", "region": "서울", "direction": "보합", "horizon_months": 12},
+    ])  # fmt: skip
+    s = ys.score_rows(frame, index, outlook).set_index("video_id")
+    assert s.loc["a", "h"] == 12 and not s.loc["a", "horizon_stated"]
+    # 2021-03 -> 2022-03: 9 months up then 3 down -> net up, so the 하락 call misses
+    assert (
+        s.loc["a", "status"] == "scored" and not s.loc["a", "hit"] and s.loc["a", "base_momentum"]
+    )
+    assert s.loc["b", "kb_region"] == "강남구" and s.loc["b", "hit"]
+    assert s.loc["c", "status"] == "not_yet_realized"
+    assert s.loc["d", "status"] == "other_region" and s.loc["e", "status"] == "not_directional"
+
+
+def test_stats_helpers():
+    from housing_workbench import youtube_forecast_score as ys
+
+    assert ys.month_add("2024-11", 3) == "2025-02" and ys.month_add("2024-01", -7) == "2023-06"
+    assert ys.mcnemar_one_sided(5, 0) == 1 / 32
+    assert ys.holm([0.01, 0.04, 0.03]) == [0.03, 0.06, 0.06]
+    lo, hi = ys.wilson(8, 10)
+    assert 0.49 < lo < 0.5 and 0.94 < hi < 0.95
+
+
+def test_summary_channel_and_aggregate_run_on_synthetic_forecasts():
+    import pandas as pd
+
+    from housing_workbench import youtube_forecast_score as ys
+
+    index, outlook = _kb()
+    rows = []
+    for k in range(60):
+        month = ys.month_add("2016-01", k)
+        for j in range(6):
+            rows.append({"video_id": f"v{k}_{j}", "channel_id": "c1" if j < 3 else "c2", "published": month + "-15",
+                         "region": "서울", "district": None, "direction": "하락" if j == 0 else "상승",
+                         "horizon_months": 12, "magnitude_pct": 5.0 if j == 1 else None, "stance": "단정"})  # fmt: skip
+    scored = ys.score_rows(pd.DataFrame(rows), index, outlook)
+    summary = ys.summarize(scored)
+    assert summary["scored"] == 360 and len(summary["vs_momentum"]["ci95"]) == 2
+    channels = ys.channel_table(scored)
+    assert [c["label"] for c in channels] == ["채널 A", "채널 B"] and all(
+        "holm_p" in c for c in channels
+    )
+    assert ys.magnitude(scored)["n"] == 60
+    assert ys.aggregate_signal(scored, index)["months"] == 60

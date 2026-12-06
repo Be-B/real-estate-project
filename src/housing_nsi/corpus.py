@@ -69,11 +69,20 @@ def download_status(root: Path = config.WIDE_V2) -> DownloadStatus:
     )
 
 
-def load_corpus(root: Path = config.WIDE_V2) -> pd.DataFrame:
+# Duplicate rule. term_project ``news.read_news`` strips each title (``_safe_text``) before
+# ``news_sentiment.load_articles`` drops (date, title) duplicates; housing-nsi was frozen with the
+# raw title string (protocol §3). The raw rule keeps 4 near-duplicate articles (2014-07,
+# 2014-12 ×2, 2015-01) that the v2 loader drops (docs/study-v2-protocol.md §14.10). The frozen
+# corpus, scores and index use STRIP_TITLES = False; True gives the term_project key.
+STRIP_TITLES = False
+
+
+def load_corpus(root: Path = config.WIDE_V2, *, strip_titles: bool = STRIP_TITLES) -> pd.DataFrame:
     """All articles with cleaned model text.
 
     Same filters as term_project ``news.read_news`` / ``load_articles``: provider
-    analysis-exclusion rows dropped, then duplicates by id and by (date, title) dropped.
+    analysis-exclusion rows dropped, then duplicates by id and by (date, title) dropped. The
+    (date, title) key uses the raw title unless ``strip_titles`` (see ``STRIP_TITLES``).
     """
     frames = []
     for meta_path in sorted(root.glob("NewsResult_*.json")):
@@ -88,6 +97,8 @@ def load_corpus(root: Path = config.WIDE_V2) -> pd.DataFrame:
     articles = pd.concat(frames, ignore_index=True)
     articles = articles.loc[articles.excluded.str.strip().eq("")].drop(columns="excluded")
     articles = articles.loc[articles.title.str.strip().ne("")]
+    if strip_titles:
+        articles["title"] = articles.title.str.strip()
     articles["excerpt"] = articles.excerpt.fillna("").astype(str)
     articles["date"] = pd.to_datetime(articles.date, format="%Y%m%d")
     articles = articles.drop_duplicates("article_id").drop_duplicates(["date", "title"])

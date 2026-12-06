@@ -10,50 +10,41 @@ An article belongs to every district for which
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 
 import pandas as pd
 
 from housing_nsi import config
+from housing_workbench.districts import DISTRICTS
+from housing_workbench.dong_matching import compile_matcher, match_dongs
+from housing_workbench.kb_data import GU_CODE, ZONE_OF_GU
+from housing_workbench.kb_data import KB_ZONES as ZONES
+from housing_workbench.location_matching import entity_names
 
-DISTRICTS = {
-    "11110": "종로구", "11140": "중구", "11170": "용산구", "11200": "성동구", "11215": "광진구",
-    "11230": "동대문구", "11260": "중랑구", "11290": "성북구", "11305": "강북구",
-    "11320": "도봉구", "11350": "노원구", "11380": "은평구", "11410": "서대문구",
-    "11440": "마포구", "11470": "양천구", "11500": "강서구", "11530": "구로구",
-    "11545": "금천구", "11560": "영등포구", "11590": "동작구", "11620": "관악구",
-    "11650": "서초구", "11680": "강남구", "11710": "송파구", "11740": "강동구",
-}  # fmt: skip
-GU_CODE = {name: code for code, name in DISTRICTS.items()}
-# KB zones (term_project kb_data.KB_ZONES).
-ZONES = {
-    "강북14개구": ("강북구", "광진구", "노원구", "도봉구", "동대문구", "마포구", "서대문구",
-                  "성동구", "성북구", "용산구", "은평구", "종로구", "중구", "중랑구"),
-    "강남11개구": ("강남구", "강동구", "강서구", "관악구", "구로구", "금천구", "동작구",
-                  "서초구", "송파구", "양천구", "영등포구"),
-}  # fmt: skip
-ZONE_OF_GU = {gu: zone for zone, members in ZONES.items() for gu in members}
+# DISTRICTS, GU_CODE, ZONES (KB 권역) and ZONE_OF_GU are term_project's own objects
+# (housing_workbench.districts / kb_data), imported above and re-exported here.
+__all__ = ["DISTRICTS", "GU_CODE", "ZONES", "ZONE_OF_GU", "Matcher", "load_matcher"]
 DONG_DICTIONARY = config.SOURCE / "data" / "reference" / "seoul_dong_to_gu.csv"
 DONG_AMBIGUOUS = config.SOURCE / "data" / "reference" / "seoul_dong_ambiguous.csv"
-_LEFT_BOUNDARY = r"(?<![가-힣])"
 
 
 class Matcher:
+    """Appendix F primary rule built from term_project's own pieces: the dong regex and lookup
+    (``dong_matching.compile_matcher``/``match_dongs``, appendix D) and the location-entity names
+    (``location_matching.entity_names(..., "primary")``). The district-full-name title check is
+    the one in ``news.read_news``."""
+
     def __init__(self, dictionary: pd.DataFrame, ambiguous=()):
         if dictionary.dong.duplicated().any():
             raise ValueError("법정동 사전에 같은 이름이 두 번 있습니다.")
         if not set(dictionary.gu) <= set(DISTRICTS.values()):
             raise ValueError("법정동 사전의 구 이름이 유효하지 않습니다.")
-        names = sorted({*dictionary.dong, *ambiguous}, key=lambda n: (-len(n), n))
-        self.pattern = re.compile(_LEFT_BOUNDARY + "(?:" + "|".join(map(re.escape, names)) + ")")
-        self.dong_gu = dict(zip(dictionary.dong, dictionary.gu, strict=True))
-        self.entity_gu = {gu: gu for gu in DISTRICTS.values()} | self.dong_gu
+        self.pattern, self.dong_gu = compile_matcher(dictionary, ambiguous)
+        self.entity_gu = entity_names(dictionary, "primary")
 
     def title(self, title: str) -> set[str]:
         found = {gu for gu in DISTRICTS.values() if gu in title}
-        dongs = {m.group(0) for m in self.pattern.finditer(title)} & set(self.dong_gu)
-        return found | {self.dong_gu[d] for d in dongs}
+        return found | {self.dong_gu[d] for d in match_dongs(title, self.pattern, self.dong_gu)}
 
     def entities(self, locations: str) -> set[str]:
         names = (e.strip() for e in str(locations or "").split(","))

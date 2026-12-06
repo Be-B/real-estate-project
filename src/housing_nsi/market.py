@@ -9,11 +9,13 @@ import pandas as pd
 
 from housing_nsi import config
 from housing_nsi.districts import DISTRICTS, ZONE_OF_GU
+from housing_workbench import study_v2 as v2
 
-KB_MONTHLY = config.SOURCE / "data" / "processed" / "kb-v1" / "kb_monthly.csv"
-KB_WEEKLY = config.SOURCE / "data" / "processed" / "kb-v1" / "kb_weekly.csv"
-PANEL = config.SOURCE / "artifacts" / "seoul-full-news-v1-panel" / "district_month.csv"
-PANEL_HISTORY = config.SOURCE / "artifacts" / "seoul-ext2011-v1-panel" / "district_month.csv"
+# The same KB and MOLIT/rate panel files study v2 reads (its paths, anchored at SOURCE).
+KB_MONTHLY = config.SOURCE / v2.KB_MONTHLY
+KB_WEEKLY = config.SOURCE / v2.KB_WEEKLY
+PANEL = config.SOURCE / v2.PANEL
+PANEL_HISTORY = config.SOURCE / v2.PANEL_HISTORY
 SURVEYS = ("buyer_superiority", "price_outlook", "trade_activity")
 SURVEY_NAMES = {"buyer_superiority": "매수우위", "price_outlook": "매매가격 전망",
                 "trade_activity": "매매거래활발"}  # fmt: skip

@@ -100,3 +100,30 @@ def test_quota_stop_saves_progress_and_resumes(tmp_path):
     assert sum(1 for k, _ in session.calls if k == "search") == 88 - 5
     assert second["complete"] is True
     assert json.loads((root / "manifest.json").read_text())["complete"] is True
+
+
+def test_prompt_blocks_and_label_parsing():
+    from housing_workbench import youtube_forecast_labels as yl
+
+    blocks = yl.prompt_blocks()
+    assert "is_forecast" in blocks["system"] and blocks["schema"]["required"][0] == "is_forecast"
+    item = {
+        "published": "2023-05-02",
+        "title": "내년 집값 반등",
+        "tags": "없음",
+        "description": "없음",
+    }
+    msg = yl.user_message(item, blocks["user"])
+    assert "게시일: 2023-05-02" in msg and "{" not in msg
+    params = yl.request_params(item, blocks)
+    assert params["model"] == "claude-sonnet-5-5" and "부동산TV" not in json.dumps(params)
+    ok = json.dumps({"is_forecast": True, "region": "서울", "district": None, "direction": "상승",
+                     "horizon_months": 20, "magnitude_pct": None, "stance": "단정"})  # fmt: skip
+    assert yl.parse_label(ok)[1] is None
+    no = json.dumps({"is_forecast": False, "region": "서울", "district": None, "direction": "상승",
+                     "horizon_months": None, "magnitude_pct": None, "stance": None})  # fmt: skip
+    label, err = yl.parse_label(no)
+    assert err is None and label["direction"] is None
+    bad = json.dumps({"is_forecast": True, "region": "부산", "district": None, "direction": "상승",
+                      "horizon_months": None, "magnitude_pct": None, "stance": "단정"})  # fmt: skip
+    assert yl.parse_label(bad)[1] == "region"

@@ -20569,5 +20569,800 @@
     },
     "nsi_vs_nsiu_note": "월별 |오차_NSI| − |오차_NSI-U| 평균(같은 F/F+), 블록 = h, seed 42, 보정 없음, 기술 통계",
     "unchanged": "Q1·C2(설문), RQ4(§11), RQ5–RQ8(§12), §10 유튜브는 뉴스 지수를 입력으로 쓰지 않아 다시 계산하지 않았습니다. v1은 §14 범위가 아닙니다."
+  },
+  "channels": {
+    "label": "§15 유튜브 채널 성향 군집화 (군집·예측 결과 계산 전 등록, 2026-12-06) — 사후·탐색적",
+    "protocol": "docs/study-v2-protocol.md#15-유튜브-채널-성향-군집화-2026-12-06-군집예측-결과-계산-전-고정--사후탐색적",
+    "notice": "§10.2 확대 표본(YouTube Data API 공식 search.list·videos.list, '부동산 전망', 2020-01~2026-10, 언론사 제외)의 영상 7,549개를 채널로 묶어, 영상 10개 이상 채널의 특성 6개(영상 수, 활동 기간, 월 영상 수, 같은 달 평균 대비 제목 성향, 제목 논조 기복, 설명란 성향)를 표준화해 K-means로 나눴습니다. 논조는 §3 뉴스 제목 분류기를 유튜브 제목에 적용한 값이라(사람 라벨 없음, 도메인 차이) 성향 측정이 거칩니다. 군집 소속은 시험 기간 영상도 써서 정했으므로 후속 예측 검사의 '효과 있음'은 확증할 수 없습니다. 채널·영상 식별자와 텍스트, 월별 논조 값은 공개하지 않습니다.",
+    "videos": 7549,
+    "videos_in_window": 7549,
+    "channels_total": 1870,
+    "min_videos": 10,
+    "channels_eligible": 124,
+    "videos_in_eligible": 4283,
+    "channels_without_description": 2,
+    "features": [
+      "n_log",
+      "span_months",
+      "rate_log",
+      "tone_rel",
+      "tone_sd",
+      "desc_rel"
+    ],
+    "feature_labels": {
+      "n_log": "영상 수(log)",
+      "span_months": "활동 기간(개월)",
+      "rate_log": "월 영상 수(log)",
+      "tone_rel": "제목 성향(시장 대비)",
+      "tone_sd": "제목 논조 기복",
+      "desc_rel": "설명란 성향(시장 대비)"
+    },
+    "k_grid": [
+      {
+        "k": 2,
+        "inertia": 596.994328,
+        "silhouette": 0.238597
+      },
+      {
+        "k": 3,
+        "inertia": 499.577047,
+        "silhouette": 0.215739
+      },
+      {
+        "k": 4,
+        "inertia": 423.403627,
+        "silhouette": 0.230504
+      },
+      {
+        "k": 5,
+        "inertia": 364.08567,
+        "silhouette": 0.23103
+      },
+      {
+        "k": 6,
+        "inertia": 325.431014,
+        "silhouette": 0.238534
+      },
+      {
+        "k": 7,
+        "inertia": 296.082106,
+        "silhouette": 0.229929
+      },
+      {
+        "k": 8,
+        "inertia": 265.307292,
+        "silhouette": 0.242201
+      }
+    ],
+    "k": 6,
+    "silhouette": 0.238534,
+    "weak_structure": true,
+    "stability": {
+      "seed_runs": 100,
+      "seed_ari_median": 0.67523,
+      "seed_ari_p05": 0.484906,
+      "bootstraps": 200,
+      "bootstrap_ari_median": 0.630795,
+      "bootstrap_ari_p05": 0.495374,
+      "bootstrap_ari_p95": 0.815851,
+      "stable": true
+    },
+    "clusters": [
+      {
+        "cluster": 0,
+        "name": "보통·중립형(기복 큼)",
+        "channels": 35,
+        "videos": 730,
+        "channels_without_description": 0,
+        "mean": {
+          "n_log": 2.992042,
+          "span_months": 67.0,
+          "rate_log": -1.254128,
+          "tone_rel": -0.04299,
+          "tone_sd": 0.368439,
+          "desc_rel": -0.000656
+        },
+        "median_videos": 16.0,
+        "center_z": {
+          "n_log": -0.244963,
+          "span_months": 0.945887,
+          "rate_log": -0.84826,
+          "tone_rel": -0.173477,
+          "tone_sd": 0.674065,
+          "desc_rel": -0.047269
+        }
+      },
+      {
+        "cluster": 1,
+        "name": "소량·중립형",
+        "channels": 31,
+        "videos": 506,
+        "channels_without_description": 0,
+        "mean": {
+          "n_log": 2.801417,
+          "span_months": 44.225806,
+          "rate_log": -0.988986,
+          "tone_rel": -0.014213,
+          "tone_sd": 0.095798,
+          "desc_rel": -0.018988
+        },
+        "median_videos": 14.0,
+        "center_z": {
+          "n_log": -0.504143,
+          "span_months": -0.060967,
+          "rate_log": -0.539914,
+          "tone_rel": -0.006249,
+          "tone_sd": -1.180846,
+          "desc_rel": -0.194543
+        }
+      },
+      {
+        "cluster": 2,
+        "name": "보통·중립형",
+        "channels": 26,
+        "videos": 520,
+        "channels_without_description": 2,
+        "mean": {
+          "n_log": 2.948974,
+          "span_months": 20.076923,
+          "rate_log": 0.000742,
+          "tone_rel": 0.008264,
+          "tone_sd": 0.313753,
+          "desc_rel": -0.052459
+        },
+        "median_videos": 16.5,
+        "center_z": {
+          "n_log": -0.303519,
+          "span_months": -1.128597,
+          "rate_log": 0.611084,
+          "tone_rel": 0.124361,
+          "tone_sd": 0.302009,
+          "desc_rel": -0.463443
+        }
+      },
+      {
+        "cluster": 3,
+        "name": "다작·중립형",
+        "channels": 20,
+        "videos": 2261,
+        "channels_without_description": 0,
+        "mean": {
+          "n_log": 4.487118,
+          "span_months": 55.9,
+          "rate_log": 0.522697,
+          "tone_rel": -0.009763,
+          "tone_sd": 0.290304,
+          "desc_rel": -0.035077
+        },
+        "median_videos": 66.5,
+        "center_z": {
+          "n_log": 1.787791,
+          "span_months": 0.455152,
+          "rate_log": 1.21809,
+          "tone_rel": 0.019604,
+          "tone_sd": 0.14247,
+          "desc_rel": -0.323798
+        }
+      },
+      {
+        "cluster": 4,
+        "name": "보통·낙관형",
+        "channels": 11,
+        "videos": 255,
+        "channels_without_description": 0,
+        "mean": {
+          "n_log": 2.989828,
+          "span_months": 26.727273,
+          "rate_log": -0.161278,
+          "tone_rel": 0.121348,
+          "tone_sd": 0.321624,
+          "desc_rel": 0.306872
+        },
+        "median_videos": 14.0,
+        "center_z": {
+          "n_log": -0.247973,
+          "span_months": -0.834583,
+          "rate_log": 0.422665,
+          "tone_rel": 0.781488,
+          "tone_sd": 0.355557,
+          "desc_rel": 2.423339
+        }
+      },
+      {
+        "cluster": 5,
+        "name": "소량·비관형",
+        "channels": 1,
+        "videos": 11,
+        "channels_without_description": 0,
+        "mean": {
+          "n_log": 2.484907,
+          "span_months": 5.0,
+          "rate_log": 0.788457,
+          "tone_rel": -1.038168,
+          "tone_sd": 0.034364,
+          "desc_rel": -0.050292
+        },
+        "median_videos": 11.0,
+        "center_z": {
+          "n_log": -0.93448,
+          "span_months": -1.795153,
+          "rate_log": 1.527154,
+          "tone_rel": -5.956433,
+          "tone_sd": -1.598815,
+          "desc_rel": -0.446031
+        }
+      }
+    ],
+    "cluster_index": [
+      {
+        "cluster": 0,
+        "months": 82,
+        "missing_months": 0,
+        "missing_months_from_origins": 0,
+        "months_from_origins": 58
+      },
+      {
+        "cluster": 1,
+        "months": 82,
+        "missing_months": 5,
+        "missing_months_from_origins": 5,
+        "months_from_origins": 58
+      },
+      {
+        "cluster": 2,
+        "months": 82,
+        "missing_months": 2,
+        "missing_months_from_origins": 1,
+        "months_from_origins": 58
+      },
+      {
+        "cluster": 3,
+        "months": 82,
+        "missing_months": 0,
+        "missing_months_from_origins": 0,
+        "months_from_origins": 58
+      },
+      {
+        "cluster": 4,
+        "months": 82,
+        "missing_months": 11,
+        "missing_months_from_origins": 8,
+        "months_from_origins": 58
+      },
+      {
+        "cluster": 5,
+        "months": 82,
+        "missing_months": 78,
+        "missing_months_from_origins": 54,
+        "months_from_origins": 58
+      }
+    ],
+    "sensitivity_min5": {
+      "min_videos": 5,
+      "channels_eligible": 275,
+      "k_grid": [
+        {
+          "k": 2,
+          "inertia": 1357.204663,
+          "silhouette": 0.187992
+        },
+        {
+          "k": 3,
+          "inertia": 1121.320733,
+          "silhouette": 0.204008
+        },
+        {
+          "k": 4,
+          "inertia": 979.241123,
+          "silhouette": 0.21812
+        },
+        {
+          "k": 5,
+          "inertia": 843.385763,
+          "silhouette": 0.237752
+        },
+        {
+          "k": 6,
+          "inertia": 746.970785,
+          "silhouette": 0.210249
+        },
+        {
+          "k": 7,
+          "inertia": 695.251292,
+          "silhouette": 0.200858
+        },
+        {
+          "k": 8,
+          "inertia": 650.419227,
+          "silhouette": 0.191293
+        }
+      ],
+      "k": 5,
+      "silhouette": 0.237752,
+      "ari_on_common_channels": 0.45669,
+      "common_channels": 124
+    },
+    "downstream": {
+      "sample": {
+        "train_from": "2020-01",
+        "rows_to": "2026-10",
+        "rows": 2050,
+        "origins_from": "2022-01"
+      },
+      "groups": {
+        "S+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret",
+          "buyer_superiority",
+          "price_outlook",
+          "trade_activity"
+        ],
+        "SC0+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret",
+          "buyer_superiority",
+          "price_outlook",
+          "trade_activity",
+          "ch0_title_tone",
+          "ch0_video_count_log",
+          "ch0_title_missing"
+        ],
+        "SC1+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret",
+          "buyer_superiority",
+          "price_outlook",
+          "trade_activity",
+          "ch1_title_tone",
+          "ch1_video_count_log",
+          "ch1_title_missing"
+        ],
+        "SC2+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret",
+          "buyer_superiority",
+          "price_outlook",
+          "trade_activity",
+          "ch2_title_tone",
+          "ch2_video_count_log",
+          "ch2_title_missing"
+        ],
+        "SC3+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret",
+          "buyer_superiority",
+          "price_outlook",
+          "trade_activity",
+          "ch3_title_tone",
+          "ch3_video_count_log",
+          "ch3_title_missing"
+        ],
+        "SC4+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret",
+          "buyer_superiority",
+          "price_outlook",
+          "trade_activity",
+          "ch4_title_tone",
+          "ch4_video_count_log",
+          "ch4_title_missing"
+        ],
+        "SC5+": [
+          "ret_1m",
+          "ret_3m",
+          "ret_6m",
+          "ret_12m",
+          "seoul_ret_1m",
+          "rate_chg",
+          "jeonse_ratio",
+          "trade_chg",
+          "post_survey_ret",
+          "buyer_superiority",
+          "price_outlook",
+          "trade_activity",
+          "ch5_title_tone",
+          "ch5_video_count_log",
+          "ch5_title_missing"
+        ]
+      },
+      "comparisons": [
+        {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "SC0+",
+          "a": "S+",
+          "months": 56,
+          "mae_a_pp": 1.365074,
+          "mae_b_pp": 1.38894,
+          "diff_b_minus_a_pp": 0.023867,
+          "ci_95": [
+            -0.035532,
+            0.093746
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": 0.715057,
+            "p_value": 0.477598,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": -0.855098,
+            "p_value": 0.803752,
+            "status": "computed"
+          },
+          "direction_a": {
+            "hit_rate": 0.837857,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 1.95e-127
+          },
+          "direction_b": {
+            "hit_rate": 0.832857,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 5.41e-123
+          },
+          "holm_p": 1.0,
+          "name": "C0",
+          "label": "C0 보통·중립형(기복 큼): SC+ − S+ (h=3, §15)",
+          "cluster_name": "보통·중립형(기복 큼)",
+          "dm_one_sided_p": 0.761201,
+          "significant_holm_5pct": false,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 140,
+            "empirical_p": 0.701493,
+            "placebo_median": 0.009089,
+            "placebo_q05": -0.027147
+          }
+        },
+        {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "SC1+",
+          "a": "S+",
+          "months": 56,
+          "mae_a_pp": 1.365074,
+          "mae_b_pp": 1.383991,
+          "diff_b_minus_a_pp": 0.018918,
+          "ci_95": [
+            -0.002482,
+            0.046933
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": 1.43759,
+            "p_value": 0.156216,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": -0.67833,
+            "p_value": 0.751219,
+            "status": "computed"
+          },
+          "direction_a": {
+            "hit_rate": 0.837857,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 1.95e-127
+          },
+          "direction_b": {
+            "hit_rate": 0.825,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 2.64e-116
+          },
+          "holm_p": 1.0,
+          "name": "C1",
+          "label": "C1 소량·중립형: SC+ − S+ (h=3, §15)",
+          "cluster_name": "소량·중립형",
+          "dm_one_sided_p": 0.921892,
+          "significant_holm_5pct": false,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 101,
+            "empirical_p": 0.507463,
+            "placebo_median": 0.018269,
+            "placebo_q05": -0.032859
+          }
+        },
+        {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "SC2+",
+          "a": "S+",
+          "months": 56,
+          "mae_a_pp": 1.365074,
+          "mae_b_pp": 1.403125,
+          "diff_b_minus_a_pp": 0.038051,
+          "ci_95": [
+            -0.025308,
+            0.104761
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": 1.136296,
+            "p_value": 0.260759,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": -1.33508,
+            "p_value": 0.909075,
+            "status": "computed"
+          },
+          "direction_a": {
+            "hit_rate": 0.837857,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 1.95e-127
+          },
+          "direction_b": {
+            "hit_rate": 0.847143,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 1.22e-135
+          },
+          "holm_p": 1.0,
+          "name": "C2",
+          "label": "C2 보통·중립형: SC+ − S+ (h=3, §15)",
+          "cluster_name": "보통·중립형",
+          "dm_one_sided_p": 0.86962,
+          "significant_holm_5pct": false,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 166,
+            "empirical_p": 0.830846,
+            "placebo_median": 0.014571,
+            "placebo_q05": -0.031989
+          }
+        },
+        {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "SC3+",
+          "a": "S+",
+          "months": 56,
+          "mae_a_pp": 1.365074,
+          "mae_b_pp": 1.358021,
+          "diff_b_minus_a_pp": -0.007053,
+          "ci_95": [
+            -0.062635,
+            0.05524
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": -0.222968,
+            "p_value": 0.824387,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 1.532825,
+            "p_value": 0.062659,
+            "status": "computed"
+          },
+          "direction_a": {
+            "hit_rate": 0.837857,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 1.95e-127
+          },
+          "direction_b": {
+            "hit_rate": 0.828571,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 1.93e-120
+          },
+          "holm_p": 1.0,
+          "name": "C3",
+          "label": "C3 다작·중립형: SC+ − S+ (h=3, §15)",
+          "cluster_name": "다작·중립형",
+          "dm_one_sided_p": 0.412193,
+          "significant_holm_5pct": false,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 34,
+            "empirical_p": 0.174129,
+            "placebo_median": 0.018455,
+            "placebo_q05": -0.02598
+          }
+        },
+        {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "SC4+",
+          "a": "S+",
+          "months": 56,
+          "mae_a_pp": 1.365074,
+          "mae_b_pp": 1.367472,
+          "diff_b_minus_a_pp": 0.002399,
+          "ci_95": [
+            -0.03723,
+            0.039009
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": 0.118927,
+            "p_value": 0.905767,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": 0.17067,
+            "p_value": 0.432242,
+            "status": "computed"
+          },
+          "direction_a": {
+            "hit_rate": 0.837857,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 1.95e-127
+          },
+          "direction_b": {
+            "hit_rate": 0.837143,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 4.38e-127
+          },
+          "holm_p": 1.0,
+          "name": "C4",
+          "label": "C4 보통·낙관형: SC+ − S+ (h=3, §15)",
+          "cluster_name": "보통·낙관형",
+          "dm_one_sided_p": 0.547117,
+          "significant_holm_5pct": false,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 53,
+            "empirical_p": 0.268657,
+            "placebo_median": 0.01306,
+            "placebo_q05": -0.027176
+          }
+        },
+        {
+          "model": "ridge",
+          "horizon": 3,
+          "b": "SC5+",
+          "a": "S+",
+          "months": 56,
+          "mae_a_pp": 1.365074,
+          "mae_b_pp": 1.3672,
+          "diff_b_minus_a_pp": 0.002127,
+          "ci_95": [
+            -0.000211,
+            0.006563
+          ],
+          "bootstrap_status": "computed",
+          "dm_absolute": {
+            "statistic": 0.999599,
+            "p_value": 0.321882,
+            "status": "computed"
+          },
+          "clark_west": {
+            "statistic": -0.984716,
+            "p_value": 0.837618,
+            "status": "computed"
+          },
+          "direction_a": {
+            "hit_rate": 0.837857,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 1.95e-127
+          },
+          "direction_b": {
+            "hit_rate": 0.838571,
+            "always_up_hit_rate": 0.642143,
+            "pt_p_value": 4.57e-128
+          },
+          "holm_p": 1.0,
+          "name": "C5",
+          "label": "C5 소량·비관형: SC+ − S+ (h=3, §15)",
+          "cluster_name": "소량·비관형",
+          "dm_one_sided_p": 0.839059,
+          "significant_holm_5pct": false,
+          "strong_placebo": {
+            "draws": 200,
+            "at_least_as_good": 46,
+            "empirical_p": 0.233831,
+            "placebo_median": 0.029539,
+            "placebo_q05": -0.043524
+          }
+        }
+      ],
+      "holm_family": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "alpha_choice": [
+        {
+          "group": "S+",
+          "horizon": 3,
+          "origins": 56,
+          "median": 1000.0,
+          "share_at_upper_bound": 0.053571,
+          "share_at_lower_bound": 0.017857
+        },
+        {
+          "group": "SC0+",
+          "horizon": 3,
+          "origins": 56,
+          "median": 1000.0,
+          "share_at_upper_bound": 0.035714,
+          "share_at_lower_bound": 0.0
+        },
+        {
+          "group": "SC1+",
+          "horizon": 3,
+          "origins": 56,
+          "median": 658.113883,
+          "share_at_upper_bound": 0.017857,
+          "share_at_lower_bound": 0.0
+        },
+        {
+          "group": "SC2+",
+          "horizon": 3,
+          "origins": 56,
+          "median": 1000.0,
+          "share_at_upper_bound": 0.053571,
+          "share_at_lower_bound": 0.0
+        },
+        {
+          "group": "SC3+",
+          "horizon": 3,
+          "origins": 56,
+          "median": 316.227766,
+          "share_at_upper_bound": 0.017857,
+          "share_at_lower_bound": 0.0
+        },
+        {
+          "group": "SC4+",
+          "horizon": 3,
+          "origins": 56,
+          "median": 316.227766,
+          "share_at_upper_bound": 0.053571,
+          "share_at_lower_bound": 0.0
+        },
+        {
+          "group": "SC5+",
+          "horizon": 3,
+          "origins": 56,
+          "median": 1000.0,
+          "share_at_upper_bound": 0.053571,
+          "share_at_lower_bound": 0.017857
+        }
+      ]
+    }
   }
 }

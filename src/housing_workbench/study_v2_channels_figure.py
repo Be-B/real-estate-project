@@ -37,11 +37,12 @@ def draw(clusters: dict, path: Path) -> None:
         "axes.spines.top": False, "axes.spines.right": False,
     })  # fmt: skip
     features = clusters["features"]
-    labels = [clusters["feature_labels"][f] for f in features]
+    labels = [clusters["feature_labels"][f].replace("(", "\n(").replace(" 기복", "\n기복")
+               for f in features]  # fmt: skip
     rows = clusters["clusters"]
     z = np.array([[row["center_z"][f] for f in features] for row in rows])
     fig = plt.figure(figsize=(16, 7.2), facecolor=SURFACE)
-    grid = fig.add_gridspec(1, 2, width_ratios=[1, 3.2], wspace=0.28)
+    grid = fig.add_gridspec(1, 2, width_ratios=[1, 3.2], wspace=0.55)
 
     ax = fig.add_subplot(grid[0])
     ks = [r["k"] for r in clusters["k_grid"]]
@@ -50,7 +51,7 @@ def draw(clusters: dict, path: Path) -> None:
     chosen = clusters["k"]
     ax.plot([chosen], [clusters["silhouette"]], marker="o", ms=14, mfc="none", mec=INK, mew=2)
     ax.annotate(f"K = {chosen}\n{clusters['silhouette']:.2f}", (chosen, clusters["silhouette"]),
-                xytext=(12, 10), textcoords="offset points", fontsize=FS_SMALL,
+                xytext=(-30, -48), textcoords="offset points", fontsize=FS_SMALL,
                 color=INK)  # fmt: skip
     ax.axvspan(2.5, 6.5, color=MID, zorder=0)
     ax.text(4.5, 0.02, "후보 K 3–6", ha="center", va="bottom", fontsize=FS_SMALL, color=MUTED,
@@ -81,7 +82,7 @@ def draw(clusters: dict, path: Path) -> None:
     ax2.tick_params(which="minor", length=0)
     ax2.set_title("군집 프로파일 (칸 = 원 단위 평균, 색 = 전체 대비 z: 파랑 낮음 · 빨강 높음)",
                   fontsize=FS_TITLE, color=INK, loc="left")  # fmt: skip
-    fig.text(0.01, 0.01,
+    fig.text(0.01, -0.06,
              f"유튜브 '부동산 전망' 확대 표본(2020-01~2026-10), 영상 {clusters['min_videos']}개 이상 채널 "
              f"{clusters['channels_eligible']}개, K-means(seed 42). 성향 = 같은 달 평균 대비 제목 논조"
              "(§3 분류기, 사람 라벨 아님). 사후·탐색적.",

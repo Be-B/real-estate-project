@@ -1,0 +1,26 @@
+# 데이터과학특론 4조 텀프로젝트
+
+주제는 **뉴스·여론 심리로 서울 아파트값 예측**입니다. 조원마다 같은 주제로 독립적으로 작업한 프로젝트를 `projects/` 아래에 나란히 모았습니다.
+
+- 합치는 규칙과 에이전트 작업 규칙: [`AGENTS.md`](AGENTS.md)
+- Claude Code는 [`CLAUDE.md`](CLAUDE.md)를 통해 `AGENTS.md`를 자동으로 읽습니다.
+
+## 프로젝트 목록
+
+| 폴더 (= 원격 브랜치) | 질문 | 핵심 결과 | 실행 |
+|---|---|---|---|
+| [`projects/integrated-term-project`](projects/integrated-term-project/README.md) | 뉴스·설문·유튜브 심리가 서울 25개 구 아파트값 예측을 돕나? 한국은행식 뉴스심리지수(NSI)로 다시 재면 달라지나? | 설문 심리는 3개월 예측에 도움이 됩니다(다른 기간에서도 재현). 뉴스는 어떤 측정으로도 설문 위에 더한 효과가 없었습니다. NSI는 KB 설문을 1개월 앞섭니다. | `uv sync --all-extras && uv run pytest` |
+| _(다음 조원 프로젝트)_ | | | |
+
+## 새 프로젝트를 추가하려면
+
+```bash
+git fetch origin
+git switch main && git pull --ff-only
+git switch -c merge/<브랜치명>
+git subtree add --prefix=projects/<브랜치명> origin/<브랜치명>
+# 위 표에 한 줄 추가, AGENTS.md §7에 소개 추가 후 커밋
+git push -u origin merge/<브랜치명>     # 그리고 main으로 PR
+```
+
+올리기 전 점검(비밀값, 큰 파일, 개인정보)은 `AGENTS.md` §4에 있습니다.

@@ -64,7 +64,8 @@ def draw_regime_elbow(result: dict, path: Path) -> None:
     for name, color in MODEL_COLORS.items():
         ax.scatter([], [], color=color, s=60, label=f"{name} (S0·B0·B1·B2)")
     ax.scatter([], [], color=INK, marker="D", s=60, label="기준선 2개")
-    ax.legend(frameon=False, fontsize=FS_SMALL - 1, loc="upper left")
+    ax.legend(frameon=False, fontsize=FS_SMALL - 1, loc="lower left")
+    ax.set_ylim(0, 1.65)
     ax.grid(axis="y", color=GRID, lw=0.8)
     e = result["district_elbow"]
     ks = sorted(int(k) for k in e["sse_by_k"])
@@ -80,7 +81,7 @@ def draw_regime_elbow(result: dict, path: Path) -> None:
     bx.set_ylabel("군집 내 제곱합(SSE)")
     bx.set_title("지역 군집 엘보우 (25개 구)", loc="left", fontsize=FS + 2, color=INK)
     bx.grid(axis="y", color=GRID, lw=0.8)
-    fig.text(0.01, 0.005, "옅은 점 = 원점 3개월 미만(판정 보류). 국면 = 원점 월 기준금리 6개월 변화 부호. 1차 연구 holdout, 기획안 §5, 계획서 §16(늦게 수행, 탐색적).",
+    fig.text(0.01, -0.04, "옅은 점 = 원점 3개월 미만(판정 보류). 국면 = 원점 월 기준금리 6개월 변화 부호. 1차 연구 holdout, 기획안 §5, 계획서 §16(늦게 수행, 탐색적).",
              fontsize=FS_SMALL - 2, color=MUTED)  # fmt: skip
     fig.savefig(path, dpi=150, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)

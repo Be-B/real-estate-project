@@ -1,7 +1,8 @@
-"""Study v2 §16: run the proposal §5 leftovers and package aggregates into research.json.
+"""Study v2 §16: run the proposal §5 leftovers and package aggregates into study_v2.json.
 
 Writes the full result (aggregates only) to data/processed/proposal-s5/proposal_s5.json,
-adds key ``proposal_s5`` to public_artifacts/current/research.json (other keys untouched)
+adds key ``proposal_s5`` to public_artifacts/current/study_v2.json (other keys untouched;
+research.json is checksummed by the bundle manifest, so it is left as is)
 and draws the two slide figures into artifacts/study-v2-figures/.
 """
 
@@ -17,6 +18,26 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public_artifacts/current"
 
 
+def _round(value):
+    if isinstance(value, float):
+        return round(value, 6)
+    if isinstance(value, dict):
+        return {k: _round(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_round(v) for v in value]
+    return value
+
+
+def public_view(result: dict) -> dict:
+    """Aggregates only; KPI cells keep the primary model and the conventional rule
+    (all 14 model-group rows per cell stay in the private full file)."""
+    view = json.loads(json.dumps(result))
+    for cell in view["b4_kpi_sensitivity"]["cells"]:
+        for scope in cell["scopes"].values():
+            scope.pop("models", None)
+    return _round(view)
+
+
 def main() -> None:
     result = compute(PUBLIC)
     extra, box_frame = compute_extra(ROOT, PUBLIC)
@@ -25,10 +46,10 @@ def main() -> None:
     private.mkdir(parents=True, exist_ok=True)
     text = json.dumps(result, ensure_ascii=False, indent=1, allow_nan=False)
     (private / "proposal_s5.json").write_text(text + "\n", encoding="utf-8")
-    research_path = PUBLIC / "research.json"
-    research = json.loads(research_path.read_text(encoding="utf-8"))
-    research["proposal_s5"] = result
-    research_path.write_text(json.dumps(research, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")  # fmt: skip
+    study_path = PUBLIC / "study_v2.json"
+    study = json.loads(study_path.read_text(encoding="utf-8"))
+    study["proposal_s5"] = public_view(result)
+    study_path.write_text(json.dumps(study, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")  # fmt: skip
     figures = ROOT / "artifacts/study-v2-figures"
     figures.mkdir(parents=True, exist_ok=True)
     draw_regime_elbow(result, figures / "proposal_s5_regime_elbow.png")

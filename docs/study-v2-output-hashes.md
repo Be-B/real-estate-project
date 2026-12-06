@@ -174,3 +174,14 @@ e3094daa46d54cc6fc2f0bfe2ce9d8895bd5b712e9ab3b8d72df52b77460c0b9 data/processed/
 a10fb2dfa0ba6331941b4acb2bbbecd682ea4d107538413d0d8c39c6a15e6e12 data/processed/study-v2/channels_ar1_private.json
 8cf301d1d9870f607a5d9df6ac4cc1f7ae0f7b28f1e63275ba51316bfdc2fe67 data/processed/study-v2/channels_results.json
 ```
+
+## §16 proposal §5 leftovers (recorded 2026-12-06, after the runs; protocol 605e20d + adbd15b, code freeze e1e5579)
+
+```
+a3724d6cbaa4a831ac0c590080ff48349c816cb833c6b4dd1b0d8f2212c3b3ed data/processed/proposal-s5/proposal_s5.json
+c4d4b5781afa2102502ebbeec3e51e90e9a3cd248a4935e69b74e4bf91b770be public_artifacts/current/study_v2.json
+caeb573fca6717d0b8e41ba08467e07b5275fdc0d0341b5e41377c6247475d85 artifacts/study-v2-figures/proposal_s5_regime_elbow.png
+8814bd7c5f832689b8f137068285aa02d9979f57bb80b77a29e7e7f06cb824e9 artifacts/study-v2-figures/proposal_s5_boxplots.png
+```
+
+The private result file was byte-identical across two runs (deterministic). `research.json` was not changed.

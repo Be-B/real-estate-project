@@ -21364,5 +21364,4669 @@
         }
       ]
     }
+  },
+  "proposal_s5": {
+    "label": "기획안 §5에 사전 명시됐으나 늦게 수행, 결과를 모두 본 뒤라 탐색적 (계획서 §16)",
+    "protocol": "docs/study-v2-protocol.md §16",
+    "rate_regime_rule": "원점 월 t의 기준금리 Δ6 = base_rate(t) − base_rate(t−6) 부호",
+    "rate_regime_months": {
+      "2022-01": "인상기",
+      "2022-02": "인상기",
+      "2022-03": "인상기",
+      "2022-04": "인상기",
+      "2022-05": "인상기",
+      "2022-06": "인상기",
+      "2022-07": "인상기",
+      "2022-08": "인상기",
+      "2022-09": "인상기",
+      "2022-10": "인상기",
+      "2022-11": "인상기",
+      "2022-12": "인상기",
+      "2023-01": "인상기",
+      "2023-02": "인상기",
+      "2023-03": "인상기",
+      "2023-04": "인상기",
+      "2023-05": "인상기",
+      "2023-06": "인상기",
+      "2023-07": "동결기",
+      "2023-08": "동결기",
+      "2023-09": "동결기",
+      "2023-10": "동결기",
+      "2023-11": "동결기",
+      "2023-12": "동결기",
+      "2024-01": "동결기",
+      "2024-02": "동결기",
+      "2024-03": "동결기",
+      "2024-04": "동결기",
+      "2024-05": "동결기",
+      "2024-06": "동결기",
+      "2024-07": "동결기",
+      "2024-08": "동결기",
+      "2024-09": "동결기",
+      "2024-10": "인하기"
+    },
+    "rate_regime_month_counts": {
+      "인상기": 18,
+      "동결기": 15,
+      "인하기": 1
+    },
+    "rate_regime_errors": [
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "XGBoost",
+        "feature_group": "B0",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 39.459974,
+        "rmse_pp": 42.990981
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "XGBoost",
+        "feature_group": "B0",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 56.703494,
+        "rmse_pp": 59.836731
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "XGBoost",
+        "feature_group": "B0",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 13.309054,
+        "rmse_pp": 16.517239
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "XGBoost",
+        "feature_group": "B1",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 37.002275,
+        "rmse_pp": 40.568005
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "XGBoost",
+        "feature_group": "B1",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 55.424009,
+        "rmse_pp": 58.705484
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "XGBoost",
+        "feature_group": "B1",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 11.737957,
+        "rmse_pp": 14.197056
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "XGBoost",
+        "feature_group": "B2",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 36.39175,
+        "rmse_pp": 39.986359
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "XGBoost",
+        "feature_group": "B2",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 54.465861,
+        "rmse_pp": 57.760522
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "XGBoost",
+        "feature_group": "B2",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 11.215141,
+        "rmse_pp": 13.254252
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "XGBoost",
+        "feature_group": "S0",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 12.468084,
+        "rmse_pp": 15.15076
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "XGBoost",
+        "feature_group": "S0",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 26.872609,
+        "rmse_pp": 32.612834
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "XGBoost",
+        "feature_group": "S0",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 11.705417,
+        "rmse_pp": 15.164631
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "과거 평균",
+        "feature_group": "baseline",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 18.480872,
+        "rmse_pp": 21.685822
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "과거 평균",
+        "feature_group": "baseline",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 27.710708,
+        "rmse_pp": 31.219136
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "과거 평균",
+        "feature_group": "baseline",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 12.761724,
+        "rmse_pp": 14.744362
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "랜덤포레스트",
+        "feature_group": "B0",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 43.195946,
+        "rmse_pp": 46.559279
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "랜덤포레스트",
+        "feature_group": "B0",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 59.7596,
+        "rmse_pp": 62.84833
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "랜덤포레스트",
+        "feature_group": "B0",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 10.288533,
+        "rmse_pp": 12.133529
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "랜덤포레스트",
+        "feature_group": "B1",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 42.406151,
+        "rmse_pp": 45.706382
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "랜덤포레스트",
+        "feature_group": "B1",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 59.144927,
+        "rmse_pp": 62.204146
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "랜덤포레스트",
+        "feature_group": "B1",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 10.190187,
+        "rmse_pp": 12.074343
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "랜덤포레스트",
+        "feature_group": "B2",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 42.54445,
+        "rmse_pp": 45.980831
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "랜덤포레스트",
+        "feature_group": "B2",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 59.336329,
+        "rmse_pp": 62.483985
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "랜덤포레스트",
+        "feature_group": "B2",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 10.204396,
+        "rmse_pp": 12.115087
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "랜덤포레스트",
+        "feature_group": "S0",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 11.529656,
+        "rmse_pp": 14.818847
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "랜덤포레스트",
+        "feature_group": "S0",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 25.775241,
+        "rmse_pp": 31.967311
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "랜덤포레스트",
+        "feature_group": "S0",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 10.592276,
+        "rmse_pp": 14.000603
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "선형회귀",
+        "feature_group": "B0",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 43.427307,
+        "rmse_pp": 47.552324
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "선형회귀",
+        "feature_group": "B0",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 82.899397,
+        "rmse_pp": 84.32027
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "선형회귀",
+        "feature_group": "B0",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 23.208352,
+        "rmse_pp": 25.770958
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "선형회귀",
+        "feature_group": "B1",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 43.374259,
+        "rmse_pp": 47.403251
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "선형회귀",
+        "feature_group": "B1",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 81.586675,
+        "rmse_pp": 83.124699
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "선형회귀",
+        "feature_group": "B1",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 22.06248,
+        "rmse_pp": 24.724495
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "선형회귀",
+        "feature_group": "B2",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 43.031397,
+        "rmse_pp": 46.895814
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "선형회귀",
+        "feature_group": "B2",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 81.251795,
+        "rmse_pp": 83.073816
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "선형회귀",
+        "feature_group": "B2",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 19.581349,
+        "rmse_pp": 22.372077
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "선형회귀",
+        "feature_group": "S0",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 20.469795,
+        "rmse_pp": 27.246745
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "선형회귀",
+        "feature_group": "S0",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 35.692076,
+        "rmse_pp": 43.404068
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "선형회귀",
+        "feature_group": "S0",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 15.054216,
+        "rmse_pp": 17.64308
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "동결기",
+        "model": "직전 변동률 지속",
+        "feature_group": "baseline",
+        "rows": 337,
+        "months": 15,
+        "mae_pp": 25.115399,
+        "rmse_pp": 29.922978
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인상기",
+        "model": "직전 변동률 지속",
+        "feature_group": "baseline",
+        "rows": 393,
+        "months": 18,
+        "mae_pp": 35.235999,
+        "rmse_pp": 45.983322
+      },
+      {
+        "dimension": "rate_regime",
+        "segment": "인하기",
+        "model": "직전 변동률 지속",
+        "feature_group": "baseline",
+        "rows": 18,
+        "months": 1,
+        "mae_pp": 19.554054,
+        "rmse_pp": 26.657104
+      }
+    ],
+    "existing_segment_check": {
+      "published_rows": 112,
+      "unmatched": 0,
+      "max_abs_mae_diff": 0.0,
+      "reproduced": true
+    },
+    "ratio_rule": {
+      "limit": 1.5,
+      "min_months": 3,
+      "rows": [
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 50.060943,
+          "rmse_pp": 53.732847,
+          "overall_mae_pp": 47.890437,
+          "ratio": 1.045322,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 50.025841,
+          "rmse_pp": 54.120435,
+          "overall_mae_pp": 47.890437,
+          "ratio": 1.044589,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 36.647002,
+          "rmse_pp": 41.3509,
+          "overall_mae_pp": 47.890437,
+          "ratio": 0.765226,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 47.673394,
+          "rmse_pp": 51.748065,
+          "overall_mae_pp": 46.073109,
+          "ratio": 1.034734,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 48.357443,
+          "rmse_pp": 52.757199,
+          "overall_mae_pp": 46.073109,
+          "ratio": 1.049581,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 35.446625,
+          "rmse_pp": 39.718309,
+          "overall_mae_pp": 46.073109,
+          "ratio": 0.769356,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 46.738474,
+          "rmse_pp": 50.866036,
+          "overall_mae_pp": 45.282053,
+          "ratio": 1.032163,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 47.242925,
+          "rmse_pp": 51.696695,
+          "overall_mae_pp": 45.282053,
+          "ratio": 1.043304,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 35.999635,
+          "rmse_pp": 40.274237,
+          "overall_mae_pp": 45.282053,
+          "ratio": 0.795009,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 21.097315,
+          "rmse_pp": 27.371269,
+          "overall_mae_pp": 20.017884,
+          "ratio": 1.053923,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 19.807995,
+          "rmse_pp": 25.805072,
+          "overall_mae_pp": 20.017884,
+          "ratio": 0.989515,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 18.612877,
+          "rmse_pp": 22.71164,
+          "overall_mae_pp": 20.017884,
+          "ratio": 0.929812,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 24.257362,
+          "rmse_pp": 28.1122,
+          "overall_mae_pp": 23.192611,
+          "ratio": 1.045909,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 22.499879,
+          "rmse_pp": 26.049971,
+          "overall_mae_pp": 23.192611,
+          "ratio": 0.970131,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 23.405463,
+          "rmse_pp": 27.874839,
+          "overall_mae_pp": 23.192611,
+          "ratio": 1.009178,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 53.790998,
+          "rmse_pp": 57.448972,
+          "overall_mae_pp": 51.106618,
+          "ratio": 1.052525,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 51.959348,
+          "rmse_pp": 56.111673,
+          "overall_mae_pp": 51.106618,
+          "ratio": 1.016685,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 43.087543,
+          "rmse_pp": 47.683682,
+          "overall_mae_pp": 51.106618,
+          "ratio": 0.843091,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 53.040847,
+          "rmse_pp": 56.661406,
+          "overall_mae_pp": 50.425471,
+          "ratio": 1.051866,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 51.326464,
+          "rmse_pp": 55.442687,
+          "overall_mae_pp": 50.425471,
+          "ratio": 1.017868,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 42.381516,
+          "rmse_pp": 46.998372,
+          "overall_mae_pp": 50.425471,
+          "ratio": 0.840478,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 53.16626,
+          "rmse_pp": 56.878702,
+          "overall_mae_pp": 50.588685,
+          "ratio": 1.050952,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 51.469713,
+          "rmse_pp": 55.713325,
+          "overall_mae_pp": 50.588685,
+          "ratio": 1.017416,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 42.683843,
+          "rmse_pp": 47.402611,
+          "overall_mae_pp": 50.588685,
+          "ratio": 0.843743,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 19.248713,
+          "rmse_pp": 26.419696,
+          "overall_mae_pp": 18.991744,
+          "ratio": 1.013531,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 18.373714,
+          "rmse_pp": 24.599249,
+          "overall_mae_pp": 18.991744,
+          "ratio": 0.967458,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 20.527144,
+          "rmse_pp": 25.410863,
+          "overall_mae_pp": 18.991744,
+          "ratio": 1.080846,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 61.097844,
+          "rmse_pp": 65.974264,
+          "overall_mae_pp": 63.679432,
+          "ratio": 0.95946,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 61.850969,
+          "rmse_pp": 67.323489,
+          "overall_mae_pp": 63.679432,
+          "ratio": 0.971286,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 74.71071,
+          "rmse_pp": 79.776017,
+          "overall_mae_pp": 63.679432,
+          "ratio": 1.173231,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 60.806375,
+          "rmse_pp": 65.517803,
+          "overall_mae_pp": 62.938253,
+          "ratio": 0.966127,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 60.83958,
+          "rmse_pp": 66.330013,
+          "overall_mae_pp": 62.938253,
+          "ratio": 0.966655,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 73.985782,
+          "rmse_pp": 78.832206,
+          "overall_mae_pp": 62.938253,
+          "ratio": 1.17553,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 60.857155,
+          "rmse_pp": 65.642245,
+          "overall_mae_pp": 62.548129,
+          "ratio": 0.972965,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 60.831075,
+          "rmse_pp": 66.574885,
+          "overall_mae_pp": 62.548129,
+          "ratio": 0.972548,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 71.483407,
+          "rmse_pp": 76.791951,
+          "overall_mae_pp": 62.548129,
+          "ratio": 1.142854,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 23.292202,
+          "rmse_pp": 30.078754,
+          "overall_mae_pp": 28.337276,
+          "ratio": 0.821963,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 23.589873,
+          "rmse_pp": 29.642144,
+          "overall_mae_pp": 28.337276,
+          "ratio": 0.832468,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 53.759997,
+          "rmse_pp": 60.435421,
+          "overall_mae_pp": 28.337276,
+          "ratio": 1.897148,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형1",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 233,
+          "months": 34,
+          "mae_pp": 30.910272,
+          "rmse_pp": 39.369604,
+          "overall_mae_pp": 30.298944,
+          "ratio": 1.020177,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형2",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 395,
+          "months": 34,
+          "mae_pp": 29.287735,
+          "rmse_pp": 37.362065,
+          "overall_mae_pp": 30.298944,
+          "ratio": 0.966626,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "cluster_name",
+          "segment": "유형3",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 120,
+          "months": 34,
+          "mae_pp": 32.440515,
+          "rmse_pp": 44.063271,
+          "overall_mae_pp": 30.298944,
+          "ratio": 1.070681,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 60.586669,
+          "rmse_pp": 62.992808,
+          "overall_mae_pp": 47.890437,
+          "ratio": 1.26511,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 46.418859,
+          "rmse_pp": 50.198469,
+          "overall_mae_pp": 47.890437,
+          "ratio": 0.969272,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 35.009574,
+          "rmse_pp": 39.153444,
+          "overall_mae_pp": 47.890437,
+          "ratio": 0.731035,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 59.838445,
+          "rmse_pp": 62.278454,
+          "overall_mae_pp": 46.073109,
+          "ratio": 1.298772,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 43.908939,
+          "rmse_pp": 47.882665,
+          "overall_mae_pp": 46.073109,
+          "ratio": 0.953027,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 32.904828,
+          "rmse_pp": 37.040434,
+          "overall_mae_pp": 46.073109,
+          "ratio": 0.714187,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 58.731584,
+          "rmse_pp": 61.200295,
+          "overall_mae_pp": 45.282053,
+          "ratio": 1.297017,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 43.247472,
+          "rmse_pp": 47.247941,
+          "overall_mae_pp": 45.282053,
+          "ratio": 0.955069,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 32.303813,
+          "rmse_pp": 36.450185,
+          "overall_mae_pp": 45.282053,
+          "ratio": 0.713391,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 34.533331,
+          "rmse_pp": 39.119478,
+          "overall_mae_pp": 20.017884,
+          "ratio": 1.725124,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 13.567773,
+          "rmse_pp": 16.382094,
+          "overall_mae_pp": 20.017884,
+          "ratio": 0.677783,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 11.975218,
+          "rmse_pp": 14.574423,
+          "overall_mae_pp": 20.017884,
+          "ratio": 0.598226,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 32.393318,
+          "rmse_pp": 35.270339,
+          "overall_mae_pp": 23.192611,
+          "ratio": 1.396709,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 20.351151,
+          "rmse_pp": 23.570834,
+          "overall_mae_pp": 23.192611,
+          "ratio": 0.877484,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 16.346554,
+          "rmse_pp": 19.146589,
+          "overall_mae_pp": 23.192611,
+          "ratio": 0.704817,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 61.290018,
+          "rmse_pp": 63.861208,
+          "overall_mae_pp": 51.106618,
+          "ratio": 1.199258,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 51.911454,
+          "rmse_pp": 55.814599,
+          "overall_mae_pp": 51.106618,
+          "ratio": 1.015748,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 37.992105,
+          "rmse_pp": 42.045689,
+          "overall_mae_pp": 51.106618,
+          "ratio": 0.743389,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 60.803277,
+          "rmse_pp": 63.346432,
+          "overall_mae_pp": 50.425471,
+          "ratio": 1.205805,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 50.987817,
+          "rmse_pp": 54.858493,
+          "overall_mae_pp": 50.425471,
+          "ratio": 1.011152,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 37.422086,
+          "rmse_pp": 41.409793,
+          "overall_mae_pp": 50.425471,
+          "ratio": 0.742127,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 60.574553,
+          "rmse_pp": 63.259862,
+          "overall_mae_pp": 50.588685,
+          "ratio": 1.197393,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 51.823732,
+          "rmse_pp": 55.777928,
+          "overall_mae_pp": 50.588685,
+          "ratio": 1.024414,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 37.103554,
+          "rmse_pp": 41.125849,
+          "overall_mae_pp": 50.588685,
+          "ratio": 0.733436,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 34.15242,
+          "rmse_pp": 38.74865,
+          "overall_mae_pp": 18.991744,
+          "ratio": 1.798277,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 12.300953,
+          "rmse_pp": 15.751632,
+          "overall_mae_pp": 18.991744,
+          "ratio": 0.6477,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 10.527033,
+          "rmse_pp": 13.321048,
+          "overall_mae_pp": 18.991744,
+          "ratio": 0.554295,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 82.546484,
+          "rmse_pp": 83.984161,
+          "overall_mae_pp": 63.679432,
+          "ratio": 1.296282,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 69.486251,
+          "rmse_pp": 73.047037,
+          "overall_mae_pp": 63.679432,
+          "ratio": 1.091188,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 33.331622,
+          "rmse_pp": 35.9192,
+          "overall_mae_pp": 63.679432,
+          "ratio": 0.523428,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 81.407196,
+          "rmse_pp": 82.996377,
+          "overall_mae_pp": 62.938253,
+          "ratio": 1.293445,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 68.284312,
+          "rmse_pp": 71.862758,
+          "overall_mae_pp": 62.938253,
+          "ratio": 1.084941,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 33.704975,
+          "rmse_pp": 36.346981,
+          "overall_mae_pp": 62.938253,
+          "ratio": 0.535524,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 79.929427,
+          "rmse_pp": 81.916599,
+          "overall_mae_pp": 62.548129,
+          "ratio": 1.277887,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 69.114958,
+          "rmse_pp": 72.664137,
+          "overall_mae_pp": 62.548129,
+          "ratio": 1.104988,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 32.883629,
+          "rmse_pp": 35.577043,
+          "overall_mae_pp": 62.548129,
+          "ratio": 0.525733,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 45.677263,
+          "rmse_pp": 51.79743,
+          "overall_mae_pp": 28.337276,
+          "ratio": 1.611914,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 20.923205,
+          "rmse_pp": 26.901477,
+          "overall_mae_pp": 28.337276,
+          "ratio": 0.738363,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 18.32142,
+          "rmse_pp": 24.368787,
+          "overall_mae_pp": 28.337276,
+          "ratio": 0.646548,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2022",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 246,
+          "months": 12,
+          "mae_pp": 44.586399,
+          "rmse_pp": 54.737433,
+          "overall_mae_pp": 30.298944,
+          "ratio": 1.47155,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2023",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 293,
+          "months": 12,
+          "mae_pp": 22.248712,
+          "rmse_pp": 27.697784,
+          "overall_mae_pp": 30.298944,
+          "ratio": 0.734306,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "origin_year",
+          "segment": "2024",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 209,
+          "months": 10,
+          "mae_pp": 24.767864,
+          "rmse_pp": 29.645326,
+          "overall_mae_pp": 30.298944,
+          "ratio": 0.81745,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 44.035518,
+          "rmse_pp": 48.800448,
+          "overall_mae_pp": 47.890437,
+          "ratio": 0.919505,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 58.170223,
+          "rmse_pp": 60.201702,
+          "overall_mae_pp": 47.890437,
+          "ratio": 1.214652,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 41.891306,
+          "rmse_pp": 46.936322,
+          "overall_mae_pp": 46.073109,
+          "ratio": 0.909235,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 57.224584,
+          "rmse_pp": 59.169804,
+          "overall_mae_pp": 46.073109,
+          "ratio": 1.242039,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 41.201625,
+          "rmse_pp": 46.26326,
+          "overall_mae_pp": 45.282053,
+          "ratio": 0.909889,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 56.163195,
+          "rmse_pp": 58.108853,
+          "overall_mae_pp": 45.282053,
+          "ratio": 1.240297,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 12.853124,
+          "rmse_pp": 15.853355,
+          "overall_mae_pp": 20.017884,
+          "ratio": 0.642082,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 39.123911,
+          "rmse_pp": 42.169531,
+          "overall_mae_pp": 20.017884,
+          "ratio": 1.954448,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 16.393308,
+          "rmse_pp": 18.466883,
+          "overall_mae_pp": 23.192611,
+          "ratio": 0.706833,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 41.324088,
+          "rmse_pp": 42.003098,
+          "overall_mae_pp": 23.192611,
+          "ratio": 1.781778,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 47.88764,
+          "rmse_pp": 52.645927,
+          "overall_mae_pp": 51.106618,
+          "ratio": 0.937014,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 59.69056,
+          "rmse_pp": 61.745683,
+          "overall_mae_pp": 51.106618,
+          "ratio": 1.167961,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 47.085279,
+          "rmse_pp": 51.787022,
+          "overall_mae_pp": 50.425471,
+          "ratio": 0.93376,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 59.332652,
+          "rmse_pp": 61.371081,
+          "overall_mae_pp": 50.425471,
+          "ratio": 1.17664,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 47.362534,
+          "rmse_pp": 52.19306,
+          "overall_mae_pp": 50.588685,
+          "ratio": 0.936228,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 59.191753,
+          "rmse_pp": 61.34084,
+          "overall_mae_pp": 50.588685,
+          "ratio": 1.170059,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 11.057358,
+          "rmse_pp": 14.183772,
+          "overall_mae_pp": 18.991744,
+          "ratio": 0.582219,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 40.150107,
+          "rmse_pp": 42.570676,
+          "overall_mae_pp": 18.991744,
+          "ratio": 2.114082,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 57.084091,
+          "rmse_pp": 62.965414,
+          "overall_mae_pp": 63.679432,
+          "ratio": 0.896429,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 81.267011,
+          "rmse_pp": 83.178721,
+          "overall_mae_pp": 63.679432,
+          "ratio": 1.276189,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 56.496466,
+          "rmse_pp": 62.271762,
+          "overall_mae_pp": 62.938253,
+          "ratio": 0.897649,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 80.116352,
+          "rmse_pp": 82.077063,
+          "overall_mae_pp": 62.938253,
+          "ratio": 1.272936,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 56.870397,
+          "rmse_pp": 63.003857,
+          "overall_mae_pp": 62.548129,
+          "ratio": 0.909226,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 77.688747,
+          "rmse_pp": 79.918459,
+          "overall_mae_pp": 62.548129,
+          "ratio": 1.242063,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 18.755835,
+          "rmse_pp": 23.666343,
+          "overall_mae_pp": 28.337276,
+          "ratio": 0.661879,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 53.887785,
+          "rmse_pp": 58.220024,
+          "overall_mae_pp": 28.337276,
+          "ratio": 1.901657,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 비하락",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 544,
+          "months": 34,
+          "mae_pp": 23.731558,
+          "rmse_pp": 28.756316,
+          "overall_mae_pp": 30.298944,
+          "ratio": 0.783247,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "realized_regime",
+          "segment": "실현 하락",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 204,
+          "months": 32,
+          "mae_pp": 47.811974,
+          "rmse_pp": 58.396589,
+          "overall_mae_pp": 30.298944,
+          "ratio": 1.578008,
+          "verdict": "1.5배 초과: 범위로만 제시"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 39.459974,
+          "rmse_pp": 42.990981,
+          "overall_mae_pp": 47.890437,
+          "ratio": 0.823964,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 56.703494,
+          "rmse_pp": 59.836731,
+          "overall_mae_pp": 47.890437,
+          "ratio": 1.184025,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 13.309054,
+          "rmse_pp": 16.517239,
+          "overall_mae_pp": 47.890437,
+          "ratio": 0.277906,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 37.002275,
+          "rmse_pp": 40.568005,
+          "overall_mae_pp": 46.073109,
+          "ratio": 0.803121,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 55.424009,
+          "rmse_pp": 58.705484,
+          "overall_mae_pp": 46.073109,
+          "ratio": 1.202958,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 11.737957,
+          "rmse_pp": 14.197056,
+          "overall_mae_pp": 46.073109,
+          "ratio": 0.254768,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 36.39175,
+          "rmse_pp": 39.986359,
+          "overall_mae_pp": 45.282053,
+          "ratio": 0.803668,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 54.465861,
+          "rmse_pp": 57.760522,
+          "overall_mae_pp": 45.282053,
+          "ratio": 1.202813,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 11.215141,
+          "rmse_pp": 13.254252,
+          "overall_mae_pp": 45.282053,
+          "ratio": 0.247673,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 12.468084,
+          "rmse_pp": 15.15076,
+          "overall_mae_pp": 20.017884,
+          "ratio": 0.622847,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 26.872609,
+          "rmse_pp": 32.612834,
+          "overall_mae_pp": 20.017884,
+          "ratio": 1.34243,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 11.705417,
+          "rmse_pp": 15.164631,
+          "overall_mae_pp": 20.017884,
+          "ratio": 0.584748,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 18.480872,
+          "rmse_pp": 21.685822,
+          "overall_mae_pp": 23.192611,
+          "ratio": 0.796843,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 27.710708,
+          "rmse_pp": 31.219136,
+          "overall_mae_pp": 23.192611,
+          "ratio": 1.194808,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "과거 평균",
+          "feature_group": "baseline",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 12.761724,
+          "rmse_pp": 14.744362,
+          "overall_mae_pp": 23.192611,
+          "ratio": 0.55025,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 43.195946,
+          "rmse_pp": 46.559279,
+          "overall_mae_pp": 51.106618,
+          "ratio": 0.845212,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 59.7596,
+          "rmse_pp": 62.84833,
+          "overall_mae_pp": 51.106618,
+          "ratio": 1.169312,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 10.288533,
+          "rmse_pp": 12.133529,
+          "overall_mae_pp": 51.106618,
+          "ratio": 0.201315,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 42.406151,
+          "rmse_pp": 45.706382,
+          "overall_mae_pp": 50.425471,
+          "ratio": 0.840967,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 59.144927,
+          "rmse_pp": 62.204146,
+          "overall_mae_pp": 50.425471,
+          "ratio": 1.172918,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 10.190187,
+          "rmse_pp": 12.074343,
+          "overall_mae_pp": 50.425471,
+          "ratio": 0.202084,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 42.54445,
+          "rmse_pp": 45.980831,
+          "overall_mae_pp": 50.588685,
+          "ratio": 0.840987,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 59.336329,
+          "rmse_pp": 62.483985,
+          "overall_mae_pp": 50.588685,
+          "ratio": 1.172917,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 10.204396,
+          "rmse_pp": 12.115087,
+          "overall_mae_pp": 50.588685,
+          "ratio": 0.201713,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 11.529656,
+          "rmse_pp": 14.818847,
+          "overall_mae_pp": 18.991744,
+          "ratio": 0.607088,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 25.775241,
+          "rmse_pp": 31.967311,
+          "overall_mae_pp": 18.991744,
+          "ratio": 1.357181,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 10.592276,
+          "rmse_pp": 14.000603,
+          "overall_mae_pp": 18.991744,
+          "ratio": 0.557731,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 43.427307,
+          "rmse_pp": 47.552324,
+          "overall_mae_pp": 63.679432,
+          "ratio": 0.681968,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 82.899397,
+          "rmse_pp": 84.32027,
+          "overall_mae_pp": 63.679432,
+          "ratio": 1.301824,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 23.208352,
+          "rmse_pp": 25.770958,
+          "overall_mae_pp": 63.679432,
+          "ratio": 0.364456,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 43.374259,
+          "rmse_pp": 47.403251,
+          "overall_mae_pp": 62.938253,
+          "ratio": 0.689156,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 81.586675,
+          "rmse_pp": 83.124699,
+          "overall_mae_pp": 62.938253,
+          "ratio": 1.296297,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 22.06248,
+          "rmse_pp": 24.724495,
+          "overall_mae_pp": 62.938253,
+          "ratio": 0.350542,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 43.031397,
+          "rmse_pp": 46.895814,
+          "overall_mae_pp": 62.548129,
+          "ratio": 0.687973,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 81.251795,
+          "rmse_pp": 83.073816,
+          "overall_mae_pp": 62.548129,
+          "ratio": 1.299028,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 19.581349,
+          "rmse_pp": 22.372077,
+          "overall_mae_pp": 62.548129,
+          "ratio": 0.313061,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 20.469795,
+          "rmse_pp": 27.246745,
+          "overall_mae_pp": 28.337276,
+          "ratio": 0.722363,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 35.692076,
+          "rmse_pp": 43.404068,
+          "overall_mae_pp": 28.337276,
+          "ratio": 1.259545,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 15.054216,
+          "rmse_pp": 17.64308,
+          "overall_mae_pp": 28.337276,
+          "ratio": 0.531251,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "동결기",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 337,
+          "months": 15,
+          "mae_pp": 25.115399,
+          "rmse_pp": 29.922978,
+          "overall_mae_pp": 30.298944,
+          "ratio": 0.82892,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인상기",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 393,
+          "months": 18,
+          "mae_pp": 35.235999,
+          "rmse_pp": 45.983322,
+          "overall_mae_pp": 30.298944,
+          "ratio": 1.162945,
+          "verdict": "기준 이내"
+        },
+        {
+          "dimension": "rate_regime",
+          "segment": "인하기",
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "rows": 18,
+          "months": 1,
+          "mae_pp": 19.554054,
+          "rmse_pp": 26.657104,
+          "overall_mae_pp": 30.298944,
+          "ratio": 0.645371,
+          "verdict": "판정 보류(원점 3개월 미만)"
+        }
+      ]
+    },
+    "district_elbow": {
+      "reproduced": true,
+      "max_abs_silhouette_diff": 0.0,
+      "assignments_match": true,
+      "sse_by_k": {
+        "2": 50.952581,
+        "3": 38.448154,
+        "4": 31.260683,
+        "5": 26.331211,
+        "6": 21.061855,
+        "7": 13.836583,
+        "8": 10.148936
+      },
+      "second_difference_k3_6": {
+        "3": 5.316956,
+        "4": 2.257997,
+        "5": -0.339882,
+        "6": -1.955916
+      },
+      "elbow_k": 3,
+      "selected_k": 3,
+      "elbow_agrees": true,
+      "status": "재현됨"
+    },
+    "b1_rq1_assumptions": {
+      "reproduced": true,
+      "max_abs_diff": 0.0,
+      "values": {
+        "positive_months": 102,
+        "negative_months": 28,
+        "difference_pp": -6.073747,
+        "cohens_d": -0.346796,
+        "welch_p_naive": 0.186593,
+        "levene_p_naive": 0.012319,
+        "mann_whitney_p_naive": 0.34861,
+        "shapiro_positive_p_naive": 0.269989,
+        "shapiro_negative_p_naive": 0.135235,
+        "welch_ci_95_naive": [
+          -15.227025,
+          3.07953
+        ],
+        "block_ci_95": [
+          -20.963514,
+          4.949566
+        ],
+        "positive_mean_pct": 20.454228,
+        "negative_mean_pct": 26.527975
+      },
+      "qq_points_available": true
+    },
+    "b2_boxplots": {
+      "target": "24개월 뒤 면적당 매매가격 변동률(%), price_labels(panel, 24, 1)",
+      "months": [
+        "2014-01",
+        "2024-10"
+      ],
+      "by_cluster": {
+        "유형1": {
+          "n": 1069,
+          "min": -36.564843,
+          "q1": 8.371697,
+          "median": 18.289959,
+          "q3": 33.375262,
+          "max": 187.867901
+        },
+        "유형2": {
+          "n": 1546,
+          "min": -37.49273,
+          "q1": 7.769345,
+          "median": 19.328627,
+          "q3": 33.921093,
+          "max": 164.250131
+        },
+        "유형3": {
+          "n": 500,
+          "min": -32.628391,
+          "q1": 8.385479,
+          "median": 24.118328,
+          "q3": 40.621332,
+          "max": 120.259683
+        }
+      },
+      "by_rate_regime": {
+        "동결기": {
+          "n": 1228,
+          "min": -35.1411,
+          "q1": 7.119719,
+          "median": 19.852512,
+          "q3": 34.622761,
+          "max": 187.867901
+        },
+        "인상기": {
+          "n": 808,
+          "min": -37.49273,
+          "q1": -6.360541,
+          "median": 11.694032,
+          "q3": 31.357155,
+          "max": 164.250131
+        },
+        "인하기": {
+          "n": 929,
+          "min": -23.04069,
+          "q1": 14.940283,
+          "median": 23.418153,
+          "q3": 40.094659,
+          "max": 145.707739
+        }
+      },
+      "rate_regime_month_counts": {
+        "동결기": 50,
+        "인하기": 39,
+        "인상기": 35
+      }
+    },
+    "b3_rate_regime_interaction": {
+      "policy_gap_existing": "B0p(policy_gap) 결과는 research-results 부록 C와 feature_groups.json에 있음(인용)",
+      "leakage": {
+        "months_checked": 154,
+        "mismatching_months": 0,
+        "inputs": "base_rate(t), base_rate(t−6), jeonse_ratio(t)",
+        "passed": true
+      },
+      "runs": [
+        {
+          "run_id": "seoul-full-news-v1-models",
+          "horizon_months": 24,
+          "test": [
+            "2022-01",
+            "2024-10"
+          ],
+          "b0_reproduction_max_abs_diff": {
+            "holdout": 0.0,
+            "rolling": 0.0
+          },
+          "reproduced": true,
+          "holdout_mae": [
+            {
+              "model": "선형회귀",
+              "feature_group": "B0",
+              "mae_pp": 63.679432,
+              "n_test": 748
+            },
+            {
+              "model": "랜덤포레스트",
+              "feature_group": "B0",
+              "mae_pp": 51.106618,
+              "n_test": 748
+            },
+            {
+              "model": "XGBoost",
+              "feature_group": "B0",
+              "mae_pp": 47.890437,
+              "n_test": 748
+            },
+            {
+              "model": "선형회귀",
+              "feature_group": "B0r",
+              "mae_pp": 63.863211,
+              "n_test": 748
+            },
+            {
+              "model": "랜덤포레스트",
+              "feature_group": "B0r",
+              "mae_pp": 49.92025,
+              "n_test": 748
+            },
+            {
+              "model": "XGBoost",
+              "feature_group": "B0r",
+              "mae_pp": 47.315089,
+              "n_test": 748
+            }
+          ],
+          "holdout_vs_b0": {
+            "group_a": "B0",
+            "group_b": "B0r",
+            "loss": "absolute error percentage points",
+            "difference": "b absolute error minus a absolute error for the same model",
+            "month_cluster_rule": "average all districts within month before resampling",
+            "models": [
+              {
+                "model": "XGBoost",
+                "paired_rows": 748,
+                "mae_pp": {
+                  "a": 47.890437,
+                  "b": 47.315089
+                },
+                "rmse_pp": {
+                  "a": 52.157632,
+                  "b": 51.735673
+                },
+                "mean_error_difference_pp": -0.538774,
+                "interpretation": "negative_favors_b",
+                "months": 34,
+                "block_months": 24,
+                "effective_nonoverlap_blocks": 1,
+                "repetitions": 2000,
+                "ci_95": null,
+                "missing_calendar_months": 0,
+                "status": "insufficient_blocks",
+                "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+              },
+              {
+                "model": "랜덤포레스트",
+                "paired_rows": 748,
+                "mae_pp": {
+                  "a": 51.106618,
+                  "b": 49.92025
+                },
+                "rmse_pp": {
+                  "a": 55.276444,
+                  "b": 53.936716
+                },
+                "mean_error_difference_pp": -1.197387,
+                "interpretation": "negative_favors_b",
+                "months": 34,
+                "block_months": 24,
+                "effective_nonoverlap_blocks": 1,
+                "repetitions": 2000,
+                "ci_95": null,
+                "missing_calendar_months": 0,
+                "status": "insufficient_blocks",
+                "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+              },
+              {
+                "model": "선형회귀",
+                "paired_rows": 748,
+                "mae_pp": {
+                  "a": 63.679432,
+                  "b": 63.863211
+                },
+                "rmse_pp": {
+                  "a": 69.067323,
+                  "b": 68.513322
+                },
+                "mean_error_difference_pp": 0.312779,
+                "interpretation": "positive_favors_a",
+                "months": 34,
+                "block_months": 24,
+                "effective_nonoverlap_blocks": 1,
+                "repetitions": 2000,
+                "ci_95": null,
+                "missing_calendar_months": 0,
+                "status": "insufficient_blocks",
+                "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+              }
+            ]
+          },
+          "rolling_vs_b0": {
+            "group_a": "B0",
+            "group_b": "B0r",
+            "loss": "absolute error percentage points",
+            "difference": "b absolute error minus a absolute error for the same model",
+            "month_cluster_rule": "average all districts within month before resampling",
+            "models": [
+              {
+                "model": "XGBoost",
+                "paired_rows": 442,
+                "mae_pp": {
+                  "a": 27.550292,
+                  "b": 27.480418
+                },
+                "rmse_pp": {
+                  "a": 33.261089,
+                  "b": 33.083353
+                },
+                "mean_error_difference_pp": -0.077136,
+                "interpretation": "negative_favors_b",
+                "months": 18,
+                "block_months": 24,
+                "effective_nonoverlap_blocks": 0,
+                "repetitions": 2000,
+                "ci_95": null,
+                "missing_calendar_months": 0,
+                "status": "insufficient_blocks",
+                "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+              },
+              {
+                "model": "랜덤포레스트",
+                "paired_rows": 442,
+                "mae_pp": {
+                  "a": 27.119493,
+                  "b": 27.175412
+                },
+                "rmse_pp": {
+                  "a": 33.500597,
+                  "b": 33.551346
+                },
+                "mean_error_difference_pp": 0.055671,
+                "interpretation": "positive_favors_a",
+                "months": 18,
+                "block_months": 24,
+                "effective_nonoverlap_blocks": 0,
+                "repetitions": 2000,
+                "ci_95": null,
+                "missing_calendar_months": 0,
+                "status": "insufficient_blocks",
+                "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+              },
+              {
+                "model": "선형회귀",
+                "paired_rows": 442,
+                "mae_pp": {
+                  "a": 27.893396,
+                  "b": 28.242992
+                },
+                "rmse_pp": {
+                  "a": 32.465056,
+                  "b": 32.846633
+                },
+                "mean_error_difference_pp": 0.33943,
+                "interpretation": "positive_favors_a",
+                "months": 18,
+                "block_months": 24,
+                "effective_nonoverlap_blocks": 0,
+                "repetitions": 2000,
+                "ci_95": null,
+                "missing_calendar_months": 0,
+                "status": "insufficient_blocks",
+                "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+              }
+            ]
+          },
+          "status": "computed"
+        },
+        {
+          "run_id": "seoul-featp-h6-models",
+          "horizon_months": 6,
+          "test": [
+            "2022-01",
+            "2026-04"
+          ],
+          "b0_reproduction_max_abs_diff": {
+            "holdout": 0.0,
+            "rolling": 0.0
+          },
+          "reproduced": true,
+          "holdout_mae": [
+            {
+              "model": "선형회귀",
+              "feature_group": "B0",
+              "mae_pp": 10.121144,
+              "n_test": 1164
+            },
+            {
+              "model": "랜덤포레스트",
+              "feature_group": "B0",
+              "mae_pp": 14.827078,
+              "n_test": 1164
+            },
+            {
+              "model": "XGBoost",
+              "feature_group": "B0",
+              "mae_pp": 15.24353,
+              "n_test": 1164
+            },
+            {
+              "model": "선형회귀",
+              "feature_group": "B0r",
+              "mae_pp": 11.509555,
+              "n_test": 1164
+            },
+            {
+              "model": "랜덤포레스트",
+              "feature_group": "B0r",
+              "mae_pp": 14.597962,
+              "n_test": 1164
+            },
+            {
+              "model": "XGBoost",
+              "feature_group": "B0r",
+              "mae_pp": 15.025146,
+              "n_test": 1164
+            }
+          ],
+          "holdout_vs_b0": {
+            "group_a": "B0",
+            "group_b": "B0r",
+            "loss": "absolute error percentage points",
+            "difference": "b absolute error minus a absolute error for the same model",
+            "month_cluster_rule": "average all districts within month before resampling",
+            "models": [
+              {
+                "model": "XGBoost",
+                "paired_rows": 1164,
+                "mae_pp": {
+                  "a": 15.24353,
+                  "b": 15.025146
+                },
+                "rmse_pp": {
+                  "a": 19.453187,
+                  "b": 19.059071
+                },
+                "mean_error_difference_pp": -0.244912,
+                "interpretation": "negative_favors_b",
+                "months": 52,
+                "block_months": 6,
+                "effective_nonoverlap_blocks": 8,
+                "repetitions": 2000,
+                "ci_95": [
+                  -0.603182,
+                  0.037319
+                ],
+                "missing_calendar_months": 0,
+                "status": "computed",
+                "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+              },
+              {
+                "model": "랜덤포레스트",
+                "paired_rows": 1164,
+                "mae_pp": {
+                  "a": 14.827078,
+                  "b": 14.597962
+                },
+                "rmse_pp": {
+                  "a": 18.975549,
+                  "b": 18.71254
+                },
+                "mean_error_difference_pp": -0.224254,
+                "interpretation": "negative_favors_b",
+                "months": 52,
+                "block_months": 6,
+                "effective_nonoverlap_blocks": 8,
+                "repetitions": 2000,
+                "ci_95": [
+                  -0.382614,
+                  -0.114383
+                ],
+                "missing_calendar_months": 0,
+                "status": "computed",
+                "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+              },
+              {
+                "model": "선형회귀",
+                "paired_rows": 1164,
+                "mae_pp": {
+                  "a": 10.121144,
+                  "b": 11.509555
+                },
+                "rmse_pp": {
+                  "a": 13.366893,
+                  "b": 14.644393
+                },
+                "mean_error_difference_pp": 1.251863,
+                "interpretation": "positive_favors_a",
+                "months": 52,
+                "block_months": 6,
+                "effective_nonoverlap_blocks": 8,
+                "repetitions": 2000,
+                "ci_95": [
+                  -0.002301,
+                  2.642605
+                ],
+                "missing_calendar_months": 0,
+                "status": "computed",
+                "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+              }
+            ]
+          },
+          "rolling_vs_b0": {
+            "group_a": "B0",
+            "group_b": "B0r",
+            "loss": "absolute error percentage points",
+            "difference": "b absolute error minus a absolute error for the same model",
+            "month_cluster_rule": "average all districts within month before resampling",
+            "models": [
+              {
+                "model": "XGBoost",
+                "paired_rows": 737,
+                "mae_pp": {
+                  "a": 11.657131,
+                  "b": 11.820189
+                },
+                "rmse_pp": {
+                  "a": 15.330576,
+                  "b": 15.513037
+                },
+                "mean_error_difference_pp": 0.158151,
+                "interpretation": "positive_favors_a",
+                "months": 30,
+                "block_months": 6,
+                "effective_nonoverlap_blocks": 5,
+                "repetitions": 2000,
+                "ci_95": [
+                  -0.076208,
+                  0.550289
+                ],
+                "missing_calendar_months": 0,
+                "status": "computed",
+                "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+              },
+              {
+                "model": "랜덤포레스트",
+                "paired_rows": 737,
+                "mae_pp": {
+                  "a": 11.376968,
+                  "b": 11.401068
+                },
+                "rmse_pp": {
+                  "a": 14.819509,
+                  "b": 14.928227
+                },
+                "mean_error_difference_pp": 0.017048,
+                "interpretation": "positive_favors_a",
+                "months": 30,
+                "block_months": 6,
+                "effective_nonoverlap_blocks": 5,
+                "repetitions": 2000,
+                "ci_95": [
+                  -0.231252,
+                  0.345755
+                ],
+                "missing_calendar_months": 0,
+                "status": "computed",
+                "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+              },
+              {
+                "model": "선형회귀",
+                "paired_rows": 737,
+                "mae_pp": {
+                  "a": 16.19246,
+                  "b": 14.331918
+                },
+                "rmse_pp": {
+                  "a": 21.546211,
+                  "b": 18.63603
+                },
+                "mean_error_difference_pp": -1.815308,
+                "interpretation": "negative_favors_b",
+                "months": 30,
+                "block_months": 6,
+                "effective_nonoverlap_blocks": 5,
+                "repetitions": 2000,
+                "ci_95": [
+                  -4.804667,
+                  0.200328
+                ],
+                "missing_calendar_months": 0,
+                "status": "computed",
+                "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+              }
+            ]
+          },
+          "status": "computed"
+        }
+      ]
+    },
+    "b4_kpi_sensitivity": {
+      "grid": {
+        "equity_share": [
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "loan_spread_pp": [
+          1.0,
+          1.5,
+          2.0
+        ],
+        "margin_pp": [
+          0.0,
+          2.0
+        ]
+      },
+      "rule": {
+        "buy_share_at_least": 0.95,
+        "precision_gap_below": 0.05
+      },
+      "base_cell_reproduced": true,
+      "no_discrimination_holds_everywhere": {
+        "holdout": true,
+        "pooled": true
+      },
+      "cells": [
+        {
+          "equity_share": 0.2,
+          "loan_spread_pp": 1.0,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.631016,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 472,
+                "true_positive": 472,
+                "precision": 0.631016,
+                "recall": 1.0,
+                "accuracy": 0.631016,
+                "mean_realized_advantage_pp": 5.116284
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 472,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.016949,
+                "accuracy": 0.378342,
+                "mean_realized_advantage_pp": 0.352391
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.763866,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 909,
+                "true_positive": 909,
+                "precision": 0.763866,
+                "recall": 1.0,
+                "accuracy": 0.763866,
+                "mean_realized_advantage_pp": 20.453663
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 909,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.072607,
+                "accuracy": 0.290756,
+                "mean_realized_advantage_pp": 3.305586
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.2,
+          "loan_spread_pp": 1.0,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.631016,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 472,
+                "true_positive": 472,
+                "precision": 0.631016,
+                "recall": 1.0,
+                "accuracy": 0.631016,
+                "mean_realized_advantage_pp": 5.116284
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 472,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.016949,
+                "accuracy": 0.378342,
+                "mean_realized_advantage_pp": 0.352391
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.763866,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 909,
+                "true_positive": 909,
+                "precision": 0.763866,
+                "recall": 1.0,
+                "accuracy": 0.763866,
+                "mean_realized_advantage_pp": 20.453663
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 909,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.072607,
+                "accuracy": 0.290756,
+                "mean_realized_advantage_pp": 3.305586
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.2,
+          "loan_spread_pp": 1.5,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.622995,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 466,
+                "true_positive": 466,
+                "precision": 0.622995,
+                "recall": 1.0,
+                "accuracy": 0.622995,
+                "mean_realized_advantage_pp": 4.642389
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 466,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017167,
+                "accuracy": 0.386364,
+                "mean_realized_advantage_pp": 0.350003
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.758824,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 903,
+                "true_positive": 903,
+                "precision": 0.758824,
+                "recall": 1.0,
+                "accuracy": 0.758824,
+                "mean_realized_advantage_pp": 20.020193
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 903,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.07309,
+                "accuracy": 0.295798,
+                "mean_realized_advantage_pp": 3.294724
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.2,
+          "loan_spread_pp": 1.5,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.622995,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 466,
+                "true_positive": 466,
+                "precision": 0.622995,
+                "recall": 1.0,
+                "accuracy": 0.622995,
+                "mean_realized_advantage_pp": 4.642389
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 466,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017167,
+                "accuracy": 0.386364,
+                "mean_realized_advantage_pp": 0.350003
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.758824,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 903,
+                "true_positive": 903,
+                "precision": 0.758824,
+                "recall": 1.0,
+                "accuracy": 0.758824,
+                "mean_realized_advantage_pp": 20.020193
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 903,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.07309,
+                "accuracy": 0.295798,
+                "mean_realized_advantage_pp": 3.294724
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.2,
+          "loan_spread_pp": 2.0,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.606952,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 454,
+                "true_positive": 454,
+                "precision": 0.606952,
+                "recall": 1.0,
+                "accuracy": 0.606952,
+                "mean_realized_advantage_pp": 4.168494
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 454,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017621,
+                "accuracy": 0.402406,
+                "mean_realized_advantage_pp": 0.347614
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.747899,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 890,
+                "true_positive": 890,
+                "precision": 0.747899,
+                "recall": 1.0,
+                "accuracy": 0.747899,
+                "mean_realized_advantage_pp": 19.586724
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 890,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.074157,
+                "accuracy": 0.306723,
+                "mean_realized_advantage_pp": 3.283863
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.2,
+          "loan_spread_pp": 2.0,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.606952,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 454,
+                "true_positive": 454,
+                "precision": 0.606952,
+                "recall": 1.0,
+                "accuracy": 0.606952,
+                "mean_realized_advantage_pp": 4.168494
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 454,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017621,
+                "accuracy": 0.402406,
+                "mean_realized_advantage_pp": 0.347614
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.747899,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 890,
+                "true_positive": 890,
+                "precision": 0.747899,
+                "recall": 1.0,
+                "accuracy": 0.747899,
+                "mean_realized_advantage_pp": 19.586724
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 890,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.074157,
+                "accuracy": 0.306723,
+                "mean_realized_advantage_pp": 3.283863
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.3,
+          "loan_spread_pp": 1.0,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.631016,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 472,
+                "true_positive": 472,
+                "precision": 0.631016,
+                "recall": 1.0,
+                "accuracy": 0.631016,
+                "mean_realized_advantage_pp": 5.117188
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 472,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.016949,
+                "accuracy": 0.378342,
+                "mean_realized_advantage_pp": 0.352391
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.763866,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 909,
+                "true_positive": 909,
+                "precision": 0.763866,
+                "recall": 1.0,
+                "accuracy": 0.763866,
+                "mean_realized_advantage_pp": 20.454232
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 909,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.072607,
+                "accuracy": 0.290756,
+                "mean_realized_advantage_pp": 3.305586
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.3,
+          "loan_spread_pp": 1.0,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.631016,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 472,
+                "true_positive": 472,
+                "precision": 0.631016,
+                "recall": 1.0,
+                "accuracy": 0.631016,
+                "mean_realized_advantage_pp": 5.117188
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 472,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.016949,
+                "accuracy": 0.378342,
+                "mean_realized_advantage_pp": 0.352391
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.763866,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 909,
+                "true_positive": 909,
+                "precision": 0.763866,
+                "recall": 1.0,
+                "accuracy": 0.763866,
+                "mean_realized_advantage_pp": 20.454232
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 909,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.072607,
+                "accuracy": 0.290756,
+                "mean_realized_advantage_pp": 3.305586
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.3,
+          "loan_spread_pp": 1.5,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.622995,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 466,
+                "true_positive": 466,
+                "precision": 0.622995,
+                "recall": 1.0,
+                "accuracy": 0.622995,
+                "mean_realized_advantage_pp": 4.643429
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 466,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017167,
+                "accuracy": 0.386364,
+                "mean_realized_advantage_pp": 0.350003
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.758824,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 903,
+                "true_positive": 903,
+                "precision": 0.758824,
+                "recall": 1.0,
+                "accuracy": 0.758824,
+                "mean_realized_advantage_pp": 20.020848
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 903,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.07309,
+                "accuracy": 0.295798,
+                "mean_realized_advantage_pp": 3.294724
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.3,
+          "loan_spread_pp": 1.5,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.622995,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 466,
+                "true_positive": 466,
+                "precision": 0.622995,
+                "recall": 1.0,
+                "accuracy": 0.622995,
+                "mean_realized_advantage_pp": 4.643429
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 466,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017167,
+                "accuracy": 0.386364,
+                "mean_realized_advantage_pp": 0.350003
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.758824,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 903,
+                "true_positive": 903,
+                "precision": 0.758824,
+                "recall": 1.0,
+                "accuracy": 0.758824,
+                "mean_realized_advantage_pp": 20.020848
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 903,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.07309,
+                "accuracy": 0.295798,
+                "mean_realized_advantage_pp": 3.294724
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.3,
+          "loan_spread_pp": 2.0,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.606952,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 454,
+                "true_positive": 454,
+                "precision": 0.606952,
+                "recall": 1.0,
+                "accuracy": 0.606952,
+                "mean_realized_advantage_pp": 4.16967
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 454,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017621,
+                "accuracy": 0.402406,
+                "mean_realized_advantage_pp": 0.347614
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.747899,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 890,
+                "true_positive": 890,
+                "precision": 0.747899,
+                "recall": 1.0,
+                "accuracy": 0.747899,
+                "mean_realized_advantage_pp": 19.587463
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 890,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.074157,
+                "accuracy": 0.306723,
+                "mean_realized_advantage_pp": 3.283863
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.3,
+          "loan_spread_pp": 2.0,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.606952,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 454,
+                "true_positive": 454,
+                "precision": 0.606952,
+                "recall": 1.0,
+                "accuracy": 0.606952,
+                "mean_realized_advantage_pp": 4.16967
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 454,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017621,
+                "accuracy": 0.402406,
+                "mean_realized_advantage_pp": 0.347614
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.747899,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 890,
+                "true_positive": 890,
+                "precision": 0.747899,
+                "recall": 1.0,
+                "accuracy": 0.747899,
+                "mean_realized_advantage_pp": 19.587463
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 890,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.074157,
+                "accuracy": 0.306723,
+                "mean_realized_advantage_pp": 3.283863
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.4,
+          "loan_spread_pp": 1.0,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.631016,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 472,
+                "true_positive": 472,
+                "precision": 0.631016,
+                "recall": 1.0,
+                "accuracy": 0.631016,
+                "mean_realized_advantage_pp": 5.179045
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 472,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.016949,
+                "accuracy": 0.378342,
+                "mean_realized_advantage_pp": 0.352391
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.763866,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 909,
+                "true_positive": 909,
+                "precision": 0.763866,
+                "recall": 1.0,
+                "accuracy": 0.763866,
+                "mean_realized_advantage_pp": 20.497273
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 909,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.072607,
+                "accuracy": 0.290756,
+                "mean_realized_advantage_pp": 3.305586
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.4,
+          "loan_spread_pp": 1.0,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.631016,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 472,
+                "true_positive": 472,
+                "precision": 0.631016,
+                "recall": 1.0,
+                "accuracy": 0.631016,
+                "mean_realized_advantage_pp": 5.179045
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 472,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.016949,
+                "accuracy": 0.378342,
+                "mean_realized_advantage_pp": 0.352391
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.763866,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 909,
+                "true_positive": 909,
+                "precision": 0.763866,
+                "recall": 1.0,
+                "accuracy": 0.763866,
+                "mean_realized_advantage_pp": 20.497273
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 909,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.072607,
+                "accuracy": 0.290756,
+                "mean_realized_advantage_pp": 3.305586
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.4,
+          "loan_spread_pp": 1.5,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.622995,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 466,
+                "true_positive": 466,
+                "precision": 0.622995,
+                "recall": 1.0,
+                "accuracy": 0.622995,
+                "mean_realized_advantage_pp": 4.713271
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 466,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017167,
+                "accuracy": 0.386364,
+                "mean_realized_advantage_pp": 0.350003
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.758824,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 903,
+                "true_positive": 903,
+                "precision": 0.758824,
+                "recall": 1.0,
+                "accuracy": 0.758824,
+                "mean_realized_advantage_pp": 20.069704
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 903,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.07309,
+                "accuracy": 0.295798,
+                "mean_realized_advantage_pp": 3.294724
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.4,
+          "loan_spread_pp": 1.5,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.622995,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 466,
+                "true_positive": 466,
+                "precision": 0.622995,
+                "recall": 1.0,
+                "accuracy": 0.622995,
+                "mean_realized_advantage_pp": 4.713271
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 466,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017167,
+                "accuracy": 0.386364,
+                "mean_realized_advantage_pp": 0.350003
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.758824,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 903,
+                "true_positive": 903,
+                "precision": 0.758824,
+                "recall": 1.0,
+                "accuracy": 0.758824,
+                "mean_realized_advantage_pp": 20.069704
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 903,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.07309,
+                "accuracy": 0.295798,
+                "mean_realized_advantage_pp": 3.294724
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.4,
+          "loan_spread_pp": 2.0,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.608289,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 455,
+                "true_positive": 455,
+                "precision": 0.608289,
+                "recall": 1.0,
+                "accuracy": 0.608289,
+                "mean_realized_advantage_pp": 4.247497
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 455,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017582,
+                "accuracy": 0.40107,
+                "mean_realized_advantage_pp": 0.347614
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.74958,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 892,
+                "true_positive": 892,
+                "precision": 0.74958,
+                "recall": 1.0,
+                "accuracy": 0.74958,
+                "mean_realized_advantage_pp": 19.642136
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 892,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.073991,
+                "accuracy": 0.305042,
+                "mean_realized_advantage_pp": 3.283863
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.4,
+          "loan_spread_pp": 2.0,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.608289,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 455,
+                "true_positive": 455,
+                "precision": 0.608289,
+                "recall": 1.0,
+                "accuracy": 0.608289,
+                "mean_realized_advantage_pp": 4.247497
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 455,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017582,
+                "accuracy": 0.40107,
+                "mean_realized_advantage_pp": 0.347614
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.74958,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 892,
+                "true_positive": 892,
+                "precision": 0.74958,
+                "recall": 1.0,
+                "accuracy": 0.74958,
+                "mean_realized_advantage_pp": 19.642136
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 892,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.073991,
+                "accuracy": 0.305042,
+                "mean_realized_advantage_pp": 3.283863
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.5,
+          "loan_spread_pp": 1.0,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.63369,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 474,
+                "true_positive": 474,
+                "precision": 0.63369,
+                "recall": 1.0,
+                "accuracy": 0.63369,
+                "mean_realized_advantage_pp": 5.360044
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 474,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.016878,
+                "accuracy": 0.375668,
+                "mean_realized_advantage_pp": 0.352391
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.765546,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 911,
+                "true_positive": 911,
+                "precision": 0.765546,
+                "recall": 1.0,
+                "accuracy": 0.765546,
+                "mean_realized_advantage_pp": 20.629083
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 911,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.072448,
+                "accuracy": 0.289076,
+                "mean_realized_advantage_pp": 3.305586
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.5,
+          "loan_spread_pp": 1.0,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.63369,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 474,
+                "true_positive": 474,
+                "precision": 0.63369,
+                "recall": 1.0,
+                "accuracy": 0.63369,
+                "mean_realized_advantage_pp": 5.360044
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 474,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.016878,
+                "accuracy": 0.375668,
+                "mean_realized_advantage_pp": 0.352391
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.765546,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 911,
+                "true_positive": 911,
+                "precision": 0.765546,
+                "recall": 1.0,
+                "accuracy": 0.765546,
+                "mean_realized_advantage_pp": 20.629083
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 911,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.072448,
+                "accuracy": 0.289076,
+                "mean_realized_advantage_pp": 3.305586
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.5,
+          "loan_spread_pp": 1.5,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.624332,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 467,
+                "true_positive": 467,
+                "precision": 0.624332,
+                "recall": 1.0,
+                "accuracy": 0.624332,
+                "mean_realized_advantage_pp": 4.917276
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 467,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017131,
+                "accuracy": 0.385027,
+                "mean_realized_advantage_pp": 0.350003
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.759664,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 904,
+                "true_positive": 904,
+                "precision": 0.759664,
+                "recall": 1.0,
+                "accuracy": 0.759664,
+                "mean_realized_advantage_pp": 20.219461
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 904,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.073009,
+                "accuracy": 0.294958,
+                "mean_realized_advantage_pp": 3.294724
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.5,
+          "loan_spread_pp": 1.5,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.624332,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 467,
+                "true_positive": 467,
+                "precision": 0.624332,
+                "recall": 1.0,
+                "accuracy": 0.624332,
+                "mean_realized_advantage_pp": 4.917276
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 467,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017131,
+                "accuracy": 0.385027,
+                "mean_realized_advantage_pp": 0.350003
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.759664,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 904,
+                "true_positive": 904,
+                "precision": 0.759664,
+                "recall": 1.0,
+                "accuracy": 0.759664,
+                "mean_realized_advantage_pp": 20.219461
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 904,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.073009,
+                "accuracy": 0.294958,
+                "mean_realized_advantage_pp": 3.294724
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.5,
+          "loan_spread_pp": 2.0,
+          "margin_pp": 0.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.612299,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 458,
+                "true_positive": 458,
+                "precision": 0.612299,
+                "recall": 1.0,
+                "accuracy": 0.612299,
+                "mean_realized_advantage_pp": 4.474508
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 458,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017467,
+                "accuracy": 0.397059,
+                "mean_realized_advantage_pp": 0.347614
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.752101,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 895,
+                "true_positive": 895,
+                "precision": 0.752101,
+                "recall": 1.0,
+                "accuracy": 0.752101,
+                "mean_realized_advantage_pp": 19.809838
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 895,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.073743,
+                "accuracy": 0.302521,
+                "mean_realized_advantage_pp": 3.283863
+              }
+            }
+          }
+        },
+        {
+          "equity_share": 0.5,
+          "loan_spread_pp": 2.0,
+          "margin_pp": 2.0,
+          "scopes": {
+            "holdout": {
+              "actual_buy_share": 0.612299,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 748,
+                "buy_signals": 748,
+                "actual_buy": 458,
+                "true_positive": 458,
+                "precision": 0.612299,
+                "recall": 1.0,
+                "accuracy": 0.612299,
+                "mean_realized_advantage_pp": 4.474508
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 748,
+                "buy_signals": 9,
+                "actual_buy": 458,
+                "true_positive": 8,
+                "precision": 0.888889,
+                "recall": 0.017467,
+                "accuracy": 0.397059,
+                "mean_realized_advantage_pp": 0.347614
+              }
+            },
+            "pooled": {
+              "actual_buy_share": 0.752101,
+              "primary": {
+                "model": "XGBoost",
+                "feature_group": "B1",
+                "n": 1190,
+                "buy_signals": 1190,
+                "actual_buy": 895,
+                "true_positive": 895,
+                "precision": 0.752101,
+                "recall": 1.0,
+                "accuracy": 0.752101,
+                "mean_realized_advantage_pp": 19.809838
+              },
+              "primary_buy_share": 1.0,
+              "primary_precision_gap": 0.0,
+              "no_discrimination": true,
+              "conventional": {
+                "n": 1190,
+                "buy_signals": 67,
+                "actual_buy": 895,
+                "true_positive": 66,
+                "precision": 0.985075,
+                "recall": 0.073743,
+                "accuracy": 0.302521,
+                "mean_realized_advantage_pp": 3.283863
+              }
+            }
+          }
+        }
+      ]
+    },
+    "b5_shap_by_year": {
+      "source": "artifacts/seoul-eda-extras-v1/shap.json (2026-11 산출, 새로 계산하지 않음)",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "holdout": [
+        {
+          "origin_year": 2022,
+          "rows": 246,
+          "news_tone_mean_shap_pp": 2.360124,
+          "news_tone_mean_value": -0.085483,
+          "news_count_mean_shap_pp": -0.007405,
+          "news_count_mean_value": 1.922764,
+          "news_total_mean_shap_pp": 2.352719
+        },
+        {
+          "origin_year": 2023,
+          "rows": 293,
+          "news_tone_mean_shap_pp": 0.495971,
+          "news_tone_mean_value": 0.285475,
+          "news_count_mean_shap_pp": -0.001304,
+          "news_count_mean_value": 2.668942,
+          "news_total_mean_shap_pp": 0.494667
+        },
+        {
+          "origin_year": 2024,
+          "rows": 209,
+          "news_tone_mean_shap_pp": -0.418684,
+          "news_tone_mean_value": 0.459794,
+          "news_count_mean_shap_pp": 0.004867,
+          "news_count_mean_value": 2.69378,
+          "news_total_mean_shap_pp": -0.413817
+        }
+      ],
+      "train": [
+        {
+          "origin_year": 2014,
+          "rows": 300,
+          "news_tone_mean_shap_pp": -1.176309,
+          "news_tone_mean_value": 0.452682,
+          "news_count_mean_shap_pp": -0.002286,
+          "news_count_mean_value": 1.37,
+          "news_total_mean_shap_pp": -1.178595
+        },
+        {
+          "origin_year": 2015,
+          "rows": 300,
+          "news_tone_mean_shap_pp": -1.023194,
+          "news_tone_mean_value": 0.734019,
+          "news_count_mean_shap_pp": 0.001795,
+          "news_count_mean_value": 2.686667,
+          "news_total_mean_shap_pp": -1.021398
+        },
+        {
+          "origin_year": 2016,
+          "rows": 297,
+          "news_tone_mean_shap_pp": -0.280865,
+          "news_tone_mean_value": 0.429298,
+          "news_count_mean_shap_pp": -0.001692,
+          "news_count_mean_value": 1.643098,
+          "news_total_mean_shap_pp": -0.282557
+        },
+        {
+          "origin_year": 2017,
+          "rows": 297,
+          "news_tone_mean_shap_pp": -0.901415,
+          "news_tone_mean_value": 0.472099,
+          "news_count_mean_shap_pp": -0.005775,
+          "news_count_mean_value": 1.104377,
+          "news_total_mean_shap_pp": -0.90719
+        },
+        {
+          "origin_year": 2018,
+          "rows": 297,
+          "news_tone_mean_shap_pp": 0.90303,
+          "news_tone_mean_value": 0.232685,
+          "news_count_mean_shap_pp": 0.005773,
+          "news_count_mean_value": 2.164983,
+          "news_total_mean_shap_pp": 0.908802
+        },
+        {
+          "origin_year": 2019,
+          "rows": 270,
+          "news_tone_mean_shap_pp": 2.623796,
+          "news_tone_mean_value": 0.211672,
+          "news_count_mean_shap_pp": -0.006273,
+          "news_count_mean_value": 1.72963,
+          "news_total_mean_shap_pp": 2.617523
+        }
+      ]
+    },
+    "not_done": [
+      "제목 300개 팀원 두 명 라벨링·코헨 카파: 사람 라벨 두 명분이 필요해 수행하지 않음(AI 라벨로 대신하지 않음)"
+    ]
   }
 }

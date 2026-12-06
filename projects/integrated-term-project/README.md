@@ -53,6 +53,7 @@ app.py, web/             처음 목표였던 웹 워크벤치 (선택, docs/work
 
 | 보려는 것 | 문서 |
 |---|---|
+| **최종 보고서 (기획안 목차대로, 전체 요약)** | [`docs/final-report.md`](docs/final-report.md) |
 | 1부 결과와 연결 분석 | [`docs/research-results.md`](docs/research-results.md) |
 | 1부 계획서 (사전등록, §13·§14 추가) | [`docs/study-v2-protocol.md`](docs/study-v2-protocol.md), 앞선 개선 계획 [`docs/improvement-protocol.md`](docs/improvement-protocol.md) |
 | 2부 계획서·결과·분류기·라벨 보고 | [`docs/nsi/`](docs/nsi/README.md) |

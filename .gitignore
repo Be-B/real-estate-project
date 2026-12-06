@@ -1,0 +1,46 @@
+# mskim-ongoing 브랜치의 제외 규칙. 팀 레포 AGENTS.md §4(올리기 전 점검)를 따른다.
+
+# 1) 비밀값
+.env
+.env.*
+!.env.example
+
+# 2) 로컬 환경
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+node_modules/
+
+# 3) 이 폴더 안에 받아 둔 팀 레포 클론
+/real-estate-project/
+
+# 4) 원자료, 기사·영상 단위 자료, 벡터와 모형 파일: 올리지 않는다
+/poc/data/
+*.parquet
+*.npz
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.safetensors
+
+# 5) 남의 저작물(논문·보고서 PDF)과 실명이 들어간 기획 문서: 올리지 않는다
+/프로젝트 참고자료/*
+!/프로젝트 참고자료/BOK_뉴스심리지수_방법론_프로젝트적용.md
+/기획/
+*.docx
+
+# 6) 점검 전 보류: 기사 ID·제목, 조원 실명, 발언자 이름이 들어 있다.
+#    해당 부분을 고치거나 올려도 된다고 확인한 뒤에 이 줄을 지운다.
+/진행상황.md
+/프롬프트.md
+/poc/report/
+/poc/*.pdf
+/poc/src/21_ax_embeddings.py
+/poc/src/41_outlet_scorecard.py
+/poc/out/*
+!/poc/out/article_clf_2026/
+/poc/out/article_clf_2026/finetune_trace.json

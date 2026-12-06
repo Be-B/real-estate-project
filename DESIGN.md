@@ -4,7 +4,7 @@
 
 - Status: Active (7개 화면 로컬 웹 앱). 2026-11-27.
 - 대상: Python 기반 연구 결과 공개용 웹 워크벤치. `app.py`, `src/housing_workbench/ui.py`, `.streamlit/config.toml`에 UI를 구현했습니다. 주거 패널·모델·진단과 154개월 뉴스 집계·탐색 RQ1을 연결했습니다. 뉴스 방향 측정의 타당성 검증은 완료하지 않았습니다.
-- 근거: [기획안](docs/proposal.pdf), [원문 텍스트](docs/proposal.txt), [구현 계획](.omx/plans/workbench-plan.md), 사용자의 웹 워크벤치 요청.
+- 근거: 기획안(원본 PDF는 개인정보 때문에 저장소에서 뺌), [원문 텍스트](docs/proposal.txt), [구현 계획](.omx/plans/workbench-plan.md), 사용자의 웹 워크벤치 요청.
 - 원문 근거: 의사결정자·월별 활용은 `docs/proposal.txt:51-63`, 연구 질문은 `:66-87`, 분석 필수 영역은 `:317-408`, 의사결정과 한계는 `:586-615`.
 - 지도 추가는 사용자의 후속 요청입니다. 경계 자산은 `assets/seoul_gu.geojson`, 출처·2013 기준·고정 commit·Apache-2.0 고지는 `assets/seoul_gu.source.json`, `assets/LICENSE-seoul-maps.txt`에 기록합니다.
 - 실험 비교에는 기존 단일 holdout과 별도의 학습 구간 반복 검증을 구별해 표시합니다. 반복 검증의 합산·회차별 오차, 정답 확인 기준 월, 구성한 구간과 제외 이유를 제공하며, 이미 본 holdout 이후의 탐색 진단임을 명시합니다. 뉴스 기여도·유의성·최종 모델 채택 결과로 표현하지 않습니다.

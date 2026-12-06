@@ -6,7 +6,7 @@
 
 ## 1. 요구사항과 근거
 
-경로의 줄 번호는 [기획안 텍스트 추출본](../../docs/proposal.txt)을 가리킵니다. 원본은 [18쪽 PDF](../../docs/proposal.pdf)입니다. 아래 원문 요구와 이번 구현 제안을 구별합니다.
+경로의 줄 번호는 [기획안 텍스트 추출본](../../docs/proposal.txt)을 가리킵니다. 원본 18쪽 PDF는 개인정보 때문에 저장소에서 뺐습니다. 아래 원문 요구와 이번 구현 제안을 구별합니다.
 
 | ID | 원문 요구 | 근거 |
 | --- | --- | --- |
@@ -158,7 +158,7 @@ tests/                        # 분석 경계의 독립 기대값 테스트
 data/{raw,interim,processed}/  # Git 제외
 artifacts/                    # 로컬 학습 산출물, Git 제외
 public_artifacts/             # 검토한 소형 공개/예시 패키지만 포함
-docs/proposal.pdf / .txt       # 원본과 추출본, 현재 존재
+docs/proposal.txt              # 추출본(이름·직무 가림), 원본 PDF는 저장소 밖
 DESIGN.md                     # 화면 기준, 현재 존재
 ```
 

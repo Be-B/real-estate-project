@@ -1,0 +1,11 @@
+# 대용량 원본 데이터
+data/아파트(매매)_실거래가_*.xlsx
+data/아파트(전월세)_실거래가_*.csv
+data/매매_통합_2014_2026.csv
+data/매매_정제완료.csv
+
+# 주피터 체크포인트
+.ipynb_checkpoints/
+
+# 맥 시스템
+.DS_Store

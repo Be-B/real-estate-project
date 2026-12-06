@@ -13,6 +13,9 @@ POLICY_COLUMNS = ["policy_gap", *(f"policy_dir_{name}" for name in POLICY_DIRECT
 _POLICY_EVENT_COLUMNS = ["announced_date", "name_ko", "direction", "issuer", "source_url", "note"]
 GANGNAM_CODES = ("11680", "11650", "11710")  # 강남구·서초구·송파구
 GANGNAM_COLUMNS = ["gangnam3_ret_6m", "gangnam3_ret_12m"]
+# Study v2 §16 B3 (proposal §4.2 ⑦): base-rate regime at the origin month × jeonse ratio.
+RATE_REGIME_COLUMNS = ["rr_hike", "rr_cut", "rr_hike_x_jeonse", "rr_cut_x_jeonse"]
+RATE_REGIME_LOOKBACK = 6
 
 
 def validate_policy_events(events: pd.DataFrame) -> pd.DataFrame:
@@ -84,6 +87,28 @@ def news_attention_shock(frame: pd.DataFrame) -> pd.Series:
     return pd.Series(shock, index=frame.index)
 
 
+def rate_regime_features(frame: pd.DataFrame) -> pd.DataFrame:
+    """Regime dummies from the sign of base_rate(t) - base_rate(t-6) and their jeonse products.
+
+    Uses only the origin month t and t-6 base rate (known at t) and the origin-month
+    jeonse ratio already in B0. Rows without a t-6 rate are missing (imputed downstream).
+    """
+    rates = frame.groupby("month").base_rate.first()
+    rates.index = pd.PeriodIndex(rates.index, freq="M")
+    month = pd.PeriodIndex(frame.month, freq="M")
+    now = month.map(lambda m: rates.get(m, float("nan")))
+    past = month.map(lambda m: rates.get(m - RATE_REGIME_LOOKBACK, float("nan")))
+    delta = pd.Series(list(now), index=frame.index, dtype=float) - pd.Series(
+        list(past), index=frame.index, dtype=float
+    )
+    hike = delta.gt(1e-12).astype(float).where(delta.notna())
+    cut = delta.lt(-1e-12).astype(float).where(delta.notna())
+    out = pd.DataFrame({"rr_hike": hike, "rr_cut": cut}, index=frame.index)
+    out["rr_hike_x_jeonse"] = out.rr_hike * frame.jeonse_ratio
+    out["rr_cut_x_jeonse"] = out.rr_cut * frame.jeonse_ratio
+    return out[RATE_REGIME_COLUMNS]
+
+
 def gangnam_spillover(frame: pd.DataFrame) -> pd.DataFrame:
     """Same-month mean of the 강남·서초·송파 ret_6m and ret_12m (available districts only)."""
     rows = frame.loc[frame.gu_code.astype(str).isin(GANGNAM_CODES)]
@@ -120,6 +145,7 @@ def run_holdout(
     gangnam_spillover_feature: bool = False,
     target: str = "price",
     topic_tone: pd.DataFrame | None = None,
+    rate_regime_interaction: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     # Optional analysis packages are loaded only by the offline command.
     try:
@@ -144,6 +170,8 @@ def run_holdout(
         frame["news_attention"] = news_attention_shock(frame)
     if gangnam_spillover_feature:
         frame[GANGNAM_COLUMNS] = gangnam_spillover(frame)
+    if rate_regime_interaction:
+        frame[RATE_REGIME_COLUMNS] = rate_regime_features(frame)
     normalized_origin_start = None
     if origin_start is not None:
         if (
@@ -321,6 +349,18 @@ def run_holdout(
             ),
             "train_missing_rows": int(train[GANGNAM_COLUMNS].isna().any(axis=1).sum()),
             "evaluation_missing_rows": int(test[GANGNAM_COLUMNS].isna().any(axis=1).sum()),
+        }
+    if rate_regime_interaction:
+        groups["B0r"] = [*base, *RATE_REGIME_COLUMNS]
+        extra_context["rate_regime_feature"] = {
+            "definition": (
+                "rr_hike/rr_cut = sign of base_rate(t) - base_rate(t-6) at the origin month "
+                "(> 0 hike, < 0 cut, 0 hold = reference); rr_*_x_jeonse = dummy x origin-month "
+                "jeonse_ratio; rows without a t-6 rate are imputed by the training-median imputer"
+            ),
+            "protocol": "docs/study-v2-protocol.md §16.6 B3",
+            "train_missing_rows": int(train[RATE_REGIME_COLUMNS].isna().any(axis=1).sum()),
+            "evaluation_missing_rows": int(test[RATE_REGIME_COLUMNS].isna().any(axis=1).sum()),
         }
     if topic_tone is not None:
         # Seoul-level monthly topic tones (protocol appendix I item 4), keyed by the news
@@ -554,6 +594,7 @@ def run_rolling_validation(
     opinion_only: bool = False,
     news_attention_feature: bool = False,
     gangnam_spillover_feature: bool = False,
+    rate_regime_interaction: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Refit fixed models in expanding windows; never tune on the final holdout."""
     plan = expanding_window_plan(
@@ -587,6 +628,7 @@ def run_rolling_validation(
             opinion_only=opinion_only,
             news_attention_feature=news_attention_feature,
             gangnam_spillover_feature=gangnam_spillover_feature,
+            rate_regime_interaction=rate_regime_interaction,
         )
         metrics["fold"], predictions["fold"] = window["fold"], window["fold"]
         all_metrics.append(metrics)

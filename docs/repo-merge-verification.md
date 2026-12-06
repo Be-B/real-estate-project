@@ -143,3 +143,92 @@ uv run --all-extras pytest && uv run --all-extras ruff check .
 ## 결론
 
 통합 후 환경에서 다시 만든 결과가 통합 전 동결 산출물과 모두 같습니다. 비교한 것은 housing-nsi 지수·검증·그림 15개, 분류기 추론 표본 2,000건(3과제), 1부 §14 연결 분석 35개입니다. 차이는 쓴 시각과 parquet 메타데이터의 pandas 버전 문자열뿐입니다. 이 확인을 마친 뒤 `housing-nsi/pyproject.toml`, `uv.lock`, `.python-version`, `.venv`를 지웠습니다.
+
+## 2026-12-06 재확인: 공유 코드 정리·폴더 정리 뒤
+
+**바뀐 것** (커밋 `88917dd`, `eb54f44`)
+- `housing_nsi.districts`가 1부의 `DISTRICTS`, `GU_CODE`, `KB_ZONES`·`ZONE_OF_GU`, 법정동 매칭(`compile_matcher`, `match_dongs`), 위치 개체명 규칙(`entity_names`)을 가져다 씁니다. 바꾸기 전에 두 쪽 객체가 같음(사전 순서, 컴파일한 정규식 포함)을 확인했습니다.
+- `housing_nsi.market`은 1부 `study_v2`의 KB·패널 경로를 씁니다.
+- `housing_nsi.corpus`에 `STRIP_TITLES = False`(원 제목으로 중복 판정, 동결 규칙)를 이름 붙은 설정으로 드러냈습니다. `strip_titles=True`로 읽으면 2014-01~2026-10이 784,117건이고 빠지는 기사는 1부 계획서 §14.10의 4건(2014-07, 2014-12 2건, 2015-01)과 정확히 같습니다. 원 규칙으로는 784,121건입니다.
+- 폴더: `housing-nsi/docs`→`docs/nsi`, `prompts`→`prompts/nsi`, `data`→`data/nsi`, `artifacts`→`artifacts/nsi`. 경로 대응표는 [`docs/nsi/README.md`](nsi/README.md)에 있습니다.
+
+**방법**은 위와 같습니다(`scripts/verify_repo_merge.py`, 같은 통합 환경, 임시 폴더). 옮긴 동결 산출물 15개는 옮기기 전 해시와 모두 같았습니다.
+
+### 2부 지수·검증·그림 재실행 (새 경로의 동결 산출물 대비)
+
+| 파일 | 동결 해시(앞 12자) | 재실행 |
+|---|---|---|
+| `index-v1/monthly_private.csv` | `056ef50dc670` | 바이트 동일 |
+| `index-v1/gu_monthly_private.csv` | `55e3117b889f` | 바이트 동일 |
+| `index-v1/weekly_private.csv` | `b21ee5863b5e` | 바이트 동일 |
+| `index-v1/summary.json` | `2b6a145d8452` | 바이트 동일 |
+| `validation-v1/rq2.json` | `ddf83a86c1fd` | 내용 동일 |
+| `validation-v1/rq5.json` | `491708d3dac9` | 내용 동일 |
+| `validation-v1/weekly.json` | `f6b67a985855` | 내용 동일 |
+| `validation-v1/rq6.json` | `1477c99c161e` | 내용 동일 |
+| `validation-v1/summary.json` | `220cbf800618` | 내용 동일 |
+| `validation-v1/forecasts_private.parquet` | `27f20f2369c7` | 내용 동일 |
+| `figures/index.png` | `42df0260f277` | 바이트 동일 |
+| `figures/lead_correlation.png` | `4617091c82df` | 바이트 동일 |
+| `figures/impulse_response.png` | `f2aeb679be29` | 바이트 동일 |
+| `figures/forecast_improvement.png` | `789db3820a47` | 바이트 동일 |
+| `figures/classifier_oot.png` | `43c26025c8d9` | 바이트 동일 |
+
+**결과: 15/15 동일**(바이트 동일 9, 내용 동일 6). 내용 동일 6개는 JSON의 쓴 시각 키와 parquet 메타데이터만 다릅니다.
+
+### 분류기 추론 (표본 2,000건, seed 42, mps)
+
+| 비교 | 확률 최대 절대 차 | 관련성·시점·감성 라벨 일치 | 결측 위치 불일치 |
+|---|---|---|---|
+| 지금 vs 저장된 점수 | 0.0 | 100% · 100% · 100% | 0 |
+| 지금 vs 2026-12-05 재채점 | 0.0 | 100% · 100% · 100% | 0 |
+
+### 1부 §14 연결 분석 재실행 (기록된 해시 대비)
+
+같은 17단계를 측정 3개에 대해 임시 위치에서 다시 돌렸습니다(14:02–14:24). 입력 5개는 새 경로 `data/nsi/…`에서 읽었습니다.
+
+| 구분 | 기록된 파일(`docs/study-v2-output-hashes.md` §14) | 재실행 결과 |
+|---|---|---|
+| 입력 | `../housing-nsi/data/scores-v1/scores_private.parquet` | 바이트 동일 |
+| 입력 | `../housing-nsi/data/scores-v1/summary.json` | 바이트 동일 |
+| 입력 | `../housing-nsi/data/scores-v1/corpus_private.parquet` | 바이트 동일 |
+| 입력 | `../housing-nsi/data/index-v1/monthly_private.csv` | 바이트 동일 |
+| 입력 | `../housing-nsi/data/index-v1/gu_monthly_private.csv` | 바이트 동일 |
+| 측정 | `data/processed/direction-nsi-nsi/summary.json` | 내용 동일(시각 키만 다름) |
+| 측정 | `data/processed/direction-nsi-nsi/district_month_index.csv` | 바이트 동일 |
+| 측정 | `data/processed/direction-nsi-nsi/scope_private.parquet` | 바이트 동일 |
+| 측정 | `data/processed/direction-nsi-nsiu/summary.json` | 내용 동일(시각 키만 다름) |
+| 측정 | `data/processed/direction-nsi-nsiu/district_month_index.csv` | 바이트 동일 |
+| 측정 | `data/processed/direction-nsi-nsiu/scope_private.parquet` | 바이트 동일 |
+| 측정 | `data/processed/direction-nsi-ensi/summary.json` | 내용 동일(시각 키만 다름) |
+| 측정 | `data/processed/direction-nsi-ensi/district_month_index.csv` | 바이트 동일 |
+| 측정 | `data/processed/direction-nsi-ensi/scope_private.parquet` | 바이트 동일 |
+| v2 단계 | `tmp/nsi-ws/NSI/data/processed/study-v2/model_table.csv` | 바이트 동일 |
+| v2 단계 | `tmp/nsi-ws/NSI/data/processed/study-v2/bridge_checks.json` | 바이트 동일 |
+| v2 단계 | `tmp/nsi-ws/NSI/data/processed/study-v2/results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSI/data/processed/study-v2/robustness_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSI/data/processed/study-v2/replication_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSI/data/processed/study-v2/dl_q2_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSI/data/processed/study-v2/dl_weekly_timing.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSIU/data/processed/study-v2/model_table.csv` | 바이트 동일 |
+| v2 단계 | `tmp/nsi-ws/NSIU/data/processed/study-v2/bridge_checks.json` | 바이트 동일 |
+| v2 단계 | `tmp/nsi-ws/NSIU/data/processed/study-v2/results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSIU/data/processed/study-v2/robustness_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSIU/data/processed/study-v2/replication_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSIU/data/processed/study-v2/dl_q2_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/NSIU/data/processed/study-v2/dl_weekly_timing.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/ENSI/data/processed/study-v2/model_table.csv` | 바이트 동일 |
+| v2 단계 | `tmp/nsi-ws/ENSI/data/processed/study-v2/bridge_checks.json` | 바이트 동일 |
+| v2 단계 | `tmp/nsi-ws/ENSI/data/processed/study-v2/results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/ENSI/data/processed/study-v2/robustness_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/ENSI/data/processed/study-v2/replication_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/ENSI/data/processed/study-v2/dl_q2_results.json` | 내용 동일(시각 키만 다름) |
+| v2 단계 | `tmp/nsi-ws/ENSI/data/processed/study-v2/dl_weekly_timing.json` | 내용 동일(시각 키만 다름) |
+
+**결과: 35/35 동일**(바이트 동일 17, 내용 동일 18). 임시 폴더는 확인 뒤 지웠습니다.
+
+### 테스트
+
+`uv run --all-extras pytest` 532개 통과(새로 커밋한 YouTube v3 수집기 테스트 3개 포함), ruff 통과.
+
+**결론:** 공유 코드 정리와 폴더 정리 뒤에도 2부 지수·검증·그림, 분류기 추론, 1부 §14 연결 분석 결과가 모두 같습니다.

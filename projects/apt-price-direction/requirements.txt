@@ -1,0 +1,9 @@
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+xgboost==3.4.1
+matplotlib
+seaborn
+nbformat==5.11.1

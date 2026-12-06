@@ -1,0 +1,4934 @@
+{
+ "schema": "feature_groups.v1",
+ "protocol": "docs/improvement-protocol.md 부록 C 3·4",
+ "status": "exploratory",
+ "notice": "2022-01 이후 시험 기간을 이미 확인한 뒤의 탐색적 분석입니다. 같은 모델에서 B0c·B0p의 절대오차에서 B0의 절대오차를 뺀 월평균 차이이며 음수는 추가 피처 쪽 오차가 작음을 뜻합니다. 블록 길이는 예측 기간, seed 42이며 비중첩 블록이 5개 미만이면 신뢰구간을 보류합니다. 다중 비교를 보정하지 않았고 비교한 모든 모델을 공개합니다.",
+ "horizons": [
+  {
+   "horizon_months": 6,
+   "B0c": {
+    "run_id": "seoul-featc-h6-models",
+    "feature_group": "B0c",
+    "horizon_months": 6,
+    "train_end": "2021-05",
+    "test_start": "2022-01",
+    "test_end": "2026-04",
+    "test_months": 52,
+    "features": [
+     "price_per_m2",
+     "jeonse_ratio",
+     "base_rate",
+     "trade_cnt",
+     "ret_6m",
+     "ret_12m",
+     "rate_chg",
+     "bldg_age",
+     "cluster_1",
+     "cluster_2",
+     "cluster_3"
+    ],
+    "metrics": [
+     {
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "mae_pp": 10.902726203637886,
+      "rmse_pp": 14.231603292553718,
+      "r2": -0.10611249722260174,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "mae_pp": 17.30047252784642,
+      "rmse_pp": 23.4312018544423,
+      "r2": -1.998339260368808,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "mae_pp": 15.011434240516389,
+      "rmse_pp": 18.179179742580185,
+      "r2": -0.8048462356470705,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "mae_pp": 9.641780394638738,
+      "rmse_pp": 13.090558649800345,
+      "r2": 0.06414621259989861,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "mae_pp": 9.801369910326294,
+      "rmse_pp": 13.338271836405362,
+      "r2": 0.02839270026467966,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "mae_pp": 10.121144302994235,
+      "rmse_pp": 13.366892813500113,
+      "r2": 0.024218518497733044,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "mae_pp": 14.827077869754808,
+      "rmse_pp": 18.975548981795505,
+      "r2": -0.9664383680171127,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "mae_pp": 15.243530191896102,
+      "rmse_pp": 19.453187466350094,
+      "r2": -1.066679752746834,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "mae_pp": 10.233332740298504,
+      "rmse_pp": 13.443239594954195,
+      "r2": 0.01304007508217453,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "mae_pp": 14.674390767829163,
+      "rmse_pp": 18.81876783350714,
+      "r2": -0.9340781096120383,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "mae_pp": 15.142201778722866,
+      "rmse_pp": 19.456792138523063,
+      "r2": -1.0674457344886306,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0c",
+      "mae_pp": 10.121144302994246,
+      "rmse_pp": 13.36689281350012,
+      "r2": 0.024218518497731933,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0c",
+      "mae_pp": 14.813066537539912,
+      "rmse_pp": 18.964004190981754,
+      "r2": -0.9640463198498725,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0c",
+      "mae_pp": 15.264817821325996,
+      "rmse_pp": 19.39649706483013,
+      "r2": -1.0546518842777552,
+      "n_train": 2211,
+      "n_test": 1164
+     }
+    ],
+    "holdout_vs_b0": {
+     "group_a": "B0",
+     "group_b": "B0c",
+     "loss": "absolute error percentage points",
+     "difference": "b absolute error minus a absolute error for the same model",
+     "month_cluster_rule": "average all districts within month before resampling",
+     "models": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 15.243530191896102,
+        "b": 15.264817821325996
+       },
+       "mean_error_difference_pp": -0.0009741530073251459,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.13244655144400985,
+        0.12980833751422718
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 14.827077869754808,
+        "b": 14.813066537539912
+       },
+       "mean_error_difference_pp": -0.013098293680356234,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.020910480681904577,
+        -0.0037005434724167985
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.121144302994235,
+        "b": 10.121144302994246
+       },
+       "mean_error_difference_pp": 7.053102791168943e-15,
+       "interpretation": "tie",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -7.187920118411428e-15,
+        2.3698831034243333e-14
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ]
+    },
+    "metrics_sha256": "0ea25c98d6d2ca6439bf905078c132c8431202a23f7d83c26035b055e4327ea0",
+    "rolling": {
+     "eligible_folds": 5,
+     "folds": [
+      {
+       "fold": 1,
+       "start": "2018-12",
+       "end": "2019-05"
+      },
+      {
+       "fold": 2,
+       "start": "2019-06",
+       "end": "2019-11"
+      },
+      {
+       "fold": 3,
+       "start": "2019-12",
+       "end": "2020-05"
+      },
+      {
+       "fold": 4,
+       "start": "2020-06",
+       "end": "2020-11"
+      },
+      {
+       "fold": 5,
+       "start": "2020-12",
+       "end": "2021-05"
+      }
+     ],
+     "summary": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "horizon_months": 6,
+       "mae_pp": 11.921638807330558,
+       "rmse_pp": 16.358857511460204,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "horizon_months": 6,
+       "mae_pp": 20.690931232810502,
+       "rmse_pp": 28.32546768471961,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "S0",
+       "horizon_months": 6,
+       "mae_pp": 13.93172326981157,
+       "rmse_pp": 18.21632607178388,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "S0",
+       "horizon_months": 6,
+       "mae_pp": 13.357073697563996,
+       "rmse_pp": 17.564096463931293,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "S0",
+       "horizon_months": 6,
+       "mae_pp": 13.39140000057049,
+       "rmse_pp": 17.706273198523125,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "horizon_months": 6,
+       "mae_pp": 16.19246039192351,
+       "rmse_pp": 21.54621112049575,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "horizon_months": 6,
+       "mae_pp": 11.376968091166018,
+       "rmse_pp": 14.819508577616585,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "horizon_months": 6,
+       "mae_pp": 11.657131259437108,
+       "rmse_pp": 15.33057559547925,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "horizon_months": 6,
+       "mae_pp": 16.32352844058528,
+       "rmse_pp": 21.640476426576797,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "horizon_months": 6,
+       "mae_pp": 11.25261746813572,
+       "rmse_pp": 14.710476274947318,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "horizon_months": 6,
+       "mae_pp": 11.295229372274777,
+       "rmse_pp": 15.02465909907052,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0c",
+       "horizon_months": 6,
+       "mae_pp": 16.19246039192351,
+       "rmse_pp": 21.546211120495744,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0c",
+       "horizon_months": 6,
+       "mae_pp": 11.350226300381358,
+       "rmse_pp": 14.802647911115827,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0c",
+       "horizon_months": 6,
+       "mae_pp": 11.577659650121486,
+       "rmse_pp": 15.246748796491651,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      }
+     ],
+     "pooled_vs_b0": {
+      "group_a": "B0",
+      "group_b": "B0c",
+      "loss": "absolute error percentage points",
+      "difference": "b absolute error minus a absolute error for the same model",
+      "month_cluster_rule": "average all districts within month before resampling",
+      "models": [
+       {
+        "model": "XGBoost",
+        "paired_rows": 737,
+        "mae_pp": {
+         "a": 11.657131259437108,
+         "b": 11.577659650121486
+        },
+        "mean_error_difference_pp": -0.0849006131192371,
+        "interpretation": "negative_favors_b",
+        "months": 30,
+        "block_months": 6,
+        "effective_nonoverlap_blocks": 5,
+        "repetitions": 2000,
+        "ci_95": [
+         -0.263108789406204,
+         0.14483903840296627
+        ],
+        "status": "computed",
+        "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+       },
+       {
+        "model": "랜덤포레스트",
+        "paired_rows": 737,
+        "mae_pp": {
+         "a": 11.376968091166018,
+         "b": 11.350226300381358
+        },
+        "mean_error_difference_pp": -0.027278948080747895,
+        "interpretation": "negative_favors_b",
+        "months": 30,
+        "block_months": 6,
+        "effective_nonoverlap_blocks": 5,
+        "repetitions": 2000,
+        "ci_95": [
+         -0.07161687064055526,
+         0.0014408644068418387
+        ],
+        "status": "computed",
+        "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+       },
+       {
+        "model": "선형회귀",
+        "paired_rows": 737,
+        "mae_pp": {
+         "a": 16.19246039192351,
+         "b": 16.19246039192351
+        },
+        "mean_error_difference_pp": -3.0152337953340715e-15,
+        "interpretation": "tie",
+        "months": 30,
+        "block_months": 6,
+        "effective_nonoverlap_blocks": 5,
+        "repetitions": 2000,
+        "ci_95": [
+         -3.458705707773951e-14,
+         2.1754951141666466e-14
+        ],
+        "status": "computed",
+        "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+       }
+      ]
+     }
+    },
+    "cluster_assignments": {
+     "holdout": {
+      "training_end": "2021-12",
+      "status": "stable",
+      "b0c_included": true,
+      "selected_k": 3,
+      "selected_silhouette": 0.40757167438833797,
+      "selected_mean_pairwise_ari": 1.0,
+      "assignments": [
+       {
+        "gu_code": "11110",
+        "gu": "종로구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11140",
+        "gu": "중구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11170",
+        "gu": "용산구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11200",
+        "gu": "성동구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11215",
+        "gu": "광진구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11230",
+        "gu": "동대문구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11260",
+        "gu": "중랑구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11290",
+        "gu": "성북구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11305",
+        "gu": "강북구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11320",
+        "gu": "도봉구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11350",
+        "gu": "노원구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11380",
+        "gu": "은평구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11410",
+        "gu": "서대문구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11440",
+        "gu": "마포구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11470",
+        "gu": "양천구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11500",
+        "gu": "강서구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11530",
+        "gu": "구로구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11545",
+        "gu": "금천구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11560",
+        "gu": "영등포구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11590",
+        "gu": "동작구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11620",
+        "gu": "관악구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11650",
+        "gu": "서초구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11680",
+        "gu": "강남구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11710",
+        "gu": "송파구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11740",
+        "gu": "강동구",
+        "cluster": 1
+       }
+      ],
+      "excluded_districts": []
+     },
+     "folds": [
+      {
+       "fold": 1,
+       "training_end": "2018-11",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 4,
+       "selected_silhouette": 0.28942359194162426,
+       "selected_mean_pairwise_ari": 0.7443541567706583,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 2
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 2,
+       "training_end": "2019-05",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 4,
+       "selected_silhouette": 0.2993265525788613,
+       "selected_mean_pairwise_ari": 0.7193215818947866,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 1
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 3,
+       "training_end": "2019-11",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 3,
+       "selected_silhouette": 0.2715949661781987,
+       "selected_mean_pairwise_ari": 0.8951659138291297,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 2
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 4,
+       "training_end": "2020-05",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 3,
+       "selected_silhouette": 0.3044020865576632,
+       "selected_mean_pairwise_ari": 0.8668096182599652,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 1
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 5,
+       "training_end": "2020-11",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 3,
+       "selected_silhouette": 0.4835568808964102,
+       "selected_mean_pairwise_ari": 0.7790687961438272,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 1
+        }
+       ],
+       "excluded_districts": []
+      }
+     ]
+    }
+   },
+   "B0p": {
+    "run_id": "seoul-featp-h6-models",
+    "feature_group": "B0p",
+    "horizon_months": 6,
+    "train_end": "2021-05",
+    "test_start": "2022-01",
+    "test_end": "2026-04",
+    "test_months": 52,
+    "features": [
+     "price_per_m2",
+     "jeonse_ratio",
+     "base_rate",
+     "trade_cnt",
+     "ret_6m",
+     "ret_12m",
+     "rate_chg",
+     "bldg_age",
+     "policy_gap",
+     "policy_dir_tighten",
+     "policy_dir_ease",
+     "policy_dir_supply"
+    ],
+    "metrics": [
+     {
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "mae_pp": 10.902726203637886,
+      "rmse_pp": 14.231603292553718,
+      "r2": -0.10611249722260174,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "mae_pp": 17.30047252784642,
+      "rmse_pp": 23.4312018544423,
+      "r2": -1.998339260368808,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "mae_pp": 15.011434240516389,
+      "rmse_pp": 18.179179742580185,
+      "r2": -0.8048462356470705,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "mae_pp": 9.641780394638738,
+      "rmse_pp": 13.090558649800345,
+      "r2": 0.06414621259989861,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "mae_pp": 9.801369910326294,
+      "rmse_pp": 13.338271836405362,
+      "r2": 0.02839270026467966,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "mae_pp": 10.121144302994235,
+      "rmse_pp": 13.366892813500113,
+      "r2": 0.024218518497733044,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "mae_pp": 14.827077869754808,
+      "rmse_pp": 18.975548981795505,
+      "r2": -0.9664383680171127,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "mae_pp": 15.243530191896102,
+      "rmse_pp": 19.453187466350094,
+      "r2": -1.066679752746834,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "mae_pp": 10.233332740298504,
+      "rmse_pp": 13.443239594954195,
+      "r2": 0.01304007508217453,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "mae_pp": 14.674390767829163,
+      "rmse_pp": 18.81876783350714,
+      "r2": -0.9340781096120383,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "mae_pp": 15.142201778722866,
+      "rmse_pp": 19.456792138523063,
+      "r2": -1.0674457344886306,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0p",
+      "mae_pp": 11.006670663312256,
+      "rmse_pp": 14.039728887088344,
+      "r2": -0.07648772899612566,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0p",
+      "mae_pp": 14.691538482745223,
+      "rmse_pp": 18.792928776866734,
+      "r2": -0.9287705947508154,
+      "n_train": 2211,
+      "n_test": 1164
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0p",
+      "mae_pp": 14.157144993315828,
+      "rmse_pp": 18.167546511786327,
+      "r2": -0.8025370583182534,
+      "n_train": 2211,
+      "n_test": 1164
+     }
+    ],
+    "holdout_vs_b0": {
+     "group_a": "B0",
+     "group_b": "B0p",
+     "loss": "absolute error percentage points",
+     "difference": "b absolute error minus a absolute error for the same model",
+     "month_cluster_rule": "average all districts within month before resampling",
+     "models": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 15.243530191896102,
+        "b": 14.157144993315828
+       },
+       "mean_error_difference_pp": -1.1797807282331898,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -1.804321990893498,
+        -0.7212260971572739
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 14.827077869754808,
+        "b": 14.691538482745223
+       },
+       "mean_error_difference_pp": -0.15692344171027678,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.3541489319222182,
+        -0.0035959143974853857
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.121144302994235,
+        "b": 11.006670663312256
+       },
+       "mean_error_difference_pp": 0.6939352312645717,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.4195065427801182,
+        2.002265155321552
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ]
+    },
+    "metrics_sha256": "eac4d13ce38778fe4a0b6969ed74776a0f392dcb8f23e3e31495deaf710b21ec",
+    "rolling": {
+     "eligible_folds": 5,
+     "folds": [
+      {
+       "fold": 1,
+       "start": "2018-12",
+       "end": "2019-05"
+      },
+      {
+       "fold": 2,
+       "start": "2019-06",
+       "end": "2019-11"
+      },
+      {
+       "fold": 3,
+       "start": "2019-12",
+       "end": "2020-05"
+      },
+      {
+       "fold": 4,
+       "start": "2020-06",
+       "end": "2020-11"
+      },
+      {
+       "fold": 5,
+       "start": "2020-12",
+       "end": "2021-05"
+      }
+     ],
+     "summary": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "horizon_months": 6,
+       "mae_pp": 11.921638807330558,
+       "rmse_pp": 16.358857511460204,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "horizon_months": 6,
+       "mae_pp": 20.690931232810502,
+       "rmse_pp": 28.32546768471961,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "S0",
+       "horizon_months": 6,
+       "mae_pp": 13.93172326981157,
+       "rmse_pp": 18.21632607178388,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "S0",
+       "horizon_months": 6,
+       "mae_pp": 13.357073697563996,
+       "rmse_pp": 17.564096463931293,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "S0",
+       "horizon_months": 6,
+       "mae_pp": 13.39140000057049,
+       "rmse_pp": 17.706273198523125,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "horizon_months": 6,
+       "mae_pp": 16.19246039192351,
+       "rmse_pp": 21.54621112049575,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "horizon_months": 6,
+       "mae_pp": 11.376968091166018,
+       "rmse_pp": 14.819508577616585,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "horizon_months": 6,
+       "mae_pp": 11.657131259437108,
+       "rmse_pp": 15.33057559547925,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "horizon_months": 6,
+       "mae_pp": 16.32352844058528,
+       "rmse_pp": 21.640476426576797,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "horizon_months": 6,
+       "mae_pp": 11.25261746813572,
+       "rmse_pp": 14.710476274947318,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "horizon_months": 6,
+       "mae_pp": 11.295229372274777,
+       "rmse_pp": 15.02465909907052,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0p",
+       "horizon_months": 6,
+       "mae_pp": 15.492354354828288,
+       "rmse_pp": 20.410455933263997,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0p",
+       "horizon_months": 6,
+       "mae_pp": 11.342043715358566,
+       "rmse_pp": 14.788144484373698,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0p",
+       "horizon_months": 6,
+       "mae_pp": 11.511190173224518,
+       "rmse_pp": 15.116120230872577,
+       "n_test": 737,
+       "folds": 5,
+       "fold_wins_against_mean": 4
+      }
+     ],
+     "pooled_vs_b0": {
+      "group_a": "B0",
+      "group_b": "B0p",
+      "loss": "absolute error percentage points",
+      "difference": "b absolute error minus a absolute error for the same model",
+      "month_cluster_rule": "average all districts within month before resampling",
+      "models": [
+       {
+        "model": "XGBoost",
+        "paired_rows": 737,
+        "mae_pp": {
+         "a": 11.657131259437108,
+         "b": 11.511190173224518
+        },
+        "mean_error_difference_pp": -0.14368511006656773,
+        "interpretation": "negative_favors_b",
+        "months": 30,
+        "block_months": 6,
+        "effective_nonoverlap_blocks": 5,
+        "repetitions": 2000,
+        "ci_95": [
+         -0.3841189246272251,
+         0.12311951257774786
+        ],
+        "status": "computed",
+        "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+       },
+       {
+        "model": "랜덤포레스트",
+        "paired_rows": 737,
+        "mae_pp": {
+         "a": 11.376968091166018,
+         "b": 11.342043715358566
+        },
+        "mean_error_difference_pp": -0.03372035423239404,
+        "interpretation": "negative_favors_b",
+        "months": 30,
+        "block_months": 6,
+        "effective_nonoverlap_blocks": 5,
+        "repetitions": 2000,
+        "ci_95": [
+         -0.11524025588687928,
+         -0.0037171551271998875
+        ],
+        "status": "computed",
+        "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+       },
+       {
+        "model": "선형회귀",
+        "paired_rows": 737,
+        "mae_pp": {
+         "a": 16.19246039192351,
+         "b": 15.492354354828288
+        },
+        "mean_error_difference_pp": -0.6845531043546976,
+        "interpretation": "negative_favors_b",
+        "months": 30,
+        "block_months": 6,
+        "effective_nonoverlap_blocks": 5,
+        "repetitions": 2000,
+        "ci_95": [
+         -1.7869269521091047,
+         -0.0004771741529271956
+        ],
+        "status": "computed",
+        "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+       }
+      ]
+     }
+    },
+    "policy_events": {
+     "events": 52,
+     "first_announced_date": "2013-08-28",
+     "last_announced_date": "2026-10-29",
+     "direction_counts": {
+      "tighten": 23,
+      "ease": 13,
+      "supply": 16
+     },
+     "definition": "policy_gap = row month minus announcement month of the latest event announced in an earlier month (1 in the first effective month); direction one-hot of that event, same-date events combined; before the first event gap is missing and imputed by the training-median imputer with a missing indicator",
+     "source_file": "policy_events.csv",
+     "source_sha256": "02113795ba387b78e66f2501789831efd39ef91377618aadb1fdb8d9d3ef99a6"
+    }
+   }
+  },
+  {
+   "horizon_months": 12,
+   "B0c": {
+    "run_id": "seoul-featc-h12-models",
+    "feature_group": "B0c",
+    "horizon_months": 12,
+    "train_end": "2020-11",
+    "test_start": "2022-01",
+    "test_end": "2025-10",
+    "test_months": 46,
+    "features": [
+     "price_per_m2",
+     "jeonse_ratio",
+     "base_rate",
+     "trade_cnt",
+     "ret_6m",
+     "ret_12m",
+     "rate_chg",
+     "bldg_age",
+     "cluster_1",
+     "cluster_2",
+     "cluster_3"
+    ],
+    "metrics": [
+     {
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "mae_pp": 14.10008245742488,
+      "rmse_pp": 17.48890808582983,
+      "r2": -0.5843103294753365,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "mae_pp": 17.788020516456225,
+      "rmse_pp": 23.858408385483372,
+      "r2": -1.948477374182803,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "mae_pp": 15.849625357557466,
+      "rmse_pp": 19.024071054189495,
+      "r2": -0.8746568446548821,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "mae_pp": 11.87053543919331,
+      "rmse_pp": 16.024811965147574,
+      "r2": -0.3301503945379991,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "mae_pp": 12.02582509014996,
+      "rmse_pp": 16.171588025120922,
+      "r2": -0.35462847752173476,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "mae_pp": 15.587437529013087,
+      "rmse_pp": 20.334707657573492,
+      "r2": -1.1418582696274617,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "mae_pp": 17.834687618537732,
+      "rmse_pp": 21.59435389090555,
+      "r2": -1.4154346490565701,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "mae_pp": 19.028439130851943,
+      "rmse_pp": 23.005137003072775,
+      "r2": -1.741350150119887,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "mae_pp": 15.616528614077152,
+      "rmse_pp": 20.3491421978644,
+      "r2": -1.1449001341180098,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "mae_pp": 17.81447237813164,
+      "rmse_pp": 21.570031784835912,
+      "r2": -1.4099966189754483,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "mae_pp": 18.993902839961358,
+      "rmse_pp": 22.942825170638596,
+      "r2": -1.7265197919114894,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0c",
+      "mae_pp": 15.587437529013082,
+      "rmse_pp": 20.3347076575735,
+      "r2": -1.1418582696274626,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0c",
+      "mae_pp": 17.764977710836487,
+      "rmse_pp": 21.53908811244405,
+      "r2": -1.403086971761815,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0c",
+      "mae_pp": 19.150786630321644,
+      "rmse_pp": 23.11484781509676,
+      "r2": -1.7675593310148594,
+      "n_train": 2061,
+      "n_test": 1035
+     }
+    ],
+    "holdout_vs_b0": {
+     "group_a": "B0",
+     "group_b": "B0c",
+     "loss": "absolute error percentage points",
+     "difference": "b absolute error minus a absolute error for the same model",
+     "month_cluster_rule": "average all districts within month before resampling",
+     "models": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 19.028439130851943,
+        "b": 19.150786630321644
+       },
+       "mean_error_difference_pp": 0.11921914937057812,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 17.834687618537732,
+        "b": 17.764977710836487
+       },
+       "mean_error_difference_pp": -0.07133486113568864,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 15.587437529013087,
+        "b": 15.587437529013082
+       },
+       "mean_error_difference_pp": -2.8998910701220554e-15,
+       "interpretation": "tie",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ]
+    },
+    "metrics_sha256": "7901d9fa746f733e775475fa7c8e0b0d60f4a1f8824e05bdfe4f0e0b5e06de5c",
+    "rolling": {
+     "eligible_folds": 5,
+     "folds": [
+      {
+       "fold": 1,
+       "start": "2018-06",
+       "end": "2018-11"
+      },
+      {
+       "fold": 2,
+       "start": "2018-12",
+       "end": "2019-05"
+      },
+      {
+       "fold": 3,
+       "start": "2019-06",
+       "end": "2019-11"
+      },
+      {
+       "fold": 4,
+       "start": "2019-12",
+       "end": "2020-05"
+      },
+      {
+       "fold": 5,
+       "start": "2020-06",
+       "end": "2020-11"
+      }
+     ],
+     "summary": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "horizon_months": 12,
+       "mae_pp": 15.115863328096477,
+       "rmse_pp": 19.6760376384793,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "horizon_months": 12,
+       "mae_pp": 20.070552103564797,
+       "rmse_pp": 27.559036377491715,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 1
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "S0",
+       "horizon_months": 12,
+       "mae_pp": 18.143964207544137,
+       "rmse_pp": 21.69052891513096,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "S0",
+       "horizon_months": 12,
+       "mae_pp": 14.91523871697279,
+       "rmse_pp": 19.191801624408637,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "S0",
+       "horizon_months": 12,
+       "mae_pp": 14.778210951870921,
+       "rmse_pp": 19.164901307198853,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "horizon_months": 12,
+       "mae_pp": 17.16111815614068,
+       "rmse_pp": 20.929566089981282,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "horizon_months": 12,
+       "mae_pp": 14.318878147702973,
+       "rmse_pp": 17.567529546763794,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "horizon_months": 12,
+       "mae_pp": 14.89590707683933,
+       "rmse_pp": 18.232980945254592,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "horizon_months": 12,
+       "mae_pp": 17.37713825671041,
+       "rmse_pp": 21.177233519858053,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "horizon_months": 12,
+       "mae_pp": 14.22951974827452,
+       "rmse_pp": 17.55507550308254,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "horizon_months": 12,
+       "mae_pp": 14.518448821446066,
+       "rmse_pp": 18.015147571655465,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0c",
+       "horizon_months": 12,
+       "mae_pp": 17.161118156140684,
+       "rmse_pp": 20.929566089981282,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0c",
+       "horizon_months": 12,
+       "mae_pp": 14.33899007577196,
+       "rmse_pp": 17.591033567312394,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0c",
+       "horizon_months": 12,
+       "mae_pp": 14.839791959767531,
+       "rmse_pp": 18.18472252634004,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      }
+     ],
+     "pooled_vs_b0": {
+      "group_a": "B0",
+      "group_b": "B0c",
+      "loss": "absolute error percentage points",
+      "difference": "b absolute error minus a absolute error for the same model",
+      "month_cluster_rule": "average all districts within month before resampling",
+      "models": [
+       {
+        "model": "XGBoost",
+        "paired_rows": 736,
+        "mae_pp": {
+         "a": 14.89590707683933,
+         "b": 14.839791959767531
+        },
+        "mean_error_difference_pp": -0.055810935700897985,
+        "interpretation": "negative_favors_b",
+        "months": 30,
+        "block_months": 12,
+        "effective_nonoverlap_blocks": 2,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       },
+       {
+        "model": "랜덤포레스트",
+        "paired_rows": 736,
+        "mae_pp": {
+         "a": 14.318878147702973,
+         "b": 14.33899007577196
+        },
+        "mean_error_difference_pp": 0.02032697397486076,
+        "interpretation": "positive_favors_a",
+        "months": 30,
+        "block_months": 12,
+        "effective_nonoverlap_blocks": 2,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       },
+       {
+        "model": "선형회귀",
+        "paired_rows": 736,
+        "mae_pp": {
+         "a": 17.16111815614068,
+         "b": 17.161118156140684
+        },
+        "mean_error_difference_pp": 2.9662155716081816e-15,
+        "interpretation": "tie",
+        "months": 30,
+        "block_months": 12,
+        "effective_nonoverlap_blocks": 2,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       }
+      ]
+     }
+    },
+    "cluster_assignments": {
+     "holdout": {
+      "training_end": "2021-12",
+      "status": "stable",
+      "b0c_included": true,
+      "selected_k": 3,
+      "selected_silhouette": 0.40757167438833797,
+      "selected_mean_pairwise_ari": 1.0,
+      "assignments": [
+       {
+        "gu_code": "11110",
+        "gu": "종로구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11140",
+        "gu": "중구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11170",
+        "gu": "용산구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11200",
+        "gu": "성동구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11215",
+        "gu": "광진구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11230",
+        "gu": "동대문구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11260",
+        "gu": "중랑구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11290",
+        "gu": "성북구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11305",
+        "gu": "강북구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11320",
+        "gu": "도봉구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11350",
+        "gu": "노원구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11380",
+        "gu": "은평구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11410",
+        "gu": "서대문구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11440",
+        "gu": "마포구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11470",
+        "gu": "양천구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11500",
+        "gu": "강서구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11530",
+        "gu": "구로구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11545",
+        "gu": "금천구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11560",
+        "gu": "영등포구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11590",
+        "gu": "동작구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11620",
+        "gu": "관악구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11650",
+        "gu": "서초구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11680",
+        "gu": "강남구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11710",
+        "gu": "송파구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11740",
+        "gu": "강동구",
+        "cluster": 1
+       }
+      ],
+      "excluded_districts": []
+     },
+     "folds": [
+      {
+       "fold": 1,
+       "training_end": "2018-05",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 4,
+       "selected_silhouette": 0.28946698234906143,
+       "selected_mean_pairwise_ari": 0.8918907643580316,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 2
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 2,
+       "training_end": "2018-11",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 4,
+       "selected_silhouette": 0.28942359194162426,
+       "selected_mean_pairwise_ari": 0.7443541567706583,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 2
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 3,
+       "training_end": "2019-05",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 4,
+       "selected_silhouette": 0.2993265525788613,
+       "selected_mean_pairwise_ari": 0.7193215818947866,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 1
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 4,
+       "training_end": "2019-11",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 3,
+       "selected_silhouette": 0.2715949661781987,
+       "selected_mean_pairwise_ari": 0.8951659138291297,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 2
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 5,
+       "training_end": "2020-05",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 3,
+       "selected_silhouette": 0.3044020865576632,
+       "selected_mean_pairwise_ari": 0.8668096182599652,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 1
+        }
+       ],
+       "excluded_districts": []
+      }
+     ]
+    }
+   },
+   "B0p": {
+    "run_id": "seoul-featp-h12-models",
+    "feature_group": "B0p",
+    "horizon_months": 12,
+    "train_end": "2020-11",
+    "test_start": "2022-01",
+    "test_end": "2025-10",
+    "test_months": 46,
+    "features": [
+     "price_per_m2",
+     "jeonse_ratio",
+     "base_rate",
+     "trade_cnt",
+     "ret_6m",
+     "ret_12m",
+     "rate_chg",
+     "bldg_age",
+     "policy_gap",
+     "policy_dir_tighten",
+     "policy_dir_ease",
+     "policy_dir_supply"
+    ],
+    "metrics": [
+     {
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "mae_pp": 14.10008245742488,
+      "rmse_pp": 17.48890808582983,
+      "r2": -0.5843103294753365,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "mae_pp": 17.788020516456225,
+      "rmse_pp": 23.858408385483372,
+      "r2": -1.948477374182803,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "mae_pp": 15.849625357557466,
+      "rmse_pp": 19.024071054189495,
+      "r2": -0.8746568446548821,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "mae_pp": 11.87053543919331,
+      "rmse_pp": 16.024811965147574,
+      "r2": -0.3301503945379991,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "mae_pp": 12.02582509014996,
+      "rmse_pp": 16.171588025120922,
+      "r2": -0.35462847752173476,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "mae_pp": 15.587437529013087,
+      "rmse_pp": 20.334707657573492,
+      "r2": -1.1418582696274617,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "mae_pp": 17.834687618537732,
+      "rmse_pp": 21.59435389090555,
+      "r2": -1.4154346490565701,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "mae_pp": 19.028439130851943,
+      "rmse_pp": 23.005137003072775,
+      "r2": -1.741350150119887,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "mae_pp": 15.616528614077152,
+      "rmse_pp": 20.3491421978644,
+      "r2": -1.1449001341180098,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "mae_pp": 17.81447237813164,
+      "rmse_pp": 21.570031784835912,
+      "r2": -1.4099966189754483,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "mae_pp": 18.993902839961358,
+      "rmse_pp": 22.942825170638596,
+      "r2": -1.7265197919114894,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0p",
+      "mae_pp": 15.51893833913244,
+      "rmse_pp": 20.206382116110195,
+      "r2": -1.1149104651731352,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0p",
+      "mae_pp": 18.436992163558596,
+      "rmse_pp": 22.22479204378281,
+      "r2": -1.5585285949339327,
+      "n_train": 2061,
+      "n_test": 1035
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0p",
+      "mae_pp": 19.56962932361391,
+      "rmse_pp": 23.476853083217065,
+      "r2": -1.8549244995736536,
+      "n_train": 2061,
+      "n_test": 1035
+     }
+    ],
+    "holdout_vs_b0": {
+     "group_a": "B0",
+     "group_b": "B0p",
+     "loss": "absolute error percentage points",
+     "difference": "b absolute error minus a absolute error for the same model",
+     "month_cluster_rule": "average all districts within month before resampling",
+     "models": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 19.028439130851943,
+        "b": 19.56962932361391
+       },
+       "mean_error_difference_pp": 0.5214861733644541,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 17.834687618537732,
+        "b": 18.436992163558596
+       },
+       "mean_error_difference_pp": 0.6038537401419438,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 15.587437529013087,
+        "b": 15.51893833913244
+       },
+       "mean_error_difference_pp": 0.024418797725163345,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ]
+    },
+    "metrics_sha256": "b7a77a79fa9a5a2d1080d7eb29f47b36523e0beb4b2b3bd52021734995671e35",
+    "rolling": {
+     "eligible_folds": 5,
+     "folds": [
+      {
+       "fold": 1,
+       "start": "2018-06",
+       "end": "2018-11"
+      },
+      {
+       "fold": 2,
+       "start": "2018-12",
+       "end": "2019-05"
+      },
+      {
+       "fold": 3,
+       "start": "2019-06",
+       "end": "2019-11"
+      },
+      {
+       "fold": 4,
+       "start": "2019-12",
+       "end": "2020-05"
+      },
+      {
+       "fold": 5,
+       "start": "2020-06",
+       "end": "2020-11"
+      }
+     ],
+     "summary": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "horizon_months": 12,
+       "mae_pp": 15.115863328096477,
+       "rmse_pp": 19.6760376384793,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "horizon_months": 12,
+       "mae_pp": 20.070552103564797,
+       "rmse_pp": 27.559036377491715,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 1
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "S0",
+       "horizon_months": 12,
+       "mae_pp": 18.143964207544137,
+       "rmse_pp": 21.69052891513096,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "S0",
+       "horizon_months": 12,
+       "mae_pp": 14.91523871697279,
+       "rmse_pp": 19.191801624408637,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "S0",
+       "horizon_months": 12,
+       "mae_pp": 14.778210951870921,
+       "rmse_pp": 19.164901307198853,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "horizon_months": 12,
+       "mae_pp": 17.16111815614068,
+       "rmse_pp": 20.929566089981282,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "horizon_months": 12,
+       "mae_pp": 14.318878147702973,
+       "rmse_pp": 17.567529546763794,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "horizon_months": 12,
+       "mae_pp": 14.89590707683933,
+       "rmse_pp": 18.232980945254592,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "horizon_months": 12,
+       "mae_pp": 17.37713825671041,
+       "rmse_pp": 21.177233519858053,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "horizon_months": 12,
+       "mae_pp": 14.22951974827452,
+       "rmse_pp": 17.55507550308254,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "horizon_months": 12,
+       "mae_pp": 14.518448821446066,
+       "rmse_pp": 18.015147571655465,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0p",
+       "horizon_months": 12,
+       "mae_pp": 17.33925221641616,
+       "rmse_pp": 21.06342973452341,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0p",
+       "horizon_months": 12,
+       "mae_pp": 14.931018352899267,
+       "rmse_pp": 18.10879593048043,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0p",
+       "horizon_months": 12,
+       "mae_pp": 14.63517553478486,
+       "rmse_pp": 17.95932667632504,
+       "n_test": 736,
+       "folds": 5,
+       "fold_wins_against_mean": 2
+      }
+     ],
+     "pooled_vs_b0": {
+      "group_a": "B0",
+      "group_b": "B0p",
+      "loss": "absolute error percentage points",
+      "difference": "b absolute error minus a absolute error for the same model",
+      "month_cluster_rule": "average all districts within month before resampling",
+      "models": [
+       {
+        "model": "XGBoost",
+        "paired_rows": 736,
+        "mae_pp": {
+         "a": 14.89590707683933,
+         "b": 14.63517553478486
+        },
+        "mean_error_difference_pp": -0.26023004779105746,
+        "interpretation": "negative_favors_b",
+        "months": 30,
+        "block_months": 12,
+        "effective_nonoverlap_blocks": 2,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       },
+       {
+        "model": "랜덤포레스트",
+        "paired_rows": 736,
+        "mae_pp": {
+         "a": 14.318878147702973,
+         "b": 14.931018352899267
+        },
+        "mean_error_difference_pp": 0.6194212766277563,
+        "interpretation": "positive_favors_a",
+        "months": 30,
+        "block_months": 12,
+        "effective_nonoverlap_blocks": 2,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       },
+       {
+        "model": "선형회귀",
+        "paired_rows": 736,
+        "mae_pp": {
+         "a": 17.16111815614068,
+         "b": 17.33925221641616
+        },
+        "mean_error_difference_pp": 0.17803642006877987,
+        "interpretation": "positive_favors_a",
+        "months": 30,
+        "block_months": 12,
+        "effective_nonoverlap_blocks": 2,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       }
+      ]
+     }
+    },
+    "policy_events": {
+     "events": 52,
+     "first_announced_date": "2013-08-28",
+     "last_announced_date": "2026-10-29",
+     "direction_counts": {
+      "tighten": 23,
+      "ease": 13,
+      "supply": 16
+     },
+     "definition": "policy_gap = row month minus announcement month of the latest event announced in an earlier month (1 in the first effective month); direction one-hot of that event, same-date events combined; before the first event gap is missing and imputed by the training-median imputer with a missing indicator",
+     "source_file": "policy_events.csv",
+     "source_sha256": "02113795ba387b78e66f2501789831efd39ef91377618aadb1fdb8d9d3ef99a6"
+    }
+   }
+  },
+  {
+   "horizon_months": 24,
+   "B0c": {
+    "run_id": "seoul-featc-h24-models",
+    "feature_group": "B0c",
+    "horizon_months": 24,
+    "train_end": "2019-11",
+    "test_start": "2022-01",
+    "test_end": "2024-10",
+    "test_months": 34,
+    "features": [
+     "price_per_m2",
+     "jeonse_ratio",
+     "base_rate",
+     "trade_cnt",
+     "ret_6m",
+     "ret_12m",
+     "rate_chg",
+     "bldg_age",
+     "cluster_1",
+     "cluster_2",
+     "cluster_3"
+    ],
+    "metrics": [
+     {
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "mae_pp": 23.192611277309936,
+      "rmse_pp": 27.003344663187477,
+      "r2": -1.7303824750942018,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "mae_pp": 30.2989442559064,
+      "rmse_pp": 39.13367599483705,
+      "r2": -4.734422112962323,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "mae_pp": 28.337276166513078,
+      "rmse_pp": 36.493436486142365,
+      "r2": -3.986753390647058,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "mae_pp": 18.991744035401315,
+      "rmse_pp": 25.30939897605117,
+      "r2": -1.3985679846351715,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "mae_pp": 20.017884283911336,
+      "rmse_pp": 25.841191139317623,
+      "r2": -1.5004226555559153,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "mae_pp": 63.679432467013875,
+      "rmse_pp": 69.06732304056823,
+      "r2": -16.862145213402528,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "mae_pp": 51.10661818134176,
+      "rmse_pp": 55.276443547669444,
+      "r2": -10.441120362570945,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "mae_pp": 47.89043743498692,
+      "rmse_pp": 52.15763222255799,
+      "r2": -9.186479225483861,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "mae_pp": 62.93825320290418,
+      "rmse_pp": 68.24562044741167,
+      "r2": -16.43965709201449,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "mae_pp": 50.4254714185096,
+      "rmse_pp": 54.56805056857549,
+      "r2": -10.149752995340833,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "mae_pp": 46.07310912494236,
+      "rmse_pp": 50.56709648365771,
+      "r2": -8.574682985655217,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0c",
+      "mae_pp": 63.6794324670138,
+      "rmse_pp": 69.06732304056814,
+      "r2": -16.86214521340248,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0c",
+      "mae_pp": 51.08160928642992,
+      "rmse_pp": 55.25687578574786,
+      "r2": -10.433021524116244,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0c",
+      "mae_pp": 48.21267458853293,
+      "rmse_pp": 52.543500123299395,
+      "r2": -9.337758139918447,
+      "n_train": 1761,
+      "n_test": 748
+     }
+    ],
+    "holdout_vs_b0": {
+     "group_a": "B0",
+     "group_b": "B0c",
+     "loss": "absolute error percentage points",
+     "difference": "b absolute error minus a absolute error for the same model",
+     "month_cluster_rule": "average all districts within month before resampling",
+     "models": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 47.89043743498692,
+        "b": 48.21267458853293
+       },
+       "mean_error_difference_pp": 0.3173063217196622,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 51.10661818134176,
+        "b": 51.08160928642992
+       },
+       "mean_error_difference_pp": -0.023378700149176968,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 63.679432467013875,
+        "b": 63.6794324670138
+       },
+       "mean_error_difference_pp": -7.155770182691951e-14,
+       "interpretation": "tie",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ]
+    },
+    "metrics_sha256": "160b448e6f37fbc2e170ac865061e49a50c87212a3e143ee10823725e156ef1c",
+    "rolling": {
+     "eligible_folds": 3,
+     "folds": [
+      {
+       "fold": 3,
+       "start": "2018-06",
+       "end": "2018-11"
+      },
+      {
+       "fold": 4,
+       "start": "2018-12",
+       "end": "2019-05"
+      },
+      {
+       "fold": 5,
+       "start": "2019-06",
+       "end": "2019-11"
+      }
+     ],
+     "summary": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "horizon_months": 24,
+       "mae_pp": 29.38144970203776,
+       "rmse_pp": 34.444453279667094,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "horizon_months": 24,
+       "mae_pp": 28.409996304395136,
+       "rmse_pp": 37.45196851161488,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "S0",
+       "horizon_months": 24,
+       "mae_pp": 33.9486864522372,
+       "rmse_pp": 38.38573482659437,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "S0",
+       "horizon_months": 24,
+       "mae_pp": 27.487589246271767,
+       "rmse_pp": 33.70306333663542,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "S0",
+       "horizon_months": 24,
+       "mae_pp": 27.408583806306144,
+       "rmse_pp": 33.35175346205835,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "horizon_months": 24,
+       "mae_pp": 27.893395863883953,
+       "rmse_pp": 32.46505569439644,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "horizon_months": 24,
+       "mae_pp": 27.119492503089297,
+       "rmse_pp": 33.50059701869301,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "horizon_months": 24,
+       "mae_pp": 27.550292378888386,
+       "rmse_pp": 33.26108863669376,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "horizon_months": 24,
+       "mae_pp": 27.55102547558957,
+       "rmse_pp": 32.121201266307764,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "horizon_months": 24,
+       "mae_pp": 27.150646958082177,
+       "rmse_pp": 33.51161039300802,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "horizon_months": 24,
+       "mae_pp": 27.117033615326264,
+       "rmse_pp": 32.46472588262587,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0c",
+       "horizon_months": 24,
+       "mae_pp": 27.893395863883942,
+       "rmse_pp": 32.46505569439643,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0c",
+       "horizon_months": 24,
+       "mae_pp": 27.063778609556703,
+       "rmse_pp": 33.36262372480987,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0c",
+       "horizon_months": 24,
+       "mae_pp": 27.528531492038177,
+       "rmse_pp": 32.95740523103707,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      }
+     ],
+     "pooled_vs_b0": {
+      "group_a": "B0",
+      "group_b": "B0c",
+      "loss": "absolute error percentage points",
+      "difference": "b absolute error minus a absolute error for the same model",
+      "month_cluster_rule": "average all districts within month before resampling",
+      "models": [
+       {
+        "model": "XGBoost",
+        "paired_rows": 442,
+        "mae_pp": {
+         "a": 27.550292378888386,
+         "b": 27.528531492038177
+        },
+        "mean_error_difference_pp": -0.037728283736761486,
+        "interpretation": "negative_favors_b",
+        "months": 18,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 0,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       },
+       {
+        "model": "랜덤포레스트",
+        "paired_rows": 442,
+        "mae_pp": {
+         "a": 27.119492503089297,
+         "b": 27.063778609556703
+        },
+        "mean_error_difference_pp": -0.06025723611492942,
+        "interpretation": "negative_favors_b",
+        "months": 18,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 0,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       },
+       {
+        "model": "선형회귀",
+        "paired_rows": 442,
+        "mae_pp": {
+         "a": 27.893395863883953,
+         "b": 27.893395863883942
+        },
+        "mean_error_difference_pp": -1.072670669411555e-14,
+        "interpretation": "tie",
+        "months": 18,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 0,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       }
+      ]
+     }
+    },
+    "cluster_assignments": {
+     "holdout": {
+      "training_end": "2021-12",
+      "status": "stable",
+      "b0c_included": true,
+      "selected_k": 3,
+      "selected_silhouette": 0.40757167438833797,
+      "selected_mean_pairwise_ari": 1.0,
+      "assignments": [
+       {
+        "gu_code": "11110",
+        "gu": "종로구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11140",
+        "gu": "중구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11170",
+        "gu": "용산구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11200",
+        "gu": "성동구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11215",
+        "gu": "광진구",
+        "cluster": 2
+       },
+       {
+        "gu_code": "11230",
+        "gu": "동대문구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11260",
+        "gu": "중랑구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11290",
+        "gu": "성북구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11305",
+        "gu": "강북구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11320",
+        "gu": "도봉구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11350",
+        "gu": "노원구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11380",
+        "gu": "은평구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11410",
+        "gu": "서대문구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11440",
+        "gu": "마포구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11470",
+        "gu": "양천구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11500",
+        "gu": "강서구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11530",
+        "gu": "구로구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11545",
+        "gu": "금천구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11560",
+        "gu": "영등포구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11590",
+        "gu": "동작구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11620",
+        "gu": "관악구",
+        "cluster": 1
+       },
+       {
+        "gu_code": "11650",
+        "gu": "서초구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11680",
+        "gu": "강남구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11710",
+        "gu": "송파구",
+        "cluster": 3
+       },
+       {
+        "gu_code": "11740",
+        "gu": "강동구",
+        "cluster": 1
+       }
+      ],
+      "excluded_districts": []
+     },
+     "folds": [
+      {
+       "fold": 3,
+       "training_end": "2018-05",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 4,
+       "selected_silhouette": 0.28946698234906143,
+       "selected_mean_pairwise_ari": 0.8918907643580316,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 2
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 4,
+       "training_end": "2018-11",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 4,
+       "selected_silhouette": 0.28942359194162426,
+       "selected_mean_pairwise_ari": 0.7443541567706583,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 2
+        }
+       ],
+       "excluded_districts": []
+      },
+      {
+       "fold": 5,
+       "training_end": "2019-05",
+       "status": "stable",
+       "b0c_included": true,
+       "selected_k": 4,
+       "selected_silhouette": 0.2993265525788613,
+       "selected_mean_pairwise_ari": 0.7193215818947866,
+       "assignments": [
+        {
+         "gu_code": "11110",
+         "gu": "종로구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11140",
+         "gu": "중구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11170",
+         "gu": "용산구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11200",
+         "gu": "성동구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11215",
+         "gu": "광진구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11230",
+         "gu": "동대문구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11260",
+         "gu": "중랑구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11290",
+         "gu": "성북구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11305",
+         "gu": "강북구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11320",
+         "gu": "도봉구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11350",
+         "gu": "노원구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11380",
+         "gu": "은평구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11410",
+         "gu": "서대문구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11440",
+         "gu": "마포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11470",
+         "gu": "양천구",
+         "cluster": 2
+        },
+        {
+         "gu_code": "11500",
+         "gu": "강서구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11530",
+         "gu": "구로구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11545",
+         "gu": "금천구",
+         "cluster": 3
+        },
+        {
+         "gu_code": "11560",
+         "gu": "영등포구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11590",
+         "gu": "동작구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11620",
+         "gu": "관악구",
+         "cluster": 1
+        },
+        {
+         "gu_code": "11650",
+         "gu": "서초구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11680",
+         "gu": "강남구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11710",
+         "gu": "송파구",
+         "cluster": 4
+        },
+        {
+         "gu_code": "11740",
+         "gu": "강동구",
+         "cluster": 1
+        }
+       ],
+       "excluded_districts": []
+      }
+     ]
+    }
+   },
+   "B0p": {
+    "run_id": "seoul-featp-h24-models",
+    "feature_group": "B0p",
+    "horizon_months": 24,
+    "train_end": "2019-11",
+    "test_start": "2022-01",
+    "test_end": "2024-10",
+    "test_months": 34,
+    "features": [
+     "price_per_m2",
+     "jeonse_ratio",
+     "base_rate",
+     "trade_cnt",
+     "ret_6m",
+     "ret_12m",
+     "rate_chg",
+     "bldg_age",
+     "policy_gap",
+     "policy_dir_tighten",
+     "policy_dir_ease",
+     "policy_dir_supply"
+    ],
+    "metrics": [
+     {
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "mae_pp": 23.192611277309936,
+      "rmse_pp": 27.003344663187477,
+      "r2": -1.7303824750942018,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "mae_pp": 30.2989442559064,
+      "rmse_pp": 39.13367599483705,
+      "r2": -4.734422112962323,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "mae_pp": 28.337276166513078,
+      "rmse_pp": 36.493436486142365,
+      "r2": -3.986753390647058,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "mae_pp": 18.991744035401315,
+      "rmse_pp": 25.30939897605117,
+      "r2": -1.3985679846351715,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "mae_pp": 20.017884283911336,
+      "rmse_pp": 25.841191139317623,
+      "r2": -1.5004226555559153,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "mae_pp": 63.679432467013875,
+      "rmse_pp": 69.06732304056823,
+      "r2": -16.862145213402528,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "mae_pp": 51.10661818134176,
+      "rmse_pp": 55.276443547669444,
+      "r2": -10.441120362570945,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "mae_pp": 47.89043743498692,
+      "rmse_pp": 52.15763222255799,
+      "r2": -9.186479225483861,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "mae_pp": 62.93825320290418,
+      "rmse_pp": 68.24562044741167,
+      "r2": -16.43965709201449,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "mae_pp": 50.4254714185096,
+      "rmse_pp": 54.56805056857549,
+      "r2": -10.149752995340833,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "mae_pp": 46.07310912494236,
+      "rmse_pp": 50.56709648365771,
+      "r2": -8.574682985655217,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "선형회귀",
+      "feature_group": "B0p",
+      "mae_pp": 65.59466117236619,
+      "rmse_pp": 70.80029929863655,
+      "r2": -17.76975291718141,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "랜덤포레스트",
+      "feature_group": "B0p",
+      "mae_pp": 49.09302174097172,
+      "rmse_pp": 53.151615735287905,
+      "r2": -9.578432286584299,
+      "n_train": 1761,
+      "n_test": 748
+     },
+     {
+      "model": "XGBoost",
+      "feature_group": "B0p",
+      "mae_pp": 46.32006332854943,
+      "rmse_pp": 50.78825824121079,
+      "r2": -8.658618372998419,
+      "n_train": 1761,
+      "n_test": 748
+     }
+    ],
+    "holdout_vs_b0": {
+     "group_a": "B0",
+     "group_b": "B0p",
+     "loss": "absolute error percentage points",
+     "difference": "b absolute error minus a absolute error for the same model",
+     "month_cluster_rule": "average all districts within month before resampling",
+     "models": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 47.89043743498692,
+        "b": 46.32006332854943
+       },
+       "mean_error_difference_pp": -1.5214716504871624,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 51.10661818134176,
+        "b": 49.09302174097172
+       },
+       "mean_error_difference_pp": -2.018316079944761,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 63.679432467013875,
+        "b": 65.59466117236619
+       },
+       "mean_error_difference_pp": 1.953550152981056,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ]
+    },
+    "metrics_sha256": "b503e4f8081593b0835a2084316e9e5d61042cd5a925ac5c56a6ccfd53bcb3bb",
+    "rolling": {
+     "eligible_folds": 3,
+     "folds": [
+      {
+       "fold": 3,
+       "start": "2018-06",
+       "end": "2018-11"
+      },
+      {
+       "fold": 4,
+       "start": "2018-12",
+       "end": "2019-05"
+      },
+      {
+       "fold": 5,
+       "start": "2019-06",
+       "end": "2019-11"
+      }
+     ],
+     "summary": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "horizon_months": 24,
+       "mae_pp": 29.38144970203776,
+       "rmse_pp": 34.444453279667094,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "horizon_months": 24,
+       "mae_pp": 28.409996304395136,
+       "rmse_pp": 37.45196851161488,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "S0",
+       "horizon_months": 24,
+       "mae_pp": 33.9486864522372,
+       "rmse_pp": 38.38573482659437,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 0
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "S0",
+       "horizon_months": 24,
+       "mae_pp": 27.487589246271767,
+       "rmse_pp": 33.70306333663542,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "S0",
+       "horizon_months": 24,
+       "mae_pp": 27.408583806306144,
+       "rmse_pp": 33.35175346205835,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "horizon_months": 24,
+       "mae_pp": 27.893395863883953,
+       "rmse_pp": 32.46505569439644,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "horizon_months": 24,
+       "mae_pp": 27.119492503089297,
+       "rmse_pp": 33.50059701869301,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "horizon_months": 24,
+       "mae_pp": 27.550292378888386,
+       "rmse_pp": 33.26108863669376,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "horizon_months": 24,
+       "mae_pp": 27.55102547558957,
+       "rmse_pp": 32.121201266307764,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "horizon_months": 24,
+       "mae_pp": 27.150646958082177,
+       "rmse_pp": 33.51161039300802,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "horizon_months": 24,
+       "mae_pp": 27.117033615326264,
+       "rmse_pp": 32.46472588262587,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0p",
+       "horizon_months": 24,
+       "mae_pp": 26.52635165673519,
+       "rmse_pp": 31.357120808450098,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 3
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0p",
+       "horizon_months": 24,
+       "mae_pp": 27.128294894046697,
+       "rmse_pp": 33.42930553645403,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0p",
+       "horizon_months": 24,
+       "mae_pp": 27.910566529042736,
+       "rmse_pp": 33.635649732212514,
+       "n_test": 442,
+       "folds": 3,
+       "fold_wins_against_mean": 2
+      }
+     ],
+     "pooled_vs_b0": {
+      "group_a": "B0",
+      "group_b": "B0p",
+      "loss": "absolute error percentage points",
+      "difference": "b absolute error minus a absolute error for the same model",
+      "month_cluster_rule": "average all districts within month before resampling",
+      "models": [
+       {
+        "model": "XGBoost",
+        "paired_rows": 442,
+        "mae_pp": {
+         "a": 27.550292378888386,
+         "b": 27.910566529042736
+        },
+        "mean_error_difference_pp": 0.3551733591623926,
+        "interpretation": "positive_favors_a",
+        "months": 18,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 0,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       },
+       {
+        "model": "랜덤포레스트",
+        "paired_rows": 442,
+        "mae_pp": {
+         "a": 27.119492503089297,
+         "b": 27.128294894046697
+        },
+        "mean_error_difference_pp": 0.00309914641185499,
+        "interpretation": "positive_favors_a",
+        "months": 18,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 0,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       },
+       {
+        "model": "선형회귀",
+        "paired_rows": 442,
+        "mae_pp": {
+         "a": 27.893395863883953,
+         "b": 26.52635165673519
+        },
+        "mean_error_difference_pp": -1.3533687118365554,
+        "interpretation": "negative_favors_b",
+        "months": 18,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 0,
+        "repetitions": 2000,
+        "ci_95": null,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+       }
+      ]
+     }
+    },
+    "policy_events": {
+     "events": 52,
+     "first_announced_date": "2013-08-28",
+     "last_announced_date": "2026-10-29",
+     "direction_counts": {
+      "tighten": 23,
+      "ease": 13,
+      "supply": 16
+     },
+     "definition": "policy_gap = row month minus announcement month of the latest event announced in an earlier month (1 in the first effective month); direction one-hot of that event, same-date events combined; before the first event gap is missing and imputed by the training-median imputer with a missing indicator",
+     "source_file": "policy_events.csv",
+     "source_sha256": "02113795ba387b78e66f2501789831efd39ef91377618aadb1fdb8d9d3ef99a6"
+    }
+   }
+  }
+ ]
+}

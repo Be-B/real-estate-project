@@ -1,0 +1,7 @@
+{
+  "name": "original-unvalidated-housing-price-direction-terms-v1",
+  "purpose": "주택 가격 방향 표현 탐색용. 감정·정서 사전이나 검증된 논조 분류기가 아님",
+  "license": "CC0-1.0",
+  "positive": ["가격 상승", "집값 상승", "상승세", "오름세", "반등", "급등", "신고가", "회복세"],
+  "negative": ["가격 하락", "집값 하락", "하락세", "내림세", "급락", "폭락", "약세", "침체"]
+}

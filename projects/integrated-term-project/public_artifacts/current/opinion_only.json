@@ -1,0 +1,2620 @@
+{
+ "schema": "opinion_only.v1",
+ "protocol": "docs/improvement-protocol.md 부록 E",
+ "status": "exploratory",
+ "notice": "시험 기간을 이미 확인한 뒤의 탐색적 분석입니다. G0은 구 더미만, N은 G0에 뉴스 방향·건수를, Yo는 G0에 YouTube 댓글 방향·건수·가용 여부를 더한 변수군입니다. 차이는 같은 모델의 절대오차(또는 과거 평균의 절대오차)를 뺀 월평균이며 음수는 N·Yo 쪽 오차가 작음을 뜻합니다. 블록 길이는 예측 기간, seed 42이며 비중첩 블록이 5개 미만이면 신뢰구간을 보류합니다. 다중 비교를 보정하지 않았고 비교한 모든 모델을 공개합니다. G0_minus_mean_supplementary는 부록 E에 없는 보조 기록입니다.",
+ "settings": {
+  "news": "시험 시작 2022-01, 공표 지연 1개월, 6·12·24개월, rolling 5회(6개월) 동시 실행",
+  "youtube": "시험 시작 2023-07, 기준 월 2020-01부터, 공표 지연 1개월, 6·12개월",
+  "models": "선형회귀·랜덤포레스트·XGBoost 기존 고정 설정"
+ },
+ "deviations": [],
+ "llm_excluded": "부록 K에 따라 뉴스·YouTube LLM 지수 그룹은 제외했고, 뉴스 위치 지수 그룹은 분류 모델 제목 점수로 다시 실행했습니다.",
+ "measures": [
+  {
+   "measure": "news_lexicon",
+   "label": "뉴스 사전 지수",
+   "opinion_group": "N",
+   "horizons": [
+    {
+     "horizon_months": 6,
+     "run_id": "seoul-oponly-news-lex-h6",
+     "train_end": "2021-05",
+     "test_start": "2022-01",
+     "test_end": "2026-04",
+     "test_months": 52,
+     "n_test": 1164,
+     "features": {
+      "G0": [],
+      "N": [
+       "news_tone",
+       "news_count"
+      ]
+     },
+     "mae": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "mae_pp": 10.902726203637886,
+       "rmse_pp": 14.231603292553718,
+       "r2": -0.10611249722260174
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "mae_pp": 17.30047252784642,
+       "rmse_pp": 23.4312018544423,
+       "r2": -1.998339260368808
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "mae_pp": 10.121144302994235,
+       "rmse_pp": 13.366892813500113,
+       "r2": 0.024218518497733044
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "mae_pp": 14.827077869754808,
+       "rmse_pp": 18.975548981795505,
+       "r2": -0.9664383680171127
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "mae_pp": 15.243530191896102,
+       "rmse_pp": 19.453187466350094,
+       "r2": -1.066679752746834
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "G0",
+       "mae_pp": 10.853083069986543,
+       "rmse_pp": 14.233145660670349,
+       "r2": -0.1063522629131961
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "G0",
+       "mae_pp": 10.87391863585117,
+       "rmse_pp": 14.231644840736012,
+       "r2": -0.10611895567001772
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "G0",
+       "mae_pp": 10.871797710083015,
+       "rmse_pp": 14.233563683713458,
+       "r2": -0.1064172503084182
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "N",
+       "mae_pp": 11.1659405263958,
+       "rmse_pp": 14.59241793162443,
+       "r2": -0.16291014616975286
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "N",
+       "mae_pp": 11.039864094923413,
+       "rmse_pp": 14.496629501134144,
+       "r2": -0.14769296546839028
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "N",
+       "mae_pp": 10.88288436744104,
+       "rmse_pp": 14.213204184909781,
+       "r2": -0.10325430522060963
+      }
+     ],
+     "status": "computed",
+     "N_minus_G0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.871797710083015,
+        "b": 10.88288436744104
+       },
+       "mean_error_difference_pp": 0.04052714769727361,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.48859982823989395,
+        0.6230979951265936
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.87391863585117,
+        "b": 11.039864094923413
+       },
+       "mean_error_difference_pp": 0.19148864067845633,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.4471988049096511,
+        0.9930627930185496
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.853083069986543,
+        "b": 11.1659405263958
+       },
+       "mean_error_difference_pp": 0.4154168815868673,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.059315747543736995,
+        0.99924494014681
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "N_minus_mean": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": 0.36985612976857024,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.14218114373173837,
+        0.950812320045925
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": 0.16580760744409614,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.48220254037398,
+        0.9785961811005716
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": 0.013641146205047142,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.49613677424050656,
+        0.588083117404978
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "N_minus_B0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 15.243530191896102,
+        "b": 10.88288436744104
+       },
+       "mean_error_difference_pp": -5.1235423269192415,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -9.715883441621216,
+        -1.57253108132116
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 14.827077869754808,
+        "b": 11.039864094923413
+       },
+       "mean_error_difference_pp": -4.483497662060363,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -8.691740405367227,
+        -1.2102182293924757
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.121144302994235,
+        "b": 11.1659405263958
+       },
+       "mean_error_difference_pp": 1.0049960541337595,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        0.22555442886777954,
+        2.1665641315583786
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "G0_minus_mean_supplementary": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": -0.045560751818297114,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.14323516489397034,
+        0.03355659781484838
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": -0.025681033234360072,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.09112275583463375,
+        0.02136325556282126
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": -0.0268860014922265,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.10114655639991225,
+        0.03133538304682544
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "identity_check": {
+      "reference_run": "seoul-horizon-h6-models",
+      "holdout": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 12804,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      },
+      "rolling_audit": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 8107,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      }
+     },
+     "metrics_sha256": "cb074d326ccb38211a8fbb5a5d90b70aa1c045c59f52d9e68308ed169c3b4350"
+    },
+    {
+     "horizon_months": 12,
+     "run_id": "seoul-oponly-news-lex-h12",
+     "train_end": "2020-11",
+     "test_start": "2022-01",
+     "test_end": "2025-10",
+     "test_months": 46,
+     "n_test": 1035,
+     "features": {
+      "G0": [],
+      "N": [
+       "news_tone",
+       "news_count"
+      ]
+     },
+     "mae": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "mae_pp": 14.10008245742488,
+       "rmse_pp": 17.48890808582983,
+       "r2": -0.5843103294753365
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "mae_pp": 17.788020516456225,
+       "rmse_pp": 23.858408385483372,
+       "r2": -1.948477374182803
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "mae_pp": 15.587437529013087,
+       "rmse_pp": 20.334707657573492,
+       "r2": -1.1418582696274617
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "mae_pp": 17.834687618537732,
+       "rmse_pp": 21.59435389090555,
+       "r2": -1.4154346490565701
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "mae_pp": 19.028439130851943,
+       "rmse_pp": 23.005137003072775,
+       "r2": -1.741350150119887
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "G0",
+       "mae_pp": 14.130214756254212,
+       "rmse_pp": 17.52727583105892,
+       "r2": -0.5912693794527077
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "G0",
+       "mae_pp": 14.153944685479294,
+       "rmse_pp": 17.55199028410735,
+       "r2": -0.5957601034698281
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "G0",
+       "mae_pp": 14.144206029977335,
+       "rmse_pp": 17.52579284471979,
+       "r2": -0.5910001155988758
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "N",
+       "mae_pp": 14.651574156729922,
+       "rmse_pp": 18.153696529595656,
+       "r2": -0.7070451402890414
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "N",
+       "mae_pp": 14.207681299980077,
+       "rmse_pp": 17.588242939795453,
+       "r2": -0.6023588178248314
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "N",
+       "mae_pp": 14.161630018638725,
+       "rmse_pp": 17.565363399751487,
+       "r2": -0.5981926953063486
+      }
+     ],
+     "status": "computed",
+     "N_minus_G0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 14.144206029977335,
+        "b": 14.161630018638725
+       },
+       "mean_error_difference_pp": 0.15144264399795274,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 14.153944685479294,
+        "b": 14.207681299980077
+       },
+       "mean_error_difference_pp": 0.15951053979504062,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 14.130214756254212,
+        "b": 14.651574156729922
+       },
+       "mean_error_difference_pp": 0.6105003367911381,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "N_minus_mean": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.6402209921306193,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.21296013232645242,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.19765045603486223,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "N_minus_B0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 19.028439130851943,
+        "b": 14.161630018638725
+       },
+       "mean_error_difference_pp": -5.1385872641455475,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 17.834687618537732,
+        "b": 14.207681299980077
+       },
+       "mean_error_difference_pp": -3.914605166820299,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 15.587437529013087,
+        "b": 14.651574156729922
+       },
+       "mean_error_difference_pp": -0.781311839251262,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "G0_minus_mean_supplementary": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.029720655339481244,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.05344959253141172,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.046207812036909546,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "identity_check": {
+      "reference_run": "seoul-horizon-h12-models",
+      "holdout": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 11385,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      },
+      "rolling_audit": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 8096,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      }
+     },
+     "metrics_sha256": "8b4b13d044b9cf50afbe987cdbbef1faaa52682693ba3ada2bb5f28c5e822119"
+    },
+    {
+     "horizon_months": 24,
+     "run_id": "seoul-oponly-news-lex-h24",
+     "train_end": "2019-11",
+     "test_start": "2022-01",
+     "test_end": "2024-10",
+     "test_months": 34,
+     "n_test": 748,
+     "features": {
+      "G0": [],
+      "N": [
+       "news_tone",
+       "news_count"
+      ]
+     },
+     "mae": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "mae_pp": 23.192611277309936,
+       "rmse_pp": 27.003344663187477,
+       "r2": -1.7303824750942018
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "mae_pp": 30.2989442559064,
+       "rmse_pp": 39.13367599483705,
+       "r2": -4.734422112962323
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "mae_pp": 63.679432467013875,
+       "rmse_pp": 69.06732304056823,
+       "r2": -16.862145213402528
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "mae_pp": 51.10661818134176,
+       "rmse_pp": 55.276443547669444,
+       "r2": -10.441120362570945
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "mae_pp": 47.89043743498692,
+       "rmse_pp": 52.15763222255799,
+       "r2": -9.186479225483861
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "G0",
+       "mae_pp": 23.172112111321095,
+       "rmse_pp": 27.002990132974805,
+       "r2": -1.7303107805143543
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "G0",
+       "mae_pp": 23.254743353630307,
+       "rmse_pp": 27.102045518883603,
+       "r2": -1.7503787831898245
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "G0",
+       "mae_pp": 23.161031292536194,
+       "rmse_pp": 26.97496995875551,
+       "r2": -1.7246474009736494
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "N",
+       "mae_pp": 26.375038497088624,
+       "rmse_pp": 30.98291349649513,
+       "r2": -2.594453563719512
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "N",
+       "mae_pp": 26.572082878272692,
+       "rmse_pp": 31.594117266798712,
+       "r2": -2.7376688400670264
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "N",
+       "mae_pp": 26.483885704300135,
+       "rmse_pp": 31.20772278453291,
+       "r2": -2.646804881579708
+      }
+     ],
+     "status": "computed",
+     "N_minus_G0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 23.161031292536194,
+        "b": 26.483885704300135
+       },
+       "mean_error_difference_pp": 3.714022937047332,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 23.254743353630307,
+        "b": 26.572082878272692
+       },
+       "mean_error_difference_pp": 3.8411947805290994,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 23.172112111321095,
+        "b": 26.375038497088624
+       },
+       "mean_error_difference_pp": 3.5687450830177796,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "N_minus_mean": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mean_error_difference_pp": 3.5448035625071093,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mean_error_difference_pp": 3.902254120627655,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mean_error_difference_pp": 3.6817434708001993,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "N_minus_B0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 47.89043743498692,
+        "b": 26.483885704300135
+       },
+       "mean_error_difference_pp": -21.289683254152695,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 51.10661818134176,
+        "b": 26.572082878272692
+       },
+       "mean_error_difference_pp": -24.26672735236867,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 63.679432467013875,
+        "b": 26.375038497088624
+       },
+       "mean_error_difference_pp": -36.957519162049586,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "G0_minus_mean_supplementary": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mean_error_difference_pp": -0.02394152051066991,
+       "interpretation": "negative_favors_model",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mean_error_difference_pp": 0.061059340098554786,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mean_error_difference_pp": -0.03227946624713306,
+       "interpretation": "negative_favors_model",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "identity_check": {
+      "reference_run": "seoul-full-news-v1-models",
+      "holdout": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 8228,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      },
+      "rolling_audit": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 4862,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      }
+     },
+     "metrics_sha256": "a87e92a4d962afa4ed99149d006c12877b3e4d6d2cae69c4ab59242f1d862602"
+    }
+   ]
+  },
+  {
+   "measure": "news_classifier_location",
+   "label": "뉴스 분류 모델 위치 지수",
+   "opinion_group": "N",
+   "horizons": [
+    {
+     "horizon_months": 6,
+     "run_id": "seoul-oponly-news-kloc-h6",
+     "train_end": "2021-05",
+     "test_start": "2022-01",
+     "test_end": "2026-04",
+     "test_months": 52,
+     "n_test": 1164,
+     "features": {
+      "G0": [],
+      "N": [
+       "news_tone",
+       "news_count"
+      ]
+     },
+     "mae": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "mae_pp": 10.902726203637886,
+       "rmse_pp": 14.231603292553718,
+       "r2": -0.10611249722260174
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "mae_pp": 17.30047252784642,
+       "rmse_pp": 23.4312018544423,
+       "r2": -1.998339260368808
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "mae_pp": 10.121144302994235,
+       "rmse_pp": 13.366892813500113,
+       "r2": 0.024218518497733044
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "mae_pp": 14.827077869754808,
+       "rmse_pp": 18.975548981795505,
+       "r2": -0.9664383680171127
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "mae_pp": 15.243530191896102,
+       "rmse_pp": 19.453187466350094,
+       "r2": -1.066679752746834
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "G0",
+       "mae_pp": 10.853083069986543,
+       "rmse_pp": 14.233145660670349,
+       "r2": -0.1063522629131961
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "G0",
+       "mae_pp": 10.87391863585117,
+       "rmse_pp": 14.231644840736012,
+       "r2": -0.10611895567001772
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "G0",
+       "mae_pp": 10.871797710083015,
+       "rmse_pp": 14.233563683713458,
+       "r2": -0.1064172503084182
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "N",
+       "mae_pp": 11.735146521618034,
+       "rmse_pp": 15.229723284214774,
+       "r2": -0.26670552757550703
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "N",
+       "mae_pp": 11.705014740622536,
+       "rmse_pp": 15.265898060102872,
+       "r2": -0.2727302213371101
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "N",
+       "mae_pp": 11.724816730059173,
+       "rmse_pp": 15.37274492138157,
+       "r2": -0.2906083861094855
+      }
+     ],
+     "status": "computed",
+     "N_minus_G0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.871797710083015,
+        "b": 11.724816730059173
+       },
+       "mean_error_difference_pp": 0.9934142722490089,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        0.1808261840962312,
+        1.7942558421094836
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.87391863585117,
+        "b": 11.705014740622536
+       },
+       "mean_error_difference_pp": 0.9740579782069843,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        0.15827276277135882,
+        1.7912560960871449
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.853083069986543,
+        "b": 11.735146521618034
+       },
+       "mean_error_difference_pp": 1.0460056023359918,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        0.2174724362401702,
+        1.9505449478127397
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "N_minus_mean": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": 1.0004448505176948,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        0.14588644111259247,
+        1.9190829764257125
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": 0.9483769449726244,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        0.11956279037538156,
+        1.7640594560645846
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": 0.9665282707567825,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        0.15007003689717577,
+        1.7942290718799265
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "N_minus_B0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 15.243530191896102,
+        "b": 11.724816730059173
+       },
+       "mean_error_difference_pp": -4.170655202367507,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -8.670105967324456,
+        -1.1283755895045513
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 14.827077869754808,
+        "b": 11.705014740622536
+       },
+       "mean_error_difference_pp": -3.7009283245318345,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -7.866169466776556,
+        -0.9284084486191893
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mae_pp": {
+        "a": 10.121144302994235,
+        "b": 11.735146521618034
+       },
+       "mean_error_difference_pp": 1.635584774882884,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        0.9794179724317122,
+        2.783209097650656
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "G0_minus_mean_supplementary": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": -0.045560751818297114,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.14323516489397034,
+        0.03355659781484838
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": -0.025681033234360072,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.09112275583463375,
+        0.02136325556282126
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 1164,
+       "mean_error_difference_pp": -0.0268860014922265,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.10114655639991225,
+        0.03133538304682544
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "identity_check": {
+      "reference_run": "seoul-newskl-h6-models",
+      "holdout": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 12804,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      },
+      "rolling_audit": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 8107,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      }
+     },
+     "metrics_sha256": "0b6133018ec7fe775ce7d848b9ef00254d3d1a525997b6bbac29ee08b29af2cf"
+    },
+    {
+     "horizon_months": 12,
+     "run_id": "seoul-oponly-news-kloc-h12",
+     "train_end": "2020-11",
+     "test_start": "2022-01",
+     "test_end": "2025-10",
+     "test_months": 46,
+     "n_test": 1035,
+     "features": {
+      "G0": [],
+      "N": [
+       "news_tone",
+       "news_count"
+      ]
+     },
+     "mae": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "mae_pp": 14.10008245742488,
+       "rmse_pp": 17.48890808582983,
+       "r2": -0.5843103294753365
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "mae_pp": 17.788020516456225,
+       "rmse_pp": 23.858408385483372,
+       "r2": -1.948477374182803
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "mae_pp": 15.587437529013087,
+       "rmse_pp": 20.334707657573492,
+       "r2": -1.1418582696274617
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "mae_pp": 17.834687618537732,
+       "rmse_pp": 21.59435389090555,
+       "r2": -1.4154346490565701
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "mae_pp": 19.028439130851943,
+       "rmse_pp": 23.005137003072775,
+       "r2": -1.741350150119887
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "G0",
+       "mae_pp": 14.130214756254212,
+       "rmse_pp": 17.52727583105892,
+       "r2": -0.5912693794527077
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "G0",
+       "mae_pp": 14.153944685479294,
+       "rmse_pp": 17.55199028410735,
+       "r2": -0.5957601034698281
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "G0",
+       "mae_pp": 14.144206029977335,
+       "rmse_pp": 17.52579284471979,
+       "r2": -0.5910001155988758
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "N",
+       "mae_pp": 16.017619337978957,
+       "rmse_pp": 19.77602532599483,
+       "r2": -1.0257828136263374
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "N",
+       "mae_pp": 15.64846131245811,
+       "rmse_pp": 19.34393836873503,
+       "r2": -0.9382271057948843
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "N",
+       "mae_pp": 15.72376379027845,
+       "rmse_pp": 19.405379587132714,
+       "r2": -0.9505592542788446
+      }
+     ],
+     "status": "computed",
+     "N_minus_G0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 14.144206029977335,
+        "b": 15.72376379027845
+       },
+       "mean_error_difference_pp": 1.6397541996577432,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 14.153944685479294,
+        "b": 15.64846131245811
+       },
+       "mean_error_difference_pp": 1.5467975558204086,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 14.130214756254212,
+        "b": 16.017619337978957
+       },
+       "mean_error_difference_pp": 2.06162635277958,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "N_minus_mean": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 2.091347008119061,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 1.6002471483518206,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 1.6859620116946525,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "N_minus_B0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 19.028439130851943,
+        "b": 15.72376379027845
+       },
+       "mean_error_difference_pp": -3.6502757084857573,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 17.834687618537732,
+        "b": 15.64846131245811
+       },
+       "mean_error_difference_pp": -2.5273181507949314,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mae_pp": {
+        "a": 15.587437529013087,
+        "b": 16.017619337978957
+       },
+       "mean_error_difference_pp": 0.6698141767371798,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "G0_minus_mean_supplementary": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.029720655339481244,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.05344959253141172,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 1035,
+       "mean_error_difference_pp": 0.046207812036909546,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "identity_check": {
+      "reference_run": "seoul-newskl-h12-models",
+      "holdout": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 11385,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      },
+      "rolling_audit": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 8096,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      }
+     },
+     "metrics_sha256": "52c8c975ea903076024af14f957fa6f010d3ac7b8fecccd9ea7508d905809515"
+    },
+    {
+     "horizon_months": 24,
+     "run_id": "seoul-oponly-news-kloc-h24",
+     "train_end": "2019-11",
+     "test_start": "2022-01",
+     "test_end": "2024-10",
+     "test_months": 34,
+     "n_test": 748,
+     "features": {
+      "G0": [],
+      "N": [
+       "news_tone",
+       "news_count"
+      ]
+     },
+     "mae": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "mae_pp": 23.192611277309936,
+       "rmse_pp": 27.003344663187477,
+       "r2": -1.7303824750942018
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "mae_pp": 30.2989442559064,
+       "rmse_pp": 39.13367599483705,
+       "r2": -4.734422112962323
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "mae_pp": 63.679432467013875,
+       "rmse_pp": 69.06732304056823,
+       "r2": -16.862145213402528
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "mae_pp": 51.10661818134176,
+       "rmse_pp": 55.276443547669444,
+       "r2": -10.441120362570945
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "mae_pp": 47.89043743498692,
+       "rmse_pp": 52.15763222255799,
+       "r2": -9.186479225483861
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "G0",
+       "mae_pp": 23.172112111321095,
+       "rmse_pp": 27.002990132974805,
+       "r2": -1.7303107805143543
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "G0",
+       "mae_pp": 23.254743353630307,
+       "rmse_pp": 27.102045518883603,
+       "r2": -1.7503787831898245
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "G0",
+       "mae_pp": 23.161031292536194,
+       "rmse_pp": 26.97496995875551,
+       "r2": -1.7246474009736494
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "N",
+       "mae_pp": 27.901603190247847,
+       "rmse_pp": 32.568743241532786,
+       "r2": -2.971827415573566
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "N",
+       "mae_pp": 30.267404913236703,
+       "rmse_pp": 35.80709443829141,
+       "r2": -3.8009428011840356
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "N",
+       "mae_pp": 29.871699679580676,
+       "rmse_pp": 35.25876497588632,
+       "r2": -3.655030817244544
+      }
+     ],
+     "status": "computed",
+     "N_minus_G0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 23.161031292536194,
+        "b": 29.871699679580676
+       },
+       "mean_error_difference_pp": 7.1976745967425675,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 23.254743353630307,
+        "b": 30.267404913236703
+       },
+       "mean_error_difference_pp": 7.460814545076147,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 23.172112111321095,
+        "b": 27.901603190247847
+       },
+       "mean_error_difference_pp": 5.075729966497118,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "N_minus_mean": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mean_error_difference_pp": 5.051788445986449,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mean_error_difference_pp": 7.521873885174701,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mean_error_difference_pp": 7.165395130495434,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "N_minus_B0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 47.89043743498692,
+        "b": 29.871699679580676
+       },
+       "mean_error_difference_pp": -17.80603159445746,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 51.10661818134176,
+        "b": 30.267404913236703
+       },
+       "mean_error_difference_pp": -20.647107587821623,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mae_pp": {
+        "a": 63.679432467013875,
+        "b": 27.901603190247847
+       },
+       "mean_error_difference_pp": -35.45053427857025,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "G0_minus_mean_supplementary": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 748,
+       "mean_error_difference_pp": -0.02394152051066991,
+       "interpretation": "negative_favors_model",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 748,
+       "mean_error_difference_pp": 0.061059340098554786,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 748,
+       "mean_error_difference_pp": -0.03227946624713306,
+       "interpretation": "negative_favors_model",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "identity_check": {
+      "reference_run": "seoul-newskl-h24-models",
+      "holdout": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 8228,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      },
+      "rolling_audit": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "baseline"
+       ],
+       "rows": 4862,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      }
+     },
+     "metrics_sha256": "6441256aa7ba8f25ece4c6e3c95d6232252de856a740443d4394b0c33fdde78a"
+    }
+   ]
+  },
+  {
+   "measure": "youtube_proxy",
+   "label": "YouTube 모델 대리 지수",
+   "opinion_group": "Yo",
+   "horizons": [
+    {
+     "horizon_months": 6,
+     "run_id": "seoul-oponly-yt-proxy-h6",
+     "train_end": "2022-11",
+     "test_start": "2023-07",
+     "test_end": "2026-04",
+     "test_months": 34,
+     "n_test": 844,
+     "features": {
+      "G0": [],
+      "Yo": [
+       "yt_tone",
+       "yt_comment_count",
+       "yt_available"
+      ]
+     },
+     "mae": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "mae_pp": 9.799899272052448,
+       "rmse_pp": 12.73550352978977,
+       "r2": -0.057888588201947755
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "mae_pp": 16.103432661445233,
+       "rmse_pp": 21.584648167957813,
+       "r2": -2.0387686633244666
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "mae_pp": 8.811769992778137,
+       "rmse_pp": 11.176080811591975,
+       "r2": 0.185320556666684
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "mae_pp": 12.730784840146702,
+       "rmse_pp": 15.575578454799818,
+       "r2": -0.5823263510075336
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "mae_pp": 10.500947847848032,
+       "rmse_pp": 13.159886811258467,
+       "r2": -0.12956700753590322
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "G0",
+       "mae_pp": 10.111602255784069,
+       "rmse_pp": 13.279863833560109,
+       "r2": -0.15025713304519872
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "G0",
+       "mae_pp": 9.913910261664183,
+       "rmse_pp": 13.024742163796132,
+       "r2": -0.1064860955238236
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "G0",
+       "mae_pp": 9.964843745964604,
+       "rmse_pp": 13.060093066984178,
+       "r2": -0.11250055084589028
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "Yo",
+       "mae_pp": 14.30258561621788,
+       "rmse_pp": 17.458570088858693,
+       "r2": -0.9880396081496949
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "Yo",
+       "mae_pp": 10.44437874250787,
+       "rmse_pp": 13.334896209638307,
+       "r2": -0.15981032513688942
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "Yo",
+       "mae_pp": 9.75772128525904,
+       "rmse_pp": 12.982157710860758,
+       "r2": -0.0992626009771822
+      }
+     ],
+     "status": "computed",
+     "Yo_minus_G0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 844,
+       "mae_pp": {
+        "a": 9.964843745964604,
+        "b": 9.75772128525904
+       },
+       "mean_error_difference_pp": -0.21245964643155976,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        -1.0642942067512025,
+        0.42202706792692307
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 844,
+       "mae_pp": {
+        "a": 9.913910261664183,
+        "b": 10.44437874250787
+       },
+       "mean_error_difference_pp": 0.5352465622075296,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.3512641681981124,
+        1.130882896087382
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 844,
+       "mae_pp": {
+        "a": 10.111602255784069,
+        "b": 14.30258561621788
+       },
+       "mean_error_difference_pp": 4.2142764723284705,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        3.108253556517063,
+        4.990397929207162
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "Yo_minus_mean": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 844,
+       "mean_error_difference_pp": 4.524769210701612,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        3.493960259700335,
+        5.245557927291554
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 844,
+       "mean_error_difference_pp": 0.648552690803067,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.13612328913621155,
+        1.188005359778952
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 844,
+       "mean_error_difference_pp": -0.048264519955858794,
+       "interpretation": "negative_favors_model",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.9059725671916369,
+        0.6422557911847239
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "Yo_minus_B0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 844,
+       "mae_pp": {
+        "a": 10.500947847848032,
+        "b": 9.75772128525904
+       },
+       "mean_error_difference_pp": -0.7283726422967272,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        -3.23800844335325,
+        0.5363203880698716
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 844,
+       "mae_pp": {
+        "a": 12.730784840146702,
+        "b": 10.44437874250787
+       },
+       "mean_error_difference_pp": -2.2527596939685974,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        -6.095032314835143,
+        0.14724711895532702
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 844,
+       "mae_pp": {
+        "a": 8.811769992778137,
+        "b": 14.30258561621788
+       },
+       "mean_error_difference_pp": 5.520990867521723,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        4.244909312424293,
+        6.494711212389098
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "G0_minus_mean_supplementary": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 844,
+       "mean_error_difference_pp": 0.3104927383731424,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        0.10191743029636505,
+        0.5393776810903522
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 844,
+       "mean_error_difference_pp": 0.11330612859553739,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        -0.03335362277266539,
+        0.2679559773134934
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 844,
+       "mean_error_difference_pp": 0.164195126475701,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 5,
+       "repetitions": 2000,
+       "ci_95": [
+        0.017077046226193392,
+        0.3292502718673369
+       ],
+       "status": "computed",
+       "note": "월 안의 모든 구를 함께 유지한 이동 블록 재표집입니다."
+      }
+     ],
+     "identity_check": {
+      "reference_run": "seoul-youtube-aux-v1-h6",
+      "holdout": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "Y1",
+        "baseline"
+       ],
+       "rows": 11816,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      }
+     },
+     "metrics_sha256": "92f6495386fac28e7d99928cc677f640cbe4b33d5e7f23474dc1199103f5bc71"
+    },
+    {
+     "horizon_months": 12,
+     "run_id": "seoul-oponly-yt-proxy-h12",
+     "train_end": "2022-05",
+     "test_start": "2023-07",
+     "test_end": "2025-10",
+     "test_months": 28,
+     "n_test": 653,
+     "features": {
+      "G0": [],
+      "Yo": [
+       "yt_tone",
+       "yt_comment_count",
+       "yt_available"
+      ]
+     },
+     "mae": [
+      {
+       "model": "과거 평균",
+       "feature_group": "baseline",
+       "mae_pp": 9.82708032810784,
+       "rmse_pp": 12.847373840061891,
+       "r2": -0.09808466068957555
+      },
+      {
+       "model": "직전 변동률 지속",
+       "feature_group": "baseline",
+       "mae_pp": 14.895574068097503,
+       "rmse_pp": 20.033480174226774,
+       "r2": -1.6700531266981846
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B0",
+       "mae_pp": 20.66863786059865,
+       "rmse_pp": 23.888361533646016,
+       "r2": -2.7964687369304233
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B0",
+       "mae_pp": 16.233614620787698,
+       "rmse_pp": 20.16241722927206,
+       "r2": -1.7045330727156287
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B0",
+       "mae_pp": 15.661361973357586,
+       "rmse_pp": 19.40088263958937,
+       "r2": -1.5040908345177364
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "G0",
+       "mae_pp": 10.380751795678261,
+       "rmse_pp": 13.997542338777558,
+       "r2": -0.3034989364269751
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "G0",
+       "mae_pp": 10.201038830525963,
+       "rmse_pp": 13.663528774461849,
+       "r2": -0.24203219380708552
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "G0",
+       "mae_pp": 10.15969092847846,
+       "rmse_pp": 13.627396181776154,
+       "r2": -0.235471881991133
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "Yo",
+       "mae_pp": 26.005113000981247,
+       "rmse_pp": 30.202816015387086,
+       "r2": -5.068788127649779
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "Yo",
+       "mae_pp": 10.937964475156186,
+       "rmse_pp": 14.085315572204415,
+       "r2": -0.3198976772309754
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "Yo",
+       "mae_pp": 10.843865984124296,
+       "rmse_pp": 14.34572738532634,
+       "r2": -0.36915383985426153
+      }
+     ],
+     "status": "computed",
+     "Yo_minus_G0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 653,
+       "mae_pp": {
+        "a": 10.15969092847846,
+        "b": 10.843865984124296
+       },
+       "mean_error_difference_pp": 0.5573564568166736,
+       "interpretation": "positive_favors_a",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 653,
+       "mae_pp": {
+        "a": 10.201038830525963,
+        "b": 10.937964475156186
+       },
+       "mean_error_difference_pp": 0.7259120581683007,
+       "interpretation": "positive_favors_a",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 653,
+       "mae_pp": {
+        "a": 10.380751795678261,
+        "b": 26.005113000981247
+       },
+       "mean_error_difference_pp": 16.14019140680098,
+       "interpretation": "positive_favors_a",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "Yo_minus_mean": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 653,
+       "mean_error_difference_pp": 16.666500699225093,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 653,
+       "mean_error_difference_pp": 1.0815604287895364,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 653,
+       "mean_error_difference_pp": 0.8693564493836659,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "Yo_minus_B0": [
+      {
+       "model": "XGBoost",
+       "paired_rows": 653,
+       "mae_pp": {
+        "a": 15.661361973357586,
+        "b": 10.843865984124296
+       },
+       "mean_error_difference_pp": -4.660771926148847,
+       "interpretation": "negative_favors_b",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 653,
+       "mae_pp": {
+        "a": 16.233614620787698,
+        "b": 10.937964475156186
+       },
+       "mean_error_difference_pp": -5.005743334522847,
+       "interpretation": "negative_favors_b",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "선형회귀",
+       "paired_rows": 653,
+       "mae_pp": {
+        "a": 20.66863786059865,
+        "b": 26.005113000981247
+       },
+       "mean_error_difference_pp": 6.1507989530518925,
+       "interpretation": "positive_favors_a",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "G0_minus_mean_supplementary": [
+      {
+       "model": "선형회귀",
+       "paired_rows": 653,
+       "mean_error_difference_pp": 0.5263092924241114,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "랜덤포레스트",
+       "paired_rows": 653,
+       "mean_error_difference_pp": 0.35564837062123544,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+       "model": "XGBoost",
+       "paired_rows": 653,
+       "mean_error_difference_pp": 0.3119999925669923,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 28,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 2,
+       "repetitions": 2000,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+     ],
+     "identity_check": {
+      "reference_run": "seoul-youtube-aux-v1-h12",
+      "holdout": {
+       "compared_groups": [
+        "B0",
+        "B1",
+        "S0",
+        "Y1",
+        "baseline"
+       ],
+       "rows": 9142,
+       "unmatched_rows": 0,
+       "identical": true,
+       "max_abs_difference": 0.0
+      }
+     },
+     "metrics_sha256": "4c5335c71e8d4002f2116306a5ab88951f2a8e44716fbbae8801ecd4b8bbdb36"
+    }
+   ]
+  }
+ ]
+}

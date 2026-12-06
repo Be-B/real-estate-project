@@ -1,0 +1,2620 @@
+{
+ "schema": "appendix_j.v1",
+ "protocol": "docs/improvement-protocol.md#부록-j-검색어-확장과-본문-발췌-2026-11-29-결과-계산-전-고정",
+ "status": "exploratory",
+ "notice": "시험 기간을 이미 본 뒤의 탐색적 분석이며 다중 비교 보정을 하지 않았습니다. 차이는 같은 모델의 월평균 절대오차 차이(%p, 음수가 개선)입니다. 방향 점수는 사람 검증 전 측정입니다.",
+ "conventions": {
+  "test_start": "2022-01",
+  "reporting_lag_months": 1,
+  "block_bootstrap_seed": 42,
+  "block_months": "= horizon",
+  "dm": "Diebold–Mariano with Harvey–Leybourne–Newbold correction on monthly means",
+  "reference_runs": "seoul-newskl-h{6,12,24}-models (original query, classifier title tone, appendix F primary location rule; appendix K)"
+ },
+ "download": {
+  "query": "서울 AND (아파트 OR 주택 OR 부동산) AND (집값 OR 가격 OR 매매 OR 전세 OR 재건축 OR 분양 OR 대출 OR 규제 OR 공급 OR 청약)",
+  "files": 154,
+  "months": 154,
+  "split_months": [],
+  "ui_count_total": 819010,
+  "rows_total": 819010,
+  "all_rows_match_ui": true,
+  "rows_with_body": 819009,
+  "rows_with_locations": 810933,
+  "body_excerpt_chars": 200,
+  "body_scorer_max_tokens": 256,
+  "overlap_with_original_query": {
+   "original_articles": 419185,
+   "wide_articles": 791927,
+   "original_in_wide": 419185,
+   "original_missing_from_wide": 0,
+   "wide_only": 372742
+  },
+  "projection": "ID, date, publisher, title, exclusion flag, location entities; original deleted"
+ },
+ "j1_title_scoring": {
+  "method": "pinned local classifier of appendix 2 on every title (no LLM)",
+  "titles": 770548,
+  "scored": 770548,
+  "max_tokens": 64,
+  "abandoned_llm_batch": {
+   "note": "J1 원안의 Sonnet 배치(새 제목 361,544건)는 제출 후 팀이 LLM 미사용을 결정하기 전에 처리가 끝나 비용이 발생했으나, 결과는 내려받지도 분석에 쓰지도 않았습니다.",
+   "titles": 361544,
+   "estimated_usd": 25.63,
+   "results_retrieved": false
+  }
+ },
+ "index": {
+  "J1": {
+   "measurement": "unvalidated_korean_finnews_sentiment_proxy",
+   "tone_method": "FISA-conclave/klue-roberta-news-sentiment@b1950b9 on the title (64 tokens); P(positive) - P(negative), local inference, no LLM",
+   "match": {
+    "articles": 784099,
+    "with_location_field": 784099,
+    "with_district_title_only": 33484,
+    "with_district_after": 401674,
+    "district_mentions_after": 896468
+   },
+   "scored_articles": 784099,
+   "unscored_articles": 0,
+   "seoul_fallback_share_title_only": 0.68987,
+   "seoul_fallback_share": 0.00026,
+   "index_stats": {
+    "news_tone_mean": 0.055909,
+    "news_tone_std": 0.200444
+   },
+   "index_sha256": "ad7efa8fe5d3289c7479e695288e0c4624e1b7a21eba251d3e4353317d65069d"
+  },
+  "J2": {
+   "measurement": "unvalidated_korean_finnews_sentiment_proxy",
+   "tone_method": "FISA-conclave/klue-roberta-news-sentiment@b1950b9 on the first 200 body characters (256 tokens); P(positive) - P(negative), local inference, no LLM",
+   "match": {
+    "articles": 784099,
+    "with_location_field": 784099,
+    "with_district_title_only": 33484,
+    "with_district_after": 401674,
+    "district_mentions_after": 896468
+   },
+   "scored_articles": 784099,
+   "unscored_articles": 0,
+   "seoul_fallback_share_title_only": 0.68987,
+   "seoul_fallback_share": 0.00026,
+   "index_stats": {
+    "news_tone_mean": -0.137272,
+    "news_tone_std": 0.177527
+   },
+   "index_sha256": "c8506c3ec4a166dcd4a32f8b7a91184d929232ce4801c7b6b2d3ea6e4e39a83f"
+  }
+ },
+ "body_vs_title_classifier_correlation": {
+  "protocol": "docs/improvement-protocol.md 부록 J",
+  "district_month": {
+   "rows": 3850,
+   "pearson": 0.902995,
+   "spearman": 0.889384
+  },
+  "district_month_both_district_values": {
+   "rows": 3849,
+   "pearson": 0.902995,
+   "spearman": 0.8894
+  },
+  "seoul_month_mean": {
+   "months": 154,
+   "pearson": 0.972711
+  },
+  "article": {
+   "rows": 784099,
+   "pearson": 0.603874,
+   "spearman": 0.669523
+  }
+ },
+ "results": {
+  "J1": {
+   "runs": "seoul-widet-h{6,12,24}-models",
+   "horizons": [
+    {
+     "horizon_months": 6,
+     "test_start": "2022-01",
+     "test_end": "2026-04",
+     "n_test": 1164,
+     "news_mae": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 10.164925,
+       "mae_pp_new": 10.088128
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 14.536571,
+       "mae_pp_new": 14.589507
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 14.825616,
+       "mae_pp_new": 14.917157
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 9.994148,
+       "mae_pp_new": 9.765473
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 14.608636,
+       "mae_pp_new": 15.366551
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 14.845344,
+       "mae_pp_new": 15.925625
+      }
+     ],
+     "rq1": {
+      "horizon_months": 6,
+      "positive_months": 92,
+      "negative_months": 56,
+      "positive_mean_pct": 3.775152,
+      "negative_mean_pct": 7.827929,
+      "difference_pp": -4.052777,
+      "cohens_d": -0.598518,
+      "welch_p_naive": 0.001069,
+      "block_months": 6,
+      "effective_nonoverlap_blocks": 24,
+      "block_ci_95": [
+       -6.989318,
+       -1.261493
+      ],
+      "status": "computed_exploratory_proxy"
+     },
+     "metrics_sha256": "30074341818d870b002d681176f9356b911a1e8e1d007cc49f995920039ff064",
+     "vs_b0": [
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.406752,
+       "ci_95": [
+        -0.973086,
+        0.054475
+       ],
+       "status": "computed",
+       "mae_b0": 15.24353,
+       "mae_news": 14.917157,
+       "research_ci_95": [
+        -0.973086,
+        0.054475
+       ],
+       "dm_hln_p_absolute": 0.179581,
+       "dm_hln_p_squared": 0.086188
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.258777,
+       "ci_95": [
+        -0.565678,
+        -0.036424
+       ],
+       "status": "computed",
+       "mae_b0": 14.827078,
+       "mae_news": 14.589507,
+       "research_ci_95": [
+        -0.565678,
+        -0.036424
+       ],
+       "dm_hln_p_absolute": 0.091686,
+       "dm_hln_p_squared": 0.055401
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.062045,
+       "ci_95": [
+        -0.411535,
+        0.282205
+       ],
+       "status": "computed",
+       "mae_b0": 10.121144,
+       "mae_news": 10.088128,
+       "research_ci_95": [
+        -0.411535,
+        0.282205
+       ],
+       "dm_hln_p_absolute": 0.77148,
+       "dm_hln_p_squared": 0.552502
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": 0.5074,
+       "ci_95": [
+        -0.496143,
+        1.429211
+       ],
+       "status": "computed",
+       "mae_b0": 15.24353,
+       "mae_news": 15.925625,
+       "research_ci_95": [
+        -0.496143,
+        1.429211
+       ],
+       "dm_hln_p_absolute": 0.341496,
+       "dm_hln_p_squared": 0.912092
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": 0.479528,
+       "ci_95": [
+        0.024894,
+        0.835442
+       ],
+       "status": "computed",
+       "mae_b0": 14.827078,
+       "mae_news": 15.366551,
+       "research_ci_95": [
+        0.024894,
+        0.835442
+       ],
+       "dm_hln_p_absolute": 0.032049,
+       "dm_hln_p_squared": 0.568049
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.442037,
+       "ci_95": [
+        -1.284509,
+        0.451789
+       ],
+       "status": "computed",
+       "mae_b0": 10.121144,
+       "mae_news": 9.765473,
+       "research_ci_95": [
+        -1.284509,
+        0.451789
+       ],
+       "dm_hln_p_absolute": 0.384907,
+       "dm_hln_p_squared": 0.218752
+      }
+     ],
+     "vs_existing_location_index": [
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": 0.155957,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.265762,
+        0.80834
+       ],
+       "status": "computed",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.596877
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": 0.050593,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.179365,
+        0.3786
+       ],
+       "status": "computed",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.739283
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": -0.079381,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.145984,
+        -0.020149
+       ],
+       "status": "computed",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.026401
+      },
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": 1.122911,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        0.608096,
+        1.956652
+       ],
+       "status": "computed",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.0047
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": 0.71487,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        0.040593,
+        1.413683
+       ],
+       "status": "computed",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.065642
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": -0.231364,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.94002,
+        0.301375
+       ],
+       "status": "computed",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.507972
+      }
+     ],
+     "vs_mean_baseline": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mean_error_difference_pp": -0.697185,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -1.777594,
+        -0.018632
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 4.390528,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        1.110384,
+        8.824396
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 4.730432,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        1.370433,
+        9.27
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mean_error_difference_pp": -1.077177,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -2.094196,
+        -0.552502
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 5.128833,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        2.03849,
+        9.209749
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 5.644584,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        2.75358,
+        9.656303
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      }
+     ],
+     "identity_check": {
+      "run": "seoul-widet-h6-models",
+      "reference_run": "seoul-newskl-h6-models",
+      "compared_groups": [
+       "B0",
+       "S0",
+       "baseline"
+      ],
+      "rows": 9312,
+      "unmatched_rows": 0,
+      "identical": true,
+      "max_abs_difference": 0.0
+     }
+    },
+    {
+     "horizon_months": 12,
+     "test_start": "2022-01",
+     "test_end": "2025-10",
+     "n_test": 1035,
+     "news_mae": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 15.652482,
+       "mae_pp_new": 15.440357
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 17.764615,
+       "mae_pp_new": 17.7469
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 18.615877,
+       "mae_pp_new": 18.763705
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 14.212234,
+       "mae_pp_new": 14.228319
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 18.261633,
+       "mae_pp_new": 22.647826
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 17.975559,
+       "mae_pp_new": 19.052458
+      }
+     ],
+     "rq1": {
+      "horizon_months": 12,
+      "positive_months": 89,
+      "negative_months": 53,
+      "positive_mean_pct": 9.796311,
+      "negative_mean_pct": 10.897117,
+      "difference_pp": -1.100806,
+      "cohens_d": -0.110638,
+      "welch_p_naive": 0.565646,
+      "block_months": 12,
+      "effective_nonoverlap_blocks": 11,
+      "block_ci_95": [
+       -6.357821,
+       4.423016
+      ],
+      "status": "computed_exploratory_proxy"
+     },
+     "metrics_sha256": "145b0ac10b07d82c9b0c7279126872b5d2ae895fbf1a92594b50c6c7fa3936aa",
+     "vs_b0": [
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.253097,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 19.028439,
+       "mae_news": 18.763705,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.358327,
+       "dm_hln_p_squared": 0.330643
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.082283,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 17.834688,
+       "mae_news": 17.7469,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.30604,
+       "dm_hln_p_squared": 0.56128
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.136215,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 15.587438,
+       "mae_news": 15.440357,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.661354,
+       "dm_hln_p_squared": 0.610522
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.071785,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 19.028439,
+       "mae_news": 19.052458,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.939403,
+       "dm_hln_p_squared": 0.718647
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": 4.603135,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 17.834688,
+       "mae_news": 22.647826,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.03209,
+       "dm_hln_p_squared": 0.008024
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -1.292456,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 15.587438,
+       "mae_news": 14.228319,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.06083,
+       "dm_hln_p_squared": 0.101133
+      }
+     ],
+     "vs_existing_location_index": [
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": 0.163675,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.160822
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": -0.00462,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.95158
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": -0.213544,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.010454
+      },
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": 1.026472,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.068015
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": 4.205244,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.038586
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": 0.019474,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.943789
+      }
+     ],
+     "vs_mean_baseline": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 1.285318,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 4.045282,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 5.08314,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 0.129077,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 8.7307,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 5.264452,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      }
+     ],
+     "identity_check": {
+      "run": "seoul-widet-h12-models",
+      "reference_run": "seoul-newskl-h12-models",
+      "compared_groups": [
+       "B0",
+       "S0",
+       "baseline"
+      ],
+      "rows": 8280,
+      "unmatched_rows": 0,
+      "identical": true,
+      "max_abs_difference": 0.0
+     }
+    },
+    {
+     "horizon_months": 24,
+     "test_start": "2022-01",
+     "test_end": "2024-10",
+     "n_test": 748,
+     "news_mae": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 61.974062,
+       "mae_pp_new": 60.992091
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 50.921148,
+       "mae_pp_new": 50.917205
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 46.858242,
+       "mae_pp_new": 46.62628
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 63.4236,
+       "mae_pp_new": 58.267158
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 50.997907,
+       "mae_pp_new": 50.550317
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 48.146268,
+       "mae_pp_new": 46.022963
+      }
+     ],
+     "rq1": {
+      "horizon_months": 24,
+      "positive_months": 83,
+      "negative_months": 47,
+      "positive_mean_pct": 21.551782,
+      "negative_mean_pct": 22.134397,
+      "difference_pp": -0.582615,
+      "cohens_d": -0.032932,
+      "welch_p_naive": 0.871516,
+      "block_months": 24,
+      "effective_nonoverlap_blocks": 5,
+      "block_ci_95": [
+       -13.030095,
+       9.305954
+      ],
+      "status": "computed_exploratory_proxy"
+     },
+     "metrics_sha256": "3c0675c4a58dcb35c3c03da75c37a809a49cd5e53be668af83f134e858f4ad00",
+     "vs_b0": [
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -1.1795,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 47.890437,
+       "mae_news": 46.62628,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.125673,
+       "dm_hln_p_squared": 0.190903
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.105286,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 51.106618,
+       "mae_news": 50.917205,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.81231,
+       "dm_hln_p_squared": 0.911687
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -2.590761,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 63.679432,
+       "mae_news": 60.992091,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.013424,
+       "dm_hln_p_squared": 0.116489
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -1.840985,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 47.890437,
+       "mae_news": 46.022963,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.224686,
+       "dm_hln_p_squared": 0.219823
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.516943,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 51.106618,
+       "mae_news": 50.550317,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.448158,
+       "dm_hln_p_squared": 0.433022
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -5.3117,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 63.679432,
+       "mae_news": 58.267158,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.047728,
+       "dm_hln_p_squared": 0.207349
+      }
+     ],
+     "vs_existing_location_index": [
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": -0.216533,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.635495
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": 0.053376,
+       "interpretation": "positive_favors_a",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.834007
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": -0.953166,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.012719
+      },
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": -2.169629,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.231189
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": -0.43893,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.599866
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": -5.127442,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.248523
+      }
+     ],
+     "vs_mean_baseline": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 37.911562,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 28.063696,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 23.791927,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 35.190622,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 27.652038,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 23.130441,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      }
+     ],
+     "identity_check": {
+      "run": "seoul-widet-h24-models",
+      "reference_run": "seoul-newskl-h24-models",
+      "compared_groups": [
+       "B0",
+       "S0",
+       "baseline"
+      ],
+      "rows": 5984,
+      "unmatched_rows": 0,
+      "identical": true,
+      "max_abs_difference": 0.0
+     }
+    }
+   ],
+   "placebo_h6_b1": {
+    "placebo": "news_tone and news_count permuted across months within each district",
+    "horizon_months": 6,
+    "feature_group": "B1",
+    "replay_identity": {
+     "compared_groups": [
+      "B0",
+      "B1"
+     ],
+     "rows": 6984,
+     "unmatched_rows": 0,
+     "identical": true,
+     "max_abs_difference": 0.0
+    },
+    "models": [
+     {
+      "model": "XGBoost",
+      "original_diff": -0.406752,
+      "original_ci_95": [
+       -0.973086,
+       0.054475
+      ],
+      "shuffled": [
+       {
+        "seed": 42,
+        "diff": -0.362959,
+        "ci_95": [
+         -0.636367,
+         -0.202743
+        ],
+        "dm_p": 0.005726
+       },
+       {
+        "seed": 43,
+        "diff": -0.779838,
+        "ci_95": [
+         -1.075835,
+         -0.581677
+        ],
+        "dm_p": 4e-06
+       },
+       {
+        "seed": 44,
+        "diff": -0.50497,
+        "ci_95": [
+         -0.734398,
+         -0.357806
+        ],
+        "dm_p": 3.5e-05
+       },
+       {
+        "seed": 45,
+        "diff": -0.433458,
+        "ci_95": [
+         -0.841156,
+         -0.204849
+        ],
+        "dm_p": 0.018069
+       },
+       {
+        "seed": 46,
+        "diff": -0.301318,
+        "ci_95": [
+         -0.562402,
+         -0.137758
+        ],
+        "dm_p": 0.016506
+       }
+      ],
+      "shuffled_seed42_diff": -0.362959,
+      "shuffled_mean_diff": -0.476509
+     },
+     {
+      "model": "랜덤포레스트",
+      "original_diff": -0.258777,
+      "original_ci_95": [
+       -0.565678,
+       -0.036424
+      ],
+      "shuffled": [
+       {
+        "seed": 42,
+        "diff": 0.051088,
+        "ci_95": [
+         -0.11364,
+         0.200699
+        ],
+        "dm_p": 0.564769
+       },
+       {
+        "seed": 43,
+        "diff": -0.153698,
+        "ci_95": [
+         -0.273499,
+         -0.07422
+        ],
+        "dm_p": 0.006789
+       },
+       {
+        "seed": 44,
+        "diff": -0.071193,
+        "ci_95": [
+         -0.230288,
+         0.049964
+        ],
+        "dm_p": 0.376391
+       },
+       {
+        "seed": 45,
+        "diff": 0.074812,
+        "ci_95": [
+         0.019981,
+         0.149887
+        ],
+        "dm_p": 0.041326
+       },
+       {
+        "seed": 46,
+        "diff": 0.014362,
+        "ci_95": [
+         -0.04061,
+         0.048094
+        ],
+        "dm_p": 0.566196
+       }
+      ],
+      "shuffled_seed42_diff": 0.051088,
+      "shuffled_mean_diff": -0.016926
+     },
+     {
+      "model": "선형회귀",
+      "original_diff": -0.062045,
+      "original_ci_95": [
+       -0.411535,
+       0.282205
+      ],
+      "shuffled": [
+       {
+        "seed": 42,
+        "diff": -0.005647,
+        "ci_95": [
+         -0.022112,
+         0.016055
+        ],
+        "dm_p": 0.602104
+       },
+       {
+        "seed": 43,
+        "diff": -0.015748,
+        "ci_95": [
+         -0.059826,
+         0.027827
+        ],
+        "dm_p": 0.521675
+       },
+       {
+        "seed": 44,
+        "diff": 0.032859,
+        "ci_95": [
+         0.007024,
+         0.057057
+        ],
+        "dm_p": 0.018018
+       },
+       {
+        "seed": 45,
+        "diff": -0.018546,
+        "ci_95": [
+         -0.04463,
+         0.004474
+        ],
+        "dm_p": 0.157651
+       },
+       {
+        "seed": 46,
+        "diff": -0.012714,
+        "ci_95": [
+         -0.033305,
+         0.007317
+        ],
+        "dm_p": 0.259552
+       }
+      ],
+      "shuffled_seed42_diff": -0.005647,
+      "shuffled_mean_diff": -0.003959
+     }
+    ]
+   }
+  },
+  "J2": {
+   "runs": "seoul-wideb-h{6,12,24}-models",
+   "horizons": [
+    {
+     "horizon_months": 6,
+     "test_start": "2022-01",
+     "test_end": "2026-04",
+     "n_test": 1164,
+     "news_mae": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 10.164925,
+       "mae_pp_new": 10.300059
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 14.536571,
+       "mae_pp_new": 14.292957
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 14.825616,
+       "mae_pp_new": 14.727251
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 9.994148,
+       "mae_pp_new": 9.67178
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 14.608636,
+       "mae_pp_new": 14.969398
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 14.845344,
+       "mae_pp_new": 15.292357
+      }
+     ],
+     "rq1": {
+      "horizon_months": 6,
+      "positive_months": 23,
+      "negative_months": 125,
+      "positive_mean_pct": 3.451688,
+      "negative_mean_pct": 5.650313,
+      "difference_pp": -2.198625,
+      "cohens_d": -0.313692,
+      "welch_p_naive": 0.046568,
+      "block_months": 6,
+      "effective_nonoverlap_blocks": 24,
+      "block_ci_95": [
+       -5.543013,
+       1.074378
+      ],
+      "status": "computed_exploratory_proxy"
+     },
+     "metrics_sha256": "9752ac769bf7af895ee0bcd159182dcb017b8bbe89729aaa8f122e2859476df5",
+     "vs_b0": [
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.599567,
+       "ci_95": [
+        -1.439658,
+        -0.034984
+       ],
+       "status": "computed",
+       "mae_b0": 15.24353,
+       "mae_news": 14.727251,
+       "research_ci_95": [
+        -1.439658,
+        -0.034984
+       ],
+       "dm_hln_p_absolute": 0.137543,
+       "dm_hln_p_squared": 0.061577
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.56916,
+       "ci_95": [
+        -1.298737,
+        -0.102599
+       ],
+       "status": "computed",
+       "mae_b0": 14.827078,
+       "mae_news": 14.292957,
+       "research_ci_95": [
+        -1.298737,
+        -0.102599
+       ],
+       "dm_hln_p_absolute": 0.092972,
+       "dm_hln_p_squared": 0.081672
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": 0.13279,
+       "ci_95": [
+        -0.32378,
+        0.635169
+       ],
+       "status": "computed",
+       "mae_b0": 10.121144,
+       "mae_news": 10.300059,
+       "research_ci_95": [
+        -0.32378,
+        0.635169
+       ],
+       "dm_hln_p_absolute": 0.641743,
+       "dm_hln_p_squared": 0.97861
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.144812,
+       "ci_95": [
+        -1.385844,
+        0.863952
+       ],
+       "status": "computed",
+       "mae_b0": 15.24353,
+       "mae_news": 15.292357,
+       "research_ci_95": [
+        -1.385844,
+        0.863952
+       ],
+       "dm_hln_p_absolute": 0.815366,
+       "dm_hln_p_squared": 0.22423
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": 0.084016,
+       "ci_95": [
+        -0.57491,
+        0.48793
+       ],
+       "status": "computed",
+       "mae_b0": 14.827078,
+       "mae_news": 14.969398,
+       "research_ci_95": [
+        -0.57491,
+        0.48793
+       ],
+       "dm_hln_p_absolute": 0.777187,
+       "dm_hln_p_squared": 0.485483
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.522242,
+       "ci_95": [
+        -1.311281,
+        0.246009
+       ],
+       "status": "computed",
+       "mae_b0": 10.121144,
+       "mae_news": 9.67178,
+       "research_ci_95": [
+        -1.311281,
+        0.246009
+       ],
+       "dm_hln_p_absolute": 0.261351,
+       "dm_hln_p_squared": 0.202262
+      }
+     ],
+     "vs_existing_location_index": [
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": -0.036859,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.365396,
+        0.350289
+       ],
+       "status": "computed",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.8545
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": -0.259789,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.468948,
+        -0.095117
+       ],
+       "status": "computed",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.017323
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": 0.115454,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.082852,
+        0.347856
+       ],
+       "status": "computed",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.346126
+      },
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": 0.470699,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        0.02019,
+        1.057083
+       ],
+       "status": "computed",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.104196
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": 0.319359,
+       "interpretation": "positive_favors_a",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.197276,
+        0.824646
+       ],
+       "status": "computed",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.264331
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": -0.311569,
+       "interpretation": "negative_favors_b",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -0.928899,
+        0.147655
+       ],
+       "status": "computed",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.301925
+      }
+     ],
+     "vs_mean_baseline": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mean_error_difference_pp": -0.50235,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -1.659382,
+        0.17929
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 4.080145,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        0.843507,
+        8.364635
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 4.537616,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        1.217302,
+        8.867444
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mean_error_difference_pp": -1.157382,
+       "interpretation": "negative_favors_model",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        -2.126036,
+        -0.684436
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 4.733321,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        1.619018,
+        8.831172
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 4.992371,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 52,
+       "block_months": 6,
+       "effective_nonoverlap_blocks": 8,
+       "ci_95": [
+        2.192896,
+        8.73673
+       ],
+       "status": "computed",
+       "reference_group": "과거 평균"
+      }
+     ],
+     "identity_check": {
+      "run": "seoul-wideb-h6-models",
+      "reference_run": "seoul-newskl-h6-models",
+      "compared_groups": [
+       "B0",
+       "S0",
+       "baseline"
+      ],
+      "rows": 9312,
+      "unmatched_rows": 0,
+      "identical": true,
+      "max_abs_difference": 0.0
+     }
+    },
+    {
+     "horizon_months": 12,
+     "test_start": "2022-01",
+     "test_end": "2025-10",
+     "n_test": 1035,
+     "news_mae": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 15.652482,
+       "mae_pp_new": 15.736767
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 17.764615,
+       "mae_pp_new": 17.713315
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 18.615877,
+       "mae_pp_new": 18.197819
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 14.212234,
+       "mae_pp_new": 14.327838
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 18.261633,
+       "mae_pp_new": 22.366951
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 17.975559,
+       "mae_pp_new": 19.261702
+      }
+     ],
+     "rq1": {
+      "horizon_months": 12,
+      "positive_months": 23,
+      "negative_months": 119,
+      "positive_mean_pct": 8.238899,
+      "negative_mean_pct": 10.587598,
+      "difference_pp": -2.348699,
+      "cohens_d": -0.236623,
+      "welch_p_naive": 0.103182,
+      "block_months": 12,
+      "effective_nonoverlap_blocks": 11,
+      "block_ci_95": [
+       -8.207445,
+       3.650658
+      ],
+      "status": "computed_exploratory_proxy"
+     },
+     "metrics_sha256": "81d1c8feb619ebc0aa6c040b91202bee909b5905c6c6fed21cacbe9aff1bbe19",
+     "vs_b0": [
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.787741,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 19.028439,
+       "mae_news": 18.197819,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.218556,
+       "dm_hln_p_squared": 0.309282
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.109469,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 17.834688,
+       "mae_news": 17.713315,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.400926,
+       "dm_hln_p_squared": 0.735774
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": 0.165697,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 15.587438,
+       "mae_news": 15.736767,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.679478,
+       "dm_hln_p_squared": 0.922494
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": 0.145883,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 19.028439,
+       "mae_news": 19.261702,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.894046,
+       "dm_hln_p_squared": 0.981784
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": 4.330702,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 17.834688,
+       "mae_news": 22.366951,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.043082,
+       "dm_hln_p_squared": 0.012266
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -1.187366,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 15.587438,
+       "mae_news": 14.327838,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.072823,
+       "dm_hln_p_squared": 0.131077
+      }
+     ],
+     "vs_existing_location_index": [
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": -0.370968,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.356817
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": -0.031806,
+       "interpretation": "negative_favors_b",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.816601
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": 0.088368,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.582743
+      },
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": 1.24414,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.021
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": 3.932812,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.048794
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": 0.124564,
+       "interpretation": "positive_favors_a",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.71045
+      }
+     ],
+     "vs_mean_baseline": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 1.58723,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 4.018096,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 4.548497,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 0.234167,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 8.458267,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 5.482121,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 46,
+       "block_months": 12,
+       "effective_nonoverlap_blocks": 3,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      }
+     ],
+     "identity_check": {
+      "run": "seoul-wideb-h12-models",
+      "reference_run": "seoul-newskl-h12-models",
+      "compared_groups": [
+       "B0",
+       "S0",
+       "baseline"
+      ],
+      "rows": 8280,
+      "unmatched_rows": 0,
+      "identical": true,
+      "max_abs_difference": 0.0
+     }
+    },
+    {
+     "horizon_months": 24,
+     "test_start": "2022-01",
+     "test_end": "2024-10",
+     "n_test": 748,
+     "news_mae": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 61.974062,
+       "mae_pp_new": 61.126531
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 50.921148,
+       "mae_pp_new": 50.668127
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mae_pp_existing_location": 46.858242,
+       "mae_pp_new": 46.527447
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 63.4236,
+       "mae_pp_new": 58.356322
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 50.997907,
+       "mae_pp_new": 50.284991
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mae_pp_existing_location": 48.146268,
+       "mae_pp_new": 46.199535
+      }
+     ],
+     "rq1": {
+      "horizon_months": 24,
+      "positive_months": 23,
+      "negative_months": 107,
+      "positive_mean_pct": 21.63817,
+      "negative_mean_pct": 21.789127,
+      "difference_pp": -0.150957,
+      "cohens_d": -0.008532,
+      "welch_p_naive": 0.953897,
+      "block_months": 24,
+      "effective_nonoverlap_blocks": 5,
+      "block_ci_95": [
+       -12.523852,
+       15.884388
+      ],
+      "status": "computed_exploratory_proxy"
+     },
+     "metrics_sha256": "49cfccb749614621ff72bd0c78cd19f8db238523b5f2f3af7cd0b84040b6fe89",
+     "vs_b0": [
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -1.332796,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 47.890437,
+       "mae_news": 46.527447,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.001215,
+       "dm_hln_p_squared": 0.013456
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.349965,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 51.106618,
+       "mae_news": 50.668127,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.516106,
+       "dm_hln_p_squared": 0.659104
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -2.475961,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 63.679432,
+       "mae_news": 61.126531,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.065344,
+       "dm_hln_p_squared": 0.056183
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -1.684239,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 47.890437,
+       "mae_news": 46.199535,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.260542,
+       "dm_hln_p_squared": 0.214054
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -0.794258,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 51.106618,
+       "mae_news": 50.284991,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.281561,
+       "dm_hln_p_squared": 0.332742
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "reference_group": "B0",
+       "mean_error_difference_pp": -5.241439,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "mae_b0": 63.679432,
+       "mae_news": 58.356322,
+       "research_ci_95": null,
+       "dm_hln_p_absolute": 0.030914,
+       "dm_hln_p_squared": 0.172971
+      }
+     ],
+     "vs_existing_location_index": [
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": -0.36983,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.679477
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": -0.191303,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.595822
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": -0.838365,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B1",
+       "reference_group": "B1 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.232146
+      },
+      {
+       "model": "XGBoost",
+       "mean_error_difference_pp": -2.012883,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.258424
+      },
+      {
+       "model": "랜덤포레스트",
+       "mean_error_difference_pp": -0.716245,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.44119
+      },
+      {
+       "model": "선형회귀",
+       "mean_error_difference_pp": -5.057181,
+       "interpretation": "negative_favors_b",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "feature_group": "B2",
+       "reference_group": "B2 기존 검색어 분류기 위치 지수(seoul-newskl)",
+       "dm_hln_p_absolute": 0.224188
+      }
+     ],
+     "vs_mean_baseline": [
+      {
+       "model": "선형회귀",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 38.026362,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 27.819017,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B1",
+       "mean_error_difference_pp": 23.638631,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "선형회귀",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 35.260884,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "랜덤포레스트",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 27.374723,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      },
+      {
+       "model": "XGBoost",
+       "feature_group": "B2",
+       "mean_error_difference_pp": 23.287187,
+       "interpretation": "positive_favors_mean_baseline",
+       "months": 34,
+       "block_months": 24,
+       "effective_nonoverlap_blocks": 1,
+       "ci_95": null,
+       "status": "insufficient_blocks",
+       "reference_group": "과거 평균"
+      }
+     ],
+     "identity_check": {
+      "run": "seoul-wideb-h24-models",
+      "reference_run": "seoul-newskl-h24-models",
+      "compared_groups": [
+       "B0",
+       "S0",
+       "baseline"
+      ],
+      "rows": 5984,
+      "unmatched_rows": 0,
+      "identical": true,
+      "max_abs_difference": 0.0
+     }
+    }
+   ],
+   "placebo_h6_b1": {
+    "placebo": "news_tone and news_count permuted across months within each district",
+    "horizon_months": 6,
+    "feature_group": "B1",
+    "replay_identity": {
+     "compared_groups": [
+      "B0",
+      "B1"
+     ],
+     "rows": 6984,
+     "unmatched_rows": 0,
+     "identical": true,
+     "max_abs_difference": 0.0
+    },
+    "models": [
+     {
+      "model": "XGBoost",
+      "original_diff": -0.599567,
+      "original_ci_95": [
+       -1.439658,
+       -0.034984
+      ],
+      "shuffled": [
+       {
+        "seed": 42,
+        "diff": -0.273233,
+        "ci_95": [
+         -0.566717,
+         -0.070712
+        ],
+        "dm_p": 0.05569
+       },
+       {
+        "seed": 43,
+        "diff": -0.786311,
+        "ci_95": [
+         -1.310955,
+         -0.416416
+        ],
+        "dm_p": 0.002688
+       },
+       {
+        "seed": 44,
+        "diff": -0.29185,
+        "ci_95": [
+         -0.530758,
+         -0.11048
+        ],
+        "dm_p": 0.018727
+       },
+       {
+        "seed": 45,
+        "diff": 0.013068,
+        "ci_95": [
+         -0.087247,
+         0.110076
+        ],
+        "dm_p": 0.814611
+       },
+       {
+        "seed": 46,
+        "diff": -0.19819,
+        "ci_95": [
+         -0.366093,
+         -0.068691
+        ],
+        "dm_p": 0.028617
+       }
+      ],
+      "shuffled_seed42_diff": -0.273233,
+      "shuffled_mean_diff": -0.307303
+     },
+     {
+      "model": "랜덤포레스트",
+      "original_diff": -0.56916,
+      "original_ci_95": [
+       -1.298737,
+       -0.102599
+      ],
+      "shuffled": [
+       {
+        "seed": 42,
+        "diff": 0.057822,
+        "ci_95": [
+         -0.076859,
+         0.186293
+        ],
+        "dm_p": 0.434206
+       },
+       {
+        "seed": 43,
+        "diff": -0.178494,
+        "ci_95": [
+         -0.323571,
+         -0.065509
+        ],
+        "dm_p": 0.014646
+       },
+       {
+        "seed": 44,
+        "diff": -0.112244,
+        "ci_95": [
+         -0.378822,
+         0.091799
+        ],
+        "dm_p": 0.412151
+       },
+       {
+        "seed": 45,
+        "diff": 0.037078,
+        "ci_95": [
+         -0.011529,
+         0.0968
+        ],
+        "dm_p": 0.220038
+       },
+       {
+        "seed": 46,
+        "diff": -0.025333,
+        "ci_95": [
+         -0.148607,
+         0.05247
+        ],
+        "dm_p": 0.666339
+       }
+      ],
+      "shuffled_seed42_diff": 0.057822,
+      "shuffled_mean_diff": -0.044234
+     },
+     {
+      "model": "선형회귀",
+      "original_diff": 0.13279,
+      "original_ci_95": [
+       -0.32378,
+       0.635169
+      ],
+      "shuffled": [
+       {
+        "seed": 42,
+        "diff": -0.009795,
+        "ci_95": [
+         -0.023621,
+         0.008587
+        ],
+        "dm_p": 0.30857
+       },
+       {
+        "seed": 43,
+        "diff": -0.025809,
+        "ci_95": [
+         -0.075859,
+         0.023593
+        ],
+        "dm_p": 0.35309
+       },
+       {
+        "seed": 44,
+        "diff": 0.026345,
+        "ci_95": [
+         0.003184,
+         0.04735
+        ],
+        "dm_p": 0.035642
+       },
+       {
+        "seed": 45,
+        "diff": -0.018728,
+        "ci_95": [
+         -0.045165,
+         0.005054
+        ],
+        "dm_p": 0.164312
+       },
+       {
+        "seed": 46,
+        "diff": -0.013853,
+        "ci_95": [
+         -0.033328,
+         0.004101
+        ],
+        "dm_p": 0.176837
+       }
+      ],
+      "shuffled_seed42_diff": -0.009795,
+      "shuffled_mean_diff": -0.008368
+     }
+    ]
+   }
+  }
+ },
+ "identity_checks": [
+  {
+   "run": "seoul-widet-h6-models",
+   "reference_run": "seoul-newskl-h6-models",
+   "compared_groups": [
+    "B0",
+    "S0",
+    "baseline"
+   ],
+   "rows": 9312,
+   "unmatched_rows": 0,
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "run": "seoul-widet-h12-models",
+   "reference_run": "seoul-newskl-h12-models",
+   "compared_groups": [
+    "B0",
+    "S0",
+    "baseline"
+   ],
+   "rows": 8280,
+   "unmatched_rows": 0,
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "run": "seoul-widet-h24-models",
+   "reference_run": "seoul-newskl-h24-models",
+   "compared_groups": [
+    "B0",
+    "S0",
+    "baseline"
+   ],
+   "rows": 5984,
+   "unmatched_rows": 0,
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "run": "seoul-wideb-h6-models",
+   "reference_run": "seoul-newskl-h6-models",
+   "compared_groups": [
+    "B0",
+    "S0",
+    "baseline"
+   ],
+   "rows": 9312,
+   "unmatched_rows": 0,
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "run": "seoul-wideb-h12-models",
+   "reference_run": "seoul-newskl-h12-models",
+   "compared_groups": [
+    "B0",
+    "S0",
+    "baseline"
+   ],
+   "rows": 8280,
+   "unmatched_rows": 0,
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "run": "seoul-wideb-h24-models",
+   "reference_run": "seoul-newskl-h24-models",
+   "compared_groups": [
+    "B0",
+    "S0",
+    "baseline"
+   ],
+   "rows": 5984,
+   "unmatched_rows": 0,
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "run": "placebo replay J1",
+   "compared_groups": [
+    "B0",
+    "B1"
+   ],
+   "rows": 6984,
+   "unmatched_rows": 0,
+   "identical": true,
+   "max_abs_difference": 0.0
+  },
+  {
+   "run": "placebo replay J2",
+   "compared_groups": [
+    "B0",
+    "B1"
+   ],
+   "rows": 6984,
+   "unmatched_rows": 0,
+   "identical": true,
+   "max_abs_difference": 0.0
+  }
+ ],
+ "deviations": [
+  "J1은 2026-11-30 변경에 따라 LLM 라벨 대신 부록 2 고정 분류 모델로 넓힌 검색어의 모든 제목(770,548개 고유 제목)을 64토큰으로 점수 매겼습니다. 제출된 Sonnet 배치는 결과를 내려받지 않았습니다.",
+  "본문 발췌 점수는 200자 한국어가 64토큰을 넘으므로 최대 256토큰으로 매겼습니다(가중치 동일).",
+  "제공처의 분석 제외 표시 열을 보관해 지수 계산에서 제외 행을 뺐습니다(사전등록의 '분석 제외 표시 그대로' 다운로드).",
+  "2017-09 내보내기에 모든 칸이 빈 행 1개가 있어(화면 건수에 포함) 불러올 때 제외했습니다.",
+  "원본 파일은 최대 8개씩 묶어 처리 후 바로 삭제했습니다. 마지막 10개월은 다운로드 담당 작업이 멈춰 직접 처리했습니다.",
+  "본문이 빈 기사는 J2 점수 없이 기사 수에만 포함했습니다.",
+  "B2 주제 피처는 넓힌 검색어 제목으로 다시 학습했습니다.",
+  "seoul_count 열은 부모 패널 값을 유지합니다.",
+  "가짜 변수 검사는 seed 42~46 다섯 번이며 seed 42를 주 결과로 봅니다.",
+  "기존 위치 지수 비교 대상은 부록 K에 따라 LLM 위치 지수(seoul-newsloc) 대신 분류기 위치 지수(seoul-newskl)로 바꿨습니다.",
+  "지수는 공통 불러오기 규칙에 따라 같은 일자·같은 제목 중복 기사를 하나로 셉니다(분석 제외 아닌 기사 791,927건 → 지수 기사 784,099건).",
+  "가짜 변수 검사(구 안 뉴스 순서 섞기)의 seed 수와 통과 규칙(원래 개선이 다섯 번의 섞기 결과를 모두 넘어야 함)은 부록 I 본문에 명시돼 있지 않아 결과 계산 시점에 정했습니다. 다섯 번 섞기로는 경험적 p값이 1/6 아래로 내려갈 수 없습니다."
+ ],
+ "limitations": [
+  "넓힌 검색어는 기사 수를 늘리지만 주택가격과 관련 없는 기사(대출·규제 일반 기사 등)도 더합니다.",
+  "본문 발췌 점수는 기업 뉴스 호재·악재로 학습된 모델의 미검증 대리 지표이며, 가중치 공개가 시험 기간 이후입니다.",
+  "제목 분류기도 기업 뉴스로 학습된 모델이라 집값 방향을 직접 재지 않으며 사람 검증 전입니다.",
+  "B2의 토픽 피처는 넓힌 검색어 기사 제목으로 다시 학습되어 기존 위치 지수 대비 B2 차이에는 토픽 말뭉치 변화도 섞여 있습니다."
+ ],
+ "original_text_public": false
+}

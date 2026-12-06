@@ -1,0 +1,14 @@
+{
+  "source_url": "https://raw.githubusercontent.com/southkorea/seoul-maps/e05a76fd9978c7b97809851016ab57cca7cb7a56/kostat/2013/json/seoul_municipalities_geo_simple.json",
+  "source_commit": "e05a76fd9978c7b97809851016ab57cca7cb7a56",
+  "upstream_repo": "https://github.com/southkorea/seoul-maps",
+  "license": "Apache-2.0 (upstream README declaration)",
+  "license_reference": "https://github.com/southkorea/seoul-maps/blob/e05a76fd9978c7b97809851016ab57cca7cb7a56/README.md#copyright-and-license",
+  "attribution": "KOSTAT 2013 Census boundaries; southkorea/seoul-maps contributors, Lucy Park",
+  "boundary_year": 2013,
+  "coordinate_reference": "EPSG:4326",
+  "changes": "Geometry retained; properties mapped by Korean district name to MOLIT gu_code and gu",
+  "feature_count": 25,
+  "sha256": "0fb4b4bb2044698b413f2f4e39c2232b8aaa8bffea6a3f6a208896b84e110ba2",
+  "notice": "2013 simplified illustrative district boundaries; not cadastral/survey data or time-varying boundaries"
+}

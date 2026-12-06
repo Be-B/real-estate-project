@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>라벨링 도구</title>
+<style>
+:root {
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --ink: #1d2623;
+  --muted: #62706b;
+  --line: #d9dfdc;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --up: #b8432f;
+  --up-bg: #fbeae6;
+  --down: #2a5fa8;
+  --down-bg: #e6eefa;
+  --neu: #5d6663;
+  --neu-bg: #eceeed;
+  --warn-bg: #fff4d6;
+  --warn-ink: #6b4d00;
+  --err-bg: #fde8e6;
+  --err-ink: #8a1f14;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121715;
+    --surface: #1b2220;
+    --ink: #e8eeeb;
+    --muted: #93a39d;
+    --line: #2d3733;
+    --accent: #4fb89c;
+    --accent-ink: #0c1512;
+    --up: #f0907c;
+    --up-bg: #3a211c;
+    --down: #8db4ee;
+    --down-bg: #1c2a40;
+    --neu: #b3beb9;
+    --neu-bg: #272f2c;
+    --warn-bg: #3a3014;
+    --warn-ink: #f1d98a;
+    --err-bg: #3d1e1a;
+    --err-ink: #f3a79d;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+h1 { font-size: 1.05rem; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+.meta { color: var(--muted); font-size: .85rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, summary:focus-visible, .drop:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 14px; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* loader */
+.drop { border: 2px dashed var(--line); border-radius: var(--radius); padding: 40px 18px; text-align: center; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.drop p { margin: 0 0 14px; color: var(--muted); }
+.drop strong { color: var(--ink); display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.privacy { margin-top: 14px; font-size: .82rem; color: var(--muted); text-align: center; }
+
+.notice { border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; font-size: .9rem; }
+.notice.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.notice.err { background: var(--err-bg); color: var(--err-ink); }
+.notice[hidden] { display: none; }
+
+/* progress */
+.progress { margin-bottom: 12px; }
+.progress .row { display: flex; justify-content: space-between; font-size: .88rem; color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.progress .row b { color: var(--ink); font-size: 1rem; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+
+/* item */
+.itemid { font-size: .8rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.status { font-weight: 600; }
+.status.done { color: var(--accent); }
+.text {
+  font-size: 1.4rem; line-height: 1.65; letter-spacing: -0.01em; font-weight: 500;
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all;
+  min-height: 7.5em; padding: 6px 0 14px;
+}
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+.choice {
+  border: 2px solid var(--line); background: var(--surface); border-radius: 12px;
+  padding: 14px 6px 10px; font-size: 1.15rem; font-weight: 700; min-height: 64px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.choice kbd { font: inherit; font-size: .72rem; font-weight: 500; color: var(--muted); }
+.choice[data-tone="up"] { color: var(--up); }
+.choice[data-tone="down"] { color: var(--down); }
+.choice[data-tone="neu"] { color: var(--neu); }
+.choice:hover { background: var(--neu-bg); }
+.choice[aria-pressed="true"][data-tone="up"] { background: var(--up-bg); border-color: var(--up); }
+.choice[aria-pressed="true"][data-tone="down"] { background: var(--down-bg); border-color: var(--down); }
+.choice[aria-pressed="true"][data-tone="neu"] { background: var(--neu-bg); border-color: var(--neu); }
+.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.nav .wide { grid-column: 1 / -1; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; justify-content: space-between; }
+.tools label { font-size: .85rem; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.jump { display: inline-flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--muted); }
+.jump input { width: 4.5em; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+
+details.guide { margin-top: 14px; }
+details.guide summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+details.guide .body { font-size: .92rem; color: var(--ink); padding-top: 6px; }
+details.guide ul { padding-left: 1.2em; margin: 6px 0; }
+details.guide li { margin: 4px 0; }
+.hint { color: var(--muted); font-size: .8rem; margin-top: 10px; }
+.hint kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font: inherit; font-size: .78rem; background: var(--surface); }
+.hide-sm { display: inline; }
+@media (max-width: 480px) {
+  .wrap { padding: 12px; }
+  .card { padding: 14px; }
+  .text { font-size: 1.25rem; }
+  .hide-sm { display: none; }
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>라벨링 도구 <span class="meta" id="sheetName"></span></h1>
+    <span class="meta">오프라인 · 데이터는 이 브라우저 밖으로 나가지 않습니다</span>
+  </header>
+
+  <div class="notice warn" id="storageWarn" hidden></div>
+  <div class="notice err" id="errBox" role="alert" hidden></div>
+
+  <section id="loader">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="CSV 파일 선택">
+      <strong>자기 시트 CSV를 불러오세요</strong>
+      <p>sheet_annotator_A.csv 또는 sheet_annotator_B.csv<br>(열: item_id, text, label)</p>
+      <button class="btn primary" id="pickBtn" type="button">파일 선택</button>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+      <p style="margin:12px 0 0">또는 여기로 끌어다 놓기</p>
+    </div>
+    <p class="privacy">네트워크 요청 없음. 진행 상황은 이 브라우저의 localStorage에만 저장됩니다.</p>
+  </section>
+
+  <main id="app" hidden>
+    <div class="progress">
+      <div class="row"><span><b id="pos">0</b> / <span id="total">0</span></span><span id="doneCount">라벨 0개 완료</span></div>
+      <div class="bar" role="progressbar" aria-label="라벨링 진행률" id="bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
+    </div>
+
+    <div class="card">
+      <div class="itemid"><span id="itemId"></span><span class="status" id="itemStatus"></span></div>
+      <div class="text" id="itemText" lang="ko"></div>
+      <div class="choices" id="choices" role="group" aria-label="라벨 선택"></div>
+      <div class="nav">
+        <button class="btn" id="prevBtn" type="button">← 이전</button>
+        <button class="btn" id="nextBtn" type="button">다음 →</button>
+        <button class="btn wide" id="unlabeledBtn" type="button">다음 미라벨로 이동 (N)</button>
+      </div>
+      <div class="tools">
+        <label><input type="checkbox" id="autoAdv" checked> 라벨 후 자동으로 다음 항목</label>
+        <span class="jump">이동 <input type="number" id="jumpIn" min="1" aria-label="항목 번호로 이동"> <button class="btn" id="jumpBtn" type="button">확인</button></span>
+      </div>
+      <details class="guide" id="guide" open>
+        <summary id="guideTitle">판단 기준</summary>
+        <div class="body" id="guideBody"></div>
+      </details>
+      <p class="hint hide-sm"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 라벨 · <kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>N</kbd> 다음 미라벨</p>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+      <button class="btn primary" id="exportBtn" type="button">CSV 내보내기</button>
+      <button class="btn" id="reloadBtn" type="button">다른 파일 불러오기</button>
+      <button class="btn" id="clearBtn" type="button">이 시트 저장 기록 지우기</button>
+    </div>
+    <div class="notice warn" id="exportWarn" style="margin-top:12px" hidden></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // 시트 유형별(item_id 접두 N/Y) 허용 라벨과 판단 기준 요약
+  var SHEETS = {
+    N: {
+      name: '뉴스 제목',
+      labels: ['상승', '하락', '중립'],
+      tones: ['up', 'down', 'neu'],
+      guideTitle: '판단 기준: 서울 주택가격 방향에 대한 함의 (제목만 보고 판단)',
+      guide: [
+        '<b>상승</b>: 서울 주택(아파트) 가격의 오름, 반등, 강세, 상승 압력을 직접 말할 때.',
+        '<b>하락</b>: 가격의 내림, 약세, 급매 증가, 하락 압력을 직접 말할 때.',
+        '<b>중립</b>: 방향이 없거나 섞여 있을 때, 정책·금리·공급 사실만 전하고 가격 방향을 말하지 않을 때, 판단에 추측이 필요할 때. <b>애매하면 중립.</b>',
+        '매수자에게 좋은지 나쁜지가 아니라 <b>가격이 오르는 쪽인지 내리는 쪽인지</b>를 봅니다.',
+        '전세·월세 가격만 다루는 제목도 그 가격의 방향으로 판단합니다.',
+        '기사 본문을 검색하거나 열지 않습니다. 다른 사람과 상의하지 않습니다.'
+      ]
+    },
+    Y: {
+      name: 'YouTube 댓글',
+      labels: ['긍정', '부정', '중립'],
+      tones: ['up', 'down', 'neu'],
+      guideTitle: '판단 기준: 댓글 작성자의 전반적 감정·태도 (댓글만 보고 판단)',
+      guide: [
+        '<b>긍정</b>: 기대, 만족, 감사, 낙관, 칭찬이 중심일 때.',
+        '<b>부정</b>: 불안, 분노, 비난, 실망, 비관이 중심일 때.',
+        '<b>중립</b>: 질문, 정보 전달, 사실 나열, 감정이 섞여 어느 쪽도 우세하지 않을 때. <b>애매하면 중립.</b>',
+        '반어·비꼼은 문자 그대로가 아니라 작성자가 뜻한 감정으로 판단합니다.',
+        '주택가격이 오를지 내릴지가 아니라 <b>작성자의 감정 방향</b>을 봅니다.',
+        '영상이나 작성자를 찾아보지 않습니다. 다른 사람과 상의하지 않습니다.'
+      ]
+    }
+  };
+  var HEADER = ['item_id', 'text', 'label'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = null; // {fileName, kind, cfg, rows:[{id,text}], labels:{}, idx, key, eol}
+  var storageOK = true;
+
+  // ---------- CSV ----------
+  function parseCSV(src) {
+    if (src.charCodeAt(0) === 0xFEFF) src = src.slice(1);
+    var rows = [], row = [], f = '', q = false, i = 0, n = src.length, c, any = false;
+    while (i < n) {
+      c = src[i];
+      if (q) {
+        if (c === '"') {
+          if (src[i + 1] === '"') { f += '"'; i += 2; continue; }
+          q = false; i++; continue;
+        }
+        f += c; i++; continue;
+      }
+      if (c === '"' && f === '') { q = true; any = true; i++; continue; }
+      if (c === ',') { row.push(f); f = ''; any = true; i++; continue; }
+      if (c === '\r' || c === '\n') {
+        if (c === '\r' && src[i + 1] === '\n') i++;
+        i++;
+        row.push(f); f = '';
+        if (!(row.length === 1 && row[0] === '' && !any)) rows.push(row);
+        row = []; any = false; continue;
+      }
+      f += c; any = true; i++;
+    }
+    if (q) throw new Error('따옴표가 닫히지 않았습니다. 파일이 손상되었을 수 있습니다.');
+    if (f !== '' || row.length || any) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function esc(v) {
+    return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function toCSV(rows, eol) {
+    return rows.map(function (r) { return r.map(esc).join(','); }).join(eol) + eol;
+  }
+
+  function hash(str) { // FNV-1a 32bit
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16);
+  }
+
+  // ---------- storage ----------
+  function store(op, key, val) {
+    try {
+      if (op === 'get') return window.localStorage.getItem(key);
+      if (op === 'set') window.localStorage.setItem(key, val);
+      if (op === 'del') window.localStorage.removeItem(key);
+      return null;
+    } catch (e) {
+      if (storageOK) {
+        storageOK = false;
+        var w = $('storageWarn');
+        w.textContent = '이 브라우저에서 자동 저장을 사용할 수 없습니다. 새로고침하면 진행 상황이 사라지니 중간중간 CSV를 내보내세요.';
+        w.hidden = false;
+      }
+      return null;
+    }
+  }
+  function save() {
+    if (!state) return;
+    store('set', state.key, JSON.stringify({ labels: state.labels, idx: state.idx, auto: $('autoAdv').checked, t: Date.now() }));
+  }
+
+  // ---------- errors ----------
+  function showErr(msg) { var e = $('errBox'); e.textContent = msg; e.hidden = !msg; }
+
+  // ---------- load ----------
+  function loadFile(file) {
+    showErr('');
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onerror = function () { showErr('파일을 읽지 못했습니다.'); };
+    reader.onload = function () {
+      try { init(file.name, new TextDecoder('utf-8').decode(reader.result)); }
+      catch (e) { showErr(e.message || String(e)); }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function init(fileName, text) {
+    var all = parseCSV(text);
+    if (!all.length) throw new Error('빈 파일입니다.');
+    var h = all[0].map(function (s) { return s.trim(); });
+    if (h.length !== 3 || h[0] !== 'item_id' || h[1] !== 'text' || h[2] !== 'label')
+      throw new Error('헤더가 item_id,text,label 이어야 합니다. 읽은 헤더: ' + h.join(','));
+    var body = all.slice(1);
+    if (!body.length) throw new Error('데이터 행이 없습니다.');
+
+    var seen = {}, rows = [], kind = null, preset = {};
+    for (var i = 0; i < body.length; i++) {
+      var r = body[i];
+      if (r.length !== 3) throw new Error((i + 2) + '번째 줄: 열이 ' + r.length + '개입니다(3개여야 함).');
+      var id = r[0].trim();
+      if (!/^[NY]\d+/.test(id)) throw new Error((i + 2) + '번째 줄: item_id "' + id + '" 형식이 N### 또는 Y### 가 아닙니다.');
+      if (seen[id]) throw new Error('item_id 중복: ' + id);
+      seen[id] = 1;
+      if (kind === null) kind = id[0];
+      else if (kind !== id[0]) throw new Error('뉴스(N)와 YouTube(Y) 항목이 한 파일에 섞여 있습니다.');
+      rows.push({ id: r[0], text: r[1] });
+      if (r[2].trim() !== '') preset[r[0]] = r[2].trim();
+    }
+    var cfg = SHEETS[kind];
+    var bad = Object.keys(preset).filter(function (k) { return cfg.labels.indexOf(preset[k]) < 0; });
+    if (bad.length) throw new Error('허용되지 않은 라벨이 있습니다(' + cfg.labels.join('/') + '만 가능). 예: ' + bad[0] + ' → "' + preset[bad[0]] + '"');
+
+    var key = 'labeling-v1|' + fileName + '|' + hash(rows.map(function (x) { return x.id; }).join('\n'));
+    state = {
+      fileName: fileName, kind: kind, cfg: cfg, rows: rows, labels: {}, idx: 0, key: key,
+      eol: /^[^\r\n]*\r\n/.test(text.replace(/^\uFEFF/, '')) ? '\r\n' : '\n'
+    };
+    // 파일에 이미 있던 라벨 -> 저장된 진행 순으로 덮어쓰기
+    Object.keys(preset).forEach(function (k) { state.labels[k] = preset[k]; });
+    var raw = store('get', key), resumed = false;
+    if (raw) {
+      try {
+        var s = JSON.parse(raw);
+        if (s && s.labels) {
+          Object.keys(s.labels).forEach(function (k) {
+            if (seen[k] && cfg.labels.indexOf(s.labels[k]) >= 0) state.labels[k] = s.labels[k];
+          });
+          if (typeof s.idx === 'number' && s.idx >= 0 && s.idx < rows.length) state.idx = s.idx;
+          if (typeof s.auto === 'boolean') $('autoAdv').checked = s.auto;
+          resumed = true;
+        }
+      } catch (e) { /* 손상된 저장값은 무시 */ }
+    }
+    $('loader').hidden = true;
+    $('app').hidden = false;
+    $('sheetName').textContent = '· ' + cfg.name + ' · ' + fileName;
+    $('guideTitle').textContent = cfg.guideTitle;
+    var ul = document.createElement('ul');
+    cfg.guide.forEach(function (g) { var li = document.createElement('li'); li.innerHTML = g; ul.appendChild(li); });
+    $('guideBody').replaceChildren(ul);
+    var ch = $('choices');
+    ch.replaceChildren();
+    cfg.labels.forEach(function (lab, k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice'; b.dataset.tone = cfg.tones[k]; b.dataset.label = lab;
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span></span><kbd>' + (k + 1) + '</kbd>';
+      b.firstChild.textContent = lab;
+      b.addEventListener('click', function () { setLabel(lab); });
+      ch.appendChild(b);
+    });
+    $('total').textContent = rows.length;
+    $('jumpIn').max = rows.length;
+    $('exportWarn').hidden = true;
+    render();
+    save();
+  }
+
+  // ---------- render / actions ----------
+  function doneCount() { return Object.keys(state.labels).length; }
+  function render() {
+    var r = state.rows[state.idx], lab = state.labels[r.id], total = state.rows.length, d = doneCount();
+    $('pos').textContent = state.idx + 1;
+    $('doneCount').textContent = '라벨 ' + d + ' / ' + total + ' 완료';
+    var pct = Math.round(d / total * 100);
+    $('barFill').style.width = pct + '%';
+    $('bar').setAttribute('aria-valuenow', pct);
+    $('itemId').textContent = r.id;
+    var st = $('itemStatus');
+    st.textContent = lab ? '라벨: ' + lab : '미라벨';
+    st.className = 'status' + (lab ? ' done' : '');
+    $('itemText').textContent = r.text;
+    Array.prototype.forEach.call($('choices').children, function (b) {
+      b.setAttribute('aria-pressed', b.dataset.label === lab ? 'true' : 'false');
+    });
+    $('prevBtn').disabled = state.idx === 0;
+    $('nextBtn').disabled = state.idx === total - 1;
+    $('unlabeledBtn').disabled = d === total;
+    $('jumpIn').value = '';
+    window.scrollTo(0, 0);
+  }
+  function go(i) {
+    if (!state) return;
+    state.idx = Math.max(0, Math.min(state.rows.length - 1, i));
+    render(); save();
+  }
+  function nextUnlabeled(from) {
+    var n = state.rows.length;
+    for (var k = 1; k <= n; k++) {
+      var j = (from + k) % n;
+      if (!state.labels[state.rows[j].id]) return j;
+    }
+    return -1;
+  }
+  function setLabel(lab) {
+    var id = state.rows[state.idx].id;
+    state.labels[id] = lab;
+    $('exportWarn').hidden = true;
+    if ($('autoAdv').checked && state.idx < state.rows.length - 1) state.idx++;
+    render(); save();
+  }
+  function jumpUnlabeled() {
+    var j = nextUnlabeled(state.idx);
+    if (j >= 0) go(j);
+  }
+
+  function exportCSV() {
+    var out = [HEADER];
+    state.rows.forEach(function (r) { out.push([r.id, r.text, state.labels[r.id] || '']); });
+    var blob = new Blob(['﻿' + toCSV(out, state.eol)], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = state.fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    var missing = state.rows.length - doneCount(), w = $('exportWarn');
+    if (missing > 0) {
+      w.textContent = '라벨이 비어 있는 행이 ' + missing + '개 남아 있습니다. 파일은 내려받았지만 제출 전에 모두 채워 주세요.';
+      w.hidden = false;
+    } else {
+      w.textContent = '모든 행에 라벨이 있습니다. 내려받은 파일: ' + state.fileName;
+      w.hidden = false;
+    }
+  }
+
+  function reset() {
+    state = null;
+    $('app').hidden = true; $('loader').hidden = false; $('sheetName').textContent = '';
+    $('file').value = '';
+  }
+
+  // ---------- wiring ----------
+  var drop = $('drop');
+  $('pickBtn').addEventListener('click', function (e) { e.stopPropagation(); $('file').click(); });
+  drop.addEventListener('click', function () { $('file').click(); });
+  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+  $('file').addEventListener('change', function (e) { loadFile(e.target.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (t) {
+    window.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (t) {
+    window.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+  });
+  window.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+
+  $('prevBtn').addEventListener('click', function () { go(state.idx - 1); });
+  $('nextBtn').addEventListener('click', function () { go(state.idx + 1); });
+  $('unlabeledBtn').addEventListener('click', jumpUnlabeled);
+  $('jumpBtn').addEventListener('click', function () {
+    var v = parseInt($('jumpIn').value, 10);
+    if (v >= 1) go(v - 1);
+  });
+  $('jumpIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('jumpBtn').click(); });
+  $('autoAdv').addEventListener('change', save);
+  $('exportBtn').addEventListener('click', exportCSV);
+  $('reloadBtn').addEventListener('click', function () { save(); reset(); });
+  $('clearBtn').addEventListener('click', function () {
+    if (!confirm('이 시트의 브라우저 저장 기록을 지웁니다. (내보낸 CSV는 영향 없음) 계속할까요?')) return;
+    store('del', state.key);
+    state.labels = {}; state.idx = 0; render();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!state || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' && e.target.type !== 'checkbox') return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') {
+      e.preventDefault(); setLabel(state.cfg.labels[+e.key - 1]);
+    } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(state.idx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(state.idx + 1); }
+    else if (e.key === 'n' || e.key === 'N' || e.key === 'ㅜ') { e.preventDefault(); jumpUnlabeled(); }
+  });
+
+  // 저장소 사용 가능 여부 미리 확인
+  store('get', 'labeling-v1|probe');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Keep the reviewed implementation plan; ignore local OMX runtime data.
+.omx/*
+!.omx/plans/
+.omx/plans/*
+!.omx/plans/workbench-plan.md
+
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+tmp/
+data/raw/
+data/interim/
+data/processed/
+# housing_nsi private data (gold sets, LLM labels, models, scores, index; docs/nsi/protocol.md §9).
+data/nsi/
+artifacts/
+outputs/
+*.joblib
+*.pkl
+*.pt
+*.pth
+node_modules/
+dist/
+
+# Local agent tooling state
+.omc/
+.playwright-mcp/

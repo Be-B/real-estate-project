@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------
+   Design tokens: "구청 등기 서류" (a Seoul public record)
+   Cool record paper, 먹 ink, one Han-river teal for data and "you are
+   here", and 인주 seal red that appears ONLY on verdict seals.
+   Forms carry the structure: ruled cells, shaded label columns.
+   Data colors live in lib/chartTheme.ts.
+   --------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: #f7f8f6; /* 종이 paper */
+  --surface: #ffffff; /* 서식 sheet */
+  --surface-2: #eff2f0; /* label cell */
+  --ink: #1f2a33; /* 먹 */
+  --ink-2: #3f4b54;
+  --muted: #5b6770;
+  --line: #d5dad8; /* 괘선 */
+  --line-strong: #b3bcb9;
+  --accent: #2f6f7e; /* 한강 teal */
+  --accent-ink: #ffffff;
+  --accent-soft: #e2eef0;
+  --seal: #c2362b; /* 인주: verdicts only */
+  --seal-paper: rgb(194 54 43 / 0.06);
+  --caution: #74480c;
+  --caution-bg: #f8f1e2;
+  --caution-line: #dcc497;
+  --info: #24596a;
+  --info-bg: #e9f2f3;
+  --info-line: #b6d0d6;
+  --danger: #8a4508;
+  --ring: #2f6f7e;
+  --shadow-pop: 0 10px 28px -12px rgb(31 42 51 / 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12181d;
+    --surface: #182026;
+    --surface-2: #1f2930;
+    --ink: #e6ebe9;
+    --ink-2: #b9c3c0;
+    --muted: #93a09d;
+    --line: #2b363d;
+    --line-strong: #3d4a52;
+    --accent: #72bccb;
+    --accent-ink: #0d1b20;
+    --accent-soft: #183740;
+    --seal: #f0675a;
+    --seal-paper: rgb(240 103 90 / 0.08);
+    --caution: #e8c483;
+    --caution-bg: #2a2418;
+    --caution-line: #5b4a28;
+    --info: #a3d0da;
+    --info-bg: #15292f;
+    --info-line: #2c4c55;
+    --danger: #e9a35f;
+    --ring: #72bccb;
+    --shadow-pop: 0 12px 32px -12px rgb(0 0 0 / 0.75);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12181d;
+  --surface: #182026;
+  --surface-2: #1f2930;
+  --ink: #e6ebe9;
+  --ink-2: #b9c3c0;
+  --muted: #93a09d;
+  --line: #2b363d;
+  --line-strong: #3d4a52;
+  --accent: #72bccb;
+  --accent-ink: #0d1b20;
+  --accent-soft: #183740;
+  --seal: #f0675a;
+  --seal-paper: rgb(240 103 90 / 0.08);
+  --caution: #e8c483;
+  --caution-bg: #2a2418;
+  --caution-line: #5b4a28;
+  --info: #a3d0da;
+  --info-bg: #15292f;
+  --info-line: #2c4c55;
+  --danger: #e9a35f;
+  --ring: #72bccb;
+  --shadow-pop: 0 12px 32px -12px rgb(0 0 0 / 0.75);
+}
+
+/* Projector: secondary text steps up to full ink-2 so nothing washes out. */
+html.present {
+  --muted: var(--ink-2);
+}
+
+@theme inline {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-serif: "Hahmlet Variable", "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-seal: var(--seal);
+  --color-caution: var(--caution);
+  --color-caution-bg: var(--caution-bg);
+  --color-caution-line: var(--caution-line);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-info-line: var(--info-line);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+
+  /* Radii: cells are nearly square, sheets slightly softened. Nothing is a pill. */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+
+  /* Type scale ~1.25, tuned for Hangul; headings are set in the serif. */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.45;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.72;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 1.32;
+  --text-3xl: 2.375rem;
+  --text-3xl--line-height: 1.24;
+  --text-4xl: 3.125rem;
+  --text-4xl--line-height: 1.16;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  html.present {
+    font-size: 125%;
+  }
+  @media (min-width: 1800px) {
+    html.present {
+      font-size: 140%;
+    }
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: "ss06";
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* Headings speak in the serif; body explains in the sans. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Numbers in figures and tables line up like a ledger. */
+table,
+.recharts-wrapper {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts: keep chrome recessive and fonts consistent */
+.recharts-wrapper,
+.recharts-surface {
+  font-family: inherit;
+}
+.recharts-cartesian-axis-tick-value {
+  font-variant-numeric: tabular-nums;
+}
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------
+   인주 seal. The one memorable element: every step's verdict is
+   stamped, square like an office 직인, with a double rim and a
+   slightly uneven ink press. Red appears nowhere else.
+   --------------------------------------------------------------- */
+@layer components {
+.seal {
+  --seal-size: 7.25rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--seal-size);
+  height: var(--seal-size);
+  padding: 0.7rem;
+  color: var(--seal);
+  border: 3px solid currentColor;
+  border-radius: 9px;
+  background: var(--seal-paper);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(var(--seal-size) * 0.215);
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transform: rotate(-6deg);
+  -webkit-mask-image: var(--seal-grain);
+  mask-image: var(--seal-grain);
+  -webkit-mask-size: 180px 180px;
+  mask-size: 180px 180px;
+  --seal-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.7 2.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1.25px solid currentColor;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.seal > span {
+  display: block;
+  word-break: keep-all;
+}
+.seal-sm {
+  --seal-size: 5.25rem;
+  border-width: 2.5px;
+}
+.seal-lg {
+  --seal-size: 9rem;
+}
+/* Inline verdict mark for tables: same ink, no rotation, readable at length. */
+.seal-inline {
+  display: inline-block;
+  border: 1.5px solid var(--seal);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 2.75px var(--seal);
+  padding: 0.3rem 0.55rem;
+  color: var(--seal);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  background: var(--seal-paper);
+}
+}
+
+/* One orchestrated moment: the slide settles, then its seal is pressed. */
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.step-enter {
+  animation: step-enter 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes seal-press {
+  0% {
+    opacity: 0;
+    transform: rotate(-6deg) scale(1.28);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+.seal-press {
+  animation: seal-press 420ms cubic-bezier(0.3, 0.6, 0.3, 1) 260ms both;
+}
+
+/* Glossary tooltip: a short lift, no bounce. */
+@keyframes term-pop {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.term-pop {
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+  animation: term-pop 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .seal,
+  .seal-inline {
+    -webkit-mask-image: none;
+    mask-image: none;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

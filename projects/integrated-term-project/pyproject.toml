@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "housing-workbench"
+version = "0.1.0"
+description = "서울 주거 데이터 탐색·연구 워크벤치(1부)와 서울 주택시장 뉴스심리지수 housing_nsi(2부)"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "pandas>=2.2,<4",
+  "plotly>=5.24,<8",
+  "requests>=2.32,<3",
+  "python-dotenv>=1,<2",
+  "streamlit>=1.67,<2",
+  # housing_nsi (2부) base: parquet corpus/scores, gold workbook.
+  "numpy>=2,<3",
+  "pyarrow>=17",
+  "openpyxl>=3.1,<4",
+]
+
+[project.optional-dependencies]
+# Unofficial transcript tool (not permitted by YouTube ToS); kept optional, see docs/study-v2-protocol.md §10.1.
+youtube-content = [
+  "youtube-transcript-api==1.2.5",
+]
+analysis = [
+  "scikit-learn>=1.6,<2",
+  "scipy>=1.15,<2",
+  "shap>=0.54.1",
+  "statsmodels>=0.14,<1",
+  "xgboost>=2,<4",
+  # housing_nsi validation figures (docs/nsi/protocol.md §7).
+  "matplotlib>=3.9,<4",
+]
+text = [
+    "kiwipiepy>=0.20,<1",
+]
+sentiment = [
+    "torch==2.15.0",
+    "transformers==5.24.1",
+]
+# housing_nsi local classifiers (docs/nsi/protocol.md §5): same pins as `sentiment`.
+models = [
+    "housing-workbench[sentiment]",
+]
+llm = [
+    "anthropic>=2.14.0",
+]
+classic = [
+    "prophet>=1.5.0",
+]
+# Human label kit workbook (docs/study-v2-protocol.md §12.5).
+labeling = [
+    "openpyxl>=3.1,<4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+housing = "housing_workbench.cli:main"
+housing-nsi = "housing_nsi.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/housing_workbench", "src/housing_nsi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

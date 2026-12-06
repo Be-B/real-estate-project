@@ -1,0 +1,4924 @@
+{
+  "schema_version": 1,
+  "parent_run_id": "seoul-full-news-v1-models",
+  "panel_sha256": "746dcc93940534d2a7ed81d283bdfcc728e4845056af476c6fe7e2e7a56e5af0",
+  "training_end": "2019-11",
+  "diagnostics": {
+    "schema_version": 1,
+    "horizon_months": 24,
+    "as_of_month": "2026-11",
+    "seed": 42,
+    "target_eda": {
+      "scope": "targets known by snapshot as-of month",
+      "rows": 3115,
+      "histogram": {
+        "counts": [
+          13,
+          102,
+          261,
+          368,
+          763,
+          626,
+          427,
+          273,
+          145,
+          66,
+          37,
+          14,
+          10,
+          5,
+          1,
+          0,
+          2,
+          1,
+          0,
+          1
+        ],
+        "edges": [
+          -37.49272960380249,
+          -26.224698088178233,
+          -14.956666572553978,
+          -3.6886350569297264,
+          7.579396458694532,
+          18.84742797431879,
+          30.115459489943035,
+          41.38349100556729,
+          52.65152252119155,
+          63.91955403681581,
+          75.18758555244007,
+          86.45561706806431,
+          97.72364858368856,
+          108.99168009931283,
+          120.25971161493707,
+          131.52774313056136,
+          142.79577464618558,
+          154.06380616180985,
+          165.33183767743412,
+          176.59986919305834,
+          187.8679007086826
+        ]
+      },
+      "quantiles": {
+        "0": -37.49272960380249,
+        "0.1": -6.659608451114657,
+        "0.25": 8.180631792220318,
+        "0.5": 19.589625419106515,
+        "0.75": 34.82596420077688,
+        "0.9": 50.99775035067057,
+        "1": 187.8679007086826
+      },
+      "year_summaries": [
+        {
+          "year": "2014",
+          "rows": 300,
+          "mean": 15.582806235037282,
+          "median": 14.625515809992606,
+          "std": 7.44518653908092,
+          "q25": 11.178139344703075,
+          "q75": 19.771395923873317
+        },
+        {
+          "year": "2015",
+          "rows": 300,
+          "mean": 19.953224215139016,
+          "median": 18.492492027183857,
+          "std": 9.22859304020727,
+          "q25": 13.196237722975546,
+          "q75": 24.92373641065359
+        },
+        {
+          "year": "2016",
+          "rows": 297,
+          "mean": 27.06708861831573,
+          "median": 23.88972420480804,
+          "std": 15.867312746627166,
+          "q25": 16.64205374039469,
+          "q75": 34.88033558393806
+        },
+        {
+          "year": "2017",
+          "rows": 297,
+          "mean": 33.70766549998554,
+          "median": 31.84469938970058,
+          "std": 18.313683016144175,
+          "q25": 22.50635908694456,
+          "q75": 41.49565388427603
+        },
+        {
+          "year": "2018",
+          "rows": 297,
+          "mean": 38.5876828664063,
+          "median": 35.02675774988284,
+          "std": 21.367654211381396,
+          "q25": 26.378894951553654,
+          "q75": 47.198416185743184
+        },
+        {
+          "year": "2019",
+          "rows": 293,
+          "mean": 49.00115266836207,
+          "median": 49.394463638230434,
+          "std": 19.025724961989233,
+          "q25": 39.90059136057511,
+          "q75": 59.44819904769692
+        },
+        {
+          "year": "2020",
+          "rows": 246,
+          "mean": 31.251097843991975,
+          "median": 31.53496730355876,
+          "std": 30.460242279583763,
+          "q25": 9.285072173385089,
+          "q75": 47.56171017399091
+        },
+        {
+          "year": "2021",
+          "rows": 293,
+          "mean": -2.992112383531827,
+          "median": -6.232282261337874,
+          "std": 15.520766165352898,
+          "q25": -11.934994443590895,
+          "q75": 2.2647905286846237
+        },
+        {
+          "year": "2022",
+          "rows": 246,
+          "mean": -0.017162923773046772,
+          "median": -4.6738827463452095,
+          "std": 17.887770423452242,
+          "q25": -11.975681683820527,
+          "q75": 9.62535907755156
+        },
+        {
+          "year": "2023",
+          "rows": 297,
+          "mean": 11.007687575787793,
+          "median": 10.535496714853343,
+          "std": 13.263709661002066,
+          "q25": 2.748222479955631,
+          "q75": 19.562831681582217
+        },
+        {
+          "year": "2024",
+          "rows": 249,
+          "mean": 16.648693218507397,
+          "median": 14.628072932038162,
+          "std": 13.892713783314127,
+          "q25": 6.815321692622289,
+          "q75": 25.76627607209019
+        }
+      ],
+      "spearman_correlations": [
+        {
+          "feature": "price_per_m2",
+          "rho": -0.21834326092918108,
+          "rows": 3115
+        },
+        {
+          "feature": "jeonse_ratio",
+          "rho": 0.3463588205223018,
+          "rows": 3115
+        },
+        {
+          "feature": "base_rate",
+          "rho": -0.06483045356171498,
+          "rows": 3115
+        },
+        {
+          "feature": "trade_cnt",
+          "rho": 0.26066799050415906,
+          "rows": 3115
+        },
+        {
+          "feature": "ret_6m",
+          "rho": -0.09722686039685385,
+          "rows": 2912
+        },
+        {
+          "feature": "ret_12m",
+          "rho": -0.09228614542493377,
+          "rows": 2757
+        },
+        {
+          "feature": "rate_chg",
+          "rho": -0.1834457763285995,
+          "rows": 2815
+        },
+        {
+          "feature": "bldg_age",
+          "rho": -0.037267363517602375,
+          "rows": 3115
+        }
+      ],
+      "note": "상관은 시계열·구 의존성을 보정한 인과 효과가 아닙니다."
+    },
+    "quality": {
+      "rate_cutpoints_pct": [
+        1.5,
+        2.5
+      ],
+      "by_rate_regime": [
+        {
+          "rate_regime": "고금리",
+          "rows": 1450,
+          "missing_prices": 39,
+          "missing_share": 0.02689655172413793
+        },
+        {
+          "rate_regime": "저금리",
+          "rows": 1875,
+          "missing_prices": 12,
+          "missing_share": 0.0064
+        },
+        {
+          "rate_regime": "중금리",
+          "rows": 525,
+          "missing_prices": 17,
+          "missing_share": 0.03238095238095238
+        }
+      ],
+      "note": "금리 국면별 결측 비율의 기술 통계이며 결측 메커니즘이나 MNAR을 입증하지 않습니다."
+    },
+    "rq1_news": {
+      "status": "ready_for_prespecified_test",
+      "note": "실제 뉴스 논조가 없으면 RQ1 효과크기·검정·CI를 만들지 않습니다."
+    },
+    "structural_rate_contrast": {
+      "status": "computed_exploratory",
+      "unit": "monthly Seoul-average 24-month return percentage points",
+      "low_rate": {
+        "maximum_pct": 1.25,
+        "months": 47,
+        "mean": 20.46388045183141,
+        "shapiro_p_naive": 0.005218806398779513
+      },
+      "high_rate": {
+        "minimum_pct": 1.75,
+        "months": 55,
+        "mean": 19.111105127891793,
+        "shapiro_p_naive": 3.5614197134940505e-08
+      },
+      "high_minus_low": -1.3527753239396176,
+      "welch": {
+        "statistic": -0.362343440832789,
+        "p_value_naive": 0.7179969779295685,
+        "ci_95_naive": [
+          -8.776053598683175,
+          6.07050295080394
+        ]
+      },
+      "levene_p_naive": 0.001364537171186785,
+      "mann_whitney": {
+        "statistic": 1239.0,
+        "p_value_naive": 0.7219831929162301
+      },
+      "hedges_g": -0.07298611239069686,
+      "note": "RQ1 뉴스 검정의 대체물이 아닙니다. 월별 시계열 의존성을 보정하지 않은 구조적 탐색이므로 p값과 CI는 참고용입니다."
+    },
+    "linear_regression": {
+      "fit_scope": "training rows only",
+      "rows": 1761,
+      "features": [
+        "price_per_m2",
+        "jeonse_ratio",
+        "base_rate",
+        "trade_cnt",
+        "ret_6m",
+        "ret_12m",
+        "rate_chg",
+        "bldg_age",
+        "news_tone",
+        "news_count"
+      ],
+      "coefficient_unit": "target percentage points per 1 training SD",
+      "coefficients": [
+        {
+          "feature": "price_per_m2",
+          "coefficient_pp_per_sd": 5.086533976976159,
+          "standard_error": 0.6925261806205643,
+          "p_value_naive": 3.1417102595412724e-13
+        },
+        {
+          "feature": "jeonse_ratio",
+          "coefficient_pp_per_sd": 0.3058772271194006,
+          "standard_error": 0.6933431580659734,
+          "p_value_naive": 0.6591496202254058
+        },
+        {
+          "feature": "base_rate",
+          "coefficient_pp_per_sd": -4.235962143690216,
+          "standard_error": 0.4438882751338048,
+          "p_value_naive": 4.478753990840689e-21
+        },
+        {
+          "feature": "trade_cnt",
+          "coefficient_pp_per_sd": -0.1466172879712692,
+          "standard_error": 0.45760153507330953,
+          "p_value_naive": 0.7487004688031693
+        },
+        {
+          "feature": "ret_6m",
+          "coefficient_pp_per_sd": -0.27593044318194127,
+          "standard_error": 0.48602931255314885,
+          "p_value_naive": 0.5702953047767567
+        },
+        {
+          "feature": "ret_12m",
+          "coefficient_pp_per_sd": -6.996360833049058,
+          "standard_error": 0.5258553174899194,
+          "p_value_naive": 1.5138018136693241e-38
+        },
+        {
+          "feature": "rate_chg",
+          "coefficient_pp_per_sd": 6.387062410520343,
+          "standard_error": 0.46026248350822707,
+          "p_value_naive": 1.2838299599674443e-41
+        },
+        {
+          "feature": "bldg_age",
+          "coefficient_pp_per_sd": 1.8033129265569374,
+          "standard_error": 0.43393951356208715,
+          "p_value_naive": 3.399792578676805e-05
+        },
+        {
+          "feature": "news_tone",
+          "coefficient_pp_per_sd": -2.239683174569128,
+          "standard_error": 0.483397149282483,
+          "p_value_naive": 3.86633016430435e-06
+        },
+        {
+          "feature": "news_count",
+          "coefficient_pp_per_sd": -0.7730508728750907,
+          "standard_error": 0.40515986472425813,
+          "p_value_naive": 0.05655285440188099
+        }
+      ],
+      "vif": [
+        {
+          "feature": "price_per_m2",
+          "vif": 3.4731821160949137
+        },
+        {
+          "feature": "jeonse_ratio",
+          "vif": 3.4813816188633564
+        },
+        {
+          "feature": "base_rate",
+          "vif": 1.4269294813421594
+        },
+        {
+          "feature": "trade_cnt",
+          "vif": 1.5164570301142914
+        },
+        {
+          "feature": "ret_6m",
+          "vif": 1.7107245520743923
+        },
+        {
+          "feature": "ret_12m",
+          "vif": 2.002569988020975
+        },
+        {
+          "feature": "rate_chg",
+          "vif": 1.5341446732514228
+        },
+        {
+          "feature": "bldg_age",
+          "vif": 1.3636834161865503
+        },
+        {
+          "feature": "news_tone",
+          "vif": 1.6922453651601645
+        },
+        {
+          "feature": "news_count",
+          "vif": 1.1887978154314074
+        }
+      ],
+      "r_squared": 0.3677912820885403,
+      "adjusted_r_squared": 0.36417866084333195,
+      "residual_diagnostics": {
+        "qq_points": [
+          {
+            "theoretical": -3.357304062875883,
+            "residual": -56.804234977751605
+          },
+          {
+            "theoretical": -1.9537041200058272,
+            "residual": -29.089112134961578
+          },
+          {
+            "theoretical": -1.6414816630376003,
+            "residual": -22.923815637934446
+          },
+          {
+            "theoretical": -1.4372086282447516,
+            "residual": -19.72116074134473
+          },
+          {
+            "theoretical": -1.2797872371093164,
+            "residual": -16.81955812499715
+          },
+          {
+            "theoretical": -1.1489387800722621,
+            "residual": -14.965893294586984
+          },
+          {
+            "theoretical": -1.035270768979134,
+            "residual": -13.390026211418956
+          },
+          {
+            "theoretical": -0.9336126673997451,
+            "residual": -12.329856591837988
+          },
+          {
+            "theoretical": -0.8407910886669829,
+            "residual": -11.030715776808531
+          },
+          {
+            "theoretical": -0.754704623185167,
+            "residual": -9.863099663527318
+          },
+          {
+            "theoretical": -0.6738801962214654,
+            "residual": -8.646270847700862
+          },
+          {
+            "theoretical": -0.597237635569046,
+            "residual": -7.797502352542644
+          },
+          {
+            "theoretical": -0.523954787622326,
+            "residual": -6.962575441946257
+          },
+          {
+            "theoretical": -0.4533854128081627,
+            "residual": -6.2423227082098975
+          },
+          {
+            "theoretical": -0.3850066479476179,
+            "residual": -5.366331579402491
+          },
+          {
+            "theoretical": -0.3183839099382949,
+            "residual": -4.5699510539768315
+          },
+          {
+            "theoretical": -0.25314651754423795,
+            "residual": -3.9765081212330244
+          },
+          {
+            "theoretical": -0.1889701079391179,
+            "residual": -3.264065274958817
+          },
+          {
+            "theoretical": -0.1255634498332641,
+            "residual": -2.5814240701375475
+          },
+          {
+            "theoretical": -0.06265811857980517,
+            "residual": -1.8703268271537645
+          },
+          {
+            "theoretical": 0.0,
+            "residual": -1.2757828414105745
+          },
+          {
+            "theoretical": 0.06265811857980517,
+            "residual": -0.6085883450060088
+          },
+          {
+            "theoretical": 0.12556344983326423,
+            "residual": 0.29290315854523286
+          },
+          {
+            "theoretical": 0.18897010793911775,
+            "residual": 1.021052898305399
+          },
+          {
+            "theoretical": 0.2531465175442378,
+            "residual": 1.7846369019007327
+          },
+          {
+            "theoretical": 0.3183839099382949,
+            "residual": 2.6529084746899088
+          },
+          {
+            "theoretical": 0.38500664794761763,
+            "residual": 3.5371356719074782
+          },
+          {
+            "theoretical": 0.4533854128081625,
+            "residual": 4.206630292842977
+          },
+          {
+            "theoretical": 0.5239547876223257,
+            "residual": 5.285562606955899
+          },
+          {
+            "theoretical": 0.5972376355690459,
+            "residual": 6.551196345225804
+          },
+          {
+            "theoretical": 0.6738801962214654,
+            "residual": 7.8279109686559565
+          },
+          {
+            "theoretical": 0.7547046231851667,
+            "residual": 9.340547454151565
+          },
+          {
+            "theoretical": 0.8407910886669826,
+            "residual": 10.832708943318213
+          },
+          {
+            "theoretical": 0.9336126673997447,
+            "residual": 12.173418725615065
+          },
+          {
+            "theoretical": 1.0352707689791338,
+            "residual": 13.917665466900244
+          },
+          {
+            "theoretical": 1.1489387800722621,
+            "residual": 15.89991094210334
+          },
+          {
+            "theoretical": 1.2797872371093164,
+            "residual": 18.296966128668082
+          },
+          {
+            "theoretical": 1.437208628244751,
+            "residual": 21.348391388532328
+          },
+          {
+            "theoretical": 1.6414816630375997,
+            "residual": 25.147654201533364
+          },
+          {
+            "theoretical": 1.953704120005826,
+            "residual": 31.04607949165825
+          },
+          {
+            "theoretical": 3.357304062875883,
+            "residual": 141.63078054396567
+          }
+        ],
+        "shapiro": {
+          "rows": 1761,
+          "statistic": 0.9416178754908014,
+          "p_value_naive": 8.529357125574255e-26
+        },
+        "breusch_pagan": {
+          "lm_statistic": 140.27117665674052,
+          "p_value_naive": 3.7081893892262156e-25
+        },
+        "durbin_watson_row_order": 0.9602010051772255,
+        "monthly_mean_residual_acf": [
+          {
+            "lag_months": 1,
+            "correlation": 0.7968513333678727
+          },
+          {
+            "lag_months": 2,
+            "correlation": 0.6750850244615103
+          },
+          {
+            "lag_months": 3,
+            "correlation": 0.5149128004786204
+          },
+          {
+            "lag_months": 4,
+            "correlation": 0.39012465152660386
+          },
+          {
+            "lag_months": 5,
+            "correlation": 0.2688648301127204
+          },
+          {
+            "lag_months": 6,
+            "correlation": 0.24103855724307177
+          },
+          {
+            "lag_months": 7,
+            "correlation": 0.19753808063670517
+          },
+          {
+            "lag_months": 8,
+            "correlation": 0.17270272195005934
+          },
+          {
+            "lag_months": 9,
+            "correlation": 0.11517307425215732
+          },
+          {
+            "lag_months": 10,
+            "correlation": 0.10877285487931669
+          },
+          {
+            "lag_months": 11,
+            "correlation": -0.042722479989860174
+          },
+          {
+            "lag_months": 12,
+            "correlation": -0.08952887249872499
+          }
+        ]
+      },
+      "train_digest": "9c916220843aad2fc362bb6360ec43f7cd7db1c9807b8f188127b501cb54b994",
+      "note": "계수와 p값은 설명적 연관성입니다. 구·월 패널 의존성을 보정한 인과 추정이 아니며 p값은 참고용입니다."
+    },
+    "permutation_importance": {
+      "scope": "post-hoc on the already inspected final holdout; fixed model settings; no selection",
+      "repeats": 10,
+      "refit_checks": [
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "max_abs_difference": 0.0
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "max_abs_difference": 0.0
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "max_abs_difference": 0.0
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "max_abs_difference": 0.0
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "max_abs_difference": 0.0
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "max_abs_difference": 0.0
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "max_abs_difference": 0.0
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "max_abs_difference": 0.0
+        }
+      ],
+      "rows": [
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "feature": "price_per_m2",
+          "mae_increase_pp": 0.42848667961705333,
+          "repeat_std_pp": 0.061687607439503155
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "feature": "jeonse_ratio",
+          "mae_increase_pp": 0.1017926854669394,
+          "repeat_std_pp": 0.06949394370436324
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "feature": "base_rate",
+          "mae_increase_pp": -0.37254844585830577,
+          "repeat_std_pp": 0.17969399695889782
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "feature": "gu_code",
+          "mae_increase_pp": 0.045206984142512494,
+          "repeat_std_pp": 0.013575077143962794
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "feature": "price_per_m2",
+          "mae_increase_pp": 0.6300773488372549,
+          "repeat_std_pp": 0.078050401481886
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "feature": "jeonse_ratio",
+          "mae_increase_pp": 0.4578344901007302,
+          "repeat_std_pp": 0.07450960762390337
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "feature": "base_rate",
+          "mae_increase_pp": -0.4486818288114801,
+          "repeat_std_pp": 0.1919621000761929
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "feature": "gu_code",
+          "mae_increase_pp": -0.05806916612858757,
+          "repeat_std_pp": 0.13420592045905771
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "price_per_m2",
+          "mae_increase_pp": 0.15131510400666953,
+          "repeat_std_pp": 0.02578944541720248
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "jeonse_ratio",
+          "mae_increase_pp": 0.08844429522925168,
+          "repeat_std_pp": 0.06279654748529255
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "base_rate",
+          "mae_increase_pp": -0.16740553193057295,
+          "repeat_std_pp": 0.04921176529394176
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "trade_cnt",
+          "mae_increase_pp": -0.338529456518134,
+          "repeat_std_pp": 0.1120548518871886
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "ret_6m",
+          "mae_increase_pp": -0.16748090532462429,
+          "repeat_std_pp": 0.027675240239212747
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "ret_12m",
+          "mae_increase_pp": -0.10557757611434226,
+          "repeat_std_pp": 0.1539124851194567
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "rate_chg",
+          "mae_increase_pp": -0.0906473557067848,
+          "repeat_std_pp": 0.09500650096220437
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "bldg_age",
+          "mae_increase_pp": -0.03133562452041403,
+          "repeat_std_pp": 0.02364390497627117
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "feature": "gu_code",
+          "mae_increase_pp": 0.005331548110989815,
+          "repeat_std_pp": 0.007864389545687123
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "price_per_m2",
+          "mae_increase_pp": 0.22797850987618987,
+          "repeat_std_pp": 0.029690255521451252
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "jeonse_ratio",
+          "mae_increase_pp": 0.0009348806992484527,
+          "repeat_std_pp": 0.04226797346952213
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "base_rate",
+          "mae_increase_pp": -0.10286048787946953,
+          "repeat_std_pp": 0.05268082102518226
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "trade_cnt",
+          "mae_increase_pp": -0.2875791923299268,
+          "repeat_std_pp": 0.11896061130122042
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "ret_6m",
+          "mae_increase_pp": 0.11404198685963891,
+          "repeat_std_pp": 0.02363686011045505
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "ret_12m",
+          "mae_increase_pp": -0.053929352473895874,
+          "repeat_std_pp": 0.14902614601673791
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "rate_chg",
+          "mae_increase_pp": -0.0045099251837370955,
+          "repeat_std_pp": 0.04239460730494464
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "bldg_age",
+          "mae_increase_pp": -0.01883371903414144,
+          "repeat_std_pp": 0.03679488379837113
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "feature": "gu_code",
+          "mae_increase_pp": -0.05315392521183711,
+          "repeat_std_pp": 0.017161595782638515
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "price_per_m2",
+          "mae_increase_pp": 0.16092372881905986,
+          "repeat_std_pp": 0.026726951903792876
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "jeonse_ratio",
+          "mae_increase_pp": 0.09275505811326781,
+          "repeat_std_pp": 0.06744456289499519
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "base_rate",
+          "mae_increase_pp": -0.1655286344222894,
+          "repeat_std_pp": 0.044870852176517366
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "trade_cnt",
+          "mae_increase_pp": -0.2931659546730458,
+          "repeat_std_pp": 0.11180362676094598
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "ret_6m",
+          "mae_increase_pp": -0.14207668225329756,
+          "repeat_std_pp": 0.02388763252918974
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "ret_12m",
+          "mae_increase_pp": -0.10066561943512298,
+          "repeat_std_pp": 0.15087741724129414
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "rate_chg",
+          "mae_increase_pp": -0.11655436064280096,
+          "repeat_std_pp": 0.09081322508388413
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "bldg_age",
+          "mae_increase_pp": -0.01921923994970598,
+          "repeat_std_pp": 0.01946323977793375
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "news_tone",
+          "mae_increase_pp": -0.07809991663908064,
+          "repeat_std_pp": 0.01808168255116457
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "news_count",
+          "mae_increase_pp": -0.005152938641234783,
+          "repeat_std_pp": 0.008626119426543892
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "feature": "gu_code",
+          "mae_increase_pp": 0.00542459819622323,
+          "repeat_std_pp": 0.005051557312259834
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "price_per_m2",
+          "mae_increase_pp": 0.16370758470900312,
+          "repeat_std_pp": 0.026204428999923545
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "jeonse_ratio",
+          "mae_increase_pp": -0.2497201566249693,
+          "repeat_std_pp": 0.14645138409517622
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "base_rate",
+          "mae_increase_pp": -0.2159275734058106,
+          "repeat_std_pp": 0.04166366924046212
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "trade_cnt",
+          "mae_increase_pp": -0.21477149866643472,
+          "repeat_std_pp": 0.07081637435012135
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "ret_6m",
+          "mae_increase_pp": -0.0002967196055969623,
+          "repeat_std_pp": 0.03473001172674538
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "ret_12m",
+          "mae_increase_pp": -0.2972470853970364,
+          "repeat_std_pp": 0.13349156177117183
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "rate_chg",
+          "mae_increase_pp": -0.21255050080342314,
+          "repeat_std_pp": 0.037733589862729816
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "bldg_age",
+          "mae_increase_pp": 0.004884975239003353,
+          "repeat_std_pp": 0.040677245801503364
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "news_tone",
+          "mae_increase_pp": -0.5436440515365156,
+          "repeat_std_pp": 0.12733329654698258
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "news_count",
+          "mae_increase_pp": -0.004276521193156668,
+          "repeat_std_pp": 0.004706219072255744
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "feature": "gu_code",
+          "mae_increase_pp": -0.06522961480854264,
+          "repeat_std_pp": 0.012783441814839425
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "price_per_m2",
+          "mae_increase_pp": 0.13394272445789496,
+          "repeat_std_pp": 0.02394738157542873
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "jeonse_ratio",
+          "mae_increase_pp": 0.09239319189768906,
+          "repeat_std_pp": 0.0702817994804263
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "base_rate",
+          "mae_increase_pp": -0.2507472361517955,
+          "repeat_std_pp": 0.05481090747781236
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "trade_cnt",
+          "mae_increase_pp": -0.291407455563008,
+          "repeat_std_pp": 0.11120310800706472
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "ret_6m",
+          "mae_increase_pp": -0.11260161678439147,
+          "repeat_std_pp": 0.024581262590353467
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "ret_12m",
+          "mae_increase_pp": -0.29436903056144603,
+          "repeat_std_pp": 0.13421803034574473
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "rate_chg",
+          "mae_increase_pp": -0.21749333508209928,
+          "repeat_std_pp": 0.10158644433074092
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "bldg_age",
+          "mae_increase_pp": -0.014121084002428574,
+          "repeat_std_pp": 0.018401247665737364
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "news_tone",
+          "mae_increase_pp": -0.07550184883506716,
+          "repeat_std_pp": 0.02028176714271563
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "news_count",
+          "mae_increase_pp": -0.010620420868538361,
+          "repeat_std_pp": 0.006271480534623732
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "topic_1_share",
+          "mae_increase_pp": -0.018236389456438927,
+          "repeat_std_pp": 0.02495419841379183
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "topic_2_share",
+          "mae_increase_pp": -0.08846206191057675,
+          "repeat_std_pp": 0.02415248379871663
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "feature": "gu_code",
+          "mae_increase_pp": 0.0008603309371302715,
+          "repeat_std_pp": 0.006005993118551901
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "price_per_m2",
+          "mae_increase_pp": 0.18080463807646724,
+          "repeat_std_pp": 0.02420461860870207
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "jeonse_ratio",
+          "mae_increase_pp": -0.20922886949553288,
+          "repeat_std_pp": 0.1474462069995465
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "base_rate",
+          "mae_increase_pp": -0.23766955830229436,
+          "repeat_std_pp": 0.03891194569537417
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "trade_cnt",
+          "mae_increase_pp": -0.19365167762006052,
+          "repeat_std_pp": 0.06860522859569218
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "ret_6m",
+          "mae_increase_pp": -0.05051772740930076,
+          "repeat_std_pp": 0.03333538981632366
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "ret_12m",
+          "mae_increase_pp": -0.20467034620896882,
+          "repeat_std_pp": 0.12396516608285398
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "rate_chg",
+          "mae_increase_pp": -0.13927503822954748,
+          "repeat_std_pp": 0.0524081203541162
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "bldg_age",
+          "mae_increase_pp": 0.03829492492930342,
+          "repeat_std_pp": 0.041206747719456926
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "news_tone",
+          "mae_increase_pp": -0.5112064769950052,
+          "repeat_std_pp": 0.13338349483437903
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "news_count",
+          "mae_increase_pp": -0.006926747184384396,
+          "repeat_std_pp": 0.006970037175376958
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "topic_1_share",
+          "mae_increase_pp": 0.005829619936999819,
+          "repeat_std_pp": 0.00468364569859654
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "topic_2_share",
+          "mae_increase_pp": -0.03293816005059043,
+          "repeat_std_pp": 0.016474912867292524
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "feature": "gu_code",
+          "mae_increase_pp": -0.06431309777562788,
+          "repeat_std_pp": 0.011373012088151571
+        }
+      ],
+      "note": "양수는 해당 피처를 섞었을 때 MAE가 증가했음을 뜻합니다. 상관 피처가 있으면 중요도가 분산될 수 있습니다."
+    },
+    "model_error_comparison": {
+      "loss": "absolute error percentage points",
+      "difference": "model absolute error minus mean-baseline absolute error",
+      "month_cluster_rule": "average all districts within month before resampling",
+      "models": [
+        {
+          "model": "직전 변동률 지속",
+          "feature_group": "baseline",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 7.189767268687915,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "선형회귀",
+          "feature_group": "S0",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 5.236666868749685,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "S0",
+          "paired_rows": 748,
+          "mean_error_difference_pp": -4.189415073278614,
+          "interpretation": "negative_favors_model",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "S0",
+          "paired_rows": 748,
+          "mean_error_difference_pp": -3.1784533611620307,
+          "interpretation": "negative_favors_model",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "선형회귀",
+          "feature_group": "B0",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 40.50232272455669,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B0",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 28.168981472996325,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B0",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 24.971426724952895,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "선형회귀",
+          "feature_group": "B1",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 39.82434328411073,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B1",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 27.50049087551286,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B1",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 23.188400761334936,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "선형회귀",
+          "feature_group": "B2",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 39.45614885323274,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "랜덤포레스트",
+          "feature_group": "B2",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 27.66609814872121,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        },
+        {
+          "model": "XGBoost",
+          "feature_group": "B2",
+          "paired_rows": 748,
+          "mean_error_difference_pp": 22.43260863009783,
+          "interpretation": "positive_favors_mean_baseline",
+          "months": 34,
+          "block_months": 24,
+          "effective_nonoverlap_blocks": 1,
+          "repetitions": 2000,
+          "ci_95": null,
+          "missing_calendar_months": 0,
+          "status": "insufficient_blocks",
+          "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+        }
+      ]
+    },
+    "limitations": [
+      "현재 snapshot의 회고 분석이며 당시 신고·정정 이력을 복원하지 않았습니다.",
+      "최종 holdout을 이미 확인한 뒤의 사후 진단이며 모델 선택이나 성능 확증에 사용하지 않습니다.",
+      "구·월 패널과 중첩 목표의 의존성 때문에 행 단위 p값을 독립 표본 추론으로 해석하지 않습니다."
+    ]
+  },
+  "clustering": {
+    "training_start": "2014-01",
+    "training_end_requested": "2019-11",
+    "training_end_actual": "2019-11",
+    "feature_definitions": {
+      "mean_price_per_m2": "학습 기간의 관측 월별 중위 면적당 가격 평균(만원/㎡)",
+      "mean_jeonse_ratio": "학습 기간의 월별 전세가율 평균(0..1)",
+      "mean_trade_cnt": "학습 기간의 월별 매매 거래 건수 평균(건)",
+      "return_volatility": "달력상 연속한 관측 월의 면적당 가격 변동률 표준편차(%)"
+    },
+    "minimum_valid_price_months": 24,
+    "excluded_districts": [],
+    "eligible_districts": 25,
+    "seed": 42,
+    "stability_repeats": 10,
+    "stability_measure": "10개 seed 결과의 45개 쌍에 대한 평균 adjusted Rand index",
+    "model_use": "기술적 구 유형이며 예측 모델 피처로 연결하지 않음",
+    "status": "stable",
+    "reason": "ARI 0.7 이상 후보 중 silhouette 최대",
+    "constant_features": [],
+    "selected_k": 3,
+    "selected_mean_pairwise_ari": 0.8951659138291297,
+    "selected_silhouette": 0.2715949661781987,
+    "candidates": [
+      {
+        "k": 3,
+        "valid": true,
+        "silhouette": 0.2715949661781987,
+        "mean_pairwise_ari": 0.8951659138291297,
+        "stable": true
+      },
+      {
+        "k": 4,
+        "valid": true,
+        "silhouette": 0.29037008973865,
+        "mean_pairwise_ari": 0.6723125792028155,
+        "stable": false
+      },
+      {
+        "k": 5,
+        "valid": true,
+        "silhouette": 0.23938241456503612,
+        "mean_pairwise_ari": 0.544257223130761,
+        "stable": false
+      },
+      {
+        "k": 6,
+        "valid": true,
+        "silhouette": 0.27703177760120784,
+        "mean_pairwise_ari": 0.5862963765409805,
+        "stable": false
+      }
+    ],
+    "pca_explained_variance_ratio": [
+      0.5778541476425153,
+      0.2518651886759205
+    ],
+    "assignments": [
+      {
+        "gu_code": "11110",
+        "gu": "종로구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": 0.028126667983677207,
+        "pc2": -2.1590057297782037
+      },
+      {
+        "gu_code": "11140",
+        "gu": "중구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": -0.483140583189751,
+        "pc2": -1.61029239275934
+      },
+      {
+        "gu_code": "11170",
+        "gu": "용산구",
+        "cluster": 3,
+        "cluster_name": "유형3",
+        "pc1": 2.305174016818718,
+        "pc2": -1.6960741380301612
+      },
+      {
+        "gu_code": "11200",
+        "gu": "성동구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": 0.1831533143457731,
+        "pc2": 0.10638362170045453
+      },
+      {
+        "gu_code": "11215",
+        "gu": "광진구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": 0.31989019957222026,
+        "pc2": -0.870507403041366
+      },
+      {
+        "gu_code": "11230",
+        "gu": "동대문구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": -1.0678513666670562,
+        "pc2": -0.08459427427949168
+      },
+      {
+        "gu_code": "11260",
+        "gu": "중랑구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": -1.4843892714161153,
+        "pc2": -0.17711689923138738
+      },
+      {
+        "gu_code": "11290",
+        "gu": "성북구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -1.2219666694291245,
+        "pc2": 0.7857620431641346
+      },
+      {
+        "gu_code": "11305",
+        "gu": "강북구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": -1.3372471796604923,
+        "pc2": -0.8580954402098278
+      },
+      {
+        "gu_code": "11320",
+        "gu": "도봉구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -1.498329352145528,
+        "pc2": 0.622759978004191
+      },
+      {
+        "gu_code": "11350",
+        "gu": "노원구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -0.9283591614621688,
+        "pc2": 1.838981449147824
+      },
+      {
+        "gu_code": "11380",
+        "gu": "은평구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -0.4492528077317153,
+        "pc2": -0.04827382911952405
+      },
+      {
+        "gu_code": "11410",
+        "gu": "서대문구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": -0.6799691449682683,
+        "pc2": -0.3456022178420117
+      },
+      {
+        "gu_code": "11440",
+        "gu": "마포구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": 0.0012759319479976464,
+        "pc2": -0.0686143964505719
+      },
+      {
+        "gu_code": "11470",
+        "gu": "양천구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -0.07508535769766779,
+        "pc2": 0.35712351833448847
+      },
+      {
+        "gu_code": "11500",
+        "gu": "강서구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -0.42017735004838314,
+        "pc2": 1.2751770573518257
+      },
+      {
+        "gu_code": "11530",
+        "gu": "구로구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -0.8671817060117046,
+        "pc2": 1.0910740879884722
+      },
+      {
+        "gu_code": "11545",
+        "gu": "금천구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": -1.4322440984771045,
+        "pc2": -1.2596957259833659
+      },
+      {
+        "gu_code": "11560",
+        "gu": "영등포구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -0.13670437631587115,
+        "pc2": 0.33871142962214834
+      },
+      {
+        "gu_code": "11590",
+        "gu": "동작구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -0.030188495650977632,
+        "pc2": 0.375834792403425
+      },
+      {
+        "gu_code": "11620",
+        "gu": "관악구",
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "pc1": -1.1919686755672585,
+        "pc2": -0.35164016120040603
+      },
+      {
+        "gu_code": "11650",
+        "gu": "서초구",
+        "cluster": 3,
+        "cluster_name": "유형3",
+        "pc1": 3.472537998905453,
+        "pc2": -0.2729248200630928
+      },
+      {
+        "gu_code": "11680",
+        "gu": "강남구",
+        "cluster": 3,
+        "cluster_name": "유형3",
+        "pc1": 3.9939556164496177,
+        "pc2": 0.21523711572786183
+      },
+      {
+        "gu_code": "11710",
+        "gu": "송파구",
+        "cluster": 3,
+        "cluster_name": "유형3",
+        "pc1": 3.044216169871791,
+        "pc2": 1.5702117527995774
+      },
+      {
+        "gu_code": "11740",
+        "gu": "강동구",
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "pc1": -0.044274319456059474,
+        "pc2": 1.2251805817443464
+      }
+    ],
+    "profiles": [
+      {
+        "cluster": 1,
+        "cluster_name": "유형1",
+        "mean_price_per_m2": 590.2601044553053,
+        "mean_jeonse_ratio": 0.7634853523865459,
+        "mean_trade_cnt": 85.49139280125195,
+        "return_volatility": 5.226152581380364,
+        "district_count": 9
+      },
+      {
+        "cluster": 2,
+        "cluster_name": "유형2",
+        "mean_price_per_m2": 604.9158431796582,
+        "mean_jeonse_ratio": 0.7397368504887464,
+        "mean_trade_cnt": 176.60915492957747,
+        "return_volatility": 5.255648471752926,
+        "district_count": 12
+      },
+      {
+        "cluster": 3,
+        "cluster_name": "유형3",
+        "mean_price_per_m2": 1123.0179479546287,
+        "mean_jeonse_ratio": 0.5647755359090798,
+        "mean_trade_cnt": 152.15140845070422,
+        "return_volatility": 11.27589954714363,
+        "district_count": 4
+      }
+    ],
+    "feature_rows": [
+      {
+        "gu_code": "11110",
+        "gu": "종로구",
+        "valid_price_months": 67,
+        "adjacent_returns": 65,
+        "mean_price_per_m2": 692.0770078517635,
+        "mean_jeonse_ratio": 0.7788001079346397,
+        "mean_trade_cnt": 24.281690140845072,
+        "return_volatility": 10.148435725978638
+      },
+      {
+        "gu_code": "11140",
+        "gu": "중구",
+        "valid_price_months": 70,
+        "adjacent_returns": 68,
+        "mean_price_per_m2": 740.8670561882493,
+        "mean_jeonse_ratio": 0.7577449461193917,
+        "mean_trade_cnt": 41.54929577464789,
+        "return_volatility": 4.896637431579285
+      },
+      {
+        "gu_code": "11170",
+        "gu": "용산구",
+        "valid_price_months": 70,
+        "adjacent_returns": 68,
+        "mean_price_per_m2": 894.8663011557467,
+        "mean_jeonse_ratio": 0.5985908554229796,
+        "mean_trade_cnt": 51.19718309859155,
+        "return_volatility": 11.991338589025068
+      },
+      {
+        "gu_code": "11200",
+        "gu": "성동구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 782.3915454258408,
+        "mean_jeonse_ratio": 0.7159746867739697,
+        "mean_trade_cnt": 145.8450704225352,
+        "return_volatility": 5.422690032083656
+      },
+      {
+        "gu_code": "11215",
+        "gu": "광진구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 801.7336185623329,
+        "mean_jeonse_ratio": 0.710841198986882,
+        "mean_trade_cnt": 88.91549295774648,
+        "return_volatility": 6.213937287446844
+      },
+      {
+        "gu_code": "11230",
+        "gu": "동대문구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 554.2051089184755,
+        "mean_jeonse_ratio": 0.7678309229566614,
+        "mean_trade_cnt": 128.4788732394366,
+        "return_volatility": 4.061150301950368
+      },
+      {
+        "gu_code": "11260",
+        "gu": "중랑구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 470.0988105000797,
+        "mean_jeonse_ratio": 0.7768450471222341,
+        "mean_trade_cnt": 119.52112676056338,
+        "return_volatility": 3.3640112970479916
+      },
+      {
+        "gu_code": "11290",
+        "gu": "성북구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 551.372403784272,
+        "mean_jeonse_ratio": 0.7739675233950623,
+        "mean_trade_cnt": 178.50704225352112,
+        "return_volatility": 2.9933215871913355
+      },
+      {
+        "gu_code": "11305",
+        "gu": "강북구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 472.1427231568365,
+        "mean_jeonse_ratio": 0.7624938838456556,
+        "mean_trade_cnt": 78.91549295774648,
+        "return_volatility": 3.910643475197213
+      },
+      {
+        "gu_code": "11320",
+        "gu": "도봉구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 408.7859949765609,
+        "mean_jeonse_ratio": 0.7684511908114372,
+        "mean_trade_cnt": 166.67605633802816,
+        "return_volatility": 3.4723456029505475
+      },
+      {
+        "gu_code": "11350",
+        "gu": "노원구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 506.36844855460964,
+        "mean_jeonse_ratio": 0.7406055414876163,
+        "mean_trade_cnt": 240.7887323943662,
+        "return_volatility": 3.4037500639330784
+      },
+      {
+        "gu_code": "11380",
+        "gu": "은평구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 498.3495963585461,
+        "mean_jeonse_ratio": 0.7127528717886698,
+        "mean_trade_cnt": 132.42253521126761,
+        "return_volatility": 6.1532940293563065
+      },
+      {
+        "gu_code": "11410",
+        "gu": "서대문구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 589.169939574545,
+        "mean_jeonse_ratio": 0.7809865426868242,
+        "mean_trade_cnt": 121.92957746478874,
+        "return_volatility": 6.638091686177312
+      },
+      {
+        "gu_code": "11440",
+        "gu": "마포구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 768.5738543816641,
+        "mean_jeonse_ratio": 0.7286496631957449,
+        "mean_trade_cnt": 135.09859154929578,
+        "return_volatility": 5.226632427577356
+      },
+      {
+        "gu_code": "11470",
+        "gu": "양천구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 618.6277313382215,
+        "mean_jeonse_ratio": 0.8392177437294359,
+        "mean_trade_cnt": 185.91549295774647,
+        "return_volatility": 12.28723102979876
+      },
+      {
+        "gu_code": "11500",
+        "gu": "강서구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 566.1812535611141,
+        "mean_jeonse_ratio": 0.7262829145651828,
+        "mean_trade_cnt": 212.18309859154928,
+        "return_volatility": 5.15963939555294
+      },
+      {
+        "gu_code": "11530",
+        "gu": "구로구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 515.1120495688837,
+        "mean_jeonse_ratio": 0.7329470830985326,
+        "mean_trade_cnt": 195.80281690140845,
+        "return_volatility": 3.6638972581063616
+      },
+      {
+        "gu_code": "11545",
+        "gu": "금천구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 436.8729190640872,
+        "mean_jeonse_ratio": 0.7732149847392533,
+        "mean_trade_cnt": 56.57746478873239,
+        "return_volatility": 4.631132786857769
+      },
+      {
+        "gu_code": "11560",
+        "gu": "영등포구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 647.7924185372777,
+        "mean_jeonse_ratio": 0.7012842828273628,
+        "mean_trade_cnt": 154.50704225352112,
+        "return_volatility": 4.8561370502460965
+      },
+      {
+        "gu_code": "11590",
+        "gu": "동작구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 749.4144931656842,
+        "mean_jeonse_ratio": 0.7234653358840566,
+        "mean_trade_cnt": 160.32394366197184,
+        "return_volatility": 4.869022106413108
+      },
+      {
+        "gu_code": "11620",
+        "gu": "관악구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 555.1737562813786,
+        "mean_jeonse_ratio": 0.7626105370873709,
+        "mean_trade_cnt": 109.25352112676056,
+        "return_volatility": 3.1713332401878573
+      },
+      {
+        "gu_code": "11650",
+        "gu": "서초구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 1227.9733743743884,
+        "mean_jeonse_ratio": 0.5616570495587541,
+        "mean_trade_cnt": 140.04225352112675,
+        "return_volatility": 11.164833419022946
+      },
+      {
+        "gu_code": "11680",
+        "gu": "강남구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 1406.5233225030793,
+        "mean_jeonse_ratio": 0.4913694331441161,
+        "mean_trade_cnt": 159.08450704225353,
+        "return_volatility": 7.815190720789665
+      },
+      {
+        "gu_code": "11710",
+        "gu": "송파구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 962.7087937853003,
+        "mean_jeonse_ratio": 0.6074848055104697,
+        "mean_trade_cnt": 258.28169014084506,
+        "return_volatility": 14.13223545973684
+      },
+      {
+        "gu_code": "11740",
+        "gu": "강동구",
+        "valid_price_months": 71,
+        "adjacent_returns": 70,
+        "mean_price_per_m2": 646.0203285032231,
+        "mean_jeonse_ratio": 0.7132433683078864,
+        "mean_trade_cnt": 211.2394366197183,
+        "return_volatility": 5.559821077825577
+      }
+    ],
+    "feature_digest_sha256": "04269070b585b75d8c2126a2fcf4be0217512257ddc4fd71d0aecf7d4167be5f",
+    "cluster_numbering": "표준화 면적당 가격 중심이 낮은 순서로 유형1부터 번호 부여",
+    "cluster_label_mapping": {
+      "1": 1,
+      "0": 2,
+      "2": 3
+    }
+  },
+  "segment_errors": [
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 50.06094349404915,
+      "rmse_pp": 53.73284748258817
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 50.02584070292129,
+      "rmse_pp": 54.12043469492386
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 36.64700241335712,
+      "rmse_pp": 41.35090036903955
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 47.673393656260345,
+      "rmse_pp": 51.748064585790445
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 48.357442888236584,
+      "rmse_pp": 52.75719876856376
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 35.44662468912307,
+      "rmse_pp": 39.718308546238944
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "XGBoost",
+      "feature_group": "B2",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 46.738474102495445,
+      "rmse_pp": 50.86603638774251
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "XGBoost",
+      "feature_group": "B2",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 47.24292495684165,
+      "rmse_pp": 51.69669487233919
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "XGBoost",
+      "feature_group": "B2",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 35.99963474083702,
+      "rmse_pp": 40.27423672368678
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 21.09731478266269,
+      "rmse_pp": 27.37126868331141
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 19.80799456762128,
+      "rmse_pp": 25.805071891290865
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 18.61287704829059,
+      "rmse_pp": 22.711639905001178
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 24.257362089276885,
+      "rmse_pp": 28.11220005194298
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 22.499879228982152,
+      "rmse_pp": 26.049971006679016
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 23.405463109819728,
+      "rmse_pp": 27.87483866779968
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 53.79099825644793,
+      "rmse_pp": 57.44897209333843
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 51.95934837926842,
+      "rmse_pp": 56.11167321252255
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 43.08754330066868,
+      "rmse_pp": 47.68368214678021
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 53.04084673746186,
+      "rmse_pp": 56.661405614838
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 51.32646426669515,
+      "rmse_pp": 55.44268693774128
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 42.38151621559989,
+      "rmse_pp": 46.99837214228928
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "랜덤포레스트",
+      "feature_group": "B2",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 53.1662596679572,
+      "rmse_pp": 56.87870173366464
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "랜덤포레스트",
+      "feature_group": "B2",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 51.46971268633276,
+      "rmse_pp": 55.71332487116397
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "랜덤포레스트",
+      "feature_group": "B2",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 42.68384306047783,
+      "rmse_pp": 47.402610504842116
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 19.248712948504355,
+      "rmse_pp": 26.419696387443956
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 18.373714336850153,
+      "rmse_pp": 24.599249069686838
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 20.527143820190485,
+      "rmse_pp": 25.410863190755418
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 61.097843614937844,
+      "rmse_pp": 65.97426393242571
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 61.850968984411246,
+      "rmse_pp": 67.32348865061522
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 74.71070978502847,
+      "rmse_pp": 79.77601659862054
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 60.806375456757685,
+      "rmse_pp": 65.51780286480518
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 60.83957985282709,
+      "rmse_pp": 66.33001281803341
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 73.9857822706757,
+      "rmse_pp": 78.83220552776982
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "선형회귀",
+      "feature_group": "B2",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 60.85715466674415,
+      "rmse_pp": 65.64224519849985
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "선형회귀",
+      "feature_group": "B2",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 60.83107480587147,
+      "rmse_pp": 66.57488519579485
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "선형회귀",
+      "feature_group": "B2",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 71.48340655850546,
+      "rmse_pp": 76.79195097119096
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 23.292201534093874,
+      "rmse_pp": 30.078754186552576
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 23.58987326877471,
+      "rmse_pp": 29.6421440775876
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 53.75999728284916,
+      "rmse_pp": 60.43542082174948
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형1",
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "rows": 233,
+      "months": 34,
+      "mae_pp": 30.91027152669358,
+      "rmse_pp": 39.369603644961
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형2",
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "rows": 395,
+      "months": 34,
+      "mae_pp": 29.287734661650376,
+      "rmse_pp": 37.36206467252031
+    },
+    {
+      "dimension": "cluster_name",
+      "segment": "유형3",
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "rows": 120,
+      "months": 34,
+      "mae_pp": 32.440515386220675,
+      "rmse_pp": 44.063270907002696
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 60.5866689797135,
+      "rmse_pp": 62.99280766086112
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 46.41885892477239,
+      "rmse_pp": 50.19846861719339
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 35.00957400670997,
+      "rmse_pp": 39.15344378122007
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 59.838445217511435,
+      "rmse_pp": 62.27845399996489
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 43.90893853891574,
+      "rmse_pp": 47.882665497084055
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 32.90482827773565,
+      "rmse_pp": 37.04043366965832
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "XGBoost",
+      "feature_group": "B2",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 58.73158425807848,
+      "rmse_pp": 61.20029478623174
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "XGBoost",
+      "feature_group": "B2",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 43.247472396085556,
+      "rmse_pp": 47.24794081866258
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "XGBoost",
+      "feature_group": "B2",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 32.303812694707915,
+      "rmse_pp": 36.45018546309766
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 34.53333066909284,
+      "rmse_pp": 39.11947801290781
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 13.56777333992877,
+      "rmse_pp": 16.38209428141219
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 11.975217756792892,
+      "rmse_pp": 14.574423215629471
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 32.393317682895635,
+      "rmse_pp": 35.2703393085192
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 20.351151079378653,
+      "rmse_pp": 23.5708343604228
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 16.346554158744308,
+      "rmse_pp": 19.146589450014336
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 61.29001828900818,
+      "rmse_pp": 63.86120775377356
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 51.91145396718536,
+      "rmse_pp": 55.81459863037757
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 37.99210472804934,
+      "rmse_pp": 42.045688829840145
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 60.80327740326196,
+      "rmse_pp": 63.34643194249596
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 50.98781731152131,
+      "rmse_pp": 54.85849333019237
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 37.42208568213875,
+      "rmse_pp": 41.40979286606039
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "랜덤포레스트",
+      "feature_group": "B2",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 60.57455268221425,
+      "rmse_pp": 63.259862357043815
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "랜덤포레스트",
+      "feature_group": "B2",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 51.82373167908442,
+      "rmse_pp": 55.77792831564455
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "랜덤포레스트",
+      "feature_group": "B2",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 37.1035542545281,
+      "rmse_pp": 41.12584870575269
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 34.152420265918614,
+      "rmse_pp": 38.74864991622537
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 12.300953424542948,
+      "rmse_pp": 15.75163156375916
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 10.527032534321144,
+      "rmse_pp": 13.321048233955949
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 82.5464839727871,
+      "rmse_pp": 83.9841605594371
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 69.48625068333115,
+      "rmse_pp": 73.04703709706217
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 33.33162190337189,
+      "rmse_pp": 35.91920047733559
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 81.40719563283332,
+      "rmse_pp": 82.99637749412467
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 68.28431193902009,
+      "rmse_pp": 71.86275765135917
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 33.70497546393516,
+      "rmse_pp": 36.346981412071266
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "선형회귀",
+      "feature_group": "B2",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 79.92942726977542,
+      "rmse_pp": 81.91659878078806
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "선형회귀",
+      "feature_group": "B2",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 69.11495821827945,
+      "rmse_pp": 72.66413718728893
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "선형회귀",
+      "feature_group": "B2",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 32.88362921708438,
+      "rmse_pp": 35.5770433690106
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 45.67726328266727,
+      "rmse_pp": 51.797429547385605
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 20.923204990526173,
+      "rmse_pp": 26.9014768664114
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 18.321419821968735,
+      "rmse_pp": 24.368786896989356
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2022",
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "rows": 246,
+      "months": 12,
+      "mae_pp": 44.58639939128104,
+      "rmse_pp": 54.73743255130678
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2023",
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "rows": 293,
+      "months": 12,
+      "mae_pp": 22.24871170424651,
+      "rmse_pp": 27.697783513031926
+    },
+    {
+      "dimension": "origin_year",
+      "segment": "2024",
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "rows": 209,
+      "months": 10,
+      "mae_pp": 24.767863750328328,
+      "rmse_pp": 29.64532616770712
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 44.03551792966533,
+      "rmse_pp": 48.80044811687717
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "XGBoost",
+      "feature_group": "B0",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 58.17022278251113,
+      "rmse_pp": 60.201701798857414
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 41.891306076720554,
+      "rmse_pp": 46.93632219998312
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "XGBoost",
+      "feature_group": "B1",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 57.22458392020046,
+      "rmse_pp": 59.16980362025321
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "XGBoost",
+      "feature_group": "B2",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 41.20162523069966,
+      "rmse_pp": 46.26326027638523
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "XGBoost",
+      "feature_group": "B2",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 56.16319542761623,
+      "rmse_pp": 58.10885279539815
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 12.853124312182967,
+      "rmse_pp": 15.853354508594636
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "XGBoost",
+      "feature_group": "S0",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 39.12391087518699,
+      "rmse_pp": 42.16953071071103
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 16.393307542893755,
+      "rmse_pp": 18.466883336976732
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "과거 평균",
+      "feature_group": "baseline",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 41.32408790241975,
+      "rmse_pp": 42.003097550600486
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 47.88763986253616,
+      "rmse_pp": 52.645927148080595
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "랜덤포레스트",
+      "feature_group": "B0",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 59.690560364823334,
+      "rmse_pp": 61.745683146860515
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 47.085278749916554,
+      "rmse_pp": 51.787021541720115
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "랜덤포레스트",
+      "feature_group": "B1",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 59.33265186809106,
+      "rmse_pp": 61.37108105641739
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "랜덤포레스트",
+      "feature_group": "B2",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 47.362534185844666,
+      "rmse_pp": 52.19305982131707
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "랜덤포레스트",
+      "feature_group": "B2",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 59.19175286222212,
+      "rmse_pp": 61.340840101575125
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 11.057357947293852,
+      "rmse_pp": 14.183771613391913
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "랜덤포레스트",
+      "feature_group": "S0",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 40.150106937021214,
+      "rmse_pp": 42.57067623130364
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 57.08409056357847,
+      "rmse_pp": 62.96541448798687
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "선형회귀",
+      "feature_group": "B0",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 81.267010876175,
+      "rmse_pp": 83.17872095422078
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 56.496466276427704,
+      "rmse_pp": 62.271762091223955
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "선형회귀",
+      "feature_group": "B1",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 80.11635167350812,
+      "rmse_pp": 82.0770633433522
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "선형회귀",
+      "feature_group": "B2",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 56.8703971764297,
+      "rmse_pp": 63.003856605419074
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "선형회귀",
+      "feature_group": "B2",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 77.68874661134076,
+      "rmse_pp": 79.91845925037767
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 18.755835286960618,
+      "rmse_pp": 23.66634310342155
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "선형회귀",
+      "feature_group": "S0",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 53.887785178652976,
+      "rmse_pp": 58.220024061423594
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 비하락",
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "rows": 544,
+      "months": 34,
+      "mae_pp": 23.73155821626511,
+      "rmse_pp": 28.75631600029211
+    },
+    {
+      "dimension": "realized_regime",
+      "segment": "실현 하락",
+      "model": "직전 변동률 지속",
+      "feature_group": "baseline",
+      "rows": 204,
+      "months": 32,
+      "mae_pp": 47.81197369494983,
+      "rmse_pp": 58.396589187749925
+    }
+  ],
+  "news_hypothesis": {
+    "unit": "one Seoul-average observation per calendar month",
+    "horizon_months": 24,
+    "available_months": 130,
+    "eligible_calendar_months": 130,
+    "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
+    "measurement": "declared news direction measure; lexicon proxy is unvalidated",
+    "causal": false,
+    "status": "computed_exploratory_proxy",
+    "positive_months": 102,
+    "negative_months": 28,
+    "positive_mean_pct": 20.45422771867216,
+    "negative_mean_pct": 26.527975061468773,
+    "difference_pp": -6.0737473427966115,
+    "cohens_d": -0.3467964660574589,
+    "welch_p_naive": 0.1865931688643703,
+    "welch_ci_95_naive": [
+      -15.227024897466398,
+      3.079530211873175
+    ],
+    "levene_p_naive": 0.01231932222087488,
+    "mann_whitney_p_naive": 0.3486095294925158,
+    "shapiro_positive_p_naive": 0.26998892474168035,
+    "shapiro_negative_p_naive": 0.13523503203789028,
+    "qq_points": [
+      {
+        "group": "positive",
+        "theoretical": -2.4691076612984304,
+        "observed_return_pct": -10.684815256278917
+      },
+      {
+        "group": "positive",
+        "theoretical": -2.133636303183836,
+        "observed_return_pct": -10.010229872702343
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.939746611280919,
+        "observed_return_pct": -9.576665593260433
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.7994443471714558,
+        "observed_return_pct": -6.667280183628139
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.6876088051377296,
+        "observed_return_pct": -6.554846427185088
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.5936061512969015,
+        "observed_return_pct": -5.6784565338878
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.511888602981603,
+        "observed_return_pct": -3.5417637854600224
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.4391778765670202,
+        "observed_return_pct": -3.1214970682214753
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.3733677191703542,
+        "observed_return_pct": -2.229440590730946
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.3130206560881166,
+        "observed_return_pct": -1.967992058719569
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.2571096980860736,
+        "observed_return_pct": -1.9585984480700742
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.2048742674019208,
+        "observed_return_pct": -1.1881303894828203
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.1557345000704022,
+        "observed_return_pct": -1.1673961580901042
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.1092375912176122,
+        "observed_return_pct": -0.27977991256394724
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.0650227653533502,
+        "observed_return_pct": 0.5871971576763989
+      },
+      {
+        "group": "positive",
+        "theoretical": -1.0227975939093952,
+        "observed_return_pct": 0.9765092478463038
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.9823215037918154,
+        "observed_return_pct": 1.8529551355622738
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.9433939982356898,
+        "observed_return_pct": 2.2412247550297852
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.9058460560006999,
+        "observed_return_pct": 3.4446977670606507
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.8695337287847541,
+        "observed_return_pct": 5.145563321733912
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.8343332928882776,
+        "observed_return_pct": 7.463257590023436
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.800137521494449,
+        "observed_return_pct": 9.702965168683564
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.7668527791187786,
+        "observed_return_pct": 10.249185305882852
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.7343967287735086,
+        "observed_return_pct": 10.374322116559515
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.7026965022423597,
+        "observed_return_pct": 10.535959499315318
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.6716872248966071,
+        "observed_return_pct": 11.247095847628772
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.6413108151152277,
+        "observed_return_pct": 11.279522660473859
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.6115149986696995,
+        "observed_return_pct": 11.789966202746857
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.5822524930346067,
+        "observed_return_pct": 12.134904405222324
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.5534803272288271,
+        "observed_return_pct": 12.971431510039627
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.5251592706470728,
+        "observed_return_pct": 13.44495413896088
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.4972533502047089,
+        "observed_return_pct": 13.805567020327778
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.46972943954138296,
+        "observed_return_pct": 14.015048647281922
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.4425569073976147,
+        "observed_return_pct": 14.049178588266502
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.41570731486764473,
+        "observed_return_pct": 14.292530993818616
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.38915415323861646,
+        "observed_return_pct": 15.383774807741068
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.36287261569376694,
+        "observed_return_pct": 15.432049826139895
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.3368393973906637,
+        "observed_return_pct": 15.785957282951587
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.3110325194024149,
+        "observed_return_pct": 15.845208505347369
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.28543117278822244,
+        "observed_return_pct": 16.197322343829875
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.2600155796833624,
+        "observed_return_pct": 16.267698790718836
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.23476686880084724,
+        "observed_return_pct": 16.674666329472153
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.20966696314297065,
+        "observed_return_pct": 16.91367469799911
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.1846984780501551,
+        "observed_return_pct": 17.276045192147432
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.15984462798208496,
+        "observed_return_pct": 17.340923499182523
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.13508914064369346,
+        "observed_return_pct": 17.40947280616898
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.11041617724532642,
+        "observed_return_pct": 17.45290066027694
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.085810257829423,
+        "observed_return_pct": 17.669544426402688
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.06125619071089924,
+        "observed_return_pct": 17.730586818549273
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.03673900516940814,
+        "observed_return_pct": 18.18715163600564
+      },
+      {
+        "group": "positive",
+        "theoretical": -0.012243886602098337,
+        "observed_return_pct": 18.19665134401131
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.012243886602098337,
+        "observed_return_pct": 18.582409036374724
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.036739005169408,
+        "observed_return_pct": 18.76880348579734
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.06125619071089924,
+        "observed_return_pct": 19.55129253474196
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.085810257829423,
+        "observed_return_pct": 20.366030456602488
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.11041617724532628,
+        "observed_return_pct": 20.852952258368727
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.13508914064369346,
+        "observed_return_pct": 21.177619512773063
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.15984462798208496,
+        "observed_return_pct": 21.232520511881233
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.18469847805015496,
+        "observed_return_pct": 22.647115965569075
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.20966696314297065,
+        "observed_return_pct": 22.687283878913387
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.23476686880084724,
+        "observed_return_pct": 23.165132221034284
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.26001557968336225,
+        "observed_return_pct": 23.22261167823964
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.28543117278822255,
+        "observed_return_pct": 23.45457713948971
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.3110325194024149,
+        "observed_return_pct": 24.862709269841147
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.3368393973906639,
+        "observed_return_pct": 25.059386940665632
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.3628726156937671,
+        "observed_return_pct": 25.665376911791526
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.3891541532386168,
+        "observed_return_pct": 25.88456392574139
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.4157073148676449,
+        "observed_return_pct": 27.09119335192916
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.44255690739761494,
+        "observed_return_pct": 27.097362339171852
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.46972943954138335,
+        "observed_return_pct": 27.668136280066946
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.4972533502047093,
+        "observed_return_pct": 27.979526633280116
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.5251592706470729,
+        "observed_return_pct": 28.466089517695355
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.5534803272288276,
+        "observed_return_pct": 28.745612172358427
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.582252493034607,
+        "observed_return_pct": 28.91494797411174
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.6115149986696997,
+        "observed_return_pct": 29.73045070061744
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.6413108151152281,
+        "observed_return_pct": 30.22566172947562
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.6716872248966075,
+        "observed_return_pct": 31.458288381907686
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.70269650224236,
+        "observed_return_pct": 32.52565890607787
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.7343967287735089,
+        "observed_return_pct": 32.97071117243837
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.766852779118779,
+        "observed_return_pct": 34.08539740816575
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.8001375214944495,
+        "observed_return_pct": 34.3900176698938
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.8343332928882782,
+        "observed_return_pct": 35.45373208610457
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.8695337287847544,
+        "observed_return_pct": 35.75782333173533
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.9058460560007003,
+        "observed_return_pct": 36.37875003333599
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.9433939982356905,
+        "observed_return_pct": 37.010848456265244
+      },
+      {
+        "group": "positive",
+        "theoretical": 0.9823215037918158,
+        "observed_return_pct": 38.37746040307395
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.0227975939093954,
+        "observed_return_pct": 38.748711046326996
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.0650227653533502,
+        "observed_return_pct": 38.95247415718381
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.1092375912176127,
+        "observed_return_pct": 40.180026757527834
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.1557345000704022,
+        "observed_return_pct": 41.453826035489755
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.2048742674019208,
+        "observed_return_pct": 42.052374677258484
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.2571096980860743,
+        "observed_return_pct": 42.72315820227271
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.3130206560881166,
+        "observed_return_pct": 43.081583285970055
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.3733677191703548,
+        "observed_return_pct": 43.70946275025755
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.4391778765670213,
+        "observed_return_pct": 44.63657418772904
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.5118886029816037,
+        "observed_return_pct": 44.700881301398574
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.5936061512969015,
+        "observed_return_pct": 44.78927231127145
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.6876088051377307,
+        "observed_return_pct": 44.811187911556054
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.7994443471714567,
+        "observed_return_pct": 47.88288450800062
+      },
+      {
+        "group": "positive",
+        "theoretical": 1.9397466112809194,
+        "observed_return_pct": 52.95732231489185
+      },
+      {
+        "group": "positive",
+        "theoretical": 2.133636303183839,
+        "observed_return_pct": 56.74198920348358
+      },
+      {
+        "group": "positive",
+        "theoretical": 2.4691076612984304,
+        "observed_return_pct": 60.66067060960716
+      },
+      {
+        "group": "negative",
+        "theoretical": -1.9694388697411882,
+        "observed_return_pct": -14.230949512989701
+      },
+      {
+        "group": "negative",
+        "theoretical": -1.5605408809491075,
+        "observed_return_pct": -4.660898147876303
+      },
+      {
+        "group": "negative",
+        "theoretical": -1.313122872750191,
+        "observed_return_pct": 1.908690672251697
+      },
+      {
+        "group": "negative",
+        "theoretical": -1.1272164470487853,
+        "observed_return_pct": 6.21519435968738
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.973790826298299,
+        "observed_return_pct": 6.341063361875272
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.8404255303026613,
+        "observed_return_pct": 8.239058116905815
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.7205616271543175,
+        "observed_return_pct": 9.02773861782759
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.6102613418323052,
+        "observed_return_pct": 9.271222737313428
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.5069382711502152,
+        "observed_return_pct": 11.18993702919821
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.40877122030152263,
+        "observed_return_pct": 12.366398872667203
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.31440034681718065,
+        "observed_return_pct": 14.471892911629864
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.22275470371722803,
+        "observed_return_pct": 16.738318191255242
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.13294629459179247,
+        "observed_return_pct": 17.268901789668437
+      },
+      {
+        "group": "negative",
+        "theoretical": -0.044199620342811725,
+        "observed_return_pct": 19.723238339810404
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.04419962034281159,
+        "observed_return_pct": 25.451701093063026
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.13294629459179233,
+        "observed_return_pct": 26.855595429451494
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.22275470371722816,
+        "observed_return_pct": 27.590618228320555
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.31440034681718076,
+        "observed_return_pct": 28.734619160938465
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.4087712203015228,
+        "observed_return_pct": 30.687653546989722
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.5069382711502154,
+        "observed_return_pct": 40.13421122127361
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.6102613418323055,
+        "observed_return_pct": 44.940400457746534
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.7205616271543179,
+        "observed_return_pct": 45.494256229631866
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.8404255303026618,
+        "observed_return_pct": 52.970708315980346
+      },
+      {
+        "group": "negative",
+        "theoretical": 0.9737908262982996,
+        "observed_return_pct": 56.94468974099016
+      },
+      {
+        "group": "negative",
+        "theoretical": 1.1272164470487858,
+        "observed_return_pct": 59.449844430057695
+      },
+      {
+        "group": "negative",
+        "theoretical": 1.3131228727501916,
+        "observed_return_pct": 60.65699234400512
+      },
+      {
+        "group": "negative",
+        "theoretical": 1.5605408809491086,
+        "observed_return_pct": 63.8188055560371
+      },
+      {
+        "group": "negative",
+        "theoretical": 1.9694388697411882,
+        "observed_return_pct": 65.18339862741533
+      }
+    ],
+    "block_months": 24,
+    "effective_nonoverlap_blocks": 5,
+    "valid_bootstrap_draws": 2000,
+    "block_ci_95": [
+      -20.963513957226045,
+      4.949566224530531
+    ],
+    "note": "방향 지수에 대한 탐색 연관성입니다. 미보정 p값·CI는 시계열 독립성을 만족하지 않으며, 월 블록 CI도 적은 블록과 논조 측정 오차에 민감합니다. 인과 효과나 검증된 감성 분류 성능이 아닙니다."
+  },
+  "news_model_gain": {
+    "status": "computed",
+    "comparisons": [
+      {
+        "model": "XGBoost",
+        "feature_group": "B1",
+        "reference_group": "B0",
+        "paired_rows": 748,
+        "mean_error_difference_pp": -1.7830259636179606,
+        "interpretation": "negative_favors_added_news",
+        "months": 34,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 1,
+        "repetitions": 2000,
+        "ci_95": null,
+        "missing_calendar_months": 0,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+        "model": "XGBoost",
+        "feature_group": "B2",
+        "reference_group": "B0",
+        "paired_rows": 748,
+        "mean_error_difference_pp": -2.5388180948550643,
+        "interpretation": "negative_favors_added_news",
+        "months": 34,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 1,
+        "repetitions": 2000,
+        "ci_95": null,
+        "missing_calendar_months": 0,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+        "model": "랜덤포레스트",
+        "feature_group": "B1",
+        "reference_group": "B0",
+        "paired_rows": 748,
+        "mean_error_difference_pp": -0.6684905974834638,
+        "interpretation": "negative_favors_added_news",
+        "months": 34,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 1,
+        "repetitions": 2000,
+        "ci_95": null,
+        "missing_calendar_months": 0,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+        "model": "랜덤포레스트",
+        "feature_group": "B2",
+        "reference_group": "B0",
+        "paired_rows": 748,
+        "mean_error_difference_pp": -0.5028833242751122,
+        "interpretation": "negative_favors_added_news",
+        "months": 34,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 1,
+        "repetitions": 2000,
+        "ci_95": null,
+        "missing_calendar_months": 0,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+        "model": "선형회귀",
+        "feature_group": "B1",
+        "reference_group": "B0",
+        "paired_rows": 748,
+        "mean_error_difference_pp": -0.6779794404459656,
+        "interpretation": "negative_favors_added_news",
+        "months": 34,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 1,
+        "repetitions": 2000,
+        "ci_95": null,
+        "missing_calendar_months": 0,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      },
+      {
+        "model": "선형회귀",
+        "feature_group": "B2",
+        "reference_group": "B0",
+        "paired_rows": 748,
+        "mean_error_difference_pp": -1.046173871323951,
+        "interpretation": "negative_favors_added_news",
+        "months": 34,
+        "block_months": 24,
+        "effective_nonoverlap_blocks": 1,
+        "repetitions": 2000,
+        "ci_95": null,
+        "missing_calendar_months": 0,
+        "status": "insufficient_blocks",
+        "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+      }
+    ]
+  },
+  "news_topics": {
+    "status": "ok",
+    "training_end": "2019-11",
+    "training_articles": 20000,
+    "eligible_training_articles": 149497,
+    "sampling": "month-stratified, fixed seed; capped at 20,000 by default",
+    "max_training_articles": 20000,
+    "lda_settings": {
+      "max_iter": 15,
+      "max_doc_update_iter": 20
+    },
+    "training_start_actual": "2014-01",
+    "training_end_actual": "2019-11",
+    "vocabulary_size": 6367,
+    "total_articles_transformed": 415685,
+    "seed": 42,
+    "n_topics": 3,
+    "text_processor": "Kiwi 0.25.1: nouns, verbs, adjectives",
+    "tfidf_terms": [
+      {
+        "term": "분양",
+        "weight": 0.0289649045536589
+      },
+      {
+        "term": "전세",
+        "weight": 0.01948242680062471
+      },
+      {
+        "term": "상승",
+        "weight": 0.01914959603193176
+      },
+      {
+        "term": "강남",
+        "weight": 0.018581364614888376
+      },
+      {
+        "term": "시장",
+        "weight": 0.018237220555050053
+      },
+      {
+        "term": "집값",
+        "weight": 0.01700163733133224
+      },
+      {
+        "term": "매매",
+        "weight": 0.016863930348612235
+      },
+      {
+        "term": "건축",
+        "weight": 0.014502419695490562
+      },
+      {
+        "term": "가격",
+        "weight": 0.01266765777141011
+      },
+      {
+        "term": "전국",
+        "weight": 0.01170881043152419
+      },
+      {
+        "term": "가구",
+        "weight": 0.011581506927159226
+      },
+      {
+        "term": "하락",
+        "weight": 0.011433917475965068
+      },
+      {
+        "term": "대출",
+        "weight": 0.011199810944547021
+      },
+      {
+        "term": "수도",
+        "weight": 0.01104209049364649
+      },
+      {
+        "term": "오르",
+        "weight": 0.011035141515682216
+      }
+    ],
+    "topics": [
+      {
+        "topic": 1,
+        "terms": [
+          "상승",
+          "매매",
+          "가격",
+          "전세",
+          "집값",
+          "대출",
+          "전국",
+          "하락",
+          "오르",
+          "강남"
+        ]
+      },
+      {
+        "topic": 2,
+        "terms": [
+          "분양",
+          "가구",
+          "공급",
+          "전세",
+          "도시",
+          "단지",
+          "시장",
+          "청약",
+          "임대",
+          "상한"
+        ]
+      },
+      {
+        "topic": 3,
+        "terms": [
+          "대책",
+          "시장",
+          "강남",
+          "공시",
+          "정부",
+          "투자",
+          "단독",
+          "집값",
+          "건축",
+          "거래"
+        ]
+      }
+    ],
+    "monthly_topic_shares": [
+      {
+        "month": "2014-01",
+        "topic_1_share": 0.382665787080175,
+        "topic_2_share": 0.35168331717649187,
+        "topic_3_share": 0.2656508957433331
+      },
+      {
+        "month": "2014-02",
+        "topic_1_share": 0.35050361578523664,
+        "topic_2_share": 0.3888432027330835,
+        "topic_3_share": 0.2606531814816799
+      },
+      {
+        "month": "2014-03",
+        "topic_1_share": 0.3373405865034458,
+        "topic_2_share": 0.3671162051909335,
+        "topic_3_share": 0.29554320830562075
+      },
+      {
+        "month": "2014-04",
+        "topic_1_share": 0.3388930228676822,
+        "topic_2_share": 0.3946099466687127,
+        "topic_3_share": 0.2664970304636052
+      },
+      {
+        "month": "2014-05",
+        "topic_1_share": 0.34901970460183407,
+        "topic_2_share": 0.39462517414577275,
+        "topic_3_share": 0.2563551212523932
+      },
+      {
+        "month": "2014-06",
+        "topic_1_share": 0.33371938237844556,
+        "topic_2_share": 0.359232804199537,
+        "topic_3_share": 0.30704781342201737
+      },
+      {
+        "month": "2014-07",
+        "topic_1_share": 0.34542278530339265,
+        "topic_2_share": 0.3730799142707153,
+        "topic_3_share": 0.281497300425892
+      },
+      {
+        "month": "2014-08",
+        "topic_1_share": 0.39918878792209267,
+        "topic_2_share": 0.3560299350578711,
+        "topic_3_share": 0.2447812770200362
+      },
+      {
+        "month": "2014-09",
+        "topic_1_share": 0.31217510815446214,
+        "topic_2_share": 0.3095401681879241,
+        "topic_3_share": 0.37828472365761373
+      },
+      {
+        "month": "2014-10",
+        "topic_1_share": 0.3336816638603204,
+        "topic_2_share": 0.31058343763855933,
+        "topic_3_share": 0.3557348985011202
+      },
+      {
+        "month": "2014-11",
+        "topic_1_share": 0.3322526490171885,
+        "topic_2_share": 0.31336255663125534,
+        "topic_3_share": 0.35438479435155623
+      },
+      {
+        "month": "2014-12",
+        "topic_1_share": 0.31040460872343684,
+        "topic_2_share": 0.3110291215046831,
+        "topic_3_share": 0.37856626977188007
+      },
+      {
+        "month": "2015-01",
+        "topic_1_share": 0.3159451264276419,
+        "topic_2_share": 0.3237643998336174,
+        "topic_3_share": 0.36029047373874074
+      },
+      {
+        "month": "2015-02",
+        "topic_1_share": 0.34308164488741033,
+        "topic_2_share": 0.3312712442868256,
+        "topic_3_share": 0.3256471108257641
+      },
+      {
+        "month": "2015-03",
+        "topic_1_share": 0.33313023053626595,
+        "topic_2_share": 0.33856636265094486,
+        "topic_3_share": 0.3283034068127893
+      },
+      {
+        "month": "2015-04",
+        "topic_1_share": 0.3322909010573425,
+        "topic_2_share": 0.32166859923596064,
+        "topic_3_share": 0.3460404997066968
+      },
+      {
+        "month": "2015-05",
+        "topic_1_share": 0.32281797368678095,
+        "topic_2_share": 0.34740268972668564,
+        "topic_3_share": 0.32977933658653347
+      },
+      {
+        "month": "2015-06",
+        "topic_1_share": 0.3261250607535755,
+        "topic_2_share": 0.3487034232790917,
+        "topic_3_share": 0.3251715159673328
+      },
+      {
+        "month": "2015-07",
+        "topic_1_share": 0.3884185010678044,
+        "topic_2_share": 0.38459191669359327,
+        "topic_3_share": 0.22698958223860236
+      },
+      {
+        "month": "2015-08",
+        "topic_1_share": 0.36689110799719893,
+        "topic_2_share": 0.4115214282323929,
+        "topic_3_share": 0.22158746377040817
+      },
+      {
+        "month": "2015-09",
+        "topic_1_share": 0.3394864249343689,
+        "topic_2_share": 0.42436455284141356,
+        "topic_3_share": 0.23614902222421752
+      },
+      {
+        "month": "2015-10",
+        "topic_1_share": 0.3280903862249158,
+        "topic_2_share": 0.4461642340804892,
+        "topic_3_share": 0.22574537969459502
+      },
+      {
+        "month": "2015-11",
+        "topic_1_share": 0.34139454669844177,
+        "topic_2_share": 0.4248876664579584,
+        "topic_3_share": 0.23371778684359978
+      },
+      {
+        "month": "2015-12",
+        "topic_1_share": 0.34274822605754496,
+        "topic_2_share": 0.39722721190871735,
+        "topic_3_share": 0.2600245620337377
+      },
+      {
+        "month": "2016-01",
+        "topic_1_share": 0.37767001909523645,
+        "topic_2_share": 0.36850459933343055,
+        "topic_3_share": 0.253825381571333
+      },
+      {
+        "month": "2016-02",
+        "topic_1_share": 0.39329150333224105,
+        "topic_2_share": 0.3789930140659539,
+        "topic_3_share": 0.22771548260180507
+      },
+      {
+        "month": "2016-03",
+        "topic_1_share": 0.35209372323232935,
+        "topic_2_share": 0.3679229380537761,
+        "topic_3_share": 0.2799833387138946
+      },
+      {
+        "month": "2016-04",
+        "topic_1_share": 0.36030236557854867,
+        "topic_2_share": 0.38556402806232054,
+        "topic_3_share": 0.2541336063591308
+      },
+      {
+        "month": "2016-05",
+        "topic_1_share": 0.3416119667916851,
+        "topic_2_share": 0.3606904989953999,
+        "topic_3_share": 0.297697534212915
+      },
+      {
+        "month": "2016-06",
+        "topic_1_share": 0.35524563487185107,
+        "topic_2_share": 0.3756941398045489,
+        "topic_3_share": 0.2690602253236
+      },
+      {
+        "month": "2016-07",
+        "topic_1_share": 0.37484324828841314,
+        "topic_2_share": 0.3671038191245093,
+        "topic_3_share": 0.2580529325870776
+      },
+      {
+        "month": "2016-08",
+        "topic_1_share": 0.3544967694821224,
+        "topic_2_share": 0.36852280168929274,
+        "topic_3_share": 0.27698042882858487
+      },
+      {
+        "month": "2016-09",
+        "topic_1_share": 0.36807299857754694,
+        "topic_2_share": 0.35694681794986055,
+        "topic_3_share": 0.27498018347259257
+      },
+      {
+        "month": "2016-10",
+        "topic_1_share": 0.33407124501735364,
+        "topic_2_share": 0.3318450078566045,
+        "topic_3_share": 0.3340837471260419
+      },
+      {
+        "month": "2016-11",
+        "topic_1_share": 0.31608762042615995,
+        "topic_2_share": 0.35218968476641027,
+        "topic_3_share": 0.3317226948074298
+      },
+      {
+        "month": "2016-12",
+        "topic_1_share": 0.38447621569101365,
+        "topic_2_share": 0.34129624049865953,
+        "topic_3_share": 0.27422754381032677
+      },
+      {
+        "month": "2017-01",
+        "topic_1_share": 0.42590337925072935,
+        "topic_2_share": 0.3289939520049704,
+        "topic_3_share": 0.24510266874430028
+      },
+      {
+        "month": "2017-02",
+        "topic_1_share": 0.384487828212264,
+        "topic_2_share": 0.32964357147198664,
+        "topic_3_share": 0.2858686003157493
+      },
+      {
+        "month": "2017-03",
+        "topic_1_share": 0.3530864324072162,
+        "topic_2_share": 0.3584096472761377,
+        "topic_3_share": 0.28850392031664607
+      },
+      {
+        "month": "2017-04",
+        "topic_1_share": 0.3709805619925709,
+        "topic_2_share": 0.3316380154373122,
+        "topic_3_share": 0.2973814225701169
+      },
+      {
+        "month": "2017-05",
+        "topic_1_share": 0.35988667715653755,
+        "topic_2_share": 0.3392020566831988,
+        "topic_3_share": 0.3009112661602637
+      },
+      {
+        "month": "2017-06",
+        "topic_1_share": 0.2856525958921262,
+        "topic_2_share": 0.3110441175933395,
+        "topic_3_share": 0.4033032865145343
+      },
+      {
+        "month": "2017-07",
+        "topic_1_share": 0.34423369950673866,
+        "topic_2_share": 0.3277271401913171,
+        "topic_3_share": 0.32803916030194424
+      },
+      {
+        "month": "2017-08",
+        "topic_1_share": 0.25006985650869856,
+        "topic_2_share": 0.27887476807599515,
+        "topic_3_share": 0.47105537541530623
+      },
+      {
+        "month": "2017-09",
+        "topic_1_share": 0.28921204615027374,
+        "topic_2_share": 0.33094589218373704,
+        "topic_3_share": 0.37984206166598916
+      },
+      {
+        "month": "2017-10",
+        "topic_1_share": 0.29627057863584594,
+        "topic_2_share": 0.3469225754679633,
+        "topic_3_share": 0.35680684589619077
+      },
+      {
+        "month": "2017-11",
+        "topic_1_share": 0.3370208286690085,
+        "topic_2_share": 0.34303847042824925,
+        "topic_3_share": 0.31994070090274224
+      },
+      {
+        "month": "2017-12",
+        "topic_1_share": 0.3252090425438573,
+        "topic_2_share": 0.3336030852825869,
+        "topic_3_share": 0.3411878721735559
+      },
+      {
+        "month": "2018-01",
+        "topic_1_share": 0.2960333918901587,
+        "topic_2_share": 0.26695529504474197,
+        "topic_3_share": 0.43701131306509927
+      },
+      {
+        "month": "2018-02",
+        "topic_1_share": 0.3367656632988207,
+        "topic_2_share": 0.30005307751049726,
+        "topic_3_share": 0.36318125919068206
+      },
+      {
+        "month": "2018-03",
+        "topic_1_share": 0.32822004876082655,
+        "topic_2_share": 0.33660127868989104,
+        "topic_3_share": 0.33517867254928246
+      },
+      {
+        "month": "2018-04",
+        "topic_1_share": 0.331396432561293,
+        "topic_2_share": 0.3154004087016747,
+        "topic_3_share": 0.35320315873703234
+      },
+      {
+        "month": "2018-05",
+        "topic_1_share": 0.3291508893306633,
+        "topic_2_share": 0.32162306112920397,
+        "topic_3_share": 0.34922604954013264
+      },
+      {
+        "month": "2018-06",
+        "topic_1_share": 0.33702588416235896,
+        "topic_2_share": 0.3245886119475637,
+        "topic_3_share": 0.3383855038900774
+      },
+      {
+        "month": "2018-07",
+        "topic_1_share": 0.34690318067575987,
+        "topic_2_share": 0.30102905364346333,
+        "topic_3_share": 0.3520677656807768
+      },
+      {
+        "month": "2018-08",
+        "topic_1_share": 0.33273952020042447,
+        "topic_2_share": 0.2699141631359469,
+        "topic_3_share": 0.39734631666362863
+      },
+      {
+        "month": "2018-09",
+        "topic_1_share": 0.2614886499567757,
+        "topic_2_share": 0.31055763374173845,
+        "topic_3_share": 0.4279537163014859
+      },
+      {
+        "month": "2018-10",
+        "topic_1_share": 0.32660963130099224,
+        "topic_2_share": 0.3293716385776483,
+        "topic_3_share": 0.34401873012135953
+      },
+      {
+        "month": "2018-11",
+        "topic_1_share": 0.37400358022219815,
+        "topic_2_share": 0.3292908042173353,
+        "topic_3_share": 0.29670561556046643
+      },
+      {
+        "month": "2018-12",
+        "topic_1_share": 0.348109716073636,
+        "topic_2_share": 0.3405502515682453,
+        "topic_3_share": 0.31134003235811863
+      },
+      {
+        "month": "2019-01",
+        "topic_1_share": 0.3647266888369297,
+        "topic_2_share": 0.2651090714403195,
+        "topic_3_share": 0.3701642397227508
+      },
+      {
+        "month": "2019-02",
+        "topic_1_share": 0.36715227116094057,
+        "topic_2_share": 0.3023291044114605,
+        "topic_3_share": 0.3305186244275989
+      },
+      {
+        "month": "2019-03",
+        "topic_1_share": 0.32131192005270337,
+        "topic_2_share": 0.27048547830728165,
+        "topic_3_share": 0.40820260164001493
+      },
+      {
+        "month": "2019-04",
+        "topic_1_share": 0.32891528981949214,
+        "topic_2_share": 0.3130972061813055,
+        "topic_3_share": 0.35798750399920226
+      },
+      {
+        "month": "2019-05",
+        "topic_1_share": 0.29761417343691976,
+        "topic_2_share": 0.3883648187501201,
+        "topic_3_share": 0.3140210078129602
+      },
+      {
+        "month": "2019-06",
+        "topic_1_share": 0.34394689639743614,
+        "topic_2_share": 0.35442763467078126,
+        "topic_3_share": 0.3016254689317826
+      },
+      {
+        "month": "2019-07",
+        "topic_1_share": 0.32671323762148474,
+        "topic_2_share": 0.4066832239371032,
+        "topic_3_share": 0.2666035384414121
+      },
+      {
+        "month": "2019-08",
+        "topic_1_share": 0.26631203666968795,
+        "topic_2_share": 0.4280674041091989,
+        "topic_3_share": 0.30562055922111314
+      },
+      {
+        "month": "2019-09",
+        "topic_1_share": 0.30921945621063635,
+        "topic_2_share": 0.3855412142253178,
+        "topic_3_share": 0.3052393295640458
+      },
+      {
+        "month": "2019-10",
+        "topic_1_share": 0.2865846358200724,
+        "topic_2_share": 0.39192644444004787,
+        "topic_3_share": 0.3214889197398798
+      },
+      {
+        "month": "2019-11",
+        "topic_1_share": 0.26974488655468987,
+        "topic_2_share": 0.3718488871126645,
+        "topic_3_share": 0.35840622633264557
+      },
+      {
+        "month": "2019-12",
+        "topic_1_share": 0.30185748933275286,
+        "topic_2_share": 0.26582369041295384,
+        "topic_3_share": 0.4323188202542934
+      },
+      {
+        "month": "2020-01",
+        "topic_1_share": 0.32510711706108386,
+        "topic_2_share": 0.2835890238222025,
+        "topic_3_share": 0.3913038591167136
+      },
+      {
+        "month": "2020-02",
+        "topic_1_share": 0.28325251780479144,
+        "topic_2_share": 0.323675604999193,
+        "topic_3_share": 0.39307187719601555
+      },
+      {
+        "month": "2020-03",
+        "topic_1_share": 0.33147557214222273,
+        "topic_2_share": 0.3049303901865335,
+        "topic_3_share": 0.36359403767124376
+      },
+      {
+        "month": "2020-04",
+        "topic_1_share": 0.37237393527816687,
+        "topic_2_share": 0.2935959980882508,
+        "topic_3_share": 0.3340300666335824
+      },
+      {
+        "month": "2020-05",
+        "topic_1_share": 0.31542147216386607,
+        "topic_2_share": 0.36032592715428985,
+        "topic_3_share": 0.3242526006818441
+      },
+      {
+        "month": "2020-06",
+        "topic_1_share": 0.27391847926081,
+        "topic_2_share": 0.3287946163941361,
+        "topic_3_share": 0.39728690434505376
+      },
+      {
+        "month": "2020-07",
+        "topic_1_share": 0.2286836534510865,
+        "topic_2_share": 0.30700559431541197,
+        "topic_3_share": 0.46431075223350154
+      },
+      {
+        "month": "2020-08",
+        "topic_1_share": 0.26973352354736135,
+        "topic_2_share": 0.291827254744855,
+        "topic_3_share": 0.43843922170778366
+      },
+      {
+        "month": "2020-09",
+        "topic_1_share": 0.31606144675479475,
+        "topic_2_share": 0.33439209040226664,
+        "topic_3_share": 0.3495464628429386
+      },
+      {
+        "month": "2020-10",
+        "topic_1_share": 0.28959882750423865,
+        "topic_2_share": 0.3353455524257987,
+        "topic_3_share": 0.3750556200699627
+      },
+      {
+        "month": "2020-11",
+        "topic_1_share": 0.2798226315317612,
+        "topic_2_share": 0.34088975886492234,
+        "topic_3_share": 0.3792876096033164
+      },
+      {
+        "month": "2020-12",
+        "topic_1_share": 0.32089954867844556,
+        "topic_2_share": 0.3195999772672864,
+        "topic_3_share": 0.359500474054268
+      },
+      {
+        "month": "2021-01",
+        "topic_1_share": 0.30733008625310027,
+        "topic_2_share": 0.31521112728309114,
+        "topic_3_share": 0.3774587864638086
+      },
+      {
+        "month": "2021-02",
+        "topic_1_share": 0.28538669838667413,
+        "topic_2_share": 0.3182493838651286,
+        "topic_3_share": 0.39636391774819735
+      },
+      {
+        "month": "2021-03",
+        "topic_1_share": 0.27242854382795656,
+        "topic_2_share": 0.24275820461242814,
+        "topic_3_share": 0.48481325155961535
+      },
+      {
+        "month": "2021-04",
+        "topic_1_share": 0.2780451389698788,
+        "topic_2_share": 0.290890781331301,
+        "topic_3_share": 0.43106407969882027
+      },
+      {
+        "month": "2021-05",
+        "topic_1_share": 0.264485648733708,
+        "topic_2_share": 0.3354788660529602,
+        "topic_3_share": 0.40003548521333193
+      },
+      {
+        "month": "2021-06",
+        "topic_1_share": 0.30705629330533146,
+        "topic_2_share": 0.3184063206568814,
+        "topic_3_share": 0.3745373860377871
+      },
+      {
+        "month": "2021-07",
+        "topic_1_share": 0.30967903612733827,
+        "topic_2_share": 0.31487613612827736,
+        "topic_3_share": 0.3754448277443843
+      },
+      {
+        "month": "2021-08",
+        "topic_1_share": 0.3067643721518822,
+        "topic_2_share": 0.3433078069106723,
+        "topic_3_share": 0.3499278209374455
+      },
+      {
+        "month": "2021-09",
+        "topic_1_share": 0.3299130582763121,
+        "topic_2_share": 0.32675820103688774,
+        "topic_3_share": 0.3433287406868001
+      },
+      {
+        "month": "2021-10",
+        "topic_1_share": 0.3435701184518274,
+        "topic_2_share": 0.3048037751650459,
+        "topic_3_share": 0.35162610638312664
+      },
+      {
+        "month": "2021-11",
+        "topic_1_share": 0.31233196398558827,
+        "topic_2_share": 0.2945186481885652,
+        "topic_3_share": 0.3931493878258465
+      },
+      {
+        "month": "2021-12",
+        "topic_1_share": 0.33750021444503453,
+        "topic_2_share": 0.29632921724542344,
+        "topic_3_share": 0.366170568309542
+      },
+      {
+        "month": "2022-01",
+        "topic_1_share": 0.36679862911608013,
+        "topic_2_share": 0.30234694287971253,
+        "topic_3_share": 0.3308544280042074
+      },
+      {
+        "month": "2022-02",
+        "topic_1_share": 0.3778203703480966,
+        "topic_2_share": 0.29148689819296153,
+        "topic_3_share": 0.3306927314589419
+      },
+      {
+        "month": "2022-03",
+        "topic_1_share": 0.32478359484448577,
+        "topic_2_share": 0.276354051593445,
+        "topic_3_share": 0.3988623535620692
+      },
+      {
+        "month": "2022-04",
+        "topic_1_share": 0.3494694316827959,
+        "topic_2_share": 0.30085590187684436,
+        "topic_3_share": 0.3496746664403598
+      },
+      {
+        "month": "2022-05",
+        "topic_1_share": 0.3167028866240796,
+        "topic_2_share": 0.3242309233146849,
+        "topic_3_share": 0.35906619006123563
+      },
+      {
+        "month": "2022-06",
+        "topic_1_share": 0.32645945732858417,
+        "topic_2_share": 0.34110501145716804,
+        "topic_3_share": 0.33243553121424774
+      },
+      {
+        "month": "2022-07",
+        "topic_1_share": 0.3711695631242413,
+        "topic_2_share": 0.30924623184383726,
+        "topic_3_share": 0.3195842050319214
+      },
+      {
+        "month": "2022-08",
+        "topic_1_share": 0.34101173800404166,
+        "topic_2_share": 0.3378550622240628,
+        "topic_3_share": 0.3211331997718955
+      },
+      {
+        "month": "2022-09",
+        "topic_1_share": 0.35288744353747986,
+        "topic_2_share": 0.326530717336651,
+        "topic_3_share": 0.3205818391258691
+      },
+      {
+        "month": "2022-10",
+        "topic_1_share": 0.3455611959444996,
+        "topic_2_share": 0.3493287114388232,
+        "topic_3_share": 0.30511009261667726
+      },
+      {
+        "month": "2022-11",
+        "topic_1_share": 0.33064444052672914,
+        "topic_2_share": 0.3365813702829219,
+        "topic_3_share": 0.33277418919034907
+      },
+      {
+        "month": "2022-12",
+        "topic_1_share": 0.34793310683039974,
+        "topic_2_share": 0.3322561798930278,
+        "topic_3_share": 0.3198107132765726
+      },
+      {
+        "month": "2023-01",
+        "topic_1_share": 0.33595459189636195,
+        "topic_2_share": 0.3404317506381882,
+        "topic_3_share": 0.32361365746544984
+      },
+      {
+        "month": "2023-02",
+        "topic_1_share": 0.3408459388781425,
+        "topic_2_share": 0.34869201311335846,
+        "topic_3_share": 0.3104620480084991
+      },
+      {
+        "month": "2023-03",
+        "topic_1_share": 0.35957016169376094,
+        "topic_2_share": 0.328231665356447,
+        "topic_3_share": 0.3121981729497921
+      },
+      {
+        "month": "2023-04",
+        "topic_1_share": 0.3058596255102768,
+        "topic_2_share": 0.34001229435722563,
+        "topic_3_share": 0.3541280801324975
+      },
+      {
+        "month": "2023-05",
+        "topic_1_share": 0.36103046419570667,
+        "topic_2_share": 0.33146319360477067,
+        "topic_3_share": 0.3075063421995227
+      },
+      {
+        "month": "2023-06",
+        "topic_1_share": 0.352523776195839,
+        "topic_2_share": 0.35989097133022396,
+        "topic_3_share": 0.287585252473937
+      },
+      {
+        "month": "2023-07",
+        "topic_1_share": 0.3633588358266454,
+        "topic_2_share": 0.35709981139376484,
+        "topic_3_share": 0.27954135277958975
+      },
+      {
+        "month": "2023-08",
+        "topic_1_share": 0.3716471214287588,
+        "topic_2_share": 0.3391251069654575,
+        "topic_3_share": 0.2892277716057838
+      },
+      {
+        "month": "2023-09",
+        "topic_1_share": 0.349656749348126,
+        "topic_2_share": 0.34445779712050556,
+        "topic_3_share": 0.3058854535313685
+      },
+      {
+        "month": "2023-10",
+        "topic_1_share": 0.3157254255679122,
+        "topic_2_share": 0.38950360986272303,
+        "topic_3_share": 0.2947709645693648
+      },
+      {
+        "month": "2023-11",
+        "topic_1_share": 0.3423952748491747,
+        "topic_2_share": 0.353556267803192,
+        "topic_3_share": 0.3040484573476333
+      },
+      {
+        "month": "2023-12",
+        "topic_1_share": 0.32678490381010655,
+        "topic_2_share": 0.33640669672804135,
+        "topic_3_share": 0.3368083994618521
+      },
+      {
+        "month": "2024-01",
+        "topic_1_share": 0.3337875060708494,
+        "topic_2_share": 0.3422705774662628,
+        "topic_3_share": 0.32394191646288784
+      },
+      {
+        "month": "2024-02",
+        "topic_1_share": 0.33834250498888185,
+        "topic_2_share": 0.36229636160053386,
+        "topic_3_share": 0.29936113341058423
+      },
+      {
+        "month": "2024-03",
+        "topic_1_share": 0.31675573774585764,
+        "topic_2_share": 0.32453262818169154,
+        "topic_3_share": 0.3587116340724508
+      },
+      {
+        "month": "2024-04",
+        "topic_1_share": 0.3358598136087291,
+        "topic_2_share": 0.33233220497434107,
+        "topic_3_share": 0.33180798141692985
+      },
+      {
+        "month": "2024-05",
+        "topic_1_share": 0.3412349836712751,
+        "topic_2_share": 0.3301123949710088,
+        "topic_3_share": 0.32865262135771617
+      },
+      {
+        "month": "2024-06",
+        "topic_1_share": 0.320244410813678,
+        "topic_2_share": 0.3553767588110108,
+        "topic_3_share": 0.32437883037531123
+      },
+      {
+        "month": "2024-07",
+        "topic_1_share": 0.32993410036327353,
+        "topic_2_share": 0.35620607374947905,
+        "topic_3_share": 0.31385982588724737
+      },
+      {
+        "month": "2024-08",
+        "topic_1_share": 0.3334630528294583,
+        "topic_2_share": 0.35443932067608486,
+        "topic_3_share": 0.3120976264944569
+      },
+      {
+        "month": "2024-09",
+        "topic_1_share": 0.3663366476554086,
+        "topic_2_share": 0.3381762673817674,
+        "topic_3_share": 0.2954870849628241
+      },
+      {
+        "month": "2024-10",
+        "topic_1_share": 0.3493365821949394,
+        "topic_2_share": 0.343854713962589,
+        "topic_3_share": 0.30680870384247155
+      },
+      {
+        "month": "2024-11",
+        "topic_1_share": 0.35401207752456976,
+        "topic_2_share": 0.3509820847795163,
+        "topic_3_share": 0.295005837695914
+      },
+      {
+        "month": "2024-12",
+        "topic_1_share": 0.35084979978647535,
+        "topic_2_share": 0.3581102484513205,
+        "topic_3_share": 0.29103995176220415
+      },
+      {
+        "month": "2025-01",
+        "topic_1_share": 0.3640128352201352,
+        "topic_2_share": 0.34396365962702463,
+        "topic_3_share": 0.2920235051528401
+      },
+      {
+        "month": "2025-02",
+        "topic_1_share": 0.3494581323188141,
+        "topic_2_share": 0.33497745801523443,
+        "topic_3_share": 0.31556440966595145
+      },
+      {
+        "month": "2025-03",
+        "topic_1_share": 0.3540466030284105,
+        "topic_2_share": 0.30281560162194127,
+        "topic_3_share": 0.3431377953496483
+      },
+      {
+        "month": "2025-04",
+        "topic_1_share": 0.33712611376556795,
+        "topic_2_share": 0.3261319744006585,
+        "topic_3_share": 0.3367419118337736
+      },
+      {
+        "month": "2025-05",
+        "topic_1_share": 0.3705657962615642,
+        "topic_2_share": 0.31903134149780776,
+        "topic_3_share": 0.31040286224062796
+      },
+      {
+        "month": "2025-06",
+        "topic_1_share": 0.3385985659823075,
+        "topic_2_share": 0.3002639750495785,
+        "topic_3_share": 0.361137458968114
+      },
+      {
+        "month": "2025-07",
+        "topic_1_share": 0.32706316828532034,
+        "topic_2_share": 0.3198338389611847,
+        "topic_3_share": 0.3531029927534948
+      },
+      {
+        "month": "2025-08",
+        "topic_1_share": 0.34502172145275917,
+        "topic_2_share": 0.31822735072736436,
+        "topic_3_share": 0.3367509278198764
+      },
+      {
+        "month": "2025-09",
+        "topic_1_share": 0.310753250879376,
+        "topic_2_share": 0.3526956168071412,
+        "topic_3_share": 0.3365511323134829
+      },
+      {
+        "month": "2025-10",
+        "topic_1_share": 0.24440961518334742,
+        "topic_2_share": 0.2856589220577962,
+        "topic_3_share": 0.46993146275885656
+      },
+      {
+        "month": "2025-11",
+        "topic_1_share": 0.30268103663012896,
+        "topic_2_share": 0.3239784155983522,
+        "topic_3_share": 0.3733405477715187
+      },
+      {
+        "month": "2025-12",
+        "topic_1_share": 0.33763136425245593,
+        "topic_2_share": 0.29244872300324126,
+        "topic_3_share": 0.3699199127443028
+      },
+      {
+        "month": "2026-01",
+        "topic_1_share": 0.3104218728968622,
+        "topic_2_share": 0.31291581191104073,
+        "topic_3_share": 0.376662315192097
+      },
+      {
+        "month": "2026-02",
+        "topic_1_share": 0.28789156638564867,
+        "topic_2_share": 0.27337743243681867,
+        "topic_3_share": 0.43873100117753266
+      },
+      {
+        "month": "2026-03",
+        "topic_1_share": 0.29884452423699953,
+        "topic_2_share": 0.31780442523870145,
+        "topic_3_share": 0.383351050524299
+      },
+      {
+        "month": "2026-04",
+        "topic_1_share": 0.3114534925474123,
+        "topic_2_share": 0.32895579363467053,
+        "topic_3_share": 0.35959071381791713
+      },
+      {
+        "month": "2026-05",
+        "topic_1_share": 0.30454011251796836,
+        "topic_2_share": 0.31763739114995215,
+        "topic_3_share": 0.3778224963320794
+      },
+      {
+        "month": "2026-06",
+        "topic_1_share": 0.30819616020234064,
+        "topic_2_share": 0.3433979403295076,
+        "topic_3_share": 0.3484058994681517
+      },
+      {
+        "month": "2026-07",
+        "topic_1_share": 0.2965449613910814,
+        "topic_2_share": 0.33352497028183564,
+        "topic_3_share": 0.36993006832708303
+      },
+      {
+        "month": "2026-08",
+        "topic_1_share": 0.26180369439998447,
+        "topic_2_share": 0.35057695755957596,
+        "topic_3_share": 0.38761934804043957
+      },
+      {
+        "month": "2026-09",
+        "topic_1_share": 0.3098244999499197,
+        "topic_2_share": 0.3195037274693287,
+        "topic_3_share": 0.37067177258075157
+      },
+      {
+        "month": "2026-10",
+        "topic_1_share": 0.324592373593376,
+        "topic_2_share": 0.33039163285287526,
+        "topic_3_share": 0.3450159935537487
+      }
+    ],
+    "notice": "제목 원문은 결과에 포함하지 않으며 토픽은 학습 종료 월까지의 제목으로만 적합했습니다."
+  },
+  "news_status": "가격 방향 지수의 탐색 관계를 계산했습니다. 논조 측정 검증 전이며 인과 효과가 아닙니다.",
+  "limitations": [
+    "관측 거래 구성에 영향을 받는 구·월 중위가격의 회고 연구입니다.",
+    "뉴스 방향 사전은 가격 방향의 미검증 대리 지표입니다. 감성 분류 정확도나 인과 효과를 검증하지 않았습니다.",
+    "유튜브 파생 지표의 추가 승인 여부가 확인되지 않아 댓글 보조 분석은 제외했습니다.",
+    "군집은 학습 기간으로 적합한 기술 통계이며 현재 예측 피처에는 사용하지 않았습니다."
+  ]
+}

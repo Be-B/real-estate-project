@@ -1,0 +1,599 @@
+{
+ "schema": "eda_extras.v1",
+ "protocol": "docs/improvement-protocol.md 부록 C-5·C-6",
+ "status": "exploratory",
+ "notice": "2022-01 이후 시험 기간을 이미 확인한 뒤의 탐색적·서술 분석입니다. STL·계절 검정은 예측 피처로 쓰지 않고, SHAP은 인과 효과가 아닌 모델 내부 기여입니다.",
+ "seasonality": {
+  "panel_run_id": "seoul-ext2011-v1-panel",
+  "panel_sha256": "3e9d79d571c8e513e2335b78fc3afd058c7fb48abc16793b46ec17fa33eb222a",
+  "purpose": "서술 목적; 예측 피처로 쓰지 않음",
+  "series": {
+   "start": "2011-01",
+   "end": "2026-10",
+   "months": 190,
+   "price_definition": "월별 25개 구 면적당 가격(만원/㎡)의 중앙값 (가격 결측 구 제외)",
+   "price_min_districts": 16,
+   "trade_definition": "월별 25개 구 거래 수 합계 (패널 집계 규칙 적용 후 거래)"
+  },
+  "price_stl": {
+   "method": "statsmodels STL(period=12, robust=True)",
+   "months": 190,
+   "start": "2011-01",
+   "end": "2026-10",
+   "trend_strength": 0.9654685570714414,
+   "seasonal_strength": 0.1275929485670665,
+   "seasonal_by_calendar_month": [
+    {
+     "calendar_month": 1,
+     "seasonal_mean": 15.777577963162209,
+     "seasonal_pct_of_mean_price": 1.8624959773466667
+    },
+    {
+     "calendar_month": 2,
+     "seasonal_mean": -46.0763863365947,
+     "seasonal_pct_of_mean_price": -5.4391798540274
+    },
+    {
+     "calendar_month": 3,
+     "seasonal_mean": -16.95544985257999,
+     "seasonal_pct_of_mean_price": -2.001540237561537
+    },
+    {
+     "calendar_month": 4,
+     "seasonal_mean": -12.964921904211906,
+     "seasonal_pct_of_mean_price": -1.5304703262812267
+    },
+    {
+     "calendar_month": 5,
+     "seasonal_mean": -3.59931286406737,
+     "seasonal_pct_of_mean_price": -0.4248881384829488
+    },
+    {
+     "calendar_month": 6,
+     "seasonal_mean": 37.06118772762612,
+     "seasonal_pct_of_mean_price": 4.374962571540274
+    },
+    {
+     "calendar_month": 7,
+     "seasonal_mean": 24.89510360780503,
+     "seasonal_pct_of_mean_price": 2.9387926609156354
+    },
+    {
+     "calendar_month": 8,
+     "seasonal_mean": 40.10684845563975,
+     "seasonal_pct_of_mean_price": 4.734493728193876
+    },
+    {
+     "calendar_month": 9,
+     "seasonal_mean": 29.123222373201653,
+     "seasonal_pct_of_mean_price": 3.4379094588602577
+    },
+    {
+     "calendar_month": 10,
+     "seasonal_mean": 8.653284164397117,
+     "seasonal_pct_of_mean_price": 1.0214943627378574
+    },
+    {
+     "calendar_month": 11,
+     "seasonal_mean": -47.86355568816858,
+     "seasonal_pct_of_mean_price": -5.650149860698593
+    },
+    {
+     "calendar_month": 12,
+     "seasonal_mean": -12.157095255780954,
+     "seasonal_pct_of_mean_price": -1.435108802059385
+    }
+   ],
+   "residual_std": 64.65547914861035,
+   "scale": "level (만원/㎡)"
+  },
+  "trade_stl": {
+   "method": "statsmodels STL(period=12, robust=True)",
+   "months": 190,
+   "start": "2011-01",
+   "end": "2026-10",
+   "trend_strength": 0.735161165896467,
+   "seasonal_strength": 0.2750509947613107,
+   "seasonal_by_calendar_month": [
+    {
+     "calendar_month": 1,
+     "seasonal_mean": -0.2476463734658509,
+     "seasonal_pct_approx": -21.936405194140473
+    },
+    {
+     "calendar_month": 2,
+     "seasonal_mean": 0.034737411705730595,
+     "seasonal_pct_approx": 3.5347802887994995
+    },
+    {
+     "calendar_month": 3,
+     "seasonal_mean": 0.07042156710786761,
+     "seasonal_pct_approx": 7.296041074219328
+    },
+    {
+     "calendar_month": 4,
+     "seasonal_mean": 0.004333944087044619,
+     "seasonal_pct_approx": 0.43433492048958744
+    },
+    {
+     "calendar_month": 5,
+     "seasonal_mean": 0.10094911977584407,
+     "seasonal_pct_approx": 10.622035559185083
+    },
+    {
+     "calendar_month": 6,
+     "seasonal_mean": 0.1743046123845703,
+     "seasonal_pct_approx": 19.041812670150215
+    },
+    {
+     "calendar_month": 7,
+     "seasonal_mean": 0.19492031679040983,
+     "seasonal_pct_approx": 21.521415046783087
+    },
+    {
+     "calendar_month": 8,
+     "seasonal_mean": 0.023521955524040135,
+     "seasonal_pct_approx": 2.3800778582478532
+    },
+    {
+     "calendar_month": 9,
+     "seasonal_mean": 0.03477946435920913,
+     "seasonal_pct_approx": 3.5391342925860103
+    },
+    {
+     "calendar_month": 10,
+     "seasonal_mean": -0.028944444206009327,
+     "seasonal_pct_approx": -2.8529566221276004
+    },
+    {
+     "calendar_month": 11,
+     "seasonal_mean": -0.17288554181380372,
+     "seasonal_pct_approx": -15.87661045596942
+    },
+    {
+     "calendar_month": 12,
+     "seasonal_mean": -0.21211780366656902,
+     "seasonal_pct_approx": -19.113059582793255
+    }
+   ],
+   "residual_std": 0.38334206481958,
+   "scale": "natural log of Seoul monthly trade count"
+  },
+  "price_change_by_calendar_month": {
+   "test": "Kruskal–Wallis (scipy.stats.kruskal), groups = calendar month 1..12",
+   "h_statistic": 19.1029643553328,
+   "p_value": 0.059270122539133864,
+   "n": 189,
+   "by_calendar_month": [
+    {
+     "calendar_month": 1,
+     "n": 15,
+     "median": -1.1941790345148418,
+     "mean": -0.621632280546292
+    },
+    {
+     "calendar_month": 2,
+     "n": 16,
+     "median": -0.8851306361076394,
+     "mean": -0.47270085938716455
+    },
+    {
+     "calendar_month": 3,
+     "n": 16,
+     "median": -1.588484841498089,
+     "mean": -0.8429130993713215
+    },
+    {
+     "calendar_month": 4,
+     "n": 16,
+     "median": 1.441820373922964,
+     "mean": 2.0981740239194266
+    },
+    {
+     "calendar_month": 5,
+     "n": 16,
+     "median": 3.2359456652242047,
+     "mean": 3.0532736322309733
+    },
+    {
+     "calendar_month": 6,
+     "n": 16,
+     "median": 1.8742672058198906,
+     "mean": 3.3044375865101774
+    },
+    {
+     "calendar_month": 7,
+     "n": 16,
+     "median": -1.2184113447403055,
+     "mean": -1.7975539577677577
+    },
+    {
+     "calendar_month": 8,
+     "n": 16,
+     "median": 2.1511772996443246,
+     "mean": 3.18375458477167
+    },
+    {
+     "calendar_month": 9,
+     "n": 16,
+     "median": 0.6133362282324528,
+     "mean": -0.16886342093638718
+    },
+    {
+     "calendar_month": 10,
+     "n": 16,
+     "median": 0.4390912680809933,
+     "mean": 0.1745132384793956
+    },
+    {
+     "calendar_month": 11,
+     "n": 15,
+     "median": -0.7624201312587009,
+     "mean": -1.194660720925999
+    },
+    {
+     "calendar_month": 12,
+     "n": 15,
+     "median": 1.1506020074332879,
+     "mean": 2.4638757978801364
+    }
+   ],
+   "measure": "서울 월 가격 전월 대비 변동률 (%)"
+  },
+  "trade_change_by_calendar_month": {
+   "test": "Kruskal–Wallis (scipy.stats.kruskal), groups = calendar month 1..12",
+   "h_statistic": 18.01943504840863,
+   "p_value": 0.08113074600452326,
+   "n": 189,
+   "by_calendar_month": [
+    {
+     "calendar_month": 1,
+     "n": 15,
+     "median": 0.08038151845096042,
+     "mean": 0.08728852582359306
+    },
+    {
+     "calendar_month": 2,
+     "n": 16,
+     "median": 0.07843976350251625,
+     "mean": 0.10178689225416804
+    },
+    {
+     "calendar_month": 3,
+     "n": 16,
+     "median": 0.28084056278178027,
+     "mean": 0.18106542474105364
+    },
+    {
+     "calendar_month": 4,
+     "n": 16,
+     "median": -0.02064497090188855,
+     "mean": -0.07991580425465739
+    },
+    {
+     "calendar_month": 5,
+     "n": 16,
+     "median": 0.027221969862782913,
+     "mean": 0.11000350196697584
+    },
+    {
+     "calendar_month": 6,
+     "n": 16,
+     "median": 0.06819993188616369,
+     "mean": 0.08234455217153708
+    },
+    {
+     "calendar_month": 7,
+     "n": 16,
+     "median": 0.023064736610233005,
+     "mean": -0.0761005945601596
+    },
+    {
+     "calendar_month": 8,
+     "n": 16,
+     "median": -0.03411134616237854,
+     "mean": -0.0983231080208572
+    },
+    {
+     "calendar_month": 9,
+     "n": 16,
+     "median": -0.00031120895569181073,
+     "mean": -0.028932046939358413
+    },
+    {
+     "calendar_month": 10,
+     "n": 16,
+     "median": 0.05465233325674301,
+     "mean": -0.009984028387947763
+    },
+    {
+     "calendar_month": 11,
+     "n": 15,
+     "median": -0.27345926879247884,
+     "mean": -0.27680972499129947
+    },
+    {
+     "calendar_month": 12,
+     "n": 15,
+     "median": 0.012139754550610782,
+     "mean": -0.04770240768482257
+    }
+   ],
+   "measure": "서울 월 거래 수 로그 차분 (전월 대비)",
+   "note": "보조 검정 (사전 설정은 가격 변동률만 명시)"
+  },
+  "limitations": [
+   "시험 기간(2022-01 이후)을 이미 본 뒤의 탐색적·서술 분석입니다.",
+   "거래 수는 면적 60~85㎡ 등 패널 집계 규칙을 통과한 거래만 셉니다.",
+   "최근 월 거래 수는 신고 기한(계약 후 30일) 때문에 덜 집계됐을 수 있습니다.",
+   "월별 Kruskal–Wallis는 자기상관을 무시하므로 p값은 참고용입니다."
+  ]
+ },
+ "shap": {
+  "source_run_id": "seoul-full-news-v1-models",
+  "model": "XGBoost",
+  "feature_group": "B1",
+  "numeric_features": [
+   "price_per_m2",
+   "jeonse_ratio",
+   "base_rate",
+   "trade_cnt",
+   "ret_6m",
+   "ret_12m",
+   "rate_chg",
+   "bldg_age",
+   "news_tone",
+   "news_count"
+  ],
+  "topics_included": false,
+  "horizon_months": 24,
+  "reporting_lag_months": 1,
+  "train_end": "2019-11",
+  "test_start": "2022-01",
+  "test_end": "2024-10",
+  "refit_check": {
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "rows": 748,
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-06
+  },
+  "explainer": "shap.TreeExplainer, feature_perturbation=tree_path_dependent (배경 자료 없음)",
+  "expected_value_pp": 30.394838333129883,
+  "units": "SHAP 값은 24개월 변동률 예측(%p)에 대한 기여입니다.",
+  "aggregation": "결측 표시 열은 원 변수에, 구 원-핫 열은 gu_code로 합산했습니다.",
+  "holdout": {
+   "rows": 748,
+   "ranking": [
+    {
+     "rank": 1,
+     "feature": "ret_12m",
+     "mean_abs_shap_pp": 10.351672172546387,
+     "mean_shap_pp": 8.347736358642578
+    },
+    {
+     "rank": 2,
+     "feature": "rate_chg",
+     "mean_abs_shap_pp": 8.868751525878906,
+     "mean_shap_pp": 8.61835765838623
+    },
+    {
+     "rank": 3,
+     "feature": "price_per_m2",
+     "mean_abs_shap_pp": 5.391539573669434,
+     "mean_shap_pp": 5.299320220947266
+    },
+    {
+     "rank": 4,
+     "feature": "ret_6m",
+     "mean_abs_shap_pp": 2.6756157875061035,
+     "mean_shap_pp": 1.8545522689819336
+    },
+    {
+     "rank": 5,
+     "feature": "bldg_age",
+     "mean_abs_shap_pp": 2.246453285217285,
+     "mean_shap_pp": 1.8623422384262085
+    },
+    {
+     "rank": 6,
+     "feature": "jeonse_ratio",
+     "mean_abs_shap_pp": 2.2221739292144775,
+     "mean_shap_pp": -1.0037822723388672
+    },
+    {
+     "rank": 7,
+     "feature": "news_tone",
+     "mean_abs_shap_pp": 2.195356845855713,
+     "mean_shap_pp": 0.853482723236084
+    },
+    {
+     "rank": 8,
+     "feature": "base_rate",
+     "mean_abs_shap_pp": 2.1097636222839355,
+     "mean_shap_pp": -1.6820855140686035
+    },
+    {
+     "rank": 9,
+     "feature": "trade_cnt",
+     "mean_abs_shap_pp": 0.8935135006904602,
+     "mean_shap_pp": 0.29726240038871765
+    },
+    {
+     "rank": 10,
+     "feature": "gu_code",
+     "mean_abs_shap_pp": 0.2620445191860199,
+     "mean_shap_pp": -0.014125232584774494
+    },
+    {
+     "rank": 11,
+     "feature": "news_count",
+     "mean_abs_shap_pp": 0.042459070682525635,
+     "mean_shap_pp": -0.001586251426488161
+    }
+   ],
+   "news_by_origin_year": [
+    {
+     "origin_year": 2022,
+     "rows": 246,
+     "news_tone_mean_shap_pp": 2.360124349594116,
+     "news_tone_mean_value": -0.08548328162471815,
+     "news_count_mean_shap_pp": -0.007405080366879702,
+     "news_count_mean_value": 1.9227642276422765,
+     "news_total_mean_shap_pp": 2.3527188301086426
+    },
+    {
+     "origin_year": 2023,
+     "rows": 293,
+     "news_tone_mean_shap_pp": 0.49597111344337463,
+     "news_tone_mean_value": 0.28547493493831044,
+     "news_count_mean_shap_pp": -0.0013037329772487283,
+     "news_count_mean_value": 2.6689419795221845,
+     "news_total_mean_shap_pp": 0.4946673512458801
+    },
+    {
+     "origin_year": 2024,
+     "rows": 209,
+     "news_tone_mean_shap_pp": -0.4186839461326599,
+     "news_tone_mean_value": 0.4597942420911171,
+     "news_count_mean_shap_pp": 0.004866634961217642,
+     "news_count_mean_value": 2.6937799043062203,
+     "news_total_mean_shap_pp": -0.4138173460960388
+    }
+   ]
+  },
+  "train": {
+   "rows": 1761,
+   "ranking": [
+    {
+     "rank": 1,
+     "feature": "rate_chg",
+     "mean_abs_shap_pp": 5.591678142547607,
+     "mean_shap_pp": -0.18074887990951538
+    },
+    {
+     "rank": 2,
+     "feature": "price_per_m2",
+     "mean_abs_shap_pp": 3.6836600303649902,
+     "mean_shap_pp": 0.36325857043266296
+    },
+    {
+     "rank": 3,
+     "feature": "ret_12m",
+     "mean_abs_shap_pp": 2.4177422523498535,
+     "mean_shap_pp": 0.06684459000825882
+    },
+    {
+     "rank": 4,
+     "feature": "base_rate",
+     "mean_abs_shap_pp": 1.826188564300537,
+     "mean_shap_pp": -0.13247136771678925
+    },
+    {
+     "rank": 5,
+     "feature": "news_tone",
+     "mean_abs_shap_pp": 1.6336084604263306,
+     "mean_shap_pp": -0.01951354369521141
+    },
+    {
+     "rank": 6,
+     "feature": "jeonse_ratio",
+     "mean_abs_shap_pp": 0.7953022718429565,
+     "mean_shap_pp": -0.0027034678496420383
+    },
+    {
+     "rank": 7,
+     "feature": "ret_6m",
+     "mean_abs_shap_pp": 0.7724530100822449,
+     "mean_shap_pp": 0.03323190659284592
+    },
+    {
+     "rank": 8,
+     "feature": "bldg_age",
+     "mean_abs_shap_pp": 0.7634525299072266,
+     "mean_shap_pp": 0.03495923429727554
+    },
+    {
+     "rank": 9,
+     "feature": "trade_cnt",
+     "mean_abs_shap_pp": 0.3306492865085602,
+     "mean_shap_pp": -0.13686718046665192
+    },
+    {
+     "rank": 10,
+     "feature": "gu_code",
+     "mean_abs_shap_pp": 0.32223471999168396,
+     "mean_shap_pp": -0.024658985435962677
+    },
+    {
+     "rank": 11,
+     "feature": "news_count",
+     "mean_abs_shap_pp": 0.02169792912900448,
+     "mean_shap_pp": -0.0013310664799064398
+    }
+   ],
+   "news_by_origin_year": [
+    {
+     "origin_year": 2014,
+     "rows": 300,
+     "news_tone_mean_shap_pp": -1.1763094663619995,
+     "news_tone_mean_value": 0.4526816766864942,
+     "news_count_mean_shap_pp": -0.0022858218289911747,
+     "news_count_mean_value": 1.37,
+     "news_total_mean_shap_pp": -1.1785951852798462
+    },
+    {
+     "origin_year": 2015,
+     "rows": 300,
+     "news_tone_mean_shap_pp": -1.0231937170028687,
+     "news_tone_mean_value": 0.7340188885335374,
+     "news_count_mean_shap_pp": 0.0017953444039449096,
+     "news_count_mean_value": 2.6866666666666665,
+     "news_total_mean_shap_pp": -1.0213983058929443
+    },
+    {
+     "origin_year": 2016,
+     "rows": 297,
+     "news_tone_mean_shap_pp": -0.2808651924133301,
+     "news_tone_mean_value": 0.429298459758059,
+     "news_count_mean_shap_pp": -0.0016918242909014225,
+     "news_count_mean_value": 1.6430976430976432,
+     "news_total_mean_shap_pp": -0.28255704045295715
+    },
+    {
+     "origin_year": 2017,
+     "rows": 297,
+     "news_tone_mean_shap_pp": -0.9014150500297546,
+     "news_tone_mean_value": 0.47209890076430194,
+     "news_count_mean_shap_pp": -0.005775037221610546,
+     "news_count_mean_value": 1.1043771043771045,
+     "news_total_mean_shap_pp": -0.907190203666687
+    },
+    {
+     "origin_year": 2018,
+     "rows": 297,
+     "news_tone_mean_shap_pp": 0.9030295014381409,
+     "news_tone_mean_value": 0.2326847128684169,
+     "news_count_mean_shap_pp": 0.005772924516350031,
+     "news_count_mean_value": 2.164983164983165,
+     "news_total_mean_shap_pp": 0.9088023900985718
+    },
+    {
+     "origin_year": 2019,
+     "rows": 270,
+     "news_tone_mean_shap_pp": 2.6237964630126953,
+     "news_tone_mean_value": 0.21167150635227502,
+     "news_count_mean_shap_pp": -0.006273206789046526,
+     "news_count_mean_value": 1.7296296296296296,
+     "news_total_mean_shap_pp": 2.617523431777954
+    }
+   ]
+  },
+  "limitations": [
+   "시험 기간을 이미 본 뒤의 사후 설명이며 인과 효과가 아닙니다.",
+   "SHAP은 상관된 변수 사이에 기여를 나눠 가지므로 순위는 모델 내부 의존도를 뜻합니다.",
+   "B1에는 토픽 변수가 없습니다(토픽은 B2).",
+   "뉴스 방향 지수는 사전 기반 미검증 대리 지표입니다."
+  ]
+ }
+}

@@ -11,14 +11,19 @@
 | 부분 | 위치 | 내용 | 결과 문서 |
 |---|---|---|---|
 | 1부: 설문·뉴스·유튜브 심리와 구별 집값 예측 | 루트 (`src/housing_workbench`) | 연구 v1·v2, §13 제목+발췌, §14 연결 분석 | [`docs/research-results.md`](docs/research-results.md) |
-| 2부: 한국은행 新NSI 재현 | 루트 `src/housing_nsi` + [`housing-nsi/`](housing-nsi/README.md)(문서·프롬프트·비공개 자료) | 관련성·시점·감성 분류(KLUE-RoBERTa) → 서울 NSI, RQ1–RQ6 | [`housing-nsi/docs/results.md`](housing-nsi/docs/results.md) |
+| 2부: 한국은행 新NSI 재현 | 루트 `src/housing_nsi`, 문서 [`docs/nsi/`](docs/nsi/README.md), 프롬프트 `prompts/nsi/` | 관련성·시점·감성 분류(KLUE-RoBERTa) → 서울 NSI, RQ1–RQ6 | [`docs/nsi/results.md`](docs/nsi/results.md) |
 | 연결 분석(§14) | 루트 `study_v2_nsi.py` | 1부 v2 Ridge 파이프라인에 NSI·NSI-U·ENSI를 넣어 비교 | `docs/research-results.md` §14 |
 
-- `housing-nsi/`는 원래 별도 저장소였습니다. `git subtree`로 합쳐 이력을 모두 가져왔습니다. 2026-12-06 개인정보 정리 때 이력을 다시 쓰면서 커밋 해시가 모두 바뀌었습니다. 계획서와 보고서에 적힌 옛 해시(예: `3a004b3`, `22f5ccb`)는 [커밋 해시 대응표](docs/commit-hash-map.md)에서 새 해시로 찾습니다. 2부의 이력만 보려면 `git log 3cb1f74^2`를 씁니다.
-- 2026-12-05부터 **pyproject·uv.lock·가상환경이 하나**입니다. `housing_workbench`와 `housing_nsi` 두 패키지가 같은 배포본에 들어 있고, `uv sync --all-extras` 한 번이면 두 부분이 모두 실행됩니다. 테스트도 `uv run --all-extras pytest` 한 번(2부 테스트는 `tests/housing_nsi/`)입니다. 2부 명령은 루트에서 `uv run housing-nsi …`로 실행합니다. 통합으로 2부 결과가 바뀌지 않았음을 재실행으로 확인한 기록은 [`docs/repo-merge-verification.md`](docs/repo-merge-verification.md)에 있습니다.
-- 2부의 계획서·보고서·프롬프트와 git 제외 자료(`housing-nsi/data`, `housing-nsi/artifacts`)는 계획서에 적힌 경로 그대로 `housing-nsi/` 폴더에 둡니다(`housing_nsi.config.REPO`).
-- 2부는 루트의 `data/raw`(BigKinds·KB)를 읽기만 합니다. 연결 분석은 `housing-nsi/data/scores-v1`·`index-v1`을 읽기만 하고, 입력 해시를 계획서 §14.1과 대조합니다. 두 `data/` 폴더는 모두 git에서 제외됩니다.
-- 통합 전에 작성된 문서에는 `../housing-nsi`, `../term_project` 같은 옛 경로가 남아 있습니다. 당시 기록이라 고치지 않았고, 지금은 각각 `housing-nsi/`와 루트를 뜻합니다.
+- **환경 하나:** 2026-12-05부터 pyproject·uv.lock·가상환경이 하나입니다. `housing_workbench`와 `housing_nsi` 두 패키지가 같은 배포본에 들어 있고, `uv sync --all-extras` 한 번이면 두 부분이 모두 실행됩니다. 테스트도 `uv run --all-extras pytest` 한 번(2부 테스트는 `tests/housing_nsi/`)이고, 2부 명령은 루트에서 `uv run housing-nsi …`로 실행합니다.
+- **폴더 하나:** 2026-12-06부터 2부도 루트 구조를 씁니다. 문서는 `docs/nsi/`, 프롬프트는 `prompts/nsi/`, git 제외 자료는 `data/nsi/`·`artifacts/nsi/`입니다. 2부는 루트의 `data/raw`(BigKinds·KB)를 읽기만 하고, 연결 분석은 `data/nsi/scores-v1`·`index-v1`을 읽기만 하며 입력 해시를 계획서 §14.1과 대조합니다.
+- **공유 코드:** 2부의 구 목록, KB 권역, 법정동 매칭, 위치 개체명 규칙, KB·패널 경로는 1부(`housing_workbench`) 것을 그대로 가져다 씁니다. 일부러 다르게 둔 것은 하나입니다. 2부 코퍼스는 같은 날짜·같은 제목 중복을 원 제목 문자열로 판정합니다(`housing_nsi.corpus.STRIP_TITLES = False`). 1부는 제목 앞뒤 공백을 지운 뒤 판정해서 중복 기사 4건이 더 빠집니다(1부 계획서 §14.10).
+- **재실행 확인:** 환경 통합(12-05)과 폴더 정리(12-06) 뒤 2부·연결 분석 결과가 바뀌지 않았음을 다시 계산해 확인한 기록은 [`docs/repo-merge-verification.md`](docs/repo-merge-verification.md)에 있습니다.
+
+**옛 해시·옛 경로.** 계획서와 보고서에는 쓸 당시의 해시와 경로가 그대로 남아 있습니다. 사전 등록 기록이라 고치지 않고, 대응표로 찾습니다.
+- 커밋 해시: 2026-12-06 개인정보 정리 때 이력을 다시 쓰면서 모든 해시가 바뀌었습니다(작성자 정보, 팀원 이름, 원본 기획안 PDF 제거; 코드·자료·날짜는 그대로). 옛 해시(예: 2부 사전 등록 `3a004b3`, 동결 `22f5ccb`)는 [커밋 해시 대응표](docs/commit-hash-map.md)에서 찾습니다. 2부의 통합 전 이력만 보려면 `git log 3cb1f74^2`를 씁니다.
+- 경로: `housing-nsi/docs/…`·`housing-nsi/data/…`·`../housing-nsi/…`·`../term_project` 같은 옛 경로는 [2부 경로 대응표](docs/nsi/README.md#경로-대응표-2026-12-06-폴더-정리)에서 지금 위치를 찾습니다.
+
+**테스트 설정 `OMP_NUM_THREADS=1`.** 테스트는 한 프로세스에서 1부의 xgboost와 2부의 torch를 함께 불러옵니다. 이 맥에서는 두 라이브러리의 OpenMP 런타임이 동시에 올라가면 segfault나 교착이 생겨서, `tests/conftest.py`가 테스트에서만 OpenMP를 한 스레드로 둡니다. 분석 파이프라인은 한 프로세스에서 두 라이브러리를 함께 쓰지 않으므로 결과와는 관계없습니다.
 
 ## 실행
 

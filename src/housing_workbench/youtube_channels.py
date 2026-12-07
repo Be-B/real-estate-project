@@ -375,7 +375,7 @@ def finalize(root: Path, xlsx: Path | None = None) -> dict:
 
 
 def collect(api_key: str, *, root: Path = yf.DEFAULT_DIR, session=None, sleep=None,
-            log_path: Path = Path("tmp/logs/youtube_channels.log")) -> dict:  # fmt: skip
+            log_path: Path = Path("tmp/logs/youtube_channels.log"), pause: float | None = None) -> dict:  # fmt: skip
     kwargs = (
         {"session": session, "log_path": log_path}
         if session is not None
@@ -383,6 +383,8 @@ def collect(api_key: str, *, root: Path = yf.DEFAULT_DIR, session=None, sleep=No
     )
     if sleep is not None:
         kwargs["sleep"] = sleep
+    if pause is not None:
+        kwargs["pause"] = pause
     client = yf.Client(api_key, **kwargs)
     client.log(f"screen start root={root}")
     stopped = None
@@ -406,12 +408,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dir", type=Path, default=yf.DEFAULT_DIR)
     parser.add_argument("--xlsx", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--pause", type=float, default=None)
     args = parser.parse_args(argv)
     if args.command == "collect":
         from housing_workbench.sources import load_credentials
 
         load_credentials()
-        out = collect(os.environ.get("YOUTUBE_API_KEY", ""), root=args.dir)
+        out = collect(os.environ.get("YOUTUBE_API_KEY", ""), root=args.dir, pause=args.pause)
     elif args.command == "screen":
         out = screen(args.dir)["funnel"]
     elif args.command == "review":

@@ -372,3 +372,29 @@ def test_transcripts_stop_on_first_block_and_resume(tmp_path):
     )
     assert again["skipped"] == 2 and again["ok"] == 1
     assert yt.load_transcripts(tmp_path)["a"]["chars"] == len("내년 집값 하락")
+
+
+def test_watch_sample_is_fixed_and_refused_after_submit(tmp_path):
+    import pandas as pd
+    import pytest
+    from openpyxl import load_workbook
+
+    from housing_workbench import youtube_forecast_labels as yl
+
+    items = pd.DataFrame({"video_id": [f"v{i:03d}" for i in range(150)], "published": "2020-01-01",
+                          "title": "집값 전망"})  # fmt: skip
+    a = yl.watch_sample(items)
+    b = yl.watch_sample(items.sample(frac=1, random_state=1))
+    assert len(a) == 100 and a["video_id"].tolist() == b["video_id"].tolist()
+    out = tmp_path / "proc"
+    first = yl.watch(tmp_path / "w.xlsx", items=items, out_dir=out)
+    again = yl.watch(tmp_path / "w2.xlsx", items=items.iloc[::-1], out_dir=out)  # reuses the record
+    assert first["sample"] == 100 and again["sample"] == 100
+    ws = load_workbook(tmp_path / "w2.xlsx")["시청표"]
+    assert ws.max_row == 101
+    assert [ws.cell(i, 2).value for i in range(2, 102)] == a["video_id"].tolist()
+    with pytest.raises(SystemExit):  # population changed after the draw: refuse, never redraw
+        yl.watch(tmp_path / "w4.xlsx", items=items.head(50), out_dir=out)
+    (out / "ledger.json").write_text("{}")
+    with pytest.raises(SystemExit):
+        yl.watch(tmp_path / "w3.xlsx", items=items, out_dir=out)

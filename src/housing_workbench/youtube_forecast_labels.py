@@ -135,6 +135,84 @@ def parse_label(text: str | None) -> tuple[dict | None, str | None]:
     return {"is_forecast": True, **{k: data.get(k) for k in keys}}, None
 
 
+# -- §17.9 human-watch validation sample (drawn before any AI label is submitted) -----------
+
+WATCH_N = 100
+WATCH_SEED = 20261207
+WATCH_COLUMNS = ["is_forecast(O/X)", "region", "direction", "stance", "메모"]
+
+
+def watch_sample(items: pd.DataFrame, n: int = WATCH_N, seed: int = WATCH_SEED) -> pd.DataFrame:
+    ordered = items.sort_values("video_id").reset_index(drop=True)
+    return ordered.sample(n=min(n, len(ordered)), random_state=seed).reset_index(drop=True)
+
+
+def write_watch_sheet(sample: pd.DataFrame, path: Path) -> Path:
+    from openpyxl import Workbook
+    from openpyxl.styles import Font
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    wb = Workbook()
+    guide = wb.active
+    guide.title = "안내"
+    for line in [
+        "§17.9 사람 시청 검증표 (비공개, 2027-01-06까지 삭제)",
+        "영상을 직접 보고(앞 10분과 결론부) 아래 정의대로 적습니다. AI 라벨은 보지 않습니다.",
+        "is_forecast: 화자가 앞으로의 집값 방향을 말하면 O, 아니면 X (O일 때만 나머지 칸).",
+        "region: 서울 / 서울_구 / 수도권 / 전국_불명 / 기타지역",
+        "direction: 상승 / 하락 / 보합     stance: 단정 / 조건부",
+        "다 못 보면 본 것만 적고 나머지는 비워 둡니다(표본을 바꾸지 않습니다).",
+    ]:
+        guide.append([line])
+    ws = wb.create_sheet("시청표")
+    header = ["번호", "video_id", "링크", "게시일", "제목", *WATCH_COLUMNS]
+    ws.append(header)
+    for cell in ws[1]:
+        cell.font = Font(bold=True)
+    for i, r in enumerate(sample.to_dict("records"), 1):
+        url = f"https://www.youtube.com/watch?v={r['video_id']}"
+        ws.append([i, r["video_id"], url, r["published"], r["title"], *[None] * len(WATCH_COLUMNS)])
+    last = len(sample) + 1
+    for col, values in [
+        ("F", "O,X"),
+        ("G", ",".join(sorted(REGIONS))),
+        ("H", ",".join(sorted(DIRECTIONS))),
+        ("I", ",".join(sorted(STANCES))),
+    ]:
+        dv = DataValidation(type="list", formula1=f'"{values}"', allow_blank=True)
+        ws.add_data_validation(dv)
+        dv.add(f"{col}2:{col}{last}")
+    for col, width in {"C": 45, "E": 60}.items():
+        ws.column_dimensions[col].width = width
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+    return path
+
+
+def watch(out: Path, items: pd.DataFrame | None = None, out_dir: Path = OUT) -> dict:
+    """Draw (once) and write the §17.9 sheet. Refuses after an AI label batch was submitted."""
+    if (out_dir / "ledger.json").exists():
+        raise SystemExit("AI 라벨을 이미 제출했습니다. §17.9 표본은 제출 전에 뽑아야 합니다.")
+    record = out_dir / "watch_sample_private.json"
+    items = build_items() if items is None else items
+    if record.exists():
+        ids = json.loads(record.read_text(encoding="utf-8"))["video_ids"]
+        missing = set(ids) - set(items["video_id"])
+        if missing:
+            raise SystemExit(
+                f"표본의 {len(missing)}개가 현재 라벨 대상에 없습니다. 다시 뽑지 말고 확인하세요."
+            )
+        sample = items.set_index("video_id").loc[ids].reset_index()
+    else:
+        sample = watch_sample(items)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        record.write_text(json.dumps({"video_ids": sample["video_id"].tolist(), "seed": WATCH_SEED,
+                                      "population": len(items), "drawn_at": datetime.now(UTC).isoformat()},
+                                     ensure_ascii=False, indent=1), encoding="utf-8")  # fmt: skip
+    write_watch_sheet(sample, out)
+    return {"sample": len(sample), "population": len(items), "sheet": str(out)}
+
+
 # -- paid / free API steps (reuse the 2부 helpers) -------------------------------------------
 
 
@@ -235,10 +313,15 @@ def collect() -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m housing_workbench.youtube_forecast_labels")
-    parser.add_argument("command", choices=["items", "estimate", "submit", "collect"])
+    parser.add_argument("command", choices=["items", "watch", "estimate", "submit", "collect"])
     parser.add_argument("--cap", type=float, default=None)
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
-    if args.command == "items":
+    if args.command == "watch":
+        if args.out is None:
+            raise SystemExit("--out(시청표 xlsx 경로)이 필요합니다.")
+        out = watch(args.out)
+    elif args.command == "items":
         items = build_items()
         out = {
             "items": len(items),

@@ -1,4 +1,7 @@
-"""Study v2 §17.8: Korean transcripts of forecast-candidate videos via the UNOFFICIAL
+"""DISCONTINUED (§17.9, 2026-12-07): the IP was blocked after 26 videos; transcripts are not used
+in any analysis and the fetched files were deleted. Kept only as the record of what was tried.
+
+Study v2 §17.8: Korean transcripts of forecast-candidate videos via the UNOFFICIAL
 ``youtube-transcript-api`` (user decision 2026-12-07; this is outside the YouTube API Services
 and against YouTube's Terms of Service — recorded as a limitation).
 

@@ -398,3 +398,30 @@ def test_watch_sample_is_fixed_and_refused_after_submit(tmp_path):
     (out / "ledger.json").write_text("{}")
     with pytest.raises(SystemExit):
         yl.watch(tmp_path / "w3.xlsx", items=items, out_dir=out)
+
+
+def test_watch_page_renders_without_ai_labels_and_validates_csv(tmp_path):
+    import pandas as pd
+    import pytest
+
+    from housing_workbench import youtube_watch_page as wp
+
+    sample = pd.DataFrame({"video_id": ["a1", "b2"], "published": ["2020-01-02", "2021-03-04"],
+                           "title": ["집값 </script> 전망", "서울 하락"], "tags": ["없음", "x"],
+                           "description": ["설명", "없음"]})  # fmt: skip
+    page = wp.render(sample)
+    assert (
+        "</script> 전망" not in page
+        and "is_forecast" in page
+        and "AI 라벨" not in page.split("<script>")[1]
+    )
+    csv = tmp_path / "a.csv"
+    csv.write_text("﻿video_id,is_forecast,region,direction,stance,watched,differs,memo\n"
+                   'a1,O,서울,하락,단정,1,,"메모, 쉼표"\nb2,O,,,,,,\n', encoding="utf-8")  # fmt: skip
+    frame = wp.read_answers(csv, ["a1", "b2"])
+    assert frame["complete"].tolist() == [True, False]
+    csv.write_text(
+        "video_id,is_forecast,region,direction,stance,watched,differs,memo\na1,O,부산,하락,단정,,,\n"
+    )
+    with pytest.raises(ValueError):
+        wp.read_answers(csv, ["a1"])

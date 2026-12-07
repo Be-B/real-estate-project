@@ -209,8 +209,28 @@ def watch(out: Path, items: pd.DataFrame | None = None, out_dir: Path = OUT) -> 
         record.write_text(json.dumps({"video_ids": sample["video_id"].tolist(), "seed": WATCH_SEED,
                                       "population": len(items), "drawn_at": datetime.now(UTC).isoformat()},
                                      ensure_ascii=False, indent=1), encoding="utf-8")  # fmt: skip
-    write_watch_sheet(sample, out)
+    if Path(out).suffix == ".html":
+        from housing_workbench import youtube_watch_page
+
+        youtube_watch_page.write(sample, Path(out))
+    else:
+        write_watch_sheet(sample, out)
     return {"sample": len(sample), "population": len(items), "sheet": str(out)}
+
+
+def watch_import(csv: Path | None, out_dir: Path = OUT) -> dict:
+    """Validate the page's CSV against the drawn sample and keep it (private, git-ignored)."""
+    from housing_workbench import youtube_watch_page
+
+    if csv is None:
+        raise SystemExit("--csv(내보낸 CSV 경로)가 필요합니다.")
+    ids = json.loads((out_dir / "watch_sample_private.json").read_text(encoding="utf-8"))[
+        "video_ids"
+    ]
+    frame = youtube_watch_page.read_answers(csv, ids)
+    frame.to_csv(out_dir / "watch_answers_private.csv", index=False)
+    return {"rows": len(frame), "complete": int(frame["complete"].sum()),
+            "watched": int(frame["watched"].eq("1").sum()), "differs": int(frame["differs"].eq("1").sum())}  # fmt: skip
 
 
 # -- paid / free API steps (reuse the 2부 helpers) -------------------------------------------
@@ -313,11 +333,16 @@ def collect() -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m housing_workbench.youtube_forecast_labels")
-    parser.add_argument("command", choices=["items", "watch", "estimate", "submit", "collect"])
+    parser.add_argument(
+        "command", choices=["items", "watch", "watch-import", "estimate", "submit", "collect"]
+    )
     parser.add_argument("--cap", type=float, default=None)
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--csv", type=Path, default=None)
     args = parser.parse_args(argv)
-    if args.command == "watch":
+    if args.command == "watch-import":
+        out = watch_import(args.csv)
+    elif args.command == "watch":
         if args.out is None:
             raise SystemExit("--out(시청표 xlsx 경로)이 필요합니다.")
         out = watch(args.out)

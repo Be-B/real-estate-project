@@ -22,6 +22,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from housing_workbench import youtube_forecasts as yf
+from housing_workbench.youtube import YouTubeError
 
 POOL_QUERIES = ("부동산", "부동산 투자", "아파트 투자", "부동산 전망", "집값", "내집마련")
 POOL_PAGES = 2
@@ -128,7 +129,13 @@ def _uploads_page(client: yf.Client, playlist: str, token: str | None, label: st
               "fields": "nextPageToken,items(snippet(title,description),contentDetails(videoId,videoPublishedAt))"}  # fmt: skip
     if token:
         params["pageToken"] = token
-    payload = client.call("playlistItems", params, label)
+    try:
+        payload = client.call("playlistItems", params, label)
+    except YouTubeError as error:
+        if error.status_code != 404:
+            raise
+        # The channel's uploads playlist is missing or hidden: record it as having no uploads.
+        return {"rows": [], "next_page_token": None, "error": "playlist_not_found"}
     rows = [
         {"video_id": i["contentDetails"]["videoId"], "published_at": i["contentDetails"].get("videoPublishedAt"),
          "title": i.get("snippet", {}).get("title", ""), "description": i.get("snippet", {}).get("description", "")}
@@ -367,11 +374,16 @@ def finalize(root: Path, xlsx: Path | None = None) -> dict:
     return out
 
 
-def collect(api_key: str, *, root: Path = yf.DEFAULT_DIR, session=None, sleep=None) -> dict:
-    kwargs = {"session": session} if session is not None else {}
+def collect(api_key: str, *, root: Path = yf.DEFAULT_DIR, session=None, sleep=None,
+            log_path: Path = Path("tmp/logs/youtube_channels.log")) -> dict:  # fmt: skip
+    kwargs = (
+        {"session": session, "log_path": log_path}
+        if session is not None
+        else {"log_path": log_path}
+    )
     if sleep is not None:
         kwargs["sleep"] = sleep
-    client = yf.Client(api_key, log_path=Path("tmp/logs/youtube_channels.log"), **kwargs)
+    client = yf.Client(api_key, **kwargs)
     client.log(f"screen start root={root}")
     stopped = None
     try:

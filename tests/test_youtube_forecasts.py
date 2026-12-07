@@ -151,7 +151,9 @@ def test_search_then_screen_then_final_details_and_key_never_written(tmp_path):
     first = yf.collect("SECRETKEY", root=root, session=session, sleep=lambda s: None, log_path=log)
     assert first["search"]["pages_expected"] == 88 and first["search"]["news_excluded"] > 0
     assert first["complete"] is False and first["channels_final"] == 0  # waits for §17.7
-    out = yc.collect("SECRETKEY", root=root, session=session, sleep=lambda s: None)
+    out = yc.collect(
+        "SECRETKEY", root=root, session=session, sleep=lambda s: None, log_path=tmp_path / "l.log"
+    )
     funnel = out["funnel"]
     # UCother fails subscribers, UCn is news, UCbig has no candidates; UCpred and UCtalk pass
     assert funnel["subscribers_10k"] == 3 and funnel["candidates_10_years_2"] == 2
@@ -184,7 +186,7 @@ def test_review_workbook_roundtrip(tmp_path):
     root = tmp_path / "raw"
     session = FakeSession()
     yf.collect("k", root=root, session=session, sleep=lambda s: None, log_path=tmp_path / "l")
-    yc.collect("k", root=root, session=session, sleep=lambda s: None)
+    yc.collect("k", root=root, session=session, sleep=lambda s: None, log_path=tmp_path / "l.log")
     xlsx = yc.write_review(yc.screen(root), tmp_path / "review.xlsx")
     wb = load_workbook(xlsx)
     ws = wb["채널목록"]
@@ -425,3 +427,21 @@ def test_watch_page_renders_without_ai_labels_and_validates_csv(tmp_path):
     )
     with pytest.raises(ValueError):
         wp.read_answers(csv, ["a1"])
+
+
+def test_missing_uploads_playlist_is_recorded_as_empty_not_a_crash():
+    import pytest
+
+    from housing_workbench.youtube import YouTubeError
+
+    class Stub:
+        def __init__(self, status):
+            self.status = status
+
+        def call(self, *a, **k):
+            raise YouTubeError("x", status_code=self.status)
+
+    page = yc._uploads_page(Stub(404), "UUx", None, "t")
+    assert page == {"rows": [], "next_page_token": None, "error": "playlist_not_found"}
+    with pytest.raises(YouTubeError):
+        yc._uploads_page(Stub(400), "UUx", None, "t")

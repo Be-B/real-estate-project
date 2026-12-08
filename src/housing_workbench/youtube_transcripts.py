@@ -1,4 +1,4 @@
-"""DISCONTINUED (§17.9, 2026-12-07): the IP was blocked after 26 videos; transcripts are not used
+"""Used again only for the §17.10 check sample (100 videos, 120 s pace). Was DISCONTINUED (§17.9, 2026-12-07): the IP was blocked after 26 videos; transcripts are not used
 in any analysis and the fetched files were deleted. Kept only as the record of what was tried.
 
 Study v2 §17.8: Korean transcripts of forecast-candidate videos via the UNOFFICIAL
@@ -131,15 +131,20 @@ def load_transcripts(root: Path) -> dict[str, dict]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m housing_workbench.youtube_transcripts")
-    parser.add_argument("which", choices=["search", "final"])
+    parser.add_argument("which", choices=["search", "final", "watch"])
     parser.add_argument("--dir", type=Path, default=yf.DEFAULT_DIR)
     parser.add_argument("--delay", type=float, default=DELAY)
     args = parser.parse_args(argv)
-    ids = (
-        search_candidate_ids(args.dir)
-        if args.which == "search"
-        else yf.upload_ids(args.dir, candidates_only=True)
-    )
+    if args.which == "watch":  # §17.10: the 100-video check sample, in sample order
+        from housing_workbench import youtube_forecast_labels as yl
+
+        ids = json.loads((yl.OUT / "watch_sample_private.json").read_text(encoding="utf-8"))[
+            "video_ids"
+        ]
+    elif args.which == "search":
+        ids = search_candidate_ids(args.dir)
+    else:
+        ids = yf.upload_ids(args.dir, candidates_only=True)
     print(json.dumps(fetch_all(ids, args.dir, delay=args.delay), ensure_ascii=False))
     return 0
 

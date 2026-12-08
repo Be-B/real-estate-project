@@ -4,6 +4,9 @@
     python -m housing_workbench.youtube_transcript_labels submit --cap 5
     python -m housing_workbench.youtube_transcript_labels collect
     python -m housing_workbench.youtube_transcript_labels compare
+    python -m housing_workbench.youtube_transcript_labels draw                 # §17.11 sample
+    python -m housing_workbench.youtube_transcript_labels estimate --sample s400
+    python -m housing_workbench.youtube_transcript_labels rescore
 
 Prompt v3 (``prompts/youtube-predictions-v3-transcript.md``) keeps v2's rules and schema; the input
 is the publish date, title, and the transcript's first 3,000 + last 2,000 characters. Outputs stay in
@@ -27,6 +30,28 @@ from housing_workbench import youtube_transcripts as yt
 
 PROMPT = Path("prompts/youtube-predictions-v3-transcript.md")
 HEAD, TAIL = 3000, 2000
+# sample name -> (id file, output suffix). "watch" = §17.10 (100 human-check videos);
+# "s400" = §17.11 (400 random scored forecasts, seed 20261208).
+SAMPLES = {"watch": ("watch_sample_private.json", ""), "s400": ("transcript_sample400_private.json", "_s400")}  # fmt: skip
+S400_N, S400_SEED = 400, 20261208
+
+
+def draw_s400(out_dir: Path = yl.OUT) -> list[str]:
+    """§17.11: fixed once, before any transcript of the sample is fetched."""
+    path = out_dir / SAMPLES["s400"][0]
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))["video_ids"]
+    scored = pd.read_parquet(out_dir / "scored_private.parquet")
+    pool = scored.loc[scored["status"].eq("scored"), "video_id"].sort_values()
+    ids = pool.sample(n=S400_N, random_state=S400_SEED).tolist()
+    payload = {"video_ids": ids, "n": S400_N, "seed": S400_SEED, "pool": int(len(pool)),
+               "drawn_at": datetime.now(UTC).isoformat()}  # fmt: skip
+    path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    return ids
+
+
+def sample_ids(sample: str = "watch", out_dir: Path = yl.OUT) -> list[str]:
+    return json.loads((out_dir / SAMPLES[sample][0]).read_text(encoding="utf-8"))["video_ids"]
 
 
 def excerpt(segments: list[dict]) -> str:
@@ -36,10 +61,10 @@ def excerpt(segments: list[dict]) -> str:
     return text[:HEAD] + " … (중략) … " + text[-TAIL:]
 
 
-def build_items(out_dir: Path = yl.OUT, raw: Path = yf.DEFAULT_DIR) -> tuple[pd.DataFrame, dict]:
-    ids = json.loads((out_dir / "watch_sample_private.json").read_text(encoding="utf-8"))[
-        "video_ids"
-    ]
+def build_items(
+    out_dir: Path = yl.OUT, raw: Path = yf.DEFAULT_DIR, sample: str = "watch"
+) -> tuple[pd.DataFrame, dict]:
+    ids = sample_ids(sample, out_dir)
     details = yf.load_details(raw)
     saved = yt.load_transcripts(raw)
     rows, counts = [], {"sample": len(ids), "ok": 0, "none": 0, "missing": 0}
@@ -78,10 +103,16 @@ def _requests(items: pd.DataFrame) -> list[dict]:
     return out
 
 
-def estimate() -> dict:
+def _paths(sample: str) -> tuple[Path, Path]:
+    suffix = SAMPLES[sample][1]
+    return (yl.OUT / f"ledger_transcript{suffix}.json",
+            yl.OUT / f"labels_transcript{suffix}_private.parquet")  # fmt: skip
+
+
+def estimate(sample: str = "watch") -> dict:
     from housing_nsi import llm
 
-    items, counts = build_items()
+    items, counts = build_items(sample=sample)
     reqs = _requests(items)
     api = llm.client()
     tokens = [llm.count_tokens(api, r["params"]) for r in reqs]
@@ -94,13 +125,13 @@ def estimate() -> dict:
     }
 
 
-def submit(cap_usd: float) -> dict:
+def submit(cap_usd: float, sample: str = "watch") -> dict:
     from housing_nsi import llm, mainbatch
 
-    ledger_path = yl.OUT / "ledger_transcript.json"
+    ledger_path = _paths(sample)[0]
     if ledger_path.exists():
-        raise SystemExit("이미 제출했습니다(ledger_transcript.json).")
-    items, counts = build_items()
+        raise SystemExit(f"이미 제출했습니다({ledger_path.name}).")
+    items, counts = build_items(sample=sample)
     reqs = _requests(items)
     api = llm.client()
     worst = llm.max_cost_usd([llm.count_tokens(api, r["params"]) for r in reqs], yl.MAX_TOKENS)
@@ -113,10 +144,10 @@ def submit(cap_usd: float) -> dict:
     return ledger
 
 
-def collect() -> dict:
+def collect(sample: str = "watch") -> dict:
     from housing_nsi import llm
 
-    ledger_path = yl.OUT / "ledger_transcript.json"
+    ledger_path, labels_path = _paths(sample)
     ledger = json.loads(ledger_path.read_text())
     api = llm.client()
     batch = api.messages.batches.retrieve(ledger["batch_id"])
@@ -133,7 +164,7 @@ def collect() -> dict:
             row.update(error=error, **(label or {}))
         rows.append(row)
     frame = pd.DataFrame(rows)
-    frame.to_parquet(yl.OUT / "labels_transcript_private.parquet", index=False)
+    frame.to_parquet(labels_path, index=False)
     ledger.update(collected_at=datetime.now(UTC).isoformat(), spent_usd=round(spent, 4))
     ledger_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
     return {"status": "collected", "rows": len(frame), "spent_usd": round(spent, 2)}
@@ -210,22 +241,81 @@ def compare(human_csv: Path | None = None) -> dict:
     return out
 
 
+def rescore_rows(scored: pd.DataFrame, tr: pd.DataFrame, ids: list[str]) -> dict:
+    """§17.11 direction-only re-score: region, horizon, m0, realized change and baselines come from
+    the frozen headline scoring; only the direction is replaced by the transcript label."""
+    from scipy.stats import binomtest
+
+    base = scored[scored["video_id"].isin(ids) & scored["status"].eq("scored")]
+    ok = tr[tr["type"].eq("succeeded") & tr["error"].isna()].set_index("video_id")
+    x = base.join(ok[["is_forecast", "direction"]].add_suffix("_tr"), on="video_id")
+    labelled = x[x["is_forecast_tr"].notna()]
+    keep = labelled[labelled["is_forecast_tr"].astype(bool) & labelled["direction_tr"].isin(["상승", "하락"])]  # fmt: skip
+    head_hit = keep["hit"].astype(bool)
+    tr_hit = (keep["realized"] > 0) == keep["direction_tr"].eq("상승")
+    mom = keep["base_momentum"].astype(bool)
+    b, c = int((head_hit & ~tr_hit).sum()), int((~head_hit & tr_hit).sum())
+
+    def rate(s: pd.Series) -> dict:
+        k = int(s.sum())
+        return {"hits": k, "rate": round(k / len(s), 4) if len(s) else None,
+                "wilson95": list(_wilson(k, len(s))) if len(s) else None}  # fmt: skip
+
+    dir_same = int((keep["direction"] == keep["direction_tr"]).sum())
+    return {
+        "sample": len(ids),
+        "scored_in_sample": int(len(base)),
+        "transcript_labelled": int(len(labelled)),
+        "still_forecast": int(labelled["is_forecast_tr"].astype(bool).sum()),
+        "dropped_not_forecast": int((~labelled["is_forecast_tr"].astype(bool)).sum()),
+        "dropped_flat_or_none": int(
+            len(labelled) - len(keep) - (~labelled["is_forecast_tr"].astype(bool)).sum()
+        ),
+        "rescored_n": int(len(keep)),
+        "direction_same": dir_same,
+        "direction_same_wilson95": list(_wilson(dir_same, len(keep))) if len(keep) else None,
+        "headline_hit": rate(head_hit),
+        "transcript_hit": rate(tr_hit),
+        "momentum_hit": rate(mom),
+        "mcnemar_headline_vs_transcript": {
+            "headline_only": b,
+            "transcript_only": c,
+            "p_exact": round(binomtest(b, b + c, 0.5).pvalue, 4) if b + c else None,
+        },  # fmt: skip
+    }
+
+
+def rescore() -> dict:
+    scored = pd.read_parquet(yl.OUT / "scored_private.parquet")
+    tr = pd.read_parquet(_paths("s400")[1])
+    out = rescore_rows(scored, tr, sample_ids("s400"))
+    (yl.OUT / "transcript_rescore_s400.json").write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m housing_workbench.youtube_transcript_labels")
-    parser.add_argument("command", choices=["items", "estimate", "submit", "collect", "compare"])
+    parser.add_argument("command", choices=["items", "estimate", "submit", "collect", "compare", "draw", "rescore"])  # fmt: skip
+    parser.add_argument("--sample", choices=sorted(SAMPLES), default="watch")
     parser.add_argument("--cap", type=float, default=None)
     parser.add_argument("--human", type=Path, default=None)
     args = parser.parse_args(argv)
-    if args.command == "items":
-        out = build_items()[1]
+    if args.command == "draw":
+        out = {"n": len(draw_s400())}
+    elif args.command == "rescore":
+        out = rescore()
+    elif args.command == "items":
+        out = build_items(sample=args.sample)[1]
     elif args.command == "estimate":
-        out = estimate()
+        out = estimate(args.sample)
     elif args.command == "submit":
         if args.cap is None:
             raise SystemExit("--cap(달러 상한)이 필요합니다.")
-        out = submit(args.cap)
+        out = submit(args.cap, args.sample)
     elif args.command == "collect":
-        out = collect()
+        out = collect(args.sample)
     else:
         out = compare(args.human)
     print(json.dumps(out, ensure_ascii=False))

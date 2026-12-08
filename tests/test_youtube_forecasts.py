@@ -515,3 +515,46 @@ def test_transcript_prompt_v3_and_excerpt_and_agreement():
         pd.Series([True, True, False, False]), pd.Series([True, False, False, False])
     )
     assert agr["n"] == 4 and agr["agree"] == 0.75 and agr["a_yes"] == 2
+
+
+def test_s400_draw_fixed_and_direction_only_rescore(tmp_path):
+    import pandas as pd
+
+    from housing_workbench import youtube_transcript_labels as tl
+
+    scored = pd.DataFrame(
+        {
+            "video_id": [f"v{i:03d}" for i in range(500)] + ["x1"],
+            "status": ["scored"] * 500 + ["other_region"],
+        }
+    )
+    scored.to_parquet(tmp_path / "scored_private.parquet")
+    ids = tl.draw_s400(tmp_path)
+    assert len(ids) == 400 and len(set(ids)) == 400 and "x1" not in ids
+    scored["status"] = "scored"
+    scored.to_parquet(tmp_path / "scored_private.parquet")
+    assert tl.draw_s400(tmp_path) == ids  # fixed once, never redrawn
+    s = pd.DataFrame(
+        {
+            "video_id": ["a", "b", "c", "d", "e"],
+            "status": ["scored"] * 5,
+            "direction": ["하락", "하락", "상승", "상승", "하락"],
+            "realized": [0.05, -0.02, 0.03, 0.01, 0.02],
+            "hit": [False, True, True, True, False],
+            "base_momentum": [True, False, True, True, True],
+        }
+    )
+    tr = pd.DataFrame(
+        {
+            "video_id": ["a", "b", "c", "d", "e"],
+            "type": ["succeeded"] * 5,
+            "error": [None] * 5,
+            "is_forecast": [True, True, True, False, True],
+            "direction": ["상승", "하락", "상승", None, "보합"],
+        }
+    )
+    out = tl.rescore_rows(s, tr, ["a", "b", "c", "d", "e"])
+    assert out["rescored_n"] == 3 and out["dropped_not_forecast"] == 1
+    assert out["dropped_flat_or_none"] == 1 and out["direction_same"] == 2
+    assert out["headline_hit"]["hits"] == 2 and out["transcript_hit"]["hits"] == 3
+    assert out["mcnemar_headline_vs_transcript"]["transcript_only"] == 1

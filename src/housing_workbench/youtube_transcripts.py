@@ -131,16 +131,14 @@ def load_transcripts(root: Path) -> dict[str, dict]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m housing_workbench.youtube_transcripts")
-    parser.add_argument("which", choices=["search", "final", "watch"])
+    parser.add_argument("which", choices=["search", "final", "watch", "s400"])
     parser.add_argument("--dir", type=Path, default=yf.DEFAULT_DIR)
     parser.add_argument("--delay", type=float, default=DELAY)
     args = parser.parse_args(argv)
-    if args.which == "watch":  # §17.10: the 100-video check sample, in sample order
-        from housing_workbench import youtube_forecast_labels as yl
+    if args.which in ("watch", "s400"):  # §17.10 check sample / §17.11 400 scored, in sample order
+        from housing_workbench import youtube_transcript_labels as tl
 
-        ids = json.loads((yl.OUT / "watch_sample_private.json").read_text(encoding="utf-8"))[
-            "video_ids"
-        ]
+        ids = tl.sample_ids(args.which)
     elif args.which == "search":
         ids = search_candidate_ids(args.dir)
     else:

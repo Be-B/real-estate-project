@@ -191,7 +191,7 @@ def write_watch_sheet(sample: pd.DataFrame, path: Path) -> Path:
 
 def watch(out: Path, items: pd.DataFrame | None = None, out_dir: Path = OUT) -> dict:
     """Draw (once) and write the §17.9 sheet. Refuses after an AI label batch was submitted."""
-    if (out_dir / "ledger.json").exists():
+    if _ledgers(out_dir):
         raise SystemExit("AI 라벨을 이미 제출했습니다. §17.9 표본은 제출 전에 뽑아야 합니다.")
     record = out_dir / "watch_sample_private.json"
     items = build_items() if items is None else items
@@ -280,39 +280,73 @@ def estimate(sample: int = 25) -> dict:
     return result
 
 
-def submit(cap_usd: float) -> dict:
+PART_SEED = 20261207
+
+
+def _ledgers(out_dir: Path = OUT) -> list[Path]:
+    return sorted(out_dir.glob("ledger_part*.json")) + (
+        [out_dir / "ledger.json"] if (out_dir / "ledger.json").exists() else []
+    )
+
+
+def part_ids(items: pd.DataFrame, part: int, size: int) -> list[str]:
+    """Fixed random split (seeded, independent of labels): part k = k-th slice of a shuffled order."""
+    order = items["video_id"].sort_values().sample(frac=1, random_state=PART_SEED).tolist()
+    return order[(part - 1) * size : part * size]
+
+
+def submit(cap_usd: float, *, part: int = 1, size: int | None = None, out_dir: Path = OUT,
+           items: pd.DataFrame | None = None, api=None, create=None) -> dict:  # fmt: skip
+    """Submit one part. The split size is fixed at the first submit (parts.json) and reused."""
     from housing_nsi import llm, mainbatch
 
-    ledger_path = OUT / "ledger.json"
-    if ledger_path.exists():
-        raise SystemExit("이미 제출했습니다(ledger.json). collect를 쓰세요.")
-    items = build_items()
-    reqs = _requests(items)
-    worst = llm.max_cost_usd(
-        [llm.count_tokens(llm.client(), reqs[0]["params"]) * 2] * len(reqs), MAX_TOKENS
-    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ledger_path = out_dir / f"ledger_part{part}.json"
+    if ledger_path.exists() or (out_dir / "ledger.json").exists():
+        raise SystemExit(f"이미 제출했습니다({ledger_path.name}). collect를 쓰세요.")
+    items = build_items() if items is None else items
+    parts_path = out_dir / "parts.json"
+    if parts_path.exists():
+        plan = json.loads(parts_path.read_text(encoding="utf-8"))
+        if size is not None and size != plan["size"]:
+            raise SystemExit(f"분할 크기는 처음 정한 {plan['size']}로 고정입니다.")
+        size = plan["size"]
+        if plan["population"] != len(items):
+            raise SystemExit("라벨 대상 수가 첫 제출 때와 다릅니다. 확인하세요.")
+    else:
+        size = size or len(items)
+        plan = {"size": size, "population": len(items), "seed": PART_SEED,
+                "parts": -(-len(items) // size), "at": datetime.now(UTC).isoformat()}  # fmt: skip
+    ids = set(part_ids(items, part, size))
+    if not ids:
+        raise SystemExit(f"part {part}은 비어 있습니다(전체 {plan['parts']}개).")
+    reqs = _requests(items[items["video_id"].isin(ids)])
+    api = api or llm.client()
+    worst = llm.max_cost_usd([llm.count_tokens(api, reqs[0]["params"]) * 2] * len(reqs), MAX_TOKENS)
     if worst > cap_usd:
         raise SystemExit(f"최악 비용 ${worst:.2f}가 상한 ${cap_usd:.2f}를 넘어 제출하지 않습니다.")
-    OUT.mkdir(parents=True, exist_ok=True)
-    items.to_parquet(OUT / "items_private.parquet", index=False)
-    batch = mainbatch._create(llm.client(), reqs)
-    ledger = {"batch_id": batch.id, "requests": len(reqs), "cap_usd": cap_usd,
+    if not parts_path.exists():
+        parts_path.write_text(json.dumps(plan, indent=1), encoding="utf-8")
+        items.to_parquet(out_dir / "items_private.parquet", index=False)
+    batch = (create or mainbatch._create)(api, reqs)
+    ledger = {"batch_id": batch.id, "part": part, "size": size, "requests": len(reqs), "cap_usd": cap_usd,
               "worst_case_usd": round(worst, 2), "submitted_at": datetime.now(UTC).isoformat()}  # fmt: skip
     ledger_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
     return ledger
 
 
-def collect() -> dict:
+def collect(*, part: int = 1, out_dir: Path = OUT, api=None) -> dict:
     from housing_nsi import llm
 
-    ledger = json.loads((OUT / "ledger.json").read_text())
-    api = llm.client()
+    ledger_path = out_dir / f"ledger_part{part}.json"
+    ledger = json.loads(ledger_path.read_text())
+    api = api or llm.client()
     batch = api.messages.batches.retrieve(ledger["batch_id"])
     if batch.processing_status != "ended":
         return {"status": batch.processing_status, "counts": batch.request_counts.to_dict()}
     rows, spent = [], 0.0
     for result in api.messages.batches.results(ledger["batch_id"]):
-        row = {"video_id": result.custom_id, "type": result.result.type}
+        row = {"video_id": result.custom_id, "type": result.result.type, "part": part}
         if result.result.type == "succeeded":
             msg = result.result.message
             usage = msg.usage.to_dict()
@@ -322,13 +356,22 @@ def collect() -> dict:
             row.update(stop_reason=msg.stop_reason, error=error, **(label or {}))
         rows.append(row)
     frame = pd.DataFrame(rows)
-    frame.to_parquet(OUT / "labels_private.parquet", index=False)
+    frame.to_parquet(out_dir / f"labels_private_part{part}.parquet", index=False)
     ledger.update(collected_at=datetime.now(UTC).isoformat(), spent_usd=round(spent, 4),
                   counts=batch.request_counts.to_dict())  # fmt: skip
-    (OUT / "ledger.json").write_text(json.dumps(ledger, indent=1), encoding="utf-8")
+    ledger_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
+    merged = pd.concat([pd.read_parquet(f) for f in sorted(out_dir.glob("labels_private_part*.parquet"))],
+                       ignore_index=True)  # fmt: skip
+    merged.to_parquet(out_dir / "labels_private.parquet", index=False)
+    plan = json.loads((out_dir / "parts.json").read_text(encoding="utf-8"))
     ok = frame[frame["type"].eq("succeeded") & frame["error"].isna()]
-    return {"status": "collected", "rows": len(frame), "parsed": len(ok),
-            "forecasts": int(ok["is_forecast"].sum()), "spent_usd": round(spent, 2)}  # fmt: skip
+    total = sum(
+        json.loads(p.read_text()).get("spent_usd", 0)
+        for p in sorted(out_dir.glob("ledger_part*.json"))
+    )
+    return {"status": "collected", "part": part, "rows": len(frame), "parsed": len(ok),
+            "forecasts": int(ok["is_forecast"].sum()), "spent_usd": round(spent, 2),
+            "spent_total_usd": round(total, 2), "labeled_total": len(merged), "population": plan["population"]}  # fmt: skip
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -339,6 +382,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cap", type=float, default=None)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--csv", type=Path, default=None)
+    parser.add_argument("--part", type=int, default=1)
+    parser.add_argument("--size", type=int, default=None)
     args = parser.parse_args(argv)
     if args.command == "watch-import":
         out = watch_import(args.csv)
@@ -357,9 +402,9 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "submit":
         if args.cap is None:
             raise SystemExit("--cap(달러 상한)이 필요합니다.")
-        out = submit(args.cap)
+        out = submit(args.cap, part=args.part, size=args.size)
     else:
-        out = collect()
+        out = collect(part=args.part)
     print(json.dumps(out, ensure_ascii=False))
     return 0
 

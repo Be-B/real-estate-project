@@ -445,3 +445,43 @@ def test_missing_uploads_playlist_is_recorded_as_empty_not_a_crash():
     assert page == {"rows": [], "next_page_token": None, "error": "playlist_not_found"}
     with pytest.raises(YouTubeError):
         yc._uploads_page(Stub(400), "UUx", None, "t")
+
+
+def test_parts_are_fixed_disjoint_and_capped(tmp_path, monkeypatch):
+    import json
+
+    import pandas as pd
+    import pytest
+
+    from housing_nsi import llm
+    from housing_workbench import youtube_forecast_labels as yl
+
+    items = pd.DataFrame({"video_id": [f"v{i:03d}" for i in range(25)], "channel_id": "c", "published": "2020-01-01",
+                          "title": "집값 전망", "tags": "없음", "description": "없음",
+                          "from_search": True, "screened_channel": False})  # fmt: skip
+    parts = [yl.part_ids(items, k, 10) for k in (1, 2, 3)]
+    assert [len(p) for p in parts] == [10, 10, 5] and len(set(sum(parts, []))) == 25
+    assert yl.part_ids(items.iloc[::-1], 1, 10) == parts[0]
+    monkeypatch.setattr(llm, "count_tokens", lambda api, params: 1000)
+    made = []
+
+    class Batch:
+        id = "b1"
+
+    def create(api, reqs):
+        made.append([r["custom_id"] for r in reqs])
+        return Batch()
+
+    led = yl.submit(
+        100, part=1, size=10, out_dir=tmp_path, items=items, api=object(), create=create
+    )
+    assert led["requests"] == 10 and set(made[0]) == set(parts[0])
+    assert json.loads((tmp_path / "parts.json").read_text())["size"] == 10
+    with pytest.raises(SystemExit):  # same part twice
+        yl.submit(100, part=1, out_dir=tmp_path, items=items, api=object(), create=create)
+    with pytest.raises(SystemExit):  # size is fixed after the first submit
+        yl.submit(100, part=2, size=5, out_dir=tmp_path, items=items, api=object(), create=create)
+    with pytest.raises(SystemExit):  # worst case over the cap
+        yl.submit(0.0001, part=2, out_dir=tmp_path, items=items, api=object(), create=create)
+    with pytest.raises(SystemExit):  # the watch sample can no longer be drawn
+        yl.watch(tmp_path / "w.xlsx", items=items, out_dir=tmp_path)

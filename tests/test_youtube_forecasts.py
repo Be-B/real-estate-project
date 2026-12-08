@@ -485,3 +485,33 @@ def test_parts_are_fixed_disjoint_and_capped(tmp_path, monkeypatch):
         yl.submit(0.0001, part=2, out_dir=tmp_path, items=items, api=object(), create=create)
     with pytest.raises(SystemExit):  # the watch sample can no longer be drawn
         yl.watch(tmp_path / "w.xlsx", items=items, out_dir=tmp_path)
+
+
+def test_transcript_prompt_v3_and_excerpt_and_agreement():
+    import pandas as pd
+
+    from housing_workbench import youtube_forecast_labels as yl
+    from housing_workbench import youtube_transcript_labels as tl
+
+    v2, v3 = yl.prompt_blocks(), yl.prompt_blocks(tl.PROMPT)
+    assert (
+        v3["schema"] == v2["schema"] and "{transcript}" in v3["user"] and "결론부" in v3["system"]
+    )
+    assert "제목·태그·설명란" not in v3["system"]
+    short = tl.excerpt([{"text": "가" * 10}, {"text": "나"}])
+    assert short == "가" * 10 + " 나"
+    long = tl.excerpt([{"text": "a" * 4000}, {"text": "b" * 4000}])
+    assert long.startswith("a" * 3000) and long.endswith("b" * 2000) and "중략" in long
+    item = {
+        "video_id": "v1",
+        "published": "2022-01-05",
+        "title": "집값 전망",
+        "transcript": "내린다",
+    }
+    req = tl._requests(pd.DataFrame([item]))[0]
+    msg = req["params"]["messages"][0]["content"]
+    assert "2022-01-05" in msg and "내린다" in msg and "{" not in msg
+    agr = tl._agreement(
+        pd.Series([True, True, False, False]), pd.Series([True, False, False, False])
+    )
+    assert agr["n"] == 4 and agr["agree"] == 0.75 and agr["a_yes"] == 2

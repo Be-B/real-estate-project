@@ -188,10 +188,6 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
-
-
 # -- §17.12 supplement: full expansion in parts, then exploratory re-score --------------------
 
 PART_SEED, PART_SIZE, PART_CAP = 20261210, 13000, 100.0
@@ -306,3 +302,7 @@ def rescore_extended(parts: int = 5) -> dict:
     }
     (yl.OUT / "extended_summary_private.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")  # fmt: skip
     return out
+
+
+if __name__ == "__main__":
+    sys.exit(main())

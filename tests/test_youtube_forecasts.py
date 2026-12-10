@@ -558,3 +558,29 @@ def test_s400_draw_fixed_and_direction_only_rescore(tmp_path):
     assert out["dropped_flat_or_none"] == 1 and out["direction_same"] == 2
     assert out["headline_hit"]["hits"] == 2 and out["transcript_hit"]["hits"] == 3
     assert out["mcnemar_headline_vs_transcript"]["transcript_only"] == 1
+
+
+def test_noncandidate_draw_fixed_and_report(tmp_path):
+    import pandas as pd
+
+    from housing_workbench import youtube_noncandidate as nc
+
+    pd.DataFrame({"video_id": ["c1"]}).to_parquet(tmp_path / "items_private.parquet")
+    rows = [{"video_id": f"v{i:04d}", "title": "오늘의 먹방"} for i in range(800)]
+    rows += [{"video_id": "c1", "title": "뭐든"}, {"video_id": "k1", "title": "부동산 전망"}]
+    ids = nc.draw(tmp_path, rows=rows)
+    assert len(ids) == 500 and len(set(ids)) == 500 and not {"c1", "k1"} & set(ids)
+    assert nc.draw(tmp_path, rows=rows[:600]) == ids  # fixed once
+    labels = pd.DataFrame(
+        {
+            "type": ["succeeded"] * 4 + ["errored"],
+            "error": [None] * 5,
+            "is_forecast": [True, True, False, True, None],
+            "direction": ["상승", "보합", None, "하락", None],
+            "region": ["서울", "서울", None, "기타지역", None],
+        }
+    )
+    out = nc.report_rows(labels, pool_n=1000)
+    assert out["labelled"] == 4 and out["failed"] == 1
+    assert out["forecast"]["k"] == 3 and out["scorable"]["k"] == 1
+    assert out["scorable"]["pool_estimate"][1] == 250 and out["expand_rule_2pct_met"]

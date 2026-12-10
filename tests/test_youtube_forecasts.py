@@ -584,3 +584,17 @@ def test_noncandidate_draw_fixed_and_report(tmp_path):
     assert out["labelled"] == 4 and out["failed"] == 1
     assert out["forecast"]["k"] == 3 and out["scorable"]["k"] == 1
     assert out["scorable"]["pool_estimate"][1] == 250 and out["expand_rule_2pct_met"]
+
+
+def test_noncandidate_parts_disjoint_and_exclude_sample():
+    import pandas as pd
+
+    from housing_workbench import youtube_noncandidate as nc
+
+    frame = pd.DataFrame({"video_id": [f"v{i:05d}" for i in range(30000)]})
+    sample = [f"v{i:05d}" for i in range(0, 1000, 2)]
+    parts = [nc.part_ids(frame, sample, k) for k in (1, 2, 3)]
+    assert [len(p) for p in parts] == [13000, 13000, 30000 - 500 - 26000]
+    flat = [v for p in parts for v in p]
+    assert len(set(flat)) == len(flat) == 29500 and not set(sample) & set(flat)
+    assert nc.part_ids(frame, sample, 1) == parts[0]  # deterministic

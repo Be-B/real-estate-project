@@ -598,3 +598,24 @@ def test_noncandidate_parts_disjoint_and_exclude_sample():
     flat = [v for p in parts for v in p]
     assert len(set(flat)) == len(flat) == 29500 and not set(sample) & set(flat)
     assert nc.part_ids(frame, sample, 1) == parts[0]  # deterministic
+
+
+def test_classifier_time_split_and_fit():
+    import pandas as pd
+
+    from housing_workbench import youtube_classifier as yc
+
+    rows = []
+    for year in (2019, 2020, 2021, 2022, 2023, 2024):
+        for i in range(40):
+            yes = i % 2 == 0
+            rows.append({"video_id": f"{year}-{i}", "published": f"{year}-03-01",
+                         "title": ("내년 집값 폭락 전망" if yes else "오늘의 요리 브이로그") + f" {i}",
+                         "description": "없음", "is_forecast": yes})  # fmt: skip
+    frame = yc.prepare(pd.DataFrame(rows))
+    assert set(frame.loc[frame["year"] <= 2021, "split"]) == {"train"}
+    assert set(frame.loc[frame["year"] == 2022, "split"]) == {"validation"}
+    assert set(frame.loc[frame["year"] >= 2023, "split"]) == {"test"}
+    assert frame["keyword"].iloc[0] and not frame["keyword"].iloc[1]
+    out = yc.fit_task(frame, "is_forecast")
+    assert out["test"]["f1"] == 1.0 and out["sizes"]["test"] == 80

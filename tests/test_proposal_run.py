@@ -291,3 +291,24 @@ def test_mnar_drops_all_regime_terms_when_the_reference_has_no_missing_rows():
     result = mnar_diagnostic(panel)
     assert sorted(result["separation_merged_into_reference"]) == ["rr_cut", "rr_hike"]
     assert {row["term"] for row in result["coefficients"]} == {"const", "prior_ret_6m"}
+
+
+def test_youtube_forecast_signal_monthly_and_attach():
+    import pandas as pd
+
+    from housing_workbench.proposal_run import youtube_signal as ys
+
+    rows = [{"published": f"2021-03-0{i % 9 + 1}", "is_forecast": True,
+             "direction": "하락" if i < 3 else "상승", "region": "서울"} for i in range(6)]  # fmt: skip
+    rows += [
+        {"published": "2021-04-01", "is_forecast": True, "direction": "하락", "region": "서울"}
+    ]
+    rows += [{"published": "2021-03-01", "is_forecast": True, "direction": "하락", "region": "기타지역"},
+             {"published": "2021-03-01", "is_forecast": True, "direction": "보합", "region": "서울"},
+             {"published": "2021-03-01", "is_forecast": False, "direction": None, "region": None}]  # fmt: skip
+    sig = ys.monthly_signal(pd.DataFrame(rows)).set_index("month")
+    assert sig.loc["2021-03", "yf_available"] == 1 and sig.loc["2021-03", "yf_down_share"] == 0.5
+    assert sig.loc["2021-04", "yf_available"] == 0 and pd.isna(sig.loc["2021-04", "yf_down_share"])
+    panel = pd.DataFrame({"month": ["2021-03", "2021-05"], "gu_code": ["11110", "11110"]})
+    merged = ys.attach(panel, sig.reset_index())
+    assert merged["yf_available"].tolist() == [1, 0] and merged["yf_log_count"].iloc[1] == 0.0

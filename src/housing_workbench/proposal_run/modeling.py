@@ -111,6 +111,8 @@ def run_split(
     topic_fit: dict | None = None,
     articles: pd.DataFrame | None = None,
     youtube: bool = False,
+    youtube_columns: list[str] | None = None,
+    youtube_flag: str = "yt_available",
 ) -> dict:
     """Fit baselines and the three models on every feature group for one time split.
 
@@ -160,7 +162,7 @@ def run_split(
     youtube_context = {"status": "not_requested"}
     if youtube and "B1" in groups:
         months = {
-            name: int(rows.loc[rows.yt_available.eq(1), "month"].nunique())
+            name: int(rows.loc[rows[youtube_flag].eq(1), "month"].nunique())
             for name, rows in (("train", train), ("test", test))
         }
         included = months["train"] >= 24 and months["test"] >= 6
@@ -170,7 +172,7 @@ def run_split(
             "rule": "학습 24개월 이상, 시험 6개월 이상 관측 시 Y1 계산",
         }
         if included:
-            groups["Y1"] = [*groups["B1"], *config.YOUTUBE_COLUMNS]
+            groups["Y1"] = [*groups["B1"], *(youtube_columns or config.YOUTUBE_COLUMNS)]
 
     metrics, predictions, fitted = [], [], {}
 

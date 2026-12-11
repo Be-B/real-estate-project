@@ -95,6 +95,7 @@ def run(ctx: dict, out: Path, labels: pd.DataFrame) -> dict:
 
 
 TRANSCRIPT_FILES = ["labels_transcript_private.parquet", "labels_transcript_s400_private.parquet"]
+M10_FILE = "labels_transcript_m10_private.parquet"  # plan supplement 3 (§17.14)
 LABEL_COLUMNS = ["is_forecast", "direction", "region"]
 
 
@@ -113,9 +114,15 @@ def corrected_labels(title: pd.DataFrame, transcript: pd.DataFrame) -> dict[str,
     return {"T1_transcript_only": t1, "T2_title_corrected": t2.reset_index()}
 
 
-def run_transcript(ctx: dict, out: Path, title: pd.DataFrame, transcript: pd.DataFrame) -> dict:
+def run_transcript(
+    ctx: dict,
+    out: Path,
+    title: pd.DataFrame,
+    transcript: pd.DataFrame,
+    slug: str = "10c_youtube_transcript",
+) -> dict:
     variants = corrected_labels(title, transcript)
-    result = {"stage": {"slug": "10c_youtube_transcript", "act": "전",
+    result = {"stage": {"slug": slug, "act": "전",
                         "title": "유튜브 예측 신호, 자막 라벨 (보조·탐색적)", "proposal": "§4.4 유튜브 보조, 변수 대체"},
               "note": "y1_vs_b1의 notice 문구는 댓글 논조용으로 고정된 문장이며 이 신호에는 해당하지 않습니다.",
               "variants": []}  # fmt: skip
@@ -148,9 +155,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m housing_workbench.proposal_run.youtube_signal")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--transcript", action="store_true", help="plan supplement 2 (10c)")
+    parser.add_argument(
+        "--m10", action="store_true", help="plan supplement 3 (10d): adds the §17.14 labels"
+    )
     args = parser.parse_args(argv)
+    args.transcript = args.transcript or args.m10
+    slug = (
+        "10d_youtube_transcript_m10"
+        if args.m10
+        else "10c_youtube_transcript"
+        if args.transcript
+        else "10b_youtube_forecast"
+    )
     if args.out is None:
-        slug = "10c_youtube_transcript" if args.transcript else "10b_youtube_forecast"
         args.out = Path("artifacts/proposal-run-v1") / slug
     if (args.out / "result.json").exists():
         raise SystemExit(f"이미 결과가 있습니다: {args.out}")

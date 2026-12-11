@@ -107,6 +107,8 @@ def build_items(
 ) -> tuple[pd.DataFrame, dict]:
     ids = sample_ids(sample, out_dir)
     details = yf.load_details(raw)
+    if sample == "m10":  # §17.14 includes §17.12 expansion uploads, which have no details record
+        details = {**{r["video_id"]: r for r in yf.upload_rows(raw)}, **details}
     saved = yt.load_transcripts(raw)
     rows, counts = [], {"sample": len(ids), "ok": 0, "none": 0, "missing": 0}
     for vid in ids:

@@ -178,10 +178,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.transcript:
         from housing_workbench import youtube_forecast_labels as yl
 
-        transcript = pd.concat(
-            [pd.read_parquet(yl.OUT / f) for f in TRANSCRIPT_FILES], ignore_index=True
-        )
-        result = run_transcript(ctx, args.out, labels, transcript)
+        files = [*TRANSCRIPT_FILES, *([M10_FILE] if args.m10 else [])]
+        transcript = pd.concat([pd.read_parquet(yl.OUT / f) for f in files], ignore_index=True)
+        result = run_transcript(ctx, args.out, labels, transcript, slug)
         print(
             json.dumps(
                 [

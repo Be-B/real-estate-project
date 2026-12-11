@@ -351,3 +351,31 @@ def test_extras_verdict_and_insert_idempotent():
     twice = ex.insert(once, sec.replace("## 추가", "## 추가2"))
     assert twice.count(ex.START) == 1 and "## 추가2" in twice and "## 추가\n" not in twice
     assert twice.endswith("| a |\n")
+
+
+def test_youtube_signal_m10_reads_extra_labels(monkeypatch, tmp_path):
+    import pandas as pd
+
+    from housing_workbench import youtube_classifier as yc
+    from housing_workbench import youtube_forecast_labels as yl
+    from housing_workbench.proposal_run import data
+    from housing_workbench.proposal_run import youtube_signal as ys
+
+    seen = {}
+    monkeypatch.setattr(yl, "OUT", tmp_path)
+    for f in [*ys.TRANSCRIPT_FILES, ys.M10_FILE]:
+        pd.DataFrame(
+            {"video_id": [f], "is_forecast": [True], "direction": ["상승"], "region": ["서울"]}
+        ).to_parquet(tmp_path / f)
+    monkeypatch.setattr(data, "stage_data", lambda ctx, out: None)
+    monkeypatch.setattr(
+        yc, "dataset", lambda: pd.DataFrame(columns=["video_id", "published", *ys.LABEL_COLUMNS])
+    )
+
+    def fake(ctx, out, title, transcript, slug="10c"):
+        seen.update(ids=sorted(transcript["video_id"]), slug=slug)
+        return {"variants": []}
+
+    monkeypatch.setattr(ys, "run_transcript", fake)
+    ys.main(["--m10", "--out", str(tmp_path / "o")])
+    assert ys.M10_FILE in seen["ids"] and seen["slug"] == "10d_youtube_transcript_m10"

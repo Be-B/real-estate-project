@@ -335,3 +335,19 @@ def test_youtube_transcript_variants_swap_labels():
     sig = ys.monthly_signal(t2.reset_index()).set_index("month")
     assert sig.loc["2021-01", "yf_log_count"] > 0
     assert "2021-02" not in sig.index
+
+
+def test_extras_verdict_and_insert_idempotent():
+    from housing_workbench.proposal_run import extras as ex
+
+    assert ex.verdict(None) == "CI 없음"
+    assert ex.verdict([-0.3, -0.1]) == "**줄임**"
+    assert ex.verdict([0.1, 0.3]) == "**늘림**"
+    assert ex.verdict([-0.1, 0.2]) == "차이 없음"
+    report = "# r\n\n## 결\n\nx\n\n## v1과 비교\n\n| a |\n"
+    sec = f"{ex.START}\n## 추가\n{ex.END}\n"
+    once = ex.insert(report, sec)
+    assert once.index("## 추가") < once.index("## v1과 비교")
+    twice = ex.insert(once, sec.replace("## 추가", "## 추가2"))
+    assert twice.count(ex.START) == 1 and "## 추가2" in twice and "## 추가\n" not in twice
+    assert twice.endswith("| a |\n")

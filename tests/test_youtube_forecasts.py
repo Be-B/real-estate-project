@@ -619,3 +619,31 @@ def test_classifier_time_split_and_fit():
     assert frame["keyword"].iloc[0] and not frame["keyword"].iloc[1]
     out = yc.fit_task(frame, "is_forecast")
     assert out["test"]["f1"] == 1.0 and out["sizes"]["test"] == 80
+
+
+def test_m10_draw_tops_up_each_month_to_ten():
+    import pandas as pd
+
+    from housing_workbench import youtube_transcript_labels as tl
+
+    rows = []
+    for month, n in (("2020-01", 15), ("2020-02", 4), ("2019-12", 30)):
+        rows += [{"video_id": f"{month}-{i:02d}", "published": f"{month}-05", "is_forecast": True,
+                  "direction": "하락", "region": "서울"} for i in range(n)]  # fmt: skip
+    rows.append(
+        {
+            "video_id": "x",
+            "published": "2020-01-09",
+            "is_forecast": True,
+            "direction": "보합",
+            "region": "서울",
+        }
+    )
+    labels = pd.DataFrame(rows)
+    have = {"2020-01-00", "2020-01-01", "2020-01-02"}
+    ids = tl.m10_draw_rows(labels, have, attempted=have | {"2020-01-03"})
+    jan = [i for i in ids if i.startswith("2020-01")]
+    assert len(jan) == 7 and "2020-01-03" not in jan and not set(jan) & have
+    assert len([i for i in ids if i.startswith("2020-02")]) == 4
+    assert not [i for i in ids if i.startswith("2019")] and "x" not in ids
+    assert ids == tl.m10_draw_rows(labels, have, attempted=have | {"2020-01-03"})

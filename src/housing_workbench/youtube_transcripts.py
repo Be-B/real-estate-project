@@ -131,11 +131,11 @@ def load_transcripts(root: Path) -> dict[str, dict]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m housing_workbench.youtube_transcripts")
-    parser.add_argument("which", choices=["search", "final", "watch", "s400"])
+    parser.add_argument("which", choices=["search", "final", "watch", "s400", "m10"])
     parser.add_argument("--dir", type=Path, default=yf.DEFAULT_DIR)
     parser.add_argument("--delay", type=float, default=DELAY)
     args = parser.parse_args(argv)
-    if args.which in ("watch", "s400"):  # §17.10 check sample / §17.11 400 scored, in sample order
+    if args.which in ("watch", "s400", "m10"):  # §17.10 / §17.11 / §17.14 samples, in sample order
         from housing_workbench import youtube_transcript_labels as tl
 
         ids = tl.sample_ids(args.which)

@@ -32,8 +32,12 @@ PROMPT = Path("prompts/youtube-predictions-v3-transcript.md")
 HEAD, TAIL = 3000, 2000
 # sample name -> (id file, output suffix). "watch" = §17.10 (100 human-check videos);
 # "s400" = §17.11 (400 random scored forecasts, seed 20261208).
-SAMPLES = {"watch": ("watch_sample_private.json", ""), "s400": ("transcript_sample400_private.json", "_s400")}  # fmt: skip
+SAMPLES = {"watch": ("watch_sample_private.json", ""), "s400": ("transcript_sample400_private.json", "_s400"),
+           "m10": ("transcript_sample_m10_private.json", "_m10")}  # fmt: skip
 S400_N, S400_SEED = 400, 20261208
+# §17.14: up to M10_PER_MONTH transcripts per month 2020-01..2025-12 (seed 20261211)
+M10_PER_MONTH, M10_SEED, M10_START, M10_END = 10, 20261211, "2020-01", "2025-12"
+M10_REGIONS = {"서울", "서울_구", "수도권", "전국_불명"}
 
 
 def draw_s400(out_dir: Path = yl.OUT) -> list[str]:
@@ -45,6 +49,43 @@ def draw_s400(out_dir: Path = yl.OUT) -> list[str]:
     pool = scored.loc[scored["status"].eq("scored"), "video_id"].sort_values()
     ids = pool.sample(n=S400_N, random_state=S400_SEED).tolist()
     payload = {"video_ids": ids, "n": S400_N, "seed": S400_SEED, "pool": int(len(pool)),
+               "drawn_at": datetime.now(UTC).isoformat()}  # fmt: skip
+    path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    return ids
+
+
+def m10_draw_rows(
+    labels: pd.DataFrame, have: set[str], attempted: set[str] = frozenset()
+) -> list[str]:
+    """§17.14 rule. labels: video_id, published, is_forecast, direction, region (title AI labels).
+
+    have = videos with a transcript label (count toward the 10); attempted = already fetched (never redrawn).
+    """
+    f = labels[labels["is_forecast"].astype(bool) & labels["direction"].isin(["상승", "하락"])
+               & labels["region"].isin(M10_REGIONS)]  # fmt: skip
+    f = f.assign(month=f["published"].str[:7])
+    f = f[f["month"].between(M10_START, M10_END)].drop_duplicates("video_id")
+    ids: list[str] = []
+    for _, g in f.groupby("month", sort=True):
+        done = g["video_id"].isin(have)
+        k = max(0, M10_PER_MONTH - int(done.sum()))
+        pool = g.loc[~done & ~g["video_id"].isin(attempted), "video_id"].sort_values()
+        if k and len(pool):
+            ids += pool.sample(n=min(k, len(pool)), random_state=M10_SEED).tolist()
+    return ids
+
+
+def draw_m10(out_dir: Path = yl.OUT, raw: Path = yf.DEFAULT_DIR) -> list[str]:
+    """§17.14: fixed once, before any transcript of the sample is fetched."""
+    from housing_workbench import youtube_classifier as yc
+
+    path = out_dir / SAMPLES["m10"][0]
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))["video_ids"]
+    labels = yc.dataset(out_dir)[["video_id", "published", "is_forecast", "direction", "region"]]
+    have = set(pd.concat([pd.read_parquet(_paths(k)[1]) for k in ("watch", "s400")])["video_id"])
+    ids = m10_draw_rows(labels, have, set(yt.load_transcripts(raw)))
+    payload = {"video_ids": ids, "n": len(ids), "seed": M10_SEED, "per_month": M10_PER_MONTH,
                "drawn_at": datetime.now(UTC).isoformat()}  # fmt: skip
     path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
     return ids
@@ -303,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--human", type=Path, default=None)
     args = parser.parse_args(argv)
     if args.command == "draw":
-        out = {"n": len(draw_s400())}
+        out = {"n": len(draw_m10() if args.sample == "m10" else draw_s400())}
     elif args.command == "rescore":
         out = rescore()
     elif args.command == "items":

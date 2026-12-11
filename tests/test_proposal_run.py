@@ -312,3 +312,26 @@ def test_youtube_forecast_signal_monthly_and_attach():
     panel = pd.DataFrame({"month": ["2021-03", "2021-05"], "gu_code": ["11110", "11110"]})
     merged = ys.attach(panel, sig.reset_index())
     assert merged["yf_available"].tolist() == [1, 0] and merged["yf_log_count"].iloc[1] == 0.0
+
+
+def test_youtube_transcript_variants_swap_labels():
+    import pandas as pd
+
+    from housing_workbench.proposal_run import youtube_signal as ys
+
+    title = pd.DataFrame({"video_id": ["a", "b", "c"], "published": ["2021-01-05", "2021-01-09", "2021-02-01"],
+                          "is_forecast": [True, True, True], "direction": ["상승", "상승", "하락"],
+                          "region": ["서울", "서울", "전국_불명"]})  # fmt: skip
+    tr = pd.DataFrame({"video_id": ["b", "c", "z"], "is_forecast": [True, False, True],
+                       "direction": ["하락", "보합", "상승"], "region": ["서울", "서울", "서울"]})  # fmt: skip
+    out = ys.corrected_labels(title, tr)
+    t1, t2 = out["T1_transcript_only"], out["T2_title_corrected"]
+    assert sorted(t1["video_id"]) == ["b", "c"]  # z has no publish date
+    assert t1.set_index("video_id").loc["b", "published"] == "2021-01-09"
+    t2 = t2.set_index("video_id")
+    assert t2.loc["a", "direction"] == "상승"
+    assert t2.loc["b", "direction"] == "하락"
+    assert not bool(t2.loc["c", "is_forecast"])
+    sig = ys.monthly_signal(t2.reset_index()).set_index("month")
+    assert sig.loc["2021-01", "yf_log_count"] > 0
+    assert "2021-02" not in sig.index

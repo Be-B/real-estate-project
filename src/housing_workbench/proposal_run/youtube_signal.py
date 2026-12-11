@@ -94,6 +94,50 @@ def run(ctx: dict, out: Path, labels: pd.DataFrame) -> dict:
     return result
 
 
+TRANSCRIPT_FILES = ["labels_transcript_private.parquet", "labels_transcript_s400_private.parquet"]
+LABEL_COLUMNS = ["is_forecast", "direction", "region"]
+
+
+def corrected_labels(title: pd.DataFrame, transcript: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Plan supplement 2. title: video_id, published + LABEL_COLUMNS; transcript: video_id + LABEL_COLUMNS.
+
+    T1 = transcript labels only (videos with a title row, for the publish date);
+    T2 = title labels with transcript labels swapped in where available.
+    """
+    tr = transcript.drop_duplicates("video_id").set_index("video_id")[LABEL_COLUMNS]
+    dates = title.set_index("video_id")["published"]
+    t1 = tr[tr.index.isin(dates.index)].assign(published=dates).reset_index()
+    t2 = title.set_index("video_id").copy()
+    hit = t2.index.isin(tr.index)
+    t2.loc[hit, LABEL_COLUMNS] = tr.loc[t2.index[hit], LABEL_COLUMNS].to_numpy()
+    return {"T1_transcript_only": t1, "T2_title_corrected": t2.reset_index()}
+
+
+def run_transcript(ctx: dict, out: Path, title: pd.DataFrame, transcript: pd.DataFrame) -> dict:
+    variants = corrected_labels(title, transcript)
+    result = {"stage": {"slug": "10c_youtube_transcript", "act": "전",
+                        "title": "유튜브 예측 신호, 자막 라벨 (보조·탐색적)", "proposal": "§4.4 유튜브 보조, 변수 대체"},
+              "note": "y1_vs_b1의 notice 문구는 댓글 논조용으로 고정된 문장이며 이 신호에는 해당하지 않습니다.",
+              "variants": []}  # fmt: skip
+    for name, labels in variants.items():
+        signal = monthly_signal(labels)
+        panel = attach(ctx["panel"], signal)
+        window = signal[signal["month"].between(config.YOUTUBE_ORIGIN_START, ctx["as_of_month"])]
+        entry = {"name": name, "videos": int(len(labels)),
+                 "signal": {"months_with_forecasts_from_2020": int(len(window)),
+                            "months_available": int(window["yf_available"].sum()),
+                            "mean_down_share": _clean(float(window["yf_down_share"].mean()))},
+                 "horizons": [{"horizon_months": h,
+                               "forecast_signal": _fit(panel, ctx["events"], ctx["as_of_month"], h, COLUMNS, "yf_available")}
+                              for h in config.YOUTUBE_HORIZONS]}  # fmt: skip
+        result["variants"].append(entry)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "result.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf-8"
+    )
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     import argparse
     import tempfile
@@ -102,16 +146,35 @@ def main(argv: list[str] | None = None) -> int:
     from housing_workbench.proposal_run.data import stage_data
 
     parser = argparse.ArgumentParser(prog="python -m housing_workbench.proposal_run.youtube_signal")
-    parser.add_argument(
-        "--out", type=Path, default=Path("artifacts/proposal-run-v1/10b_youtube_forecast")
-    )
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--transcript", action="store_true", help="plan supplement 2 (10c)")
     args = parser.parse_args(argv)
+    if args.out is None:
+        slug = "10c_youtube_transcript" if args.transcript else "10b_youtube_forecast"
+        args.out = Path("artifacts/proposal-run-v1") / slug
     if (args.out / "result.json").exists():
         raise SystemExit(f"이미 결과가 있습니다: {args.out}")
     ctx: dict = {"results": {}}
     with tempfile.TemporaryDirectory() as tmp:
         stage_data(ctx, Path(tmp))
-    labels = yc.dataset()[["published", "is_forecast", "direction", "region"]]
+    labels = yc.dataset()[["video_id", "published", *LABEL_COLUMNS]]
+    if args.transcript:
+        from housing_workbench import youtube_forecast_labels as yl
+
+        transcript = pd.concat(
+            [pd.read_parquet(yl.OUT / f) for f in TRANSCRIPT_FILES], ignore_index=True
+        )
+        result = run_transcript(ctx, args.out, labels, transcript)
+        print(
+            json.dumps(
+                [
+                    {"name": v["name"], "videos": v["videos"], **v["signal"]}
+                    for v in result["variants"]
+                ],
+                ensure_ascii=False,
+            )
+        )
+        return 0
     result = run(ctx, args.out, labels)
     print(json.dumps(result["signal"], ensure_ascii=False))
     return 0

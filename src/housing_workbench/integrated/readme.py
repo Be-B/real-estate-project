@@ -48,6 +48,22 @@ def _load(path: Path) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def min_districts_sentence(by_k: list[dict]) -> str:
+    """Fewest districts behind a Seoul matched-pair month, over every lag k and per window."""
+    parts = []
+    for window in dict.fromkeys(r["window"] for r in by_k):
+        rows = [r for r in by_k if r["window"] == window]
+        low = int(min(r["min_districts"] for r in rows))
+        ks = ", ".join(str(int(r["k"])) for r in rows if int(r["min_districts"]) == low)
+        k4 = next((int(r["min_districts"]) for r in rows if int(r["k"]) == 4), None)
+        parts.append(f"{window} 창 {low}개(k = {ks}; k = 4에서는 {k4}개)")
+    return (
+        "- **짝 가격의 구 수:** 일부 달의 서울 짝 가격은 적은 수의 구에 기댑니다. 시차 k = 1~12 전체에서 달별 최소 구 수는 "
+        + ", ".join(parts)
+        + "입니다. 16단계는 모든 시차를 쓰므로, 이런 달은 서울 값이 한두 구의 짝 변동률로 정해집니다. 달별 값은 `14_prices/seoul_monthly.csv`의 `districts_common`에 있습니다."
+    )
+
+
 def deviations(out: Path) -> list[str]:
     """Departures from 보충 8 and caveats (보충 8 정정), with numbers read from the step results."""
     p14 = _load(out / "14_prices" / "result.json") or {}
@@ -72,10 +88,7 @@ def deviations(out: Path) -> list[str]:
             "- **지번 민감도:** 지번을 키에 더해도 단지·면적 키가 2개만 달라져"
             + (" 결과가 주 분석과 같습니다." if same else " 결과가 거의 같습니다.")
         )
-        mins = ", ".join(f"{w} 창 {int(v['min_districts'])}개" for w, v in k4.items())
-        lines.append(
-            f"- **짝 가격의 구 수:** 일부 달의 서울 짝 가격은 적은 수의 구에 기댑니다(k = 4에서 달별 최소 구 수: {mins}). 달별 값은 `14_prices/seoul_monthly.csv`의 `districts_common`에 있습니다."
-        )
+        lines.append(min_districts_sentence(p14.get("by_k", [])))
         last = p14.get("definitions", {}).get("last_price_month")
         lines.append(
             f"- **마지막 가격 월({last}):** 원자료를 2026-11-27에 받았으므로 마지막 달은 늦게 신고된 거래가 빠져 조금 불완전할 수 있습니다."

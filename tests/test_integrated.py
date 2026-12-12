@@ -462,3 +462,56 @@ def test_oos_verdict_reading_carries_holm_p():
     assert c_oos.verdict_reading({**row, "verdict": "구분 불가"}).startswith(
         "구분 불가 (Holm DM p 0.44"
     )
+
+
+def test_readme_reports_minimum_districts_over_all_lags():
+    from housing_workbench.integrated import readme
+
+    by_k = [
+        {"window": "2020", "k": k, "min_districts": m} for k, m in ((1, 1), (2, 3), (4, 3), (7, 1))
+    ]
+    by_k += [{"window": "2014", "k": 4, "min_districts": 2.0}]
+    text = readme.min_districts_sentence(by_k)
+    assert "2020 창 1개(k = 1, 7; k = 4에서는 3개)" in text
+    assert "2014 창 2개(k = 4; k = 4에서는 2개)" in text
+
+
+def test_direction_rows_carry_lag2_and_notes_without_reference_path():
+    from housing_workbench.integrated import compare
+
+    if not (compare.REFERENCE_OUT / "ds_supplement/boost_compare.csv").exists():
+        pytest.skip("reference tables not available")
+    scores = []
+    for lag in (1, 2):
+        for h in (1, 3, 6, 12):
+            for model in ("majority", "logit_B1", "forest_B1"):
+                if model == "majority":
+                    scores.append({"lag": lag, "h": h, "model": model})
+                    continue
+                good = lag == 1 and model == "forest_B1"
+                scores.append({"lag": lag, "h": h, "model": model, "delta_vs_majority": 0.03,
+                               "lo": 0.01 if good else -0.01, "hi": 0.05,
+                               "reading": "다수 기준보다 나음" if good else "구분 불가"})  # fmt: skip
+    h1 = {"difference_a_minus_b": 1.0, "bootstrap_ci_95": [-1.0, 3.0],
+          "buy_months": ["2011-07", "2024-10"], "row_level": {"difference": 9.0, "ci_95_normal": [8.0, 10.0]}}  # fmt: skip
+    _, panel = _synthetic_market()
+    r14, _, state = prices.run(_synthetic_market()[0], panel)
+    r16, _ = c_events.run(state["series"], state["origins"], c_events.monthly_tone(panel))
+    result, table, text = compare.build(
+        {"H1": h1, "H2": h1}, r16, {"17b_c_direction_lagged": {"scores": scores}}
+    )
+    rows = table[table.topic.eq(compare.DIRECTION_TOPIC)]
+    assert len(rows) == 8 and rows.ours_lag2_verdict.notna().all()
+    assert rows.ours_verdict.eq("구분 불가").sum() == 4  # logistic at lag 1
+    notes = result["direction_notes"]
+    assert notes[0].count("1개월 '다수 기준보다 나음' → 2개월 '구분 불가'") == 4
+    assert (
+        "모형 2개 × 기간 4개 × 지연 2개 = 16개" in notes[1]
+        and "다중 비교 보정을 하지 않았" in notes[1]
+    )
+    assert "우리, 2개월 지연 [구간] 판정" in text and notes[0] in text
+    import json
+
+    dumped = json.dumps(result, ensure_ascii=False)
+    assert ".worktrees" not in dumped and "mskim" not in dumped and "team_c" not in dumped
+    assert result["reference_tables"][0].startswith("poc/out/")

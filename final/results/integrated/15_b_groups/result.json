@@ -1,0 +1,111 @@
+{
+ "stage": {
+  "slug": "15_b_groups",
+  "title": "매수 손해 패턴 분석의 집단 비교(H1·H2, 월 단위)",
+  "nature": "사후·탐색적(보충 8)"
+ },
+ "definitions": {
+  "panel": "기획안 재현 분석의 원자료(2011-01~2026-10)로 기존 함수 build_history_panel을 그대로 불러 만든 구×월 패널(전용 60~85㎡ 중위가, 거래 5건 이상, 전세가율 = 전세 중위가 / 매매 중위가, 기준금리 12개월 변화)",
+  "buy_months": "2011-07 이후, 뒤 가격이 있는 달까지. H2는 직전 12개월 금리 변화가 필요해 실제로 2012-01부터 시작(보충 8과 다른 점, 보충 8 정정)",
+  "aggregation": "같은 달의 구를 집단별 월 평균 하나로 합침(H1은 한 달에 높음·낮음 두 값, H2는 한 달에 한 국면)",
+  "bootstrap": "이동 블록 부트스트랩, 블록 = 예측 기간(H1 24, H2 12개월), 2,000회, seed 42 (B 재실행 코드와 같은 방식)",
+  "reading": "구간이 0을 포함하면 '유지되지 않는다', 아니면 '유지된다'(보충 7의 규칙)"
+ },
+ "price_check_vs_step14": {
+  "months": [
+   "2011-01",
+   "2026-10"
+  ],
+  "same_missing_pattern": true,
+  "max_abs_price_difference": 0.0,
+  "max_abs_trade_count_difference": 0.0,
+  "identical": true
+ },
+ "H1": {
+  "months_group_a": 153,
+  "months_group_b": 160,
+  "months_total": 160,
+  "nonoverlap_blocks_total": 6,
+  "block_months": 24,
+  "mean_a": 24.271110911442918,
+  "mean_b": 18.943026449121486,
+  "difference_a_minus_b": 5.328084462321431,
+  "welch_t": 2.6092159369691643,
+  "welch_p": 0.009516627742766562,
+  "bootstrap_ci_95": [
+   -3.441677803253206,
+   13.526965206922048
+  ],
+  "bootstrap_draws_used": 2000,
+  "ci_contains_zero": true,
+  "reading": "행 단위 검정의 유의성은 의존을 보정하면 유지되지 않는다",
+  "groups": "high = 전세가율 ≥ 전체 기간 행 중위값, low = 그 미만",
+  "median_jeonse_ratio": 0.634347858991008,
+  "buy_months": [
+   "2011-07",
+   "2024-10"
+  ],
+  "calendar_gaps": 0,
+  "bootstrap_draws_skipped": 0,
+  "row_level": {
+   "n_a": 1932,
+   "n_b": 1931,
+   "difference": 14.502275875533039,
+   "ci_95_normal": [
+    13.174551947991432,
+    15.829999803074646
+   ],
+   "welch_p": 4.116823339735071e-96,
+   "cohens_d": 0.6889035727182001
+  }
+ },
+ "H2": {
+  "months_group_a": 54,
+  "months_group_b": 24,
+  "months_total": 166,
+  "nonoverlap_blocks_total": 13,
+  "block_months": 12,
+  "mean_a": 4.884847926196544,
+  "mean_b": 10.47541496729159,
+  "difference_a_minus_b": -5.590567041095046,
+  "welch_t": -2.6783359414929233,
+  "welch_p": 0.009654629105687878,
+  "bootstrap_ci_95": [
+   -13.648122008315354,
+   3.1601462583176967
+  ],
+  "bootstrap_draws_used": 2000,
+  "ci_contains_zero": true,
+  "reading": "행 단위 검정의 유의성은 의존을 보정하면 유지되지 않는다",
+  "groups": "a = 인상기(12개월 기준금리 변화 > +0.01), b = 동결기(−0.01 ~ +0.01). 인하기(< −0.01)는 평균만 보고",
+  "buy_months": [
+   "2012-01",
+   "2025-10"
+  ],
+  "calendar_gaps": 0,
+  "bootstrap_draws_skipped": 0,
+  "months_by_regime": {
+   "인상기": 54,
+   "동결기": 24,
+   "인하기": 88
+  },
+  "mean_by_regime": {
+   "인상기": 4.884847926196544,
+   "동결기": 10.47541496729159,
+   "인하기": 11.053033403406557
+  },
+  "regime_runs": 13,
+  "row_level": {
+   "n_a": 1244,
+   "n_b": 587,
+   "difference": -5.162333522933514,
+   "ci_95_normal": [
+    -6.628731950842663,
+    -3.6959350950243643
+   ],
+   "welch_p": 7.96581203509296e-12,
+   "cohens_d": -0.3344020821597
+  }
+ },
+ "seconds": 47.4
+}

@@ -95,6 +95,13 @@ node_modules/
 /poc/src/69_youtube_predictive_2020.py
 /poc/src/70_youtube_claims_wb_prep.py
 /poc/src/71_youtube_predictive_3ch.py
+/poc/src/86_youtube_bu_select.py
+/poc/src/87_youtube_bu_collect.py
+/poc/src/88_youtube_monthly_pick.py
+/poc/src/89_youtube_monthly_claims.py
+/poc/src/90_youtube_monthly_score.py
+/poc/src/91_youtube_more_meta.py
+/poc/src/92_youtube_monthly_collect.py
 
 # 7) 로컬 HTML 보고서 (개인정보·기사 제목이 들어갈 수 있다)
 /reports/

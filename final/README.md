@@ -238,7 +238,7 @@
 | ⑧ 시계열(시간 순서 분할, 시차 변수) | 10 RQ2의 시간순 분할·반복 검증, `prediction.py`(`stage_rq2`). 추가로 10e 매월 재학습 | `03_정책이벤트분석.ipynb`(정책 전후 비교) | `15_granger.py`, `56_lag_analysis_2020.py`, `63_news_oos_2020.py` |
 | ⑨ 텍스트 마이닝 | 05 텍스트(Kiwi 형태소, TF-IDF, 사전 논조, LDA 3토픽), `preparation.py`(`stage_text`) | 해당 없음(텍스트 변수 없음) | `05_text_features.py`, `20_tfidf_backtest.py` |
 
-참고: 12b(`rule_comparison.py`, 커밋 `a6c061c`)와 10e(`expanding.py`, 커밋 `46ff085`)의 코드는 원격 브랜치 `integrated-term-project`에 있습니다. 이 브랜치를 만들 때의 `projects/integrated-term-project`는 그보다 앞선 시점(`930a3cc`)이라, 두 파일은 그 폴더를 다시 가져온 뒤에 보입니다. 재현 파이프라인(00~12단계)에는 추세·계절성 분해가 들어 있지 않습니다.
+참고: 12b(`rule_comparison.py`, 커밋 `a6c061c`)와 10e(`expanding.py`, 커밋 `46ff085`)의 코드는 `projects/integrated-term-project/src/housing_workbench/proposal_run/`에 있습니다.
 
 ## 9. 다시 실행하는 방법
 

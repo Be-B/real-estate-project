@@ -256,7 +256,7 @@ def test_steps_14_16_19_run_end_to_end_on_synthetic_data():
     }
     r15 = {"H1": h1, "H2": {**h1, "difference_a_minus_b": -2.0}}
     r19, table, text = compare.build(r15, r16)
-    b = table[table.topic.eq("팀원B 집단 비교")]
+    b = table[table.topic.eq("매수 손해 패턴 분석: 집단 비교")]
     # README (row level) against our row-level values, re-run (month level) against month level.
     assert b.item.str.contains(r"\[행 단위 대 행 단위\]").sum() == 2
     assert b.item.str.contains(r"\[월 단위 대 월 단위\]").sum() == 2

@@ -6,7 +6,7 @@ existing panel's band and its 5-trade minimum; all areas as a check).
 per key and month; a key traded in both t and t+k is one pair. A district's value is the median of
 its pair changes, used only with 5 or more pairs. Seoul = mean over districts. Adding the lot
 number to the key is a sensitivity. The two measures are compared on cells where both exist.
-Teammate C's reference: ``16_matched_prices.py`` (``paired_targets``), ``65_matched_event_study_2020.py``.
+Reference code of the direction and event-study analysis: ``16_matched_prices.py`` (``paired_targets``), ``65_matched_event_study_2020.py``.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def cell_medians(trades: pd.DataFrame, keys: list[str] = KEYS) -> pd.DataFrame:
 
 
 def district_change(price: pd.DataFrame, origins: pd.PeriodIndex, k: int) -> pd.DataFrame:
-    """100 x (P[t+k] / P[t] - 1) per district (C's ``cumulative`` before averaging)."""
+    """100 x (P[t+k] / P[t] - 1) per district (the reference's ``cumulative`` before averaging)."""
     now = price.reindex(origins).to_numpy()
     later = price.reindex(origins + k).to_numpy()
     with np.errstate(all="ignore"):

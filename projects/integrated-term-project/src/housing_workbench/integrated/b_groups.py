@@ -1,11 +1,12 @@
-"""15: teammate B's group comparisons H1 and H2 with month-level aggregation (보충 7·8).
+"""15: the buy-loss pattern analysis's group comparisons H1 and H2 with month-level aggregation (보충 7·8).
 
 H1: 24-month change after district-months whose jeonse ratio is at or above the full-period median
 (high) versus below (low). H2: 12-month change by rate regime, from the 12-month base-rate change:
 above +0.01 rising (인상기), below -0.01 falling (인하기), otherwise flat (동결기); main contrast
-rising - flat as in B's notebook. Buy months from 2011-07. Districts of the same month are averaged
+rising - flat as in that analysis's notebook. Buy months from 2011-07. Districts of the same month are averaged
 into one value per group, then Welch's test and a moving-block bootstrap (block = horizon, 2,000
-draws, seed 42), as in the B re-run analysis (``_analysis.py``). Group rules are B's, unchanged.
+draws, seed 42), as in the re-run of the buy-loss pattern analysis (``_analysis.py``). Group rules are
+that analysis's, unchanged.
 """
 
 from __future__ import annotations
@@ -54,7 +55,7 @@ def h2_frame(panel: pd.DataFrame, start: str = START) -> pd.DataFrame:
 
 
 def moving_block_indices(n: int, block: int, rng: np.random.Generator) -> np.ndarray:
-    """One draw of B's moving-block resample: ceil(n / block) blocks, truncated to n."""
+    """One draw of the re-run analysis's moving-block resample: ceil(n / block) blocks, truncated to n."""
     sel = rng.choice(np.arange(n - block + 1), size=math.ceil(n / block), replace=True)
     return np.concatenate([np.arange(s, s + block) for s in sel])[:n]
 
@@ -117,7 +118,7 @@ def summarize(a: np.ndarray, b: np.ndarray, boot: list[float], block: int, total
 
 
 def row_level(a: pd.Series, b: pd.Series) -> dict:
-    """B's original row-level numbers (Welch, normal CI, Cohen's d with the two SDs)."""
+    """The original row-level numbers (Welch, normal CI, Cohen's d with the two SDs)."""
     t, p = stats.ttest_ind(a, b, equal_var=False)
     diff = float(a.mean() - b.mean())
     se = math.sqrt(a.var() / len(a) + b.var() / len(b))
@@ -182,7 +183,7 @@ def run(panel: pd.DataFrame, price_check: dict) -> tuple[dict, dict]:
     r2, m2 = h2(panel)
     result = {
         "definitions": {
-            "panel": "팀원A의 원자료(2011-01~2026-10)로 기존 함수 build_history_panel을 그대로 불러 만든 구×월 패널(전용 60~85㎡ 중위가, 거래 5건 이상, 전세가율 = 전세 중위가 / 매매 중위가, 기준금리 12개월 변화)",
+            "panel": "기획안 재현 분석의 원자료(2011-01~2026-10)로 기존 함수 build_history_panel을 그대로 불러 만든 구×월 패널(전용 60~85㎡ 중위가, 거래 5건 이상, 전세가율 = 전세 중위가 / 매매 중위가, 기준금리 12개월 변화)",
             "buy_months": f"{START} 이후, 뒤 가격이 있는 달까지. H2는 직전 12개월 금리 변화가 필요해 실제로 2012-01부터 시작(보충 8과 다른 점, 보충 8 정정)",
             "aggregation": "같은 달의 구를 집단별 월 평균 하나로 합침(H1은 한 달에 높음·낮음 두 값, H2는 한 달에 한 국면)",
             "bootstrap": "이동 블록 부트스트랩, 블록 = 예측 기간(H1 24, H2 12개월), 2,000회, seed 42 (B 재실행 코드와 같은 방식)",

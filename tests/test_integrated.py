@@ -267,3 +267,103 @@ def test_zero_reading():
     assert zero_reading([-1, 2]) == "0 포함"
     assert zero_reading([0.5, 2]) == "0을 벗어남"
     assert zero_reading(None) == "구간 없음"
+
+
+def _direction_panel():
+    _, panel = _synthetic_market(1)
+    rng = np.random.default_rng(1)
+    panel = panel.sort_values(["gu_code", "month"]).reset_index(drop=True)
+    g = panel.groupby("gu_code").price_per_m2
+    panel["ret_6m"] = 100 * (panel.price_per_m2 / g.shift(6) - 1)
+    panel["ret_12m"] = 100 * (panel.price_per_m2 / g.shift(12) - 1)
+    panel["jeonse_ratio"] = rng.uniform(0.4, 0.8, len(panel))
+    panel["bldg_age"] = rng.uniform(5, 30, len(panel))
+    panel["base_rate"] = 1.5
+    panel["rate_chg"] = 0.0
+    return panel
+
+
+def test_direction_training_labels_are_known_before_the_test_year():
+    from housing_workbench.integrated import c_direction
+
+    frame = c_direction.build_frame(_direction_panel())
+    for h in c_direction.HORIZONS:
+        for lag in c_direction.LAGS:
+            train, test = c_direction.split(frame, h, 2019, lag)
+            known = pd.PeriodIndex(train.month, freq="M") + h + lag
+            assert known.max() < pd.Period("2019-01", "M")
+            assert known.max() == pd.Period("2018-12", "M")  # the latest allowed origin is used
+            assert test.month.str.startswith("2019").all() and test[f"y{h}"].ne(0).all()
+    row = frame[frame.gu_code.eq("11110")].set_index("month")
+    p = row.price_per_m2
+    assert row.loc["2019-01", "y3"] == pytest.approx(100 * (p["2019-04"] / p["2019-01"] - 1))
+    assert row.loc["2019-01", "past1"] == pytest.approx(100 * (p["2019-01"] / p["2018-12"] - 1))
+
+
+def test_direction_run_and_majority_baseline():
+    from housing_workbench.integrated import c_direction
+
+    result, files = c_direction.run(_direction_panel())
+    scores = files["direction_scores.csv"]
+    majority = scores[scores.model.eq("majority")]
+    assert np.allclose(majority.balanced_accuracy, 0.5)
+    others = scores[scores.model.ne("majority")]
+    assert others.delta_vs_majority.notna().all()
+    assert set(others.model) == {"momentum", "logit_B0", "logit_B1", "forest_B0", "forest_B1"}
+    assert set(scores.lag) == {1, 2}
+
+
+def test_news_oos_uses_only_published_outcomes():
+    from housing_workbench.integrated import c_oos
+
+    months = pd.period_range("2019-01", "2025-12", freq="M")
+    rng = np.random.default_rng(3)
+    price = pd.DataFrame(100 * np.cumprod(1 + rng.normal(0.003, 0.01, (len(months), 25)), axis=0),
+                         index=months, columns=prices.GUS)  # fmt: skip
+    tone = pd.Series(rng.normal(0, 1, len(months)), index=months)
+    for k in (1, 3, 12):
+        change = c_oos.change_series(price, k)
+        p = c_oos.expanding(tone, change, k, months[-1])
+        t = pd.PeriodIndex(p.t, freq="M")
+        last_origin = pd.PeriodIndex(p.train_last_origin, freq="M")
+        assert (last_origin + k + 1 <= t).all()
+        assert (last_origin == t - k - 1).all()  # nothing usable is left out
+        assert p.t.iloc[0] == "2023-01" and pd.Period(p.t.iloc[-1], "M") == months[-1] - k
+    result, files = c_oos.run(price, tone)
+    scores = files["news_oos_scores.csv"]
+    assert scores.k.tolist() == [1, 3, 6, 12, 4]
+    assert (scores.dm_p_holm >= scores.dm_p - 1e-12).all()
+    assert set(scores.verdict) <= {"통했다", "나빠졌다", "구분 불가"}
+
+
+def test_loss_by_year_counts_rows_below_cost():
+    from housing_workbench.integrated import rule_ext
+
+    frame = pd.DataFrame({"month": ["2011-07", "2011-08", "2012-01"], "y_true": [1.0, 10.0, 3.0],
+                          "C1": [5.0, 5.0, 2.0], "S1": [6.0, 11.0, 4.0]})  # fmt: skip
+    table = rule_ext.loss_by_year(frame).set_index("purchase_year")
+    assert table.loc["2011", "loss_share_C1"] == 0.5 and table.loc["2011", "loss_share_S1"] == 1.0
+    assert table.loc["2012", "rows"] == 1 and table.loc["2012", "loss_share_C1"] == 0.0
+
+
+def test_rule_extension_frame_starts_in_2011_and_keeps_the_12b_threshold_window():
+    from housing_workbench.districts import DISTRICTS
+    from housing_workbench.integrated import rule_ext
+
+    months = pd.period_range("2011-01", "2026-10", freq="M").astype(str)
+    rows = []
+    for g, gu in enumerate(prices.GUS):
+        for i, m in enumerate(months):
+            ratio = 0.5 + 0.1 * (m < "2014-01") + 0.001 * g  # 2011-2013 ratios must not move R2
+            rows.append({"gu_code": gu, "gu": DISTRICTS[gu], "month": m, "price_per_m2": 1000 * 1.003**i,
+                         "jeonse_per_m2": 1000 * 1.003**i * ratio, "jeonse_ratio": ratio,
+                         "base_rate": 1.5 + (i % 30 > 15), "trade_cnt": 10, "news_tone": np.nan,
+                         "news_count": np.nan, "missing_price": False})  # fmt: skip
+    frame, threshold = rule_ext.build_frame(pd.DataFrame(rows))
+    assert threshold == pytest.approx(0.512)
+    assert frame.month.min() == "2011-07" and frame.month.max() == "2024-10"
+    assert {"C1", "S1", "S2", "warnings"} <= set(frame.columns)
+    result, files = rule_ext.run(pd.DataFrame(rows), threshold)
+    assert result["conventional_threshold"]["same_as_12b"]
+    assert set(result["scopes"]) == {"all_2011-07_2024-10", "added_2011-07_2013-12"}
+    assert files["loss_by_year.csv"].purchase_year.iloc[0] == "2011"

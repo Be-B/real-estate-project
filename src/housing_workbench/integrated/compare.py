@@ -44,10 +44,11 @@ def _sign(value) -> float:
 
 
 def _row(
-    topic, item, source, t_value, t_interval, t_verdict, o_value, o_interval, o_verdict, note=""
-):
+    topic, item, source, t_value, t_interval, t_verdict, o_value, o_interval, o_verdict, note="",
+    sign=True,
+):  # fmt: skip
     same_sign = None
-    if np.isfinite(_sign(t_value)) and np.isfinite(_sign(o_value)):
+    if sign and np.isfinite(_sign(t_value)) and np.isfinite(_sign(o_value)):
         same_sign = bool(_sign(t_value) == _sign(o_value))
     return {"topic": topic, "item": item, "teammate_source": source, "teammate_value": t_value,
             "teammate_interval": t_interval, "teammate_verdict": t_verdict, "ours_value": o_value,
@@ -167,8 +168,91 @@ def c_event_rows(step16: dict) -> list[dict]:
     return rows
 
 
-def build(step15: dict, step16: dict) -> tuple[dict, pd.DataFrame, str]:
+# Teammate B's loss-pattern summary (04 notebook; cost includes the acquisition tax, like our S1).
+B_LOSS_SOURCE = "projects/apt-price-direction/outputs/loss_pattern/README.md"
+B_LOSS_SHARE = {"2011": 0.92, "2012": 0.66, "2021": 0.79}
+# Same README, 2011~2024 buy months, 8억 원 기준: always buy 1억 11만 원, warning rule 7,813만 원.
+B_WARNING_MINUS_ALWAYS_PP = 100 * (7_813 - 10_011) / 80_000
+
+
+def rule_ext_rows(ext: dict) -> list[dict]:
+    rows = []
+    years = {r["purchase_year"]: r for r in ext["loss_by_year"]}
+    for year, share in B_LOSS_SHARE.items():
+        if year not in years:
+            continue
+        ours = years[year]["loss_share_S1"]
+        rows.append(_row("팀원B 매수 손해 패턴(12b 확장)", f"{year}년 매수, 전세보다 손해인 구·월 비율",
+                         B_LOSS_SOURCE, share, None, "절반 넘게 손해" if share > 0.5 else "절반 이하",
+                         ours, None, "절반 넘게 손해" if ours > 0.5 else "절반 이하",
+                         "우리: S1(C1 + 취득세) 기준. 비율이라 부호 비교는 하지 않음", sign=False))  # fmt: skip
+    scope = next(iter(ext["scopes"].values()))
+    for cost in ("S1", "C1"):
+        r4 = scope["costs"][cost]["rules"]["R4"]["vs_always_buy"]
+        rows.append(_row("팀원B 매수 손해 패턴(12b 확장)", f"경고 규칙 − 항상 매수, 평균 순이득(%p), 비용 {cost}",
+                         B_LOSS_SOURCE + " (8억 원 기준 금액을 %p로 환산)", B_WARNING_MINUS_ALWAYS_PP, None,
+                         "항상 매수가 더 큼", r4["mean_difference_pp"], r4.get("ci_95"),
+                         zero_reading(r4.get("ci_95")), "팀원B는 구간 없이 평균만 보고"))  # fmt: skip
+    return rows
+
+
+def c_oos_rows(step18: dict) -> list[dict]:
+    c = _read("oos2020/news_oos_scores.csv")
+    if c is None:
+        return []
+    c = c[c.signal.eq("ax")].set_index("k")
+    rows = []
+    for o in step18["scores"]:
+        if o["k"] not in c.index:
+            continue
+        t = c.loc[o["k"]]
+        rows.append(_row("팀원C 뉴스 표본 밖 점검", f"k={o['k']}({o['k_role']}), 평균 손실 차이 d(양수면 뉴스 모형이 나음)",
+                         "poc/out/oos2020/news_oos_scores.csv(ax, 블록 12)", float(t.mean_d),
+                         [float(t.d_lo_b12), float(t.d_hi_b12)], t.verdict, o["mean_d"], [o["d_lo"], o["d_hi"]],
+                         o["verdict"], "팀원C: s + k ≤ t, ax 지수; 우리: s + k + 1 ≤ t, 팀원A 논조"))  # fmt: skip
+    return rows
+
+
+def c_direction_rows(step17: dict) -> list[dict]:
+    c = _read("ds_supplement/boost_compare.csv")
+    if c is None:
+        return []
+    ours = pd.DataFrame(step17["scores"])
+    rows = []
+    for c_model, mine, label in (
+        ("L2 로지스틱", "logit_B1", "로지스틱"),
+        ("랜덤포레스트", "forest_B1", "랜덤포레스트"),
+    ):
+        for h in (1, 3, 6, 12):
+            t = c[c.h.eq(h) & c.model.eq(c_model)]
+            o = ours[ours.lag.eq(1) & ours.h.eq(h) & ours.model.eq(mine)]
+            if t.empty or o.empty:
+                continue
+            t, o = t.iloc[0], o.iloc[0]
+            t_ci = [float(t.vs_majority_lo), float(t.vs_majority_hi)]
+            t_reading = (
+                "다수 기준보다 나음"
+                if t_ci[0] > 0
+                else "다수 기준보다 나쁨"
+                if t_ci[1] < 0
+                else "구분 불가"
+            )
+            rows.append(_row("팀원C 방향 분류", f"{label}, h={h}, 균형정확도 − 다수 기준",
+                             "poc/out/ds_supplement/boost_compare.csv", float(t.vs_majority_delta), t_ci,
+                             t_reading, float(o.delta_vs_majority), [float(o.lo), float(o.hi)], o.reading,
+                             "팀원C: 자기 변수 묶음(정책·매체 포함); 우리: 시장·금리 + 뉴스 논조(B1), 공표 지연 1개월"))  # fmt: skip
+    return rows
+
+
+def build(step15: dict, step16: dict, extra: dict | None = None) -> tuple[dict, pd.DataFrame, str]:
+    extra = extra or {}
     rows = b_rows(step15) + c_event_rows(step16)
+    if "12b_ext_2011" in extra:
+        rows += rule_ext_rows(extra["12b_ext_2011"])
+    if "17_c_direction" in extra:
+        rows += c_direction_rows(extra["17_c_direction"])
+    if "18_c_oos" in extra:
+        rows += c_oos_rows(extra["18_c_oos"])
     table = pd.DataFrame(rows, columns=COLUMNS)
     for col in ("teammate_interval", "ours_interval"):
         table[col] = table[col].map(

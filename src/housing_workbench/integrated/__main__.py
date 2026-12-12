@@ -3,7 +3,7 @@
     uv run --extra analysis python -m housing_workbench.integrated --out artifacts/integrated-v1
 
 Step 1 runs the frozen pipeline (00-12, 10b, 10e, 12b, report insert) unchanged and checks it against
-the published results; steps 13-16 and 19 re-implement teammates B's and C's key methods on teammate
+the published results; steps 13-18, the 12b extension and 19 re-implement teammates B's and C's key methods on teammate
 A's raw data. Each step writes result.json and aggregate CSVs under ``<out>/<step>/``. New steps never
 overwrite: the command stops if a requested step already has a result.
 """
@@ -21,7 +21,18 @@ import pandas as pd
 
 from housing_workbench.diagnostics import _json_safe
 from housing_workbench.history import build_history_panel
-from housing_workbench.integrated import b_groups, c_events, compare, frozen, prices, readme, trades
+from housing_workbench.integrated import (
+    b_groups,
+    c_direction,
+    c_events,
+    c_oos,
+    compare,
+    frozen,
+    prices,
+    readme,
+    rule_ext,
+    trades,
+)
 from housing_workbench.proposal_run.__main__ import _runtime
 
 STEPS = {
@@ -29,6 +40,9 @@ STEPS = {
     "14_prices": "가격 두 가지(구 중위가, 같은 단지·면적 짝)",
     "15_b_groups": "팀원B의 집단 비교(H1·H2, 월 단위)",
     "16_c_events": "팀원C의 시차 사건연구",
+    "17_c_direction": "방향 분류(팀원C 방식)",
+    "18_c_oos": "뉴스 표본 밖 점검(팀원C 방식)",
+    "12b_ext_2011": "매수 규칙 비교, 매수월 2011-07부터(12b 확장)",
     "19_compare": "나란히 보기",
 }
 FROZEN = "frozen"
@@ -116,25 +130,34 @@ def run(out: Path, steps: list[str]) -> dict:
     if "16_c_events" in steps:
         write_step(out, "16_c_events", r16, f16, timed("16_c_events", began))
 
+    extra = {}
+    if "17_c_direction" in steps:
+        began = time.perf_counter()
+        extra["17_c_direction"], f17 = c_direction.run(ctx["panel"])
+        write_step(
+            out, "17_c_direction", extra["17_c_direction"], f17, timed("17_c_direction", began)
+        )
+    if "18_c_oos" in steps:
+        began = time.perf_counter()
+        extra["18_c_oos"], f18 = c_oos.run(state["price"], c_events.monthly_tone(ctx["panel"]))
+        write_step(out, "18_c_oos", extra["18_c_oos"], f18, timed("18_c_oos", began))
+    if "12b_ext_2011" in steps:
+        began = time.perf_counter()
+        published = frozen.PUBLISHED / "12b_rule_comparison" / "result.json"
+        threshold = (json.loads(published.read_text(encoding="utf-8"))["conventional_threshold"]["median_jeonse_ratio"]
+                     if published.exists() else None)  # fmt: skip
+        extra["12b_ext_2011"], fx = rule_ext.run(panel2011, threshold)
+        write_step(out, "12b_ext_2011", extra["12b_ext_2011"], fx, timed("12b_ext_2011", began))
     if "19_compare" in steps:
         began = time.perf_counter()
-        r19, table, text = compare.build(r15, r16)
+        r19, table, text = compare.build(r15, r16, extra)
         write_step(out, "19_compare", r19, {"compare.csv": table}, timed("19_compare", began))
         (out / "19_compare" / "compare.md").write_text(text, encoding="utf-8")
 
     info["not_done"] = [
-        {
-            "step": "17_c_direction",
-            "reason": "보충 8의 '시간이 되는 만큼' 단계. 이 실행에 넣지 않았습니다.",
-        },
-        {
-            "step": "18_c_oos",
-            "reason": "보충 8의 '시간이 되는 만큼' 단계. 이 실행에 넣지 않았습니다.",
-        },
-        {
-            "step": "12b_ext_2011",
-            "reason": "보충 8의 '시간이 되는 만큼' 단계. 이 실행에 넣지 않았습니다.",
-        },
+        {"step": s, "reason": "이 실행에서 요청하지 않은 단계입니다(--steps)."}
+        for s in STEPS
+        if s not in steps
     ]
     info["seconds"] = round(time.perf_counter() - started, 1)
     return info

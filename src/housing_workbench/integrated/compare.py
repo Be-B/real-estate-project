@@ -29,8 +29,10 @@ B_NUMBERS = {
     },
 }  # fmt: skip
 COLUMNS = ["topic", "item", "teammate_source", "teammate_value", "teammate_interval",
-           "teammate_verdict", "ours_value", "ours_interval", "ours_verdict", "same_sign",
-           "same_verdict", "note"]  # fmt: skip
+           "teammate_verdict", "teammate_verdict_interval", "ours_value", "ours_interval",
+           "ours_verdict", "ours_verdict_interval", "same_sign", "same_verdict", "note"]  # fmt: skip
+EVENT_NOTE = ("판정은 균형 일치율 구간(하한 > 0.5 추종, 상한 < 0.5 역행)에 근거합니다. 값 옆 구간은 차이(낙관 − 비관)의 "
+              "구간이고, 판정 근거 구간은 '판정 근거 구간' 칸에 따로 적었습니다.")  # fmt: skip
 
 
 def zero_reading(interval) -> str:
@@ -45,15 +47,22 @@ def _sign(value) -> float:
 
 def _row(
     topic, item, source, t_value, t_interval, t_verdict, o_value, o_interval, o_verdict, note="",
-    sign=True,
+    sign=True, verdicts=True, same=None, t_basis=None, o_basis=None,
 ):  # fmt: skip
+    """One comparison row. ``verdicts`` False keeps the row out of the verdict count; ``same``
+    overrides the verdict match (when the shown verdict text carries extra words); ``*_basis`` is
+    the interval the verdict rests on when it is not the interval shown next to the value."""
     same_sign = None
     if sign and np.isfinite(_sign(t_value)) and np.isfinite(_sign(o_value)):
         same_sign = bool(_sign(t_value) == _sign(o_value))
+    same_verdict = None
+    if verdicts:
+        same_verdict = bool(t_verdict == o_verdict) if same is None else bool(same)
     return {"topic": topic, "item": item, "teammate_source": source, "teammate_value": t_value,
-            "teammate_interval": t_interval, "teammate_verdict": t_verdict, "ours_value": o_value,
-            "ours_interval": o_interval, "ours_verdict": o_verdict, "same_sign": same_sign,
-            "same_verdict": bool(t_verdict == o_verdict), "note": note}  # fmt: skip
+            "teammate_interval": t_interval, "teammate_verdict": t_verdict,
+            "teammate_verdict_interval": t_basis, "ours_value": o_value, "ours_interval": o_interval,
+            "ours_verdict": o_verdict, "ours_verdict_interval": o_basis, "same_sign": same_sign,
+            "same_verdict": same_verdict, "note": note}  # fmt: skip
 
 
 def b_rows(step15: dict) -> list[dict]:
@@ -63,12 +72,18 @@ def b_rows(step15: dict) -> list[dict]:
         ("H2", "인상기 − 동결기, 12개월 뒤(%p)"),
     ):
         ours = step15[h]
-        o_ci = ours["bootstrap_ci_95"]
+        months = f"매수월 {ours['buy_months'][0]}~{ours['buy_months'][1]}, 팀원A 원자료"
+        level = {
+            "readme": ("행 단위", ours["row_level"]["difference"], ours["row_level"]["ci_95_normal"],
+                       f"우리 행 단위 값(Welch, 정규 근사 구간), {months}"),
+            "rerun": ("월 단위", ours["difference_a_minus_b"], ours["bootstrap_ci_95"],
+                      f"우리 월 단위 값(블록 부트스트랩 구간), {months}"),
+        }  # fmt: skip
         for kind, source in (("readme", B_README), ("rerun", B_RERUN)):
             value, ci, how = B_NUMBERS[h][kind]
-            rows.append(_row("팀원B 집단 비교", f"{h} {label}", f"{source} — {how}", value, ci,
-                             zero_reading(ci), ours["difference_a_minus_b"], o_ci, zero_reading(o_ci),
-                             f"우리: 월 단위, 매수월 {ours['buy_months'][0]}~{ours['buy_months'][1]}, 팀원A 원자료"))  # fmt: skip
+            name, o_value, o_ci, note = level[kind]
+            rows.append(_row("팀원B 집단 비교", f"{h} {label} [{name} 대 {name}]", f"{source} — {how}",
+                             value, ci, zero_reading(ci), o_value, o_ci, zero_reading(o_ci), note))  # fmt: skip
     return rows
 
 
@@ -128,7 +143,9 @@ def c_event_rows(step16: dict) -> list[dict]:
                 t, o = t.iloc[0], o.iloc[0]
                 rows.append(_row(f"팀원C 시차 사건연구({window} 창)", f"{label}, k={k}, 낙관 − 비관(%p)",
                                  f"poc/out/{name}", float(t["diff"]), [float(t.diff_lo), float(t.diff_hi)],
-                                 t.verdict, float(o["diff"]), [float(o.diff_lo), float(o.diff_hi)], o.verdict, note))  # fmt: skip
+                                 t.verdict, float(o["diff"]), [float(o.diff_lo), float(o.diff_hi)], o.verdict, note,
+                                 t_basis=[float(t.balanced_lo), float(t.balanced_hi)],
+                                 o_basis=[float(o.balanced_lo), float(o.balanced_hi)]))  # fmt: skip
     tert = _c_tertile_verdicts()
     if tert is not None:
         for k in range(1, 13):
@@ -143,7 +160,9 @@ def c_event_rows(step16: dict) -> list[dict]:
                              "poc/out/lag2020/event_study.csv, event_study_intervals.csv(블록 12)",
                              float(t["diff"]), [float(t.lo_diff), float(t.hi_diff)], t.verdict,
                              float(o["diff"]), [float(o.diff_lo), float(o.diff_hi)], o.verdict,
-                             "민감도; 팀원C 판정은 그 표의 균형 일치율 블록 12 구간에 C의 규칙을 적용"))  # fmt: skip
+                             "민감도; 팀원C 판정은 그 표의 균형 일치율 블록 12 구간에 C의 규칙을 적용",
+                             t_basis=[float(t.lo), float(t.hi)],
+                             o_basis=[float(o.balanced_lo), float(o.balanced_hi)]))  # fmt: skip
     contrasts = _read("matched2020/price_contrasts.csv")
     if contrasts is not None:
         mine = pd.DataFrame(step16["contrasts"])
@@ -185,14 +204,16 @@ def rule_ext_rows(ext: dict) -> list[dict]:
         rows.append(_row("팀원B 매수 손해 패턴(12b 확장)", f"{year}년 매수, 전세보다 손해인 구·월 비율",
                          B_LOSS_SOURCE, share, None, "절반 넘게 손해" if share > 0.5 else "절반 이하",
                          ours, None, "절반 넘게 손해" if ours > 0.5 else "절반 이하",
-                         "우리: S1(C1 + 취득세) 기준. 비율이라 부호 비교는 하지 않음", sign=False))  # fmt: skip
+                         "우리: S1(C1 + 취득세) 기준. 비율이라 부호 비교는 하지 않음. 팀원B가 구간을 내지 않아 판정 일치 계산에서 뺌",
+                         sign=False, verdicts=False))  # fmt: skip
     scope = next(iter(ext["scopes"].values()))
     for cost in ("S1", "C1"):
         r4 = scope["costs"][cost]["rules"]["R4"]["vs_always_buy"]
         rows.append(_row("팀원B 매수 손해 패턴(12b 확장)", f"경고 규칙 − 항상 매수, 평균 순이득(%p), 비용 {cost}",
                          B_LOSS_SOURCE + " (8억 원 기준 금액을 %p로 환산)", B_WARNING_MINUS_ALWAYS_PP, None,
                          "항상 매수가 더 큼", r4["mean_difference_pp"], r4.get("ci_95"),
-                         zero_reading(r4.get("ci_95")), "팀원B는 구간 없이 평균만 보고"))  # fmt: skip
+                         zero_reading(r4.get("ci_95")), "팀원B는 구간 없이 평균만 보고해 판정 일치 계산에서 뺌",
+                         verdicts=False))  # fmt: skip
     return rows
 
 
@@ -208,16 +229,19 @@ def c_oos_rows(step18: dict) -> list[dict]:
         t = c.loc[o["k"]]
         rows.append(_row("팀원C 뉴스 표본 밖 점검", f"k={o['k']}({o['k_role']}), 평균 손실 차이 d(양수면 뉴스 모형이 나음)",
                          "poc/out/oos2020/news_oos_scores.csv(ax, 블록 12)", float(t.mean_d),
-                         [float(t.d_lo_b12), float(t.d_hi_b12)], t.verdict, o["mean_d"], [o["d_lo"], o["d_hi"]],
-                         o["verdict"], "팀원C: s + k ≤ t, ax 지수; 우리: s + k + 1 ≤ t, 팀원A 논조"))  # fmt: skip
+                         [float(t.d_lo_b12), float(t.d_hi_b12)],
+                         f"{t.verdict} (Holm DM p {float(t.dm_p_holm10):.2f}, 평가 {int(t.n_eval)}개월)",
+                         o["mean_d"], [o["d_lo"], o["d_hi"]], o["verdict_reading"],
+                         "팀원C: s + k ≤ t, ax 지수, Holm은 10행; 우리: s + k + 1 ≤ t, 팀원A 논조, Holm은 5행",
+                         same=t.verdict == o["verdict"]))  # fmt: skip
     return rows
 
 
-def c_direction_rows(step17: dict) -> list[dict]:
+def c_direction_rows(step17b: dict) -> list[dict]:
     c = _read("ds_supplement/boost_compare.csv")
     if c is None:
         return []
-    ours = pd.DataFrame(step17["scores"])
+    ours = pd.DataFrame(step17b["scores"])
     rows = []
     for c_model, mine, label in (
         ("L2 로지스틱", "logit_B1", "로지스틱"),
@@ -240,7 +264,7 @@ def c_direction_rows(step17: dict) -> list[dict]:
             rows.append(_row("팀원C 방향 분류", f"{label}, h={h}, 균형정확도 − 다수 기준",
                              "poc/out/ds_supplement/boost_compare.csv", float(t.vs_majority_delta), t_ci,
                              t_reading, float(o.delta_vs_majority), [float(o.lo), float(o.hi)], o.reading,
-                             "팀원C: 자기 변수 묶음(정책·매체 포함); 우리: 시장·금리 + 뉴스 논조(B1), 공표 지연 1개월"))  # fmt: skip
+                             "팀원C: 자기 변수 묶음(정책·매체 포함); 우리: 17b(시장 변수 8개와 뉴스 논조를 구별로 1개월 늦춤), 시장·금리 + 뉴스 논조(B1). 17단계(변수 시점 가정 때문에 생긴 값)는 비교에 쓰지 않음"))  # fmt: skip
     return rows
 
 
@@ -249,12 +273,17 @@ def build(step15: dict, step16: dict, extra: dict | None = None) -> tuple[dict, 
     rows = b_rows(step15) + c_event_rows(step16)
     if "12b_ext_2011" in extra:
         rows += rule_ext_rows(extra["12b_ext_2011"])
-    if "17_c_direction" in extra:
-        rows += c_direction_rows(extra["17_c_direction"])
+    if "17b_c_direction_lagged" in extra:
+        rows += c_direction_rows(extra["17b_c_direction_lagged"])
     if "18_c_oos" in extra:
         rows += c_oos_rows(extra["18_c_oos"])
     table = pd.DataFrame(rows, columns=COLUMNS)
-    for col in ("teammate_interval", "ours_interval"):
+    for col in (
+        "teammate_interval",
+        "ours_interval",
+        "teammate_verdict_interval",
+        "ours_verdict_interval",
+    ):
         table[col] = table[col].map(
             lambda v: None if v is None else [round(float(x), 4) for x in v]
         )
@@ -262,7 +291,8 @@ def build(step15: dict, step16: dict, extra: dict | None = None) -> tuple[dict, 
         topic: {
             "rows": int(len(part)),
             "same_sign": int(part.same_sign.eq(True).sum()),
-            "same_verdict": int(part.same_verdict.sum()),
+            "verdict_rows": int(part.same_verdict.notna().sum()),
+            "same_verdict": int(part.same_verdict.eq(True).sum()),
         }
         for topic, part in table.groupby("topic", sort=False)
     }
@@ -295,26 +325,34 @@ def markdown(table: pd.DataFrame, summary: dict) -> str:
         "- 뉴스 지수: 팀원A의 사전(lexicon) 논조. 팀원C는 기사 분류기(ax) 지수를 썼습니다.",
         "- 자료: 팀원A의 원자료(국토부 상세 실거래 2011-01~2026-10). 팀원B·C는 각자 받은 자료와 기간을 썼습니다.",
         "- 판정이 다르면 둘을 함께 적습니다. 팀원 코드의 재현 실패가 아닙니다.",
-        "- 팀원B의 판정 칸은 구간이 0을 벗어나는지로 적었습니다(README의 '채택'은 0을 벗어난 경우입니다).",
+        "- 팀원B의 판정 칸은 구간이 0을 벗어나는지로 적었습니다(README의 '채택'은 0을 벗어난 경우입니다). README 숫자(행 단위)는 우리 행 단위 값과, 재실행 숫자(월 단위)는 우리 월 단위 값과 비교합니다.",
+        "- 12b 확장 행은 팀원B가 구간을 내지 않아 판정 일치 계산에서 뺐습니다('—').",
+        "- 방향 분류는 정정한 17b(변수를 공표 지연만큼 늦춤)로 비교합니다. 17단계 값은 변수 시점 가정 때문에 생긴 값이라 비교에 쓰지 않습니다.",
         "",
         "## 요약",
         "",
-        "| 주제 | 행 | 부호 같음 | 판정 같음 |",
-        "|---|---:|---:|---:|",
+        "| 주제 | 행 | 부호 같음 | 판정 비교 행 | 판정 같음 |",
+        "|---|---:|---:|---:|---:|",
     ]
     lines += [
-        f"| {t} | {s['rows']} | {s['same_sign']} | {s['same_verdict']} |"
+        f"| {t} | {s['rows']} | {s['same_sign']} | {s['verdict_rows'] or '—'} | "
+        f"{s['same_verdict'] if s['verdict_rows'] else '—'} |"
         for t, s in summary.items()
     ]
     for topic, part in table.groupby("topic", sort=False):
-        lines += ["", f"## {topic}", "",
-                  "| 항목 | 팀원 값 [구간] | 팀원 판정 | 우리 값 [구간] | 우리 판정 | 부호 | 판정 |",
-                  "|---|---|---|---|---|---|---|"]  # fmt: skip
+        event = "사건연구" in topic
+        lines += ["", f"## {topic}", ""] + ([f"- {EVENT_NOTE}", ""] if event else [])
+        head = "| 항목 | 팀원 값 [구간] | 팀원 판정 | 우리 값 [구간] | 우리 판정 |"
+        lines += [head + (" 판정 근거 구간(팀원 / 우리) |" if event else "") + " 부호 | 판정 |",
+                  "|---|---|---|---|---|" + ("---|" if event else "") + "---|---|"]  # fmt: skip
         for r in part.itertuples():
-            sign = "—" if r.same_sign is None else ("같음" if r.same_sign else "다름")
+            sign = "—" if pd.isna(r.same_sign) else ("같음" if r.same_sign else "다름")
+            verdict = "—" if pd.isna(r.same_verdict) else ("같음" if r.same_verdict else "다름")
+            basis = (f" {_fmt_ci(r.teammate_verdict_interval)} / {_fmt_ci(r.ours_verdict_interval)} |"
+                     if event else "")  # fmt: skip
             lines.append(f"| {r.item} | {_fmt(r.teammate_value)} {_fmt_ci(r.teammate_interval)} | {r.teammate_verdict} | "
-                         f"{_fmt(r.ours_value)} {_fmt_ci(r.ours_interval)} | {r.ours_verdict} | {sign} | "
-                         f"{'같음' if r.same_verdict else '다름'} |")  # fmt: skip
+                         f"{_fmt(r.ours_value)} {_fmt_ci(r.ours_interval)} | {r.ours_verdict} |{basis} {sign} | "
+                         f"{verdict} |")  # fmt: skip
         sources = sorted(set(part.teammate_source))
         notes = sorted({n for n in part.note if n})
         lines += [""] + [f"- 출처: {s}" for s in sources] + [f"- 참고: {n}" for n in notes]

@@ -40,7 +40,8 @@ STEPS = {
     "14_prices": "가격 두 가지(구 중위가, 같은 단지·면적 짝)",
     "15_b_groups": "팀원B의 집단 비교(H1·H2, 월 단위)",
     "16_c_events": "팀원C의 시차 사건연구",
-    "17_c_direction": "방향 분류(팀원C 방식)",
+    "17_c_direction": "방향 분류(팀원C 방식) — 변수 시점 가정 때문에 생긴 값, 예측력의 근거 아님",
+    "17b_c_direction_lagged": "방향 분류 정정판(변수를 공표 지연만큼 늦춤, 보충 8 정정)",
     "18_c_oos": "뉴스 표본 밖 점검(팀원C 방식)",
     "12b_ext_2011": "매수 규칙 비교, 매수월 2011-07부터(12b 확장)",
     "19_compare": "나란히 보기",
@@ -137,6 +138,11 @@ def run(out: Path, steps: list[str]) -> dict:
         write_step(
             out, "17_c_direction", extra["17_c_direction"], f17, timed("17_c_direction", began)
         )
+    if "17b_c_direction_lagged" in steps:
+        began = time.perf_counter()
+        extra["17b_c_direction_lagged"], f17b = c_direction.run(ctx["panel"], lagged=True)
+        write_step(out, "17b_c_direction_lagged", extra["17b_c_direction_lagged"], f17b,
+                   timed("17b_c_direction_lagged", began))  # fmt: skip
     if "18_c_oos" in steps:
         began = time.perf_counter()
         extra["18_c_oos"], f18 = c_oos.run(state["price"], c_events.monthly_tone(ctx["panel"]))

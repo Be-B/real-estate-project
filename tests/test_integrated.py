@@ -252,12 +252,21 @@ def test_steps_14_16_19_run_end_to_end_on_synthetic_data():
         "difference_a_minus_b": 1.0,
         "bootstrap_ci_95": [-1.0, 3.0],
         "buy_months": ["2011-07", "2024-10"],
+        "row_level": {"difference": 9.0, "ci_95_normal": [8.0, 10.0]},
     }
     r15 = {"H1": h1, "H2": {**h1, "difference_a_minus_b": -2.0}}
     r19, table, text = compare.build(r15, r16)
     b = table[table.topic.eq("팀원B 집단 비교")]
-    assert len(b) == 4 and b.ours_verdict.eq("0 포함").all()
+    # README (row level) against our row-level values, re-run (month level) against month level.
+    assert b.item.str.contains(r"\[행 단위 대 행 단위\]").sum() == 2
+    assert b.item.str.contains(r"\[월 단위 대 월 단위\]").sum() == 2
+    assert b.ours_value.tolist() == [9.0, 1.0, 9.0, -2.0]
+    assert b.ours_verdict.tolist() == ["0을 벗어남", "0 포함", "0을 벗어남", "0 포함"]
     assert b.teammate_verdict.tolist() == ["0을 벗어남", "0 포함", "0을 벗어남", "0 포함"]
+    events = table[table.topic.str.contains("사건연구")]
+    if len(events):
+        assert events.ours_verdict_interval.notna().all()
+        assert "판정 근거 구간" in text
     assert text.startswith("# 19 나란히 보기")
 
 
@@ -309,7 +318,13 @@ def test_direction_run_and_majority_baseline():
     assert np.allclose(majority.balanced_accuracy, 0.5)
     others = scores[scores.model.ne("majority")]
     assert others.delta_vs_majority.notna().all()
-    assert set(others.model) == {"momentum", "logit_B0", "logit_B1", "forest_B0", "forest_B1"}
+    assert set(others.model) == {
+        "momentum", "momentum_flip", "logit_B0", "logit_B1", "forest_B0", "forest_B1"
+    }  # fmt: skip
+    assert (scores.note.dropna() == c_direction.ARTEFACT).all() and scores.note.notna().all()
+    flip = scores[scores.model.eq("momentum_flip")].set_index(["lag", "h"]).balanced_accuracy
+    mom = scores[scores.model.eq("momentum")].set_index(["lag", "h"]).balanced_accuracy
+    assert np.allclose(flip + mom, 1.0, atol=0.02)  # opposite rules (NaN past1 aside)
     assert set(scores.lag) == {1, 2}
 
 
@@ -367,3 +382,83 @@ def test_rule_extension_frame_starts_in_2011_and_keeps_the_12b_threshold_window(
     assert result["conventional_threshold"]["same_as_12b"]
     assert set(result["scopes"]) == {"all_2011-07_2024-10", "added_2011-07_2013-12"}
     assert files["loss_by_year.csv"].purchase_year.iloc[0] == "2011"
+
+
+def test_17b_features_use_no_price_from_month_t_or_later():
+    from housing_workbench.integrated import c_direction
+
+    panel = _direction_panel()
+    priced = [
+        "price_per_m2",
+        "ret_6m",
+        "ret_12m",
+        "jeonse_ratio",
+        "trade_cnt",
+        "bldg_age",
+        "news_tone",
+    ]
+    panel[priced] = panel[priced].astype(float)
+    for cut in ("2018-06", "2020-01", "2021-03"):
+        changed = panel.copy()
+        later = changed.month.ge(cut)
+        changed.loc[later, priced] = (
+            changed.loc[later, priced] * 1.7 + 3.0
+        )  # alter month t and after
+        for lag in c_direction.LAGS:
+            a = c_direction.lag_features(c_direction.build_frame(panel), lag)
+            b = c_direction.lag_features(c_direction.build_frame(changed), lag)
+            rows = a.month.eq(cut)
+            assert rows.sum() == 25
+            pd.testing.assert_frame_equal(
+                a.loc[rows, c_direction.LAGGED].reset_index(drop=True),
+                b.loc[rows, c_direction.LAGGED].reset_index(drop=True),
+            )
+    # Without the lag (step 17) the same check fails: month-t prices enter the features.
+    a = c_direction.build_frame(panel)
+    b = c_direction.build_frame(changed)
+    rows = a.month.eq("2021-03")
+    assert not np.allclose(a.loc[rows, "past1"], b.loc[rows, "past1"])
+
+
+def test_17b_shift_is_within_district_and_by_calendar_month():
+    from housing_workbench.integrated import c_direction
+
+    frame = c_direction.build_frame(_direction_panel())
+    lagged = c_direction.lag_features(frame, 2)
+    gu = frame.gu_code.eq("11140")
+    assert lagged.loc[gu, "price_per_m2"].iloc[2] == frame.loc[gu, "price_per_m2"].iloc[0]
+    assert (
+        lagged.loc[gu, "price_per_m2"].iloc[:2].isna().all()
+    )  # never borrowed from another district
+    assert (lagged.base_rate == frame.base_rate).all()  # rate variables are not lagged
+    with pytest.raises(ValueError):
+        c_direction.lag_features(frame.drop(index=frame.index[5]), 1)
+
+
+def test_17b_run_reports_both_lags_and_flipped_trend():
+    from housing_workbench.integrated import c_direction
+
+    result, files = c_direction.run(_direction_panel(), lagged=True)
+    scores = files["direction_scores.csv"]
+    assert set(scores.lag) == {1, 2} and "momentum_flip" in set(scores.model)
+    assert "note" not in scores.columns
+    assert result["status"].startswith("정정한 결과")
+
+
+def test_h1_bootstrap_skips_draws_with_an_empty_group():
+    high = np.array([1.0] * 30 + [np.nan] * 30)
+    low = np.array([np.nan] * 30 + [0.0] * 30)
+    boot, skipped = b_groups.paired_month_bootstrap(high, low, 24)
+    assert skipped > 0 and len(boot) + skipped == b_groups.DRAWS
+    assert np.isfinite(boot).all() and np.allclose(boot, 1.0)
+
+
+def test_oos_verdict_reading_carries_holm_p():
+    from housing_workbench.integrated import c_oos
+
+    row = {"verdict": "나빠졌다", "dm_p_holm": 0.44, "n_eval": 34}
+    text = c_oos.verdict_reading(row)
+    assert text != "나빠졌다" and "부트스트랩 구간만" in text and "0.44" in text and "34" in text
+    assert c_oos.verdict_reading({**row, "verdict": "구분 불가"}).startswith(
+        "구분 불가 (Holm DM p 0.44"
+    )

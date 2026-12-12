@@ -82,6 +82,14 @@ def score(p: pd.DataFrame, k: int) -> dict:
     }
 
 
+def verdict_reading(row: dict) -> str:
+    """Verdict with the Holm-adjusted DM p; a bootstrap-only verdict is said to be one (보충 8 정정)."""
+    text = f"{row['verdict']} (Holm DM p {row['dm_p_holm']:.2f}, 평가 {row['n_eval']}개월)"
+    if row["verdict"] != "구분 불가" and row["dm_p_holm"] >= 0.05:
+        text = f"{row['verdict']}: 부트스트랩 구간만 0 밖 (Holm DM p {row['dm_p_holm']:.2f}, 평가 {row['n_eval']}개월)"
+    return text
+
+
 def run(price: pd.DataFrame, tone: pd.Series) -> tuple[dict, dict]:
     from statsmodels.stats.multitest import multipletests
 
@@ -93,6 +101,7 @@ def run(price: pd.DataFrame, tone: pd.Series) -> tuple[dict, dict]:
         scores.append({"k": k, "k_role": role, **score(p, k)})
     table = pd.DataFrame(scores)
     table["dm_p_holm"] = multipletests(table.dm_p, method="holm")[1]
+    table["verdict_reading"] = [verdict_reading(r) for r in table.to_dict("records")]
     result = {
         "definitions": {
             "signal": "팀원A의 월별 뉴스 논조(06단계와 같은 월 평균)",
@@ -103,6 +112,7 @@ def run(price: pd.DataFrame, tone: pd.Series) -> tuple[dict, dict]:
             "interval": "평균 d의 12개월 순환 블록 부트스트랩 4,000회, seed 42",
             "verdict": "구간 하한 > 0 통했다, 상한 < 0 나빠졌다, 그 밖 구분 불가(팀원C의 규칙)",
             "holm": "행 전체(k = 1, 3, 6, 12, 4)의 DM p값에 Holm 보정",
+            "verdict_reading": "판정 옆에 Holm 보정 DM p와 평가 월 수를 적음. 부트스트랩 구간만 0 밖이면 그렇다고 적음(보충 8 정정)",
             "k4": "k = 4는 앞선 분석이 표본 전체를 보고 고른 값이므로 사후 지정",
         },
         "scores": table.to_dict("records"),

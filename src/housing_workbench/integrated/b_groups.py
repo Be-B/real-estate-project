@@ -59,15 +59,25 @@ def moving_block_indices(n: int, block: int, rng: np.random.Generator) -> np.nda
     return np.concatenate([np.arange(s, s + block) for s in sel])[:n]
 
 
-def paired_month_bootstrap(high: np.ndarray, low: np.ndarray, block: int) -> list[float]:
-    """H1: both group means of a month move together; NaN months dropped inside each draw."""
+def paired_month_bootstrap(
+    high: np.ndarray, low: np.ndarray, block: int
+) -> tuple[list[float], int]:
+    """H1: both group means of a month move together; NaN months dropped inside each draw.
+
+    A draw in which either group has no month is skipped and counted (as in H2), so one empty draw
+    cannot turn the whole interval into NaN.
+    """
     rng = np.random.default_rng(SEED)
-    out = []
+    out, skipped = [], 0
     for _ in range(DRAWS):
         idx = moving_block_indices(len(high), block, rng)
         h, lo = high[idx], low[idx]
-        out.append(float(h[~np.isnan(h)].mean() - lo[~np.isnan(lo)].mean()))
-    return out
+        h, lo = h[~np.isnan(h)], lo[~np.isnan(lo)]
+        if len(h) and len(lo):
+            out.append(float(h.mean() - lo.mean()))
+        else:
+            skipped += 1
+    return out, skipped
 
 
 def labelled_month_bootstrap(values, labels, block: int, a: str, b: str) -> tuple[list[float], int]:
@@ -119,7 +129,7 @@ def h1(panel: pd.DataFrame, start: str = START) -> tuple[dict, pd.DataFrame]:
     frame, median = h1_frame(panel, start)
     mm = frame.groupby(["month", "grp"]).ret.mean().unstack().reindex(columns=["high", "low"])
     calendar = pd.period_range(mm.index.min(), mm.index.max(), freq="M")
-    boot = paired_month_bootstrap(mm.high.to_numpy(), mm.low.to_numpy(), H1_HORIZON)
+    boot, skipped = paired_month_bootstrap(mm.high.to_numpy(), mm.low.to_numpy(), H1_HORIZON)
     result = summarize(
         mm.high.dropna().to_numpy(), mm.low.dropna().to_numpy(), boot, H1_HORIZON, len(mm)
     )
@@ -128,6 +138,7 @@ def h1(panel: pd.DataFrame, start: str = START) -> tuple[dict, pd.DataFrame]:
         median_jeonse_ratio=median,
         buy_months=[str(mm.index.min()), str(mm.index.max())],
         calendar_gaps=len(calendar) - len(mm),
+        bootstrap_draws_skipped=skipped,
         row_level=row_level(frame.ret[frame.grp.eq("high")], frame.ret[frame.grp.eq("low")]),
     )
     monthly = mm.reset_index().rename(columns={"high": "mean_high", "low": "mean_low"})
@@ -172,7 +183,7 @@ def run(panel: pd.DataFrame, price_check: dict) -> tuple[dict, dict]:
     result = {
         "definitions": {
             "panel": "팀원A의 원자료(2011-01~2026-10)로 기존 함수 build_history_panel을 그대로 불러 만든 구×월 패널(전용 60~85㎡ 중위가, 거래 5건 이상, 전세가율 = 전세 중위가 / 매매 중위가, 기준금리 12개월 변화)",
-            "buy_months": f"{START} 이후, 뒤 가격이 있는 달까지",
+            "buy_months": f"{START} 이후, 뒤 가격이 있는 달까지. H2는 직전 12개월 금리 변화가 필요해 실제로 2012-01부터 시작(보충 8과 다른 점, 보충 8 정정)",
             "aggregation": "같은 달의 구를 집단별 월 평균 하나로 합침(H1은 한 달에 높음·낮음 두 값, H2는 한 달에 한 국면)",
             "bootstrap": "이동 블록 부트스트랩, 블록 = 예측 기간(H1 24, H2 12개월), 2,000회, seed 42 (B 재실행 코드와 같은 방식)",
             "reading": "구간이 0을 포함하면 '유지되지 않는다', 아니면 '유지된다'(보충 7의 규칙)",

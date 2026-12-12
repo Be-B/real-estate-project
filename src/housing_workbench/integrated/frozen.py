@@ -4,8 +4,11 @@ Runs ``python -m housing_workbench.proposal_run`` (stages 00-12) and the extra c
 12b and the report insert through their ``main(argv)`` into the new output folder. Each extra command
 rebuilds its data and refuses to overwrite an existing result, so a step whose result already exists
 is skipped (never overwritten). 10e's built-in check reads the published 10_rq2 result; it only
-reads it. The reproduction check compares every number of the re-run with the published results
-(``artifacts/proposal-run-v1``) at tolerance 5e-4 and reports mismatches without adjusting anything.
+reads it. The reproduction check compares, against ``artifacts/proposal-run-v1``, the 16 files
+``<slug>/result.json`` for stages 00-12, 10b, 10e and 12b, plus ``v1_comparison.json`` and the
+``inputs`` block of ``run.json`` (input file fingerprints): numbers at tolerance 5e-4, other values
+exactly, timing and environment keys ignored. ``report.md`` and figures are not compared. It also
+checks the 12b ``EXPECTED`` constants and 10e's own check. Mismatches are reported, never adjusted.
 """
 
 from __future__ import annotations

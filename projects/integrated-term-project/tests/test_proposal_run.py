@@ -379,3 +379,77 @@ def test_youtube_signal_m10_reads_extra_labels(monkeypatch, tmp_path):
     monkeypatch.setattr(ys, "run_transcript", fake)
     ys.main(["--m10", "--out", str(tmp_path / "o")])
     assert ys.M10_FILE in seen["ids"] and seen["slug"] == "10d_youtube_transcript_m10"
+
+
+def test_rule_comparison_cost_bases():
+    from housing_workbench.plan_tests import break_even_pct
+    from housing_workbench.proposal_run import rule_comparison as rc
+
+    prices = [700.0, 1000.0, 1200.0]  # 84 m2: 5.88억, 8.4억, 10.08억
+    frame = pd.DataFrame(
+        {"price_per_m2": prices, "jeonse_per_m2": [420.0, 600.0, 720.0], "base_rate": [2.0] * 3}
+    )
+    out = rc.add_costs(frame)
+    be = [break_even_pct(p, j, 2.0) for p, j in zip(prices, frame.jeonse_per_m2, strict=True)]
+    assert out.S2.tolist() == be
+    assert np.allclose(out.C1, out.S2 + 0.7)
+    assert np.allclose(out.S1 - out.C1, [1.1, 2.2, 3.3])
+    assert rc.acquisition_tax_pct([714.0, 1071.0]).tolist() == [1.1, 2.2]
+
+
+def test_rule_comparison_warning_signals_use_only_past_months():
+    from housing_workbench.proposal_run import rule_comparison as rc
+
+    panel = synthetic_panel(months=48, districts=DISTRICTS[:2], seed=1)
+    panel["jeonse_ratio"] = 0.6
+    t = "2016-06"
+    base = rc.warning_signals(panel)
+    future = panel.copy()
+    later = future.month.gt(t)
+    future.loc[later, "jeonse_ratio"] = 0.01
+    future.loc[later, "price_per_m2"] *= 5
+    future.loc[later, "base_rate"] = 9.0
+    changed = rc.warning_signals(future)
+    cols = ["w_jeonse", "w_rate", "w_surge", "warnings"]
+    upto = base.month.le(t)
+    pd.testing.assert_frame_equal(base.loc[upto, cols], changed.loc[upto, cols])
+    assert changed.loc[~upto, "warnings"].max() >= 2
+
+    # signal definitions at one origin: ratio drop, rate hike, >10% six-month jump
+    panel.loc[panel.month.eq(t), "jeonse_ratio"] = 0.5
+    prior = panel.month.eq(str(pd.Period(t, "M") - 6))
+    panel.loc[panel.month.eq(t), "price_per_m2"] = panel.loc[prior, "price_per_m2"].to_numpy() * 1.2
+    panel.loc[panel.month.le(str(pd.Period(t, "M") - 6)), "base_rate"] = 1.0
+    panel.loc[panel.month.gt(str(pd.Period(t, "M") - 6)), "base_rate"] = 1.5
+    row = rc.warning_signals(panel).query("month == @t and gu_code == '11110'").iloc[0]
+    assert (row.w_jeonse, row.w_rate, row.w_surge, row.warnings) == (1, 1, 1, 3)
+    early = rc.warning_signals(panel).query("month == '2014-03'")
+    assert early.warnings.eq(0).all()  # not enough history: signals off
+
+
+def test_rule_comparison_rules_and_net_gain():
+    from housing_workbench.proposal_run import rule_comparison as rc
+
+    frame = pd.DataFrame(
+        {
+            "month": ["2022-01"] * 4,
+            "y_true": [10.0, -5.0, 3.0, 8.0],
+            "y_pred": [9.0, 6.0, 1.0, 2.0],
+            "C1": [4.0, 4.0, 4.0, 4.0],
+            "jeonse_ratio": [0.7, 0.4, 0.6, 0.5],
+            "warnings": [0, 3, 2, 1],
+        }
+    )
+    buys = rc.rule_signals(frame, "C1", 0.55, model=True)
+    assert buys["R0"].all() and not buys["R1"].any()
+    assert buys["R2"].tolist() == [True, False, True, False]
+    assert buys["R3"].tolist() == [True, True, False, False]
+    assert buys["R4"].tolist() == [True, False, False, True]
+    assert "R3" not in rc.rule_signals(frame, "C1", 0.55, model=False)
+    assert rc.net_gain(frame, "C1", buys["R3"]).tolist() == [6.0, -9.0, 0.0, 0.0]
+    result = rc.evaluate(frame, "C1", 0.55, model=True)
+    r3 = result["rules"]["R3"]
+    assert r3["mean_net_gain_pp"] == -0.75 and r3["buy_share"] == 0.5
+    assert r3["loss_share_among_buys"] == 0.5
+    assert r3["vs_always_buy"]["status"] == "insufficient_blocks"
+    assert result["actual_buy_share"] == 0.5

@@ -2,8 +2,9 @@
 
 사용자 지시(2026-12-13): 1·3·6개월 단위로 다시 점검하고, 놓친 부분이 없는지 본다. 결과를 본 뒤의 사후 확인이다.
 
-(1) 업로드 주 기준: 지금까지는 '전망한 달의 월 평균 지수 → h개월 뒤 월 평균 지수'를 봤다. 영상이 월말에 올라오면 그 달 지수는 이미 나온 값이다.
-    주간 지수가 있으므로 '영상을 올린 날 직전 조사 주 → 2·4·9·13주 뒤(보름·1·2·3개월)'로 다시 잰다. 직전 추세는 같은 시점에서 13주 전까지.
+(1) 업로드 시점 기준: 지금까지는 '전망한 달의 월 평균 지수 → h개월 뒤 월 평균 지수'를 봤다. 영상이 월말에 올라오면 그 달 지수는 이미 나온 값이다.
+    주간 지수가 있으므로 '영상을 올린 날의 지수 → 14·28·63·91일이 지난 뒤 첫 조사일의 지수'로 다시 잰다(보름·1·2·3개월). 날짜는 달력으로 센다.
+    직전 추세는 올린 날 7일 전까지 조사된 값에서 91일 전까지. [Codex 검토 반영: 처음에는 조사 순번을 더해 빈 주가 있으면 기간이 달라졌다]
 (2) 전망의 기한·지역: 유튜버가 말한 기한(없음/단기/장기)과 지역(서울/수도권/미특정)에 따라 결과가 달라지는지.
 (3) 하락 달의 수: 가격 기준·기한별로 내린 달이 몇 달이고 몇 번의 하락 구간에 몰려 있는지.
 (4) 검정의 개수: 97번 채널별 검정이 몇 개였고, 보정 전 p<0.05가 우연으로 기대되는 수보다 많은지.
@@ -90,20 +91,29 @@ def main():
         dates = s.index
         for h, w in WEEKS.items():
             rows = []
+            # [2026-12-13 Codex 검토 반영] 조사 순번이 아니라 달력 날짜로 잰다. KB 지수는 빈 주가 34개 있어 '13번째 뒤 조사'가 91일이 아닌 경우가 많았고,
+            # 보름 비교는 종료일이 올린 날에서 8~21일 뒤였다. 시작 = 올린 날 또는 그 전의 가장 가까운 조사일, 종료 = 올린 날에서 7w일이 지난 뒤 첫 조사일.
+            # 직전 추세는 올린 날 7일 전까지의 조사일(그때 이미 공표된 값)에서 91일 전까지. 추세가 0이면 방향 없음(N)으로 두어 맞힌 것으로 세지 않는다.
             for r in claims.itertuples():
-                i = dates.searchsorted(r.up_dt, side='right') - 1          # 올린 날 또는 그 전의 가장 가까운 조사 주
-                if i < 13 or i + w >= len(dates):
+                i = dates.searchsorted(r.up_dt, side='right') - 1
+                j = dates.searchsorted(r.up_dt + pd.Timedelta(days=7 * w), side='left')
+                a = dates.searchsorted(r.up_dt - pd.Timedelta(days=7), side='right') - 1
+                b = dates.searchsorted(dates[a] - pd.Timedelta(days=91), side='right') - 1 if a >= 0 else -1
+                if i < 0 or b < 0 or j >= len(dates):
                     continue
-                act = (s.iloc[i + w] / s.iloc[i] - 1) * 100
-                mom = (s.iloc[i] / s.iloc[i - 13] - 1) * 100
-                rows.append(dict(channel=r.channel, ym=r.ym, s5=r.s5, pred=r.pred, actual=act, actual_dir='U' if act > 0 else 'D' if act < 0 else 'N', mom_dir='U' if mom > 0 else 'D'))
+                act = (s.iloc[j] / s.iloc[i] - 1) * 100
+                mom = (s.iloc[a] / s.iloc[b] - 1) * 100
+                rows.append(dict(channel=r.channel, ym=r.ym, s5=r.s5, pred=r.pred, actual=act, actual_dir='U' if act > 0 else 'D' if act < 0 else 'N',
+                                 mom_dir='U' if mom > 0 else 'D' if mom < 0 else 'N', days=(dates[j] - r.up_dt).days, span=(dates[j] - dates[i]).days))
             x = pd.DataFrame(rows)
             mm = d[(d.measure == name) & (d.h == h)]
-            one.append(dict(가격기준=name, h=h, 기준='업로드 주 → %d주 뒤' % w, **compare(x, rng, h), 점수_순위상관=round(spearmanr(x.s5, x.actual)[0], 3)))
+            one.append(dict(가격기준=name, h=h, 기준='올린 날 → %d일 뒤 첫 조사일' % (7 * w), **compare(x, rng, h), 점수_순위상관=round(spearmanr(x.s5, x.actual)[0], 3)))
             if len(mm):
                 one.append(dict(가격기준=name, h=h, 기준='월 평균 → h개월 뒤(기존)', **compare(mm, rng, h), 점수_순위상관=round(spearmanr(mm.score, mm.actual)[0], 3)))
             # 주간 지수의 크기: 변화율 절댓값의 중앙값, 직전 13주 추세와 같은 방향으로 간 비율
-            size.append(dict(가격기준=name, h=h, 주=w, 변화율_절댓값_중앙값=round(float(x.actual.abs().median()), 3), 변화율_02pct_이내_pct=r1(100 * (x.actual.abs() < 0.2).mean())))
+            size.append(dict(가격기준=name, h=h, 주=w, 변화율_절댓값_중앙값=round(float(x.actual.abs().median()), 3), 변화율_02pct_이내_pct=r1(100 * (x.actual.abs() < 0.2).mean()),
+                             올린날에서_종료일까지_일수=f'{int(x.days.min())}~{int(x.days.max())}', 시작_종료_조사일_간격_일수=f'{int(x.span.min())}~{int(x.span.max())}',
+                             변화_0=int((x.actual_dir == 'N').sum()), 추세_0=int((x.mom_dir == 'N').sum())))
             for ch in order:
                 c = compare(x[x.channel == ch], rng, h)
                 if c:

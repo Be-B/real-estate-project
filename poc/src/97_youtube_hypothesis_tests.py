@@ -31,7 +31,7 @@ _s = importlib.util.spec_from_file_location('m96', POC / 'src/96_youtube_model_v
 m96 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(m96)
 m95, m90, m66 = m96.m95, m96.m90, m96.m66
-HORIZONS, MIN_N = (1, 2, 3), 20      # [2026-12-13 사용자 지시] 1·2·3개월을 본다(처음 1·3·6에서 바꿈. 6개월은 전망하기 어렵다는 판단). HAC 시차는 max(h, 3)
+HORIZONS, MIN_N, MIN_DIR = (1, 2, 3), 20, 5      # [2026-12-13 사용자 지시] 1·2·3개월을 본다(처음 1·3·6에서 바꿈. 6개월은 전망하기 어렵다는 판단). HAC 시차는 max(h, 3)
 
 
 def ols(y, X, groups=None, lags=3):
@@ -52,7 +52,12 @@ def tests(x, feats, pooled=False, lags=3):
     y = (d.actual_dir == 'U').astype(float)
     out.update(방향_셀=len(d), 상승전망=int(up.sum()), 하락전망=int((1 - up).sum()),
                상승전망뒤_오른비율=round(100 * y[up == 1].mean(), 1) if up.sum() else None, 하락전망뒤_오른비율=round(100 * y[up == 0].mean(), 1) if (1 - up).sum() else None)
-    if len(d) >= MIN_N and up.nunique() == 2 and y.nunique() == 2:
+    # [2026-12-13 Codex 검토 반영] 한쪽 전망(또는 한쪽 결과)이 MIN_DIR건 미만이면 검정을 보류한다.
+    # 고치기 전에는 상승 전망이 1~2건뿐인 채널도 회귀를 돌려, Holm 보정 뒤 유의한 33개 중 8개가 이런 경우였다.
+    small = min(up.sum(), (1 - up).sum(), y.sum(), (1 - y).sum()) if len(d) else 0
+    if len(d) >= MIN_N and up.nunique() == 2 and y.nunique() == 2 and small < MIN_DIR:
+        out['방향_보류'] = f'전망 또는 결과의 한쪽이 {MIN_DIR}건 미만'
+    elif len(d) >= MIN_N and up.nunique() == 2 and y.nunique() == 2:
         r = ols(y.to_numpy(), up.to_numpy(), pd.factorize(d.ym)[0] if pooled else None, lags)
         out.update(방향_차이_pp=round(100 * r.params[1], 1), 방향_p=float(r.pvalues[1]))
     # 검정 2: 추세 이상의 정보

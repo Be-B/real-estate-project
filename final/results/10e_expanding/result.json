@@ -1,0 +1,667 @@
+{
+ "stage": {
+  "slug": "10e_expanding",
+  "title": "시험 시점마다 다시 학습 (보충 6, 사후·탐색적)"
+ },
+ "design": {
+  "test_months": [
+   "2022-01",
+   "2024-10",
+   34
+  ],
+  "training_rule": "정답 공표 월(원점 + 24개월 + 지연 1개월)이 시험 월보다 이른 모든 원점",
+  "feature_groups": [
+   "B0",
+   "B1"
+  ],
+  "single_month_window": "holdout_masks는 시험 월이 2개 미만이면 거부하므로 시험 창 [t, t+1]을 쓰고 t+1에는 t의 행 사본을 둡니다. 학습은 창 시작 월만으로 정해지므로 t의 예측은 단일 월 시험과 같고, t+1 행은 버립니다.",
+  "last_training_origin": {
+   "first_test_month": {
+    "test_month": "2022-01",
+    "train_end": "2019-11",
+    "n_train": 1761,
+    "train_months": 71
+   },
+   "last_test_month": {
+    "test_month": "2024-10",
+    "train_end": "2022-08",
+    "n_train": 2498,
+    "train_months": 104
+   }
+  },
+  "per_month": [
+   {
+    "test_month": "2022-01",
+    "train_end": "2019-11",
+    "n_train": 1761,
+    "train_months": 71
+   },
+   {
+    "test_month": "2022-02",
+    "train_end": "2019-12",
+    "n_train": 1784,
+    "train_months": 72
+   },
+   {
+    "test_month": "2022-03",
+    "train_end": "2020-01",
+    "n_train": 1805,
+    "train_months": 73
+   },
+   {
+    "test_month": "2022-04",
+    "train_end": "2020-02",
+    "n_train": 1826,
+    "train_months": 74
+   },
+   {
+    "test_month": "2022-05",
+    "train_end": "2020-03",
+    "n_train": 1851,
+    "train_months": 75
+   },
+   {
+    "test_month": "2022-06",
+    "train_end": "2020-04",
+    "n_train": 1876,
+    "train_months": 76
+   },
+   {
+    "test_month": "2022-07",
+    "train_end": "2020-05",
+    "n_train": 1899,
+    "train_months": 77
+   },
+   {
+    "test_month": "2022-08",
+    "train_end": "2020-06",
+    "n_train": 1922,
+    "train_months": 78
+   },
+   {
+    "test_month": "2022-09",
+    "train_end": "2020-07",
+    "n_train": 1940,
+    "train_months": 79
+   },
+   {
+    "test_month": "2022-10",
+    "train_end": "2020-08",
+    "n_train": 1959,
+    "train_months": 80
+   },
+   {
+    "test_month": "2022-11",
+    "train_end": "2020-09",
+    "n_train": 1975,
+    "train_months": 81
+   },
+   {
+    "test_month": "2022-12",
+    "train_end": "2020-10",
+    "n_train": 1993,
+    "train_months": 82
+   },
+   {
+    "test_month": "2023-01",
+    "train_end": "2020-11",
+    "n_train": 2012,
+    "train_months": 83
+   },
+   {
+    "test_month": "2023-02",
+    "train_end": "2020-12",
+    "n_train": 2030,
+    "train_months": 84
+   },
+   {
+    "test_month": "2023-03",
+    "train_end": "2021-01",
+    "n_train": 2054,
+    "train_months": 85
+   },
+   {
+    "test_month": "2023-04",
+    "train_end": "2021-02",
+    "n_train": 2078,
+    "train_months": 86
+   },
+   {
+    "test_month": "2023-05",
+    "train_end": "2021-03",
+    "n_train": 2103,
+    "train_months": 87
+   },
+   {
+    "test_month": "2023-06",
+    "train_end": "2021-04",
+    "n_train": 2127,
+    "train_months": 88
+   },
+   {
+    "test_month": "2023-07",
+    "train_end": "2021-05",
+    "n_train": 2152,
+    "train_months": 89
+   },
+   {
+    "test_month": "2023-08",
+    "train_end": "2021-06",
+    "n_train": 2177,
+    "train_months": 90
+   },
+   {
+    "test_month": "2023-09",
+    "train_end": "2021-07",
+    "n_train": 2202,
+    "train_months": 91
+   },
+   {
+    "test_month": "2023-10",
+    "train_end": "2021-08",
+    "n_train": 2227,
+    "train_months": 92
+   },
+   {
+    "test_month": "2023-11",
+    "train_end": "2021-09",
+    "n_train": 2251,
+    "train_months": 93
+   },
+   {
+    "test_month": "2023-12",
+    "train_end": "2021-10",
+    "n_train": 2275,
+    "train_months": 94
+   },
+   {
+    "test_month": "2024-01",
+    "train_end": "2021-11",
+    "n_train": 2300,
+    "train_months": 95
+   },
+   {
+    "test_month": "2024-02",
+    "train_end": "2021-12",
+    "n_train": 2323,
+    "train_months": 96
+   },
+   {
+    "test_month": "2024-03",
+    "train_end": "2022-01",
+    "n_train": 2344,
+    "train_months": 97
+   },
+   {
+    "test_month": "2024-04",
+    "train_end": "2022-02",
+    "n_train": 2365,
+    "train_months": 98
+   },
+   {
+    "test_month": "2024-05",
+    "train_end": "2022-03",
+    "n_train": 2390,
+    "train_months": 99
+   },
+   {
+    "test_month": "2024-06",
+    "train_end": "2022-04",
+    "n_train": 2415,
+    "train_months": 100
+   },
+   {
+    "test_month": "2024-07",
+    "train_end": "2022-05",
+    "n_train": 2438,
+    "train_months": 101
+   },
+   {
+    "test_month": "2024-08",
+    "train_end": "2022-06",
+    "n_train": 2461,
+    "train_months": 102
+   },
+   {
+    "test_month": "2024-09",
+    "train_end": "2022-07",
+    "n_train": 2479,
+    "train_months": 103
+   },
+   {
+    "test_month": "2024-10",
+    "train_end": "2022-08",
+    "n_train": 2498,
+    "train_months": 104
+   }
+  ],
+  "seed": 42
+ },
+ "reproduction_checks": {
+  "rows": 748,
+  "xgboost_b1_mae_pp": 44.4887268545509,
+  "historical_mean_mae_pp": 23.192611277309936,
+  "max_abs_difference_vs_stage10_pp": 0.0,
+  "models_compared": 11,
+  "passed": true,
+  "first_month_expanding_equals_fixed_max_abs_pp": 1.4210854715202004e-14
+ },
+ "mae_fixed_vs_expanding": [
+  {
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "fixed_split_mae_pp": 23.192611277309936,
+   "expanding_mae_pp": 22.168145553786612,
+   "expanding_minus_fixed_pp": -1.024465723523324
+  },
+  {
+   "model": "직전 변동률 지속",
+   "feature_group": "baseline",
+   "fixed_split_mae_pp": 30.2989442559064,
+   "expanding_mae_pp": 30.2989442559064,
+   "expanding_minus_fixed_pp": 0.0
+  },
+  {
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "fixed_split_mae_pp": 73.46789933084982,
+   "expanding_mae_pp": 64.08733878235097,
+   "expanding_minus_fixed_pp": -9.380560548498849
+  },
+  {
+   "model": "랜덤포레스트",
+   "feature_group": "B0",
+   "fixed_split_mae_pp": 48.934152662750634,
+   "expanding_mae_pp": 41.91952457136889,
+   "expanding_minus_fixed_pp": -7.014628091381745
+  },
+  {
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "fixed_split_mae_pp": 47.56618180262547,
+   "expanding_mae_pp": 43.188485889649776,
+   "expanding_minus_fixed_pp": -4.377695912975696
+  },
+  {
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "fixed_split_mae_pp": 74.02685249571942,
+   "expanding_mae_pp": 57.806942913566196,
+   "expanding_minus_fixed_pp": -16.219909582153228
+  },
+  {
+   "model": "랜덤포레스트",
+   "feature_group": "B1",
+   "fixed_split_mae_pp": 48.42078457047741,
+   "expanding_mae_pp": 37.25782066505378,
+   "expanding_minus_fixed_pp": -11.16296390542363
+  },
+  {
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "fixed_split_mae_pp": 44.4887268545509,
+   "expanding_mae_pp": 41.50724711846702,
+   "expanding_minus_fixed_pp": -2.9814797360838767
+  }
+ ],
+ "baselines_expanding": [
+  {
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "fixed_split_mae_pp": 23.192611277309936,
+   "expanding_mae_pp": 22.168145553786612,
+   "expanding_minus_fixed_pp": -1.024465723523324
+  },
+  {
+   "model": "직전 변동률 지속",
+   "feature_group": "baseline",
+   "fixed_split_mae_pp": 30.2989442559064,
+   "expanding_mae_pp": 30.2989442559064,
+   "expanding_minus_fixed_pp": 0.0
+  }
+ ],
+ "by_origin_year": [
+  {
+   "origin_year": "2022",
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "rows": 246,
+   "mae_pp": 33.139401041906304,
+   "mean_prediction_pp": 31.281056759845725,
+   "mean_actual_pp": -0.017162923773046776
+  },
+  {
+   "origin_year": "2022",
+   "model": "직전 변동률 지속",
+   "feature_group": "baseline",
+   "rows": 246,
+   "mae_pp": 44.58639939128105,
+   "mean_prediction_pp": 31.251097843991975,
+   "mean_actual_pp": -0.017162923773046776
+  },
+  {
+   "origin_year": "2022",
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "rows": 246,
+   "mae_pp": 70.47884959612077,
+   "mean_prediction_pp": 70.46168667234774,
+   "mean_actual_pp": -0.017162923773046776
+  },
+  {
+   "origin_year": "2022",
+   "model": "랜덤포레스트",
+   "feature_group": "B0",
+   "rows": 246,
+   "mae_pp": 52.16647752021268,
+   "mean_prediction_pp": 52.14931459643963,
+   "mean_actual_pp": -0.017162923773046776
+  },
+  {
+   "origin_year": "2022",
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "rows": 246,
+   "mae_pp": 58.14860762607655,
+   "mean_prediction_pp": 58.131444702303504,
+   "mean_actual_pp": -0.017162923773046776
+  },
+  {
+   "origin_year": "2022",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "rows": 246,
+   "mae_pp": 71.44362204586325,
+   "mean_prediction_pp": 71.42645912209018,
+   "mean_actual_pp": -0.017162923773046776
+  },
+  {
+   "origin_year": "2022",
+   "model": "랜덤포레스트",
+   "feature_group": "B1",
+   "rows": 246,
+   "mae_pp": 52.98843906246095,
+   "mean_prediction_pp": 52.971276138687905,
+   "mean_actual_pp": -0.017162923773046776
+  },
+  {
+   "origin_year": "2022",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "rows": 246,
+   "mae_pp": 58.32742230861062,
+   "mean_prediction_pp": 58.31025938483758,
+   "mean_actual_pp": -0.017162923773046776
+  },
+  {
+   "origin_year": "2023",
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "rows": 293,
+   "mae_pp": 19.205169686900447,
+   "mean_prediction_pp": 29.082287618506417,
+   "mean_actual_pp": 10.948238543910403
+  },
+  {
+   "origin_year": "2023",
+   "model": "직전 변동률 지속",
+   "feature_group": "baseline",
+   "rows": 293,
+   "mae_pp": 22.248711704246507,
+   "mean_prediction_pp": -2.992112383531827,
+   "mean_actual_pp": 10.948238543910403
+  },
+  {
+   "origin_year": "2023",
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "rows": 293,
+   "mae_pp": 70.51749070225894,
+   "mean_prediction_pp": 81.46572924616935,
+   "mean_actual_pp": 10.948238543910403
+  },
+  {
+   "origin_year": "2023",
+   "model": "랜덤포레스트",
+   "feature_group": "B0",
+   "rows": 293,
+   "mae_pp": 44.653117077200726,
+   "mean_prediction_pp": 55.379554370689675,
+   "mean_actual_pp": 10.948238543910403
+  },
+  {
+   "origin_year": "2023",
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "rows": 293,
+   "mae_pp": 44.119238382585785,
+   "mean_prediction_pp": 54.81191390366278,
+   "mean_actual_pp": 10.948238543910403
+  },
+  {
+   "origin_year": "2023",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "rows": 293,
+   "mae_pp": 61.817660785433034,
+   "mean_prediction_pp": 72.76589932934344,
+   "mean_actual_pp": 10.948238543910403
+  },
+  {
+   "origin_year": "2023",
+   "model": "랜덤포레스트",
+   "feature_group": "B1",
+   "rows": 293,
+   "mae_pp": 38.225983405658134,
+   "mean_prediction_pp": 48.73136574279612,
+   "mean_actual_pp": 10.948238543910403
+  },
+  {
+   "origin_year": "2023",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "rows": 293,
+   "mae_pp": 41.94095423015271,
+   "mean_prediction_pp": 52.72783340610335,
+   "mean_actual_pp": 10.948238543910403
+  },
+  {
+   "origin_year": "2024",
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "rows": 209,
+   "mae_pp": 13.408447366801933,
+   "mean_prediction_pp": 25.4306001597037,
+   "mean_actual_pp": 16.542399134181686
+  },
+  {
+   "origin_year": "2024",
+   "model": "직전 변동률 지속",
+   "feature_group": "baseline",
+   "rows": 209,
+   "mae_pp": 24.767863750328328,
+   "mean_prediction_pp": -1.814976927865226,
+   "mean_actual_pp": 16.542399134181686
+  },
+  {
+   "origin_year": "2024",
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "rows": 209,
+   "mae_pp": 47.5497972860811,
+   "mean_prediction_pp": 64.09219642026278,
+   "mean_actual_pp": 16.542399134181686
+  },
+  {
+   "origin_year": "2024",
+   "model": "랜덤포레스트",
+   "feature_group": "B0",
+   "rows": 209,
+   "mae_pp": 26.026256487042094,
+   "mean_prediction_pp": 41.78263867351809,
+   "mean_actual_pp": 16.542399134181686
+  },
+  {
+   "origin_year": "2024",
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "rows": 209,
+   "mae_pp": 24.275086714572097,
+   "mean_prediction_pp": 40.18344015824167,
+   "mean_actual_pp": 16.542399134181686
+  },
+  {
+   "origin_year": "2024",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "rows": 209,
+   "mae_pp": 36.13343380829321,
+   "mean_prediction_pp": 52.575590675925575,
+   "mean_actual_pp": 16.542399134181686
+  },
+  {
+   "origin_year": "2024",
+   "model": "랜덤포레스트",
+   "feature_group": "B1",
+   "rows": 209,
+   "mae_pp": 17.385075168598075,
+   "mean_prediction_pp": 29.938220891517727,
+   "mean_actual_pp": 16.542399134181686
+  },
+  {
+   "origin_year": "2024",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "rows": 209,
+   "mae_pp": 21.10131754670036,
+   "mean_prediction_pp": 36.18188183615653,
+   "mean_actual_pp": 16.542399134181686
+  }
+ ],
+ "paired_b1_minus_b0": {
+  "status": "computed",
+  "comparisons": [
+   {
+    "model": "XGBoost",
+    "feature_group": "B1",
+    "reference_group": "B0",
+    "paired_rows": 748,
+    "mean_error_difference_pp": -1.5160414742232642,
+    "interpretation": "negative_favors_added_news",
+    "months": 34,
+    "block_months": 24,
+    "effective_nonoverlap_blocks": 1,
+    "repetitions": 2000,
+    "ci_95": null,
+    "missing_calendar_months": 0,
+    "status": "insufficient_blocks",
+    "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+   },
+   {
+    "model": "랜덤포레스트",
+    "feature_group": "B1",
+    "reference_group": "B0",
+    "paired_rows": 748,
+    "mean_error_difference_pp": -4.303177392855972,
+    "interpretation": "negative_favors_added_news",
+    "months": 34,
+    "block_months": 24,
+    "effective_nonoverlap_blocks": 1,
+    "repetitions": 2000,
+    "ci_95": null,
+    "missing_calendar_months": 0,
+    "status": "insufficient_blocks",
+    "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+   },
+   {
+    "model": "선형회귀",
+    "feature_group": "B1",
+    "reference_group": "B0",
+    "paired_rows": 748,
+    "mean_error_difference_pp": -5.981574767785794,
+    "interpretation": "negative_favors_added_news",
+    "months": 34,
+    "block_months": 24,
+    "effective_nonoverlap_blocks": 1,
+    "repetitions": 2000,
+    "ci_95": null,
+    "missing_calendar_months": 0,
+    "status": "insufficient_blocks",
+    "note": "유효 비중첩 블록이 5개 미만이라 신뢰구간을 계산하지 않았습니다."
+   }
+  ]
+ },
+ "xgboost_b1_buy_signal": {
+  "expanding": {
+   "n": 748,
+   "buy_signals": 748,
+   "actual_buy": 466,
+   "true_positive": 466,
+   "precision": 0.6229946524064172,
+   "recall": 1.0,
+   "accuracy": 0.6229946524064172,
+   "mean_realized_advantage_pp": 4.643429094185508,
+   "buy_share": 1.0,
+   "actual_buy_share": 0.6229946524064172,
+   "by_origin_year": [
+    {
+     "origin_year": "2022",
+     "rows": 246,
+     "buy_share": 1.0,
+     "actual_buy_share": 0.36585365853658536
+    },
+    {
+     "origin_year": "2023",
+     "rows": 293,
+     "buy_share": 1.0,
+     "actual_buy_share": 0.6928327645051194
+    },
+    {
+     "origin_year": "2024",
+     "rows": 209,
+     "buy_share": 1.0,
+     "actual_buy_share": 0.8277511961722488
+    }
+   ]
+  },
+  "fixed_split": {
+   "n": 748,
+   "buy_signals": 748,
+   "actual_buy": 466,
+   "true_positive": 466,
+   "precision": 0.6229946524064172,
+   "recall": 1.0,
+   "accuracy": 0.6229946524064172,
+   "mean_realized_advantage_pp": 4.643429094185508,
+   "buy_share": 1.0,
+   "actual_buy_share": 0.6229946524064172,
+   "by_origin_year": [
+    {
+     "origin_year": "2022",
+     "rows": 246,
+     "buy_share": 1.0,
+     "actual_buy_share": 0.36585365853658536
+    },
+    {
+     "origin_year": "2023",
+     "rows": 293,
+     "buy_share": 1.0,
+     "actual_buy_share": 0.6928327645051194
+    },
+    {
+     "origin_year": "2024",
+     "rows": 209,
+     "buy_share": 1.0,
+     "actual_buy_share": 0.8277511961722488
+    }
+   ]
+  }
+ },
+ "notes": [
+  "사후·탐색적 분석이며 10단계 판정을 대체하지 않습니다.",
+  "토픽(B2)은 매월 LDA 재적합이 필요해 제외했습니다.",
+  "2022년 초 원점은 학습 자료가 고정 분할과 거의 같아 차이는 주로 2023~2024년 원점에서 납니다.",
+  "구간이 없으면(블록 5개 미만) '개선됐다'고 쓰지 않고 수치만 적습니다."
+ ],
+ "runtime_seconds": 28.805437088012695
+}

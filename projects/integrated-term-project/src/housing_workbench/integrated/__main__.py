@@ -3,8 +3,8 @@
     uv run --extra analysis python -m housing_workbench.integrated --out artifacts/integrated-v1
 
 Step 1 runs the frozen pipeline (00-12, 10b, 10e, 12b, report insert) unchanged and checks it against
-the published results; steps 13-18, the 12b extension and 19 re-implement teammates B's and C's key methods on teammate
-A's raw data. Each step writes result.json and aggregate CSVs under ``<out>/<step>/``. New steps never
+the published results; steps 13-18, the 12b extension and 19 re-implement the key methods of the buy-loss pattern analysis and
+the direction and event-study analysis on the proposal re-run analysis's raw data. Each step writes result.json and aggregate CSVs under ``<out>/<step>/``. New steps never
 overwrite: the command stops if a requested step already has a result.
 """
 
@@ -38,11 +38,11 @@ from housing_workbench.proposal_run.__main__ import _runtime
 STEPS = {
     "13_trades": "거래 단위 자료",
     "14_prices": "가격 두 가지(구 중위가, 같은 단지·면적 짝)",
-    "15_b_groups": "팀원B의 집단 비교(H1·H2, 월 단위)",
-    "16_c_events": "팀원C의 시차 사건연구",
-    "17_c_direction": "방향 분류(팀원C 방식) — 변수 시점 가정 때문에 생긴 값, 예측력의 근거 아님",
+    "15_b_groups": "매수 손해 패턴 분석의 집단 비교(H1·H2, 월 단위)",
+    "16_c_events": "방향·사건연구 분석의 시차 사건연구",
+    "17_c_direction": "방향 분류(방향·사건연구 분석 방식) — 변수 시점 가정 때문에 생긴 값, 예측력의 근거 아님",
     "17b_c_direction_lagged": "방향 분류 정정판(변수를 공표 지연만큼 늦춤, 보충 8 정정)",
-    "18_c_oos": "뉴스 표본 밖 점검(팀원C 방식)",
+    "18_c_oos": "뉴스 표본 밖 점검(방향·사건연구 분석 방식)",
     "12b_ext_2011": "매수 규칙 비교, 매수월 2011-07부터(12b 확장)",
     "19_compare": "나란히 보기",
 }
@@ -101,7 +101,9 @@ def run(out: Path, steps: list[str]) -> dict:
 
     ctx: dict = {"results": {}}
     with tempfile.TemporaryDirectory() as tmp:
-        stage_data(ctx, Path(tmp))  # frozen panel with A's news tone (stage 01, unchanged)
+        stage_data(
+            ctx, Path(tmp)
+        )  # frozen panel with the re-run analysis's news tone (stage 01, unchanged)
     timed("load_frozen_panel", began)
 
     began = time.perf_counter()

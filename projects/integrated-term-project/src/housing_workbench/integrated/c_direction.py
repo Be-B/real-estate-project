@@ -1,11 +1,11 @@
-"""17: direction classification (보충 8), after teammate C's ``33_direction_classification.py``.
+"""17: direction classification (보충 8), after the direction and event-study analysis's ``33_direction_classification.py``.
 
 Label: h-month change > 0 (zero excluded), h in {1, 3, 6, 12}, district median price (60-85 m2).
 Test years 2019-2025, re-fitted every year. Training rows are those whose label is known before the
 test year starts: origin + h + publication lag (1 month; 2 months is the sensitivity) < January of
 the test year. Models: majority, previous-month trend, logistic regression (C = 1), random forest
 (180 trees, min leaf 15, seed 42). Features: market and rate only (B0), plus the news tone (B1).
-Metric: balanced accuracy and its difference from the majority rule, with C's paired 12-month
+Metric: balanced accuracy and its difference from the majority rule, with that analysis's paired 12-month
 circular block bootstrap (4,000 draws, seed 42).
 
 Correction (보충 8 정정): step 17 takes the features at month t, and the price-based features share
@@ -43,7 +43,7 @@ ARTEFACT = "변수 시점 가정 때문에 생긴 값(예측력의 근거가 아
 
 
 def build_frame(panel: pd.DataFrame) -> pd.DataFrame:
-    """Features at origin t (A's convention) and labels y{h} = 100 x (P[t+h] / P[t] - 1)."""
+    """Features at origin t (the proposal re-run convention) and labels y{h} = 100 x (P[t+h] / P[t] - 1)."""
     frame = panel.sort_values(["gu_code", "month"]).reset_index(drop=True).copy()
     price = frame.set_index(["gu_code", "month"]).price_per_m2
     periods = pd.PeriodIndex(frame.month, freq="M")
@@ -145,7 +145,7 @@ def balanced_accuracy(rows: pd.DataFrame) -> float:
 
 
 def paired_vs_majority(pred: pd.DataFrame, h: int, model: str) -> dict:
-    """C's ``paired_intervals``: per class and month, correct-count differences; same blocks."""
+    """The direction analysis's ``paired_intervals``: per class and month, correct-count differences; same blocks."""
     g = pred[pred.h.eq(h)]
     z = g[g.model.eq(model)].merge(g.loc[g.model.eq("majority"), ["gu_code", "month", "up_hat"]],
                                    on=["gu_code", "month"], suffixes=("", "_ref"), validate="one_to_one")  # fmt: skip
@@ -197,7 +197,7 @@ def run(panel: pd.DataFrame, lagged: bool = False) -> tuple[dict, dict]:
             "training_rows": "기준월 + h + 공표 지연(주 1개월, 민감도 2개월)이 시험 연도 1월보다 이른 행만",
             "models": "다수 기준, 직전 추세(직전 1개월 변동률 > 0), 직전 추세의 반대, 로지스틱(C = 1, 중위값 대체·표준화), 랜덤포레스트(180그루, 잎 최소 15, seed 42)",
             "features": {"B0": FEATURES["B0"], "B1": FEATURES["B1"]},
-            "metric": "균형정확도, 다수 기준 대비 차이의 12개월 순환 블록 부트스트랩 4,000회(seed 42, 팀원C의 짝 구간 방식)",
+            "metric": "균형정확도, 다수 기준 대비 차이의 12개월 순환 블록 부트스트랩 4,000회(seed 42, 방향·사건연구 분석의 짝 구간 방식)",
             "feature_timing": (
                 "17b: 시장 변수 8개와 뉴스 논조를 구별로 공표 지연(정답과 같은 1개월, 민감도 2개월)만큼 늦춤. 금리 변수는 늦추지 않음"
                 if lagged

@@ -1,6 +1,6 @@
 """12b extension (보충 8): the stage-12b buy-rule comparison with buy months from 2011-07.
 
-Reuses the frozen 12b functions by import (costs, B's warning signals, evaluation, tables) on a
+Reuses the frozen 12b functions by import (costs, the buy-loss pattern analysis's warning signals, evaluation, tables) on a
 2011-01..2026-10 panel built with the unchanged v1 panel builder. The conventional threshold (R2) is
 12b's: the median jeonse ratio over 2014-01..2019-11. R3 (the model) has no predictions outside the
 stage-10 holdout and is not available here. The existing 12b result is not touched.
@@ -74,7 +74,7 @@ def run(panel: pd.DataFrame, published_threshold: float | None) -> tuple[dict, d
             "scope": f"매수월 {START}~{END}(24개월 뒤 가격이 있는 달까지). 12b와 같은 비용(C1 주, S1·S2 민감도)과 규칙(R0·R1·R2·R4)",
             "R2_threshold": f"12b와 같은 학습 기간({THRESHOLD_MONTHS[0]}~{THRESHOLD_MONTHS[1]}) 전 구 전세가율 중앙값",
             "R3": "모델 예측은 10단계 시험 구간에만 있어 이 범위에서는 계산하지 않음",
-            "panel": "팀원A 원자료(2011-01~2026-10)로 build_history_panel을 그대로 불러 만든 패널",
+            "panel": "기획안 재현 분석의 원자료(2011-01~2026-10)로 build_history_panel을 그대로 불러 만든 패널",
         },
         "conventional_threshold": {
             "median_jeonse_ratio": threshold,
@@ -95,7 +95,7 @@ def run(panel: pd.DataFrame, published_threshold: float | None) -> tuple[dict, d
         "by_purchase_year_C1": by_purchase_year(frame),
         "by_warning_count_C1": by_warning_count(frame),
         "notes": [
-            "R4는 팀원B가 결과를 본 뒤 정의한 규칙이므로 표본 내 성적입니다.",
+            "R4는 매수 손해 패턴 분석이 결과를 본 뒤 정의한 규칙이므로 표본 내 성적입니다.",
             "2011-07~2013-12 범위만 따로 본 행은 블록이 적어 구간이 없을 수 있습니다(겹치지 않는 블록 5개 미만이면 계산 불가).",
             "탐색적 분석이며 확증이 아닙니다. 투자 권유가 아닙니다.",
         ],

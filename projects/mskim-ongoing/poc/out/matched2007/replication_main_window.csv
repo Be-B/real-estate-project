@@ -1,0 +1,6 @@
+check,rows_mine,rows_ref,rows_matched,max_abs_diff,worst_column,missing_mismatch,text_mismatch,match
+event_study_by_price,144,144,144,0.0,months,0,0,True
+intervals_by_price,1152,1152,1152,0.0,estimate,0,0,True
+price_contrasts,144,144,144,0.0,estimate,0,0,True
+monthly_response,48,48,48,0.0,months,0,0,True
+coverage_by_k,72,72,72,0.0,possible_cells,0,0,True

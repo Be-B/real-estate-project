@@ -1,0 +1,20 @@
+                                                           check  old_rows  new_rows  matched_rows  numeric_cols  text_cols  max_abs_diff  nan_mismatch  text_mismatch old_cols_not_compared  match
+                       rate_events 2020~ (ym, signal, in_window)        19        19            19             1          2           0.0             0              0                         True
+               policy_event_months 2020~ (hybrid=reviewed, orig)        28        28            28             0          3           0.0             0              0                         True
+event_study (59): rate·policy reviewed·policy orig, 두 표본, k=1~12        72        72            72            15          1           0.0             0              0                         True
+                  event_study_intervals (59): 블록 12·사건월 부트스트랩 구간      1008      1008          1008             6          1           0.0             0              0                         True
+                             comparison (59): 금리·정책 행의 판정·시차별 판정         3         3             3            21         39           0.0             0              0                         True
+                                       bonferroni_check (59): 금리        12        12            12             2          1           0.0             0              0                         True
+                              rate_granger (59): 2020-01~2026-09        12        12            12            11          2           0.0             0              0                         True
+                         policy_tight_vs_none (64): 세 표본, k=1~12        36        36            36            16          3           0.0             0              0                         True
+                                     policy_pretrend (64): 사전 추세        24        24            24            10          3           0.0             0              0                         True
+                           policy_none_excluded_only_months (64)        13        13            13             1          0           0.0             0              0                         True
+      matched event_study_by_price (65): rate, A·B·D1·D2·C·C_any        72        72            72            16          1           0.0             0              0                         True
+                           matched intervals_by_price (65): rate       576       576           576             4          0           0.0             0              0                         True
+                                      matched coverage_by_k (65)        72        72            72             6          0           0.0             0              0                         True
+                          matched rate_balanced_diagnostics (65)        36        36            36            12          0           0.0             0              0                         True
+                             matched monthly_response (65): rate        24        24            24             5          1           0.0             0              0                         True
+                      matched monthly_response_groups (65): rate        72        72            72             2          0           0.0             0              0                         True
+                 matched price_contrasts (65): rate, C−B·C−A·B−A        36        36            36             4          0           0.0             0              0                         True
+                                 matched age_mismatch_pairs (65)        12        12            12             2          0           0.0             0              0                         True
+모두 재현

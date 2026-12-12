@@ -6,7 +6,8 @@ out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 start = sys.argv[2] if len(sys.argv) > 2 else "2007-01"
 end = sys.argv[3] if len(sys.argv) > 3 else "2026-06"
 PER = 100
-KEY = "부동산 OR 아파트 OR 집값 OR 전세 OR 분양 OR 대출"
+# data/raw/news의 기존 수집분(2007-01~2026-11, 239개월)은 앞의 6개 키워드로 받았다. 뒤의 6개는 2026-12-06에 추가했고, 이 검색식으로는 아직 수집하지 않았다.
+KEY = "부동산 OR 아파트 OR 집값 OR 전세 OR 분양 OR 대출 OR 한국부동산원 OR 매물 OR 금리상승 OR 금리하락 OR 재건축 OR 한강벨트"
 PROV = ["01100101","01100201","01100301","01100401","01100501","01100611","01100701","01100751","01100801","01100901","01101001","01101101",
         "02100051","02100101","02100201","02100401","02100311","02100801","02100851","04101008","02100351","02100501","02100601","02100701"]
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"

@@ -5,8 +5,11 @@
 (1) 단일 분할: 2026-01~08 학습, 09~11 시험.  (2) 월별 재학습: 2026-04~11을 그 전달까지의 기사로 학습해 차례로 예측.
 실행: OPENBLAS_NUM_THREADS=1 poc/.venv/bin/python -I poc/src/46_article_classifiers_2026.py
 결과: poc/out/article_clf_2026/ (scores.csv, predictions.parquet, pipeline_scores.csv, pipeline_predictions.parquet, monthly_index.csv, outlet_index.csv)
+ARTICLE_TEXT=clean을 앞에 붙이면 50번이 바이라인·출처·제목 말머리를 떼어 낸 글을 쓰고 결과는 poc/out/article_clf_2026_clean/에 둔다
+(45·47번도 같다). 정답(LLM 판정)과 규칙 기준선은 그대로다.
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -19,12 +22,23 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'out/article_clf_2026'
+TEXT = os.environ.get('ARTICLE_TEXT', 'raw')          # raw: 수집한 그대로, clean: 50번이 정제한 글
+assert TEXT in ('raw', 'clean'), TEXT
+OUT = ROOT/('out/article_clf_2026_clean' if TEXT == 'clean' else 'out/article_clf_2026')
 JUDGE = ROOT/'data/datasets/article_judge_2026'
 TRAIN_END, FIRST_ROLLING = '2026-08', '2026-04'
 GRID = (0.001, 0.01, 0.1, 1.0, 10.0, 100.0)
 MODELS = {'tfidf_lr': 'text', 'ax_mean_lr': 'mean', 'ax_multi_lr': 'multi', 'ax_mean_lgbm': 'mean'}
 SEED = 42
+
+
+def article_texts(news):
+    """모형에 넣는 글 '제목. 발췌문'을 news의 행 순서대로 돌려준다."""
+    if TEXT == 'raw':
+        return (news.title + '. ' + news.excerpt).to_numpy(object)
+    clean = pd.read_parquet(ROOT/'data/datasets/article_clean/clean.parquet', columns=['id', 'title_clean', 'excerpt_clean'])
+    clean = clean.set_index('id').loc[news.id]
+    return (clean.title_clean + '. ' + clean.excerpt_clean).to_numpy(object)
 
 
 def load():
@@ -34,7 +48,7 @@ def load():
     data = news.merge(labels, on='id', validate='one_to_one').sort_values('id').reset_index(drop=True)
     vec = np.load(OUT/'vectors.npz')
     assert (vec['id'] == data.id.to_numpy(str)).all() and len(data) == 3271
-    feats = dict(text=(data.title + '. ' + data.excerpt).to_numpy(object), mean=vec['mean'],
+    feats = dict(text=article_texts(data), mean=vec['mean'],
                  multi=np.hstack([vec['cls'], vec['mean'], vec['max']]))
     return data, feats
 

@@ -1,12 +1,12 @@
-"""18: out-of-sample check of the news tone (보충 8), after teammate C's ``63_news_oos_2020.py``.
+"""18: out-of-sample check of the news tone (보충 8), after the direction and event-study analysis's ``63_news_oos_2020.py``.
 
 For each evaluation origin t from 2023-01, change_k(s) (Seoul mean of district t->t+k changes,
 district median price) is regressed on the tone with OLS over training origins s from 2020-01 with
-s + k + 1 <= t (the outcome must be published, one month after it ends: 보충 8 adds this lag to C's
-s + k <= t). The prediction a + b * tone_t is compared with the training mean (naive). Loss difference
+s + k + 1 <= t (the outcome must be published, one month after it ends: 보충 8 adds this lag to the
+reference's s + k <= t). The prediction a + b * tone_t is compared with the training mean (naive). Loss difference
 d_t = |actual - naive| - |actual - model| (positive favours the model); mean d with a 12-month
 circular block bootstrap (4,000, seed 42); Diebold-Mariano (HAC, maxlags = k); Holm over all rows.
-Verdict (C's rule): lower > 0 통했다, upper < 0 나빠졌다, otherwise 구분 불가. k = 4 is post hoc.
+Verdict (that analysis's rule): lower > 0 통했다, upper < 0 나빠졌다, otherwise 구분 불가. k = 4 is post hoc.
 """
 
 from __future__ import annotations
@@ -104,13 +104,13 @@ def run(price: pd.DataFrame, tone: pd.Series) -> tuple[dict, dict]:
     table["verdict_reading"] = [verdict_reading(r) for r in table.to_dict("records")]
     result = {
         "definitions": {
-            "signal": "팀원A의 월별 뉴스 논조(06단계와 같은 월 평균)",
+            "signal": "기획안 재현 분석의 월별 뉴스 논조(06단계와 같은 월 평균)",
             "price": "구 중위가(60~85㎡, 14단계 A), 서울 = 구별 t→t+k 변동률의 구 평균",
             "training": f"기준월 s ≥ {TRAIN_START}, s + k + {LAG} ≤ t (정답 공표 지연 1개월, 보충 8)",
             "evaluation": f"t = {EVAL_START} ~ 마지막 가격 월 − k",
             "loss_difference": "d = |실제 − 학습 평균| − |실제 − 모형| (양수면 모형이 나음)",
             "interval": "평균 d의 12개월 순환 블록 부트스트랩 4,000회, seed 42",
-            "verdict": "구간 하한 > 0 통했다, 상한 < 0 나빠졌다, 그 밖 구분 불가(팀원C의 규칙)",
+            "verdict": "구간 하한 > 0 통했다, 상한 < 0 나빠졌다, 그 밖 구분 불가(방향·사건연구 분석의 규칙)",
             "holm": "행 전체(k = 1, 3, 6, 12, 4)의 DM p값에 Holm 보정",
             "verdict_reading": "판정 옆에 Holm 보정 DM p와 평가 월 수를 적음. 부트스트랩 구간만 0 밖이면 그렇다고 적음(보충 8 정정)",
             "k4": "k = 4는 앞선 분석이 표본 전체를 보고 고른 값이므로 사후 지정",

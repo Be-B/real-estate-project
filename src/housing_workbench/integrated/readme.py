@@ -66,7 +66,7 @@ def deviations(out: Path) -> list[str]:
             "- **지번 민감도:** 지번을 키에 더해도 단지·면적 키가 2개만 달라져"
             + (" 결과가 주 분석과 같습니다." if same else " 결과가 거의 같습니다.")
         )
-        mins = ", ".join(f"{w} 창 {v['min_districts']}개" for w, v in k4.items())
+        mins = ", ".join(f"{w} 창 {int(v['min_districts'])}개" for w, v in k4.items())
         lines.append(
             f"- **짝 가격의 구 수:** 일부 달의 서울 짝 가격은 적은 수의 구에 기댑니다(k = 4에서 달별 최소 구 수: {mins}). 달별 값은 `14_prices/seoul_monthly.csv`의 `districts_common`에 있습니다."
         )

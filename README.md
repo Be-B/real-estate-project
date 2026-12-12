@@ -10,6 +10,7 @@
 | 폴더 (= 원격 브랜치) | 질문 | 핵심 결과 | 실행 |
 |---|---|---|---|
 | [`projects/integrated-term-project`](projects/integrated-term-project/README.md) | 뉴스·설문·유튜브 심리가 서울 25개 구 아파트값 예측을 돕나? 한국은행식 뉴스심리지수(NSI)로 다시 재면 달라지나? | 설문 심리는 3개월 예측에 도움이 됩니다(다른 기간에서도 재현). 뉴스는 어떤 측정으로도 설문 위에 더한 효과가 없었습니다. NSI는 KB 설문을 1개월 앞섭니다. | `uv sync --all-extras && uv run pytest` |
+| [`projects/apt-price-direction`](projects/apt-price-direction/README.md) | 전세가율·금리 국면이 24개월 뒤 아파트 가격 변동 방향을 예측하나? (뉴스·여론 변수 없이 실거래·기준금리만) | 전세가율이 높으면 24개월 수익이 +13.4%p 높았고(p<0.001), 금리 인상기에는 12개월 수익이 5.1%p 낮았습니다. 테스트 MAE는 XGBoost 44.0, 랜덤포레스트 45.1, 선형회귀 60.5%p입니다. | `pip install -r requirements.txt && jupyter notebook` |
 | _(다음 조원 프로젝트)_ | | | |
 
 ## 새 프로젝트를 추가하려면

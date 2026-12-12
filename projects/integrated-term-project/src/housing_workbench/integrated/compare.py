@@ -14,7 +14,18 @@ import pandas as pd
 
 from housing_workbench.proposal_run import config as frozen
 
-TEAM_C_OUT = frozen.ROOT / ".worktrees/final-submission/projects/mskim-ongoing/poc/out"
+# Read-only folder of the direction and event-study analysis outputs. Outputs record only the
+# file names under poc/out (REFERENCE_FILES), never this environment-specific path.
+REFERENCE_OUT = frozen.ROOT / ".worktrees/final-submission/projects/mskim-ongoing/poc/out"
+REFERENCE_FILES = (
+    "matched2020/event_study_by_price.csv",
+    "matched2007/event_study_by_price.csv",
+    "lag2020/event_study.csv",
+    "lag2020/event_study_intervals.csv",
+    "matched2020/price_contrasts.csv",
+    "oos2020/news_oos_scores.csv",
+    "ds_supplement/boost_compare.csv",
+)
 B_README = "projects/apt-price-direction/README.md"
 B_RERUN = "보충 7 재실행 요약(final/b_rerun/rerun_summary.md, 월 단위 의존 보정)"
 # Published numbers of the buy-loss pattern analysis (README) and the 보충 7 month-level re-run, copied as published.
@@ -32,7 +43,8 @@ B_NUMBERS = {
 }  # fmt: skip
 COLUMNS = ["topic", "item", "teammate_source", "teammate_value", "teammate_interval",
            "teammate_verdict", "teammate_verdict_interval", "ours_value", "ours_interval",
-           "ours_verdict", "ours_verdict_interval", "same_sign", "same_verdict", "note"]  # fmt: skip
+           "ours_verdict", "ours_verdict_interval", "same_sign", "same_verdict", "note",
+           "ours_lag2_value", "ours_lag2_interval", "ours_lag2_verdict"]  # fmt: skip
 EVENT_NOTE = ("판정은 균형 일치율 구간(하한 > 0.5 추종, 상한 < 0.5 역행)에 근거합니다. 값 옆 구간은 차이(낙관 − 비관)의 "
               "구간이고, 판정 근거 구간은 '판정 근거 구간' 칸에 따로 적었습니다.")  # fmt: skip
 
@@ -92,7 +104,7 @@ def b_rows(step15: dict) -> list[dict]:
 
 
 def _read(name: str) -> pd.DataFrame | None:
-    path = TEAM_C_OUT / name
+    path = REFERENCE_OUT / name
     return pd.read_csv(path) if path.exists() else None
 
 
@@ -254,6 +266,7 @@ def c_direction_rows(step17b: dict) -> list[dict]:
         for h in (1, 3, 6, 12):
             t = c[c.h.eq(h) & c.model.eq(c_model)]
             o = ours[ours.lag.eq(1) & ours.h.eq(h) & ours.model.eq(mine)]
+            o2 = ours[ours.lag.eq(2) & ours.h.eq(h) & ours.model.eq(mine)]
             if t.empty or o.empty:
                 continue
             t, o = t.iloc[0], o.iloc[0]
@@ -269,7 +282,31 @@ def c_direction_rows(step17b: dict) -> list[dict]:
                              "poc/out/ds_supplement/boost_compare.csv", float(t.vs_majority_delta), t_ci,
                              t_reading, float(o.delta_vs_majority), [float(o.lo), float(o.hi)], o.reading,
                              "방향·사건연구 분석: 자기 변수 묶음(정책·매체 포함); 우리: 17b(시장 변수 8개와 뉴스 논조를 구별로 1개월 늦춤), 시장·금리 + 뉴스 논조(B1). 17단계(변수 시점 가정 때문에 생긴 값)는 비교에 쓰지 않음"))  # fmt: skip
+            if not o2.empty:
+                o2 = o2.iloc[0]
+                rows[-1].update(ours_lag2_value=float(o2.delta_vs_majority),
+                                ours_lag2_interval=[float(o2.lo), float(o2.hi)],
+                                ours_lag2_verdict=o2.reading)  # fmt: skip
     return rows
+
+
+DIRECTION_TOPIC = "방향·사건연구 분석: 방향 분류"
+
+
+def direction_notes(rows: pd.DataFrame, step17b: dict) -> list[str]:
+    """Which shown readings change at the 2-month lag, and how many 17b cells were read (보충 8 정정)."""
+    changed = [f"{r.item.split(', 균형')[0]}: 1개월 '{r.ours_verdict}' → 2개월 '{r.ours_lag2_verdict}'"
+               for r in rows.itertuples() if isinstance(r.ours_lag2_verdict, str)
+               and r.ours_lag2_verdict != r.ours_verdict]  # fmt: skip
+    scores = pd.DataFrame(step17b["scores"])
+    cells = scores[scores.model.ne("majority")]
+    return [
+        "2개월 지연(민감도)에서 판정이 달라지는 칸: "
+        + ("; ".join(changed) if changed else "없음")
+        + ".",
+        f"17b의 판정 칸은 모형 {cells.model.nunique()}개 × 기간 {cells.h.nunique()}개 × 지연 {cells.lag.nunique()}개 = "
+        f"{len(cells)}개이고 다중 비교 보정을 하지 않았습니다. 변수를 늦추는 정정은 처음 결과를 본 뒤 정했습니다(보충 8 정정).",
+    ]
 
 
 def build(step15: dict, step16: dict, extra: dict | None = None) -> tuple[dict, pd.DataFrame, str]:
@@ -287,9 +324,10 @@ def build(step15: dict, step16: dict, extra: dict | None = None) -> tuple[dict, 
         "ours_interval",
         "teammate_verdict_interval",
         "ours_verdict_interval",
+        "ours_lag2_interval",
     ):
         table[col] = table[col].map(
-            lambda v: None if v is None else [round(float(x), 4) for x in v]
+            lambda v: [round(float(x), 4) for x in v] if isinstance(v, (list, tuple)) else None
         )
     summary = {
         topic: {
@@ -302,12 +340,18 @@ def build(step15: dict, step16: dict, extra: dict | None = None) -> tuple[dict, 
     }
     result = {
         "rule": "값이 아니라 부호와 판정을 비교합니다. 뉴스 지수(기획안 재현 분석의 사전 논조 대 방향·사건연구 분석의 분류기 지수)와 자료(기획안 재현 분석의 원자료 대 각 분석의 자료·기간)가 다릅니다. 판정이 다르면 둘을 함께 적고, 원래 코드의 재현 실패라고 쓰지 않습니다.",
-        "team_c_tables": str(TEAM_C_OUT.relative_to(frozen.ROOT)),
-        "team_c_tables_found": TEAM_C_OUT.exists(),
+        "reference_tables": [f"poc/out/{name}" for name in REFERENCE_FILES],
+        "reference_tables_found": all((REFERENCE_OUT / name).exists() for name in REFERENCE_FILES),
         "summary": summary,
         "rows": table.to_dict("records"),
     }
-    return result, table, markdown(table, summary)
+    section_notes = {}
+    if "17b_c_direction_lagged" in extra and table.topic.eq(DIRECTION_TOPIC).any():
+        notes = direction_notes(
+            table[table.topic.eq(DIRECTION_TOPIC)], extra["17b_c_direction_lagged"]
+        )
+        section_notes[DIRECTION_TOPIC] = result["direction_notes"] = notes
+    return result, table, markdown(table, summary, section_notes)
 
 
 def _fmt(value) -> str:
@@ -320,7 +364,8 @@ def _fmt_ci(ci) -> str:
     return "—" if ci is None else f"[{ci[0]:+.2f}, {ci[1]:+.2f}]"
 
 
-def markdown(table: pd.DataFrame, summary: dict) -> str:
+def markdown(table: pd.DataFrame, summary: dict, section_notes: dict | None = None) -> str:
+    section_notes = section_notes or {}
     lines = [
         "# 19 나란히 보기: 다시 구현한 결과와 매수 손해 패턴 분석과 방향·사건연구 분석의 발표 숫자",
         "",
@@ -345,19 +390,31 @@ def markdown(table: pd.DataFrame, summary: dict) -> str:
     ]
     for topic, part in table.groupby("topic", sort=False):
         event = "시차 사건연구" in topic
+        lag2 = topic == DIRECTION_TOPIC
         lines += ["", f"## {topic}", ""] + ([f"- {EVENT_NOTE}", ""] if event else [])
         head = "| 항목 | 원래 분석 값 [구간] | 원래 분석 판정 | 우리 값 [구간] | 우리 판정 |"
-        lines += [head + (" 판정 근거 구간(원래 분석 / 우리) |" if event else "") + " 부호 | 판정 |",
-                  "|---|---|---|---|---|" + ("---|" if event else "") + "---|---|"]  # fmt: skip
+        extra_head = (
+            " 판정 근거 구간(원래 분석 / 우리) |"
+            if event
+            else " 우리, 2개월 지연 [구간] 판정 |"
+            if lag2
+            else ""
+        )
+        lines += [head + extra_head + " 부호 | 판정 |",
+                  "|---|---|---|---|---|" + ("---|" if event or lag2 else "") + "---|---|"]  # fmt: skip
         for r in part.itertuples():
             sign = "—" if pd.isna(r.same_sign) else ("같음" if r.same_sign else "다름")
             verdict = "—" if pd.isna(r.same_verdict) else ("같음" if r.same_verdict else "다름")
             basis = (f" {_fmt_ci(r.teammate_verdict_interval)} / {_fmt_ci(r.ours_verdict_interval)} |"
                      if event else "")  # fmt: skip
+            if lag2:
+                basis = (f" {_fmt(r.ours_lag2_value)} {_fmt_ci(r.ours_lag2_interval)} {r.ours_lag2_verdict} |"
+                         if isinstance(r.ours_lag2_verdict, str) else " — |")  # fmt: skip
             lines.append(f"| {r.item} | {_fmt(r.teammate_value)} {_fmt_ci(r.teammate_interval)} | {r.teammate_verdict} | "
                          f"{_fmt(r.ours_value)} {_fmt_ci(r.ours_interval)} | {r.ours_verdict} |{basis} {sign} | "
                          f"{verdict} |")  # fmt: skip
         sources = sorted(set(part.teammate_source))
         notes = sorted({n for n in part.note if n})
         lines += [""] + [f"- 출처: {s}" for s in sources] + [f"- 참고: {n}" for n in notes]
+        lines += [f"- {n}" for n in section_notes.get(topic, [])]
     return "\n".join(lines) + "\n"

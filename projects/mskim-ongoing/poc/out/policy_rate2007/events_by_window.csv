@@ -1,0 +1,4 @@
+window,start,end,origin_months,rate_cut,rate_hike,rate_mixed,policy_hybrid_ease,policy_hybrid_tight,policy_hybrid_mixed,policy_hybrid_none,policy_orig_ease,policy_orig_tight,policy_orig_mixed,policy_orig_none
+2007-2025,2007-01,2025-09,225,21,20,0,24,27,3,171,29,34,4,158
+2007-2019,2007-01,2019-12,156,15,10,0,23,17,3,113,23,17,3,113
+2020-2025,2020-01,2025-09,69,6,10,0,1,10,0,58,6,17,1,45

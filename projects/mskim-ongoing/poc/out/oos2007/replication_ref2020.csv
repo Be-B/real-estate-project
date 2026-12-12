@@ -1,0 +1,3 @@
+check,rows_mine,rows_ref,rows_matched,max_abs_diff,worst_column,missing_mismatch,text_mismatch,match
+expanding_scores,10,10,10,0.0,n_eval,0,0,True
+split_eval,20,20,20,0.0,train_up_n,0,0,True

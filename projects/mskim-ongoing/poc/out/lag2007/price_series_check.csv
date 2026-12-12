@@ -1,0 +1,3 @@
+series,months,max_abs_diff,match
+price_return,153,0.0,True
+pooled_return,153,0.0,True

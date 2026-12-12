@@ -1,0 +1,1009 @@
+signal,variant,sample,k,method,metric,estimate,lo,hi,share_valid,up_n,down_n,inference
+rate,all_changes,full,1,block12,up_mean,2.07372118434779,0.880869102845471,4.838787721940833,0.95025,6,10,판단 가능
+rate,all_changes,full,1,block12,down_mean,0.2814380479281743,-1.544478149828594,3.625076322302275,0.962,6,10,판단 가능
+rate,all_changes,full,1,block12,diff,1.7922831364196155,-1.8626231476673825,5.068965368947541,0.91225,6,10,판단 가능
+rate,all_changes,full,1,block12,agree_up,1.0,1.0,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,1,block12,agree_down,0.5,0.0,0.7692307692307693,0.962,6,10,판단 가능
+rate,all_changes,full,1,block12,agree_all,0.6875,0.375,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,1,block12,agree_balanced,0.75,0.5,0.8846153846153846,0.91225,6,10,판단 가능
+rate,all_changes,full,1,block12,base_rise,0.6521739130434783,0.5652173913043478,0.7391304347826086,1.0,6,10,판단 가능
+rate,all_changes,full,1,event,up_mean,2.07372118434779,0.6557493856183277,4.079758433679099,1.0,6,10,판단 가능
+rate,all_changes,full,1,event,down_mean,0.2814380479281743,-1.6366815161983603,2.493538999659206,1.0,6,10,판단 가능
+rate,all_changes,full,1,event,diff,1.7922831364196155,-0.9353009832314628,4.5684557774943375,1.0,6,10,판단 가능
+rate,all_changes,full,1,event,agree_up,1.0,1.0,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,1,event,agree_down,0.5,0.2,0.8,1.0,6,10,판단 가능
+rate,all_changes,full,1,event,agree_balanced,0.75,0.6,0.9,1.0,6,10,판단 가능
+rate,all_changes,full,2,block12,up_mean,2.185813054419784,-1.3928847094411896,8.266528809343244,0.95025,6,10,판단 가능
+rate,all_changes,full,2,block12,down_mean,0.4782411191457069,-2.282349237374418,4.980257211842534,0.962,6,10,판단 가능
+rate,all_changes,full,2,block12,diff,1.707571935274077,-4.126336818814776,8.550599908867698,0.91225,6,10,판단 가능
+rate,all_changes,full,2,block12,agree_up,0.6666666666666666,0.3333333333333333,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,2,block12,agree_down,0.4,0.0,0.631578947368421,0.962,6,10,판단 가능
+rate,all_changes,full,2,block12,agree_all,0.5,0.23529411764705882,0.75,1.0,6,10,판단 가능
+rate,all_changes,full,2,block12,agree_balanced,0.5333333333333333,0.25,0.77051282051282,0.91225,6,10,판단 가능
+rate,all_changes,full,2,block12,base_rise,0.6666666666666666,0.5503623188405798,0.7681159420289855,1.0,6,10,판단 가능
+rate,all_changes,full,2,event,up_mean,2.185813054419784,-1.6377631359540985,6.01971698187685,1.0,6,10,판단 가능
+rate,all_changes,full,2,event,down_mean,0.4782411191457069,-2.83495299642604,4.083184816091861,1.0,6,10,판단 가능
+rate,all_changes,full,2,event,diff,1.707571935274077,-3.6178749419712553,7.027478964174582,1.0,6,10,판단 가능
+rate,all_changes,full,2,event,agree_up,0.6666666666666666,0.3333333333333333,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,2,event,agree_down,0.4,0.1,0.7,1.0,6,10,판단 가능
+rate,all_changes,full,2,event,agree_balanced,0.5333333333333333,0.2833333333333333,0.7666666666666666,1.0,6,10,판단 가능
+rate,all_changes,full,3,block12,up_mean,5.872888986350978,0.8300570371889281,14.225693756678659,0.95025,6,10,판단 가능
+rate,all_changes,full,3,block12,down_mean,-0.7742191393215696,-5.167461780566067,6.335816703792926,0.962,6,10,판단 가능
+rate,all_changes,full,3,block12,diff,6.647108125672548,-2.010536073890197,16.775663087927803,0.91225,6,10,판단 가능
+rate,all_changes,full,3,block12,agree_up,0.8333333333333334,0.6666666666666666,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,3,block12,agree_down,0.6,0.0,1.0,0.962,6,10,판단 가능
+rate,all_changes,full,3,block12,agree_all,0.6875,0.4444444444444444,0.9166666666666666,1.0,6,10,판단 가능
+rate,all_changes,full,3,block12,agree_balanced,0.7166666666666667,0.42857142857142855,0.9285714285714286,0.91225,6,10,판단 가능
+rate,all_changes,full,3,block12,base_rise,0.6521739130434783,0.5217391304347826,0.7681159420289855,1.0,6,10,판단 가능
+rate,all_changes,full,3,event,up_mean,5.872888986350978,0.7506184768431416,11.040852902726764,1.0,6,10,판단 가능
+rate,all_changes,full,3,event,down_mean,-0.7742191393215696,-5.337342984541632,4.370655306235875,1.0,6,10,판단 가능
+rate,all_changes,full,3,event,diff,6.647108125672548,-0.4872315776745038,13.599488144976407,1.0,6,10,판단 가능
+rate,all_changes,full,3,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,3,event,agree_down,0.6,0.3,0.9,1.0,6,10,판단 가능
+rate,all_changes,full,3,event,agree_balanced,0.7166666666666667,0.4833333333333333,0.9,1.0,6,10,판단 가능
+rate,all_changes,full,4,block12,up_mean,8.475328940834293,4.699204577548785,15.091879981923558,0.95025,6,10,판단 가능
+rate,all_changes,full,4,block12,down_mean,0.13308762264914983,-5.353497520729164,7.934918831428017,0.962,6,10,판단 가능
+rate,all_changes,full,4,block12,diff,8.342241318185144,-0.3197166153392673,17.126180113771515,0.91225,6,10,판단 가능
+rate,all_changes,full,4,block12,agree_up,1.0,1.0,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,4,block12,agree_down,0.4,0.0,0.7142857142857143,0.962,6,10,판단 가능
+rate,all_changes,full,4,block12,agree_all,0.625,0.3333333333333333,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,4,block12,agree_balanced,0.7,0.5,0.875,0.91225,6,10,판단 가능
+rate,all_changes,full,4,block12,base_rise,0.6956521739130435,0.5507246376811594,0.8260869565217391,1.0,6,10,판단 가능
+rate,all_changes,full,4,event,up_mean,8.475328940834293,4.7220709251818365,12.314453545973505,1.0,6,10,판단 가능
+rate,all_changes,full,4,event,down_mean,0.13308762264914983,-5.439248834859505,5.496147636948899,1.0,6,10,판단 가능
+rate,all_changes,full,4,event,diff,8.342241318185144,1.6405827281226273,15.267539277058711,1.0,6,10,판단 가능
+rate,all_changes,full,4,event,agree_up,1.0,1.0,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,4,event,agree_down,0.4,0.1,0.7,1.0,6,10,판단 가능
+rate,all_changes,full,4,event,agree_balanced,0.7,0.55,0.85,1.0,6,10,판단 가능
+rate,all_changes,full,5,block12,up_mean,7.730203522016026,1.464426827099323,17.672074932993567,0.95025,6,10,판단 가능
+rate,all_changes,full,5,block12,down_mean,0.7702072508445739,-5.073142254705261,9.464235974991773,0.962,6,10,판단 가능
+rate,all_changes,full,5,block12,diff,6.959996271171453,-3.603885979237858,18.98228761945361,0.91225,6,10,판단 가능
+rate,all_changes,full,5,block12,agree_up,0.8333333333333334,0.6666666666666666,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,5,block12,agree_down,0.4,0.0,0.8333333333333334,0.962,6,10,판단 가능
+rate,all_changes,full,5,block12,agree_all,0.5625,0.2777777777777778,0.8888888888888888,1.0,6,10,판단 가능
+rate,all_changes,full,5,block12,agree_balanced,0.6166666666666667,0.3888888888888889,0.8888888888888888,0.91225,6,10,판단 가능
+rate,all_changes,full,5,block12,base_rise,0.6811594202898551,0.5217391304347826,0.8260869565217391,1.0,6,10,판단 가능
+rate,all_changes,full,5,event,up_mean,7.730203522016026,1.280859568735293,14.347151423547393,1.0,6,10,판단 가능
+rate,all_changes,full,5,event,down_mean,0.7702072508445739,-5.32425103075113,6.3779051825377255,1.0,6,10,판단 가능
+rate,all_changes,full,5,event,diff,6.959996271171453,-1.902707804111221,15.95515419601194,1.0,6,10,판단 가능
+rate,all_changes,full,5,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,5,event,agree_down,0.4,0.1,0.7,1.0,6,10,판단 가능
+rate,all_changes,full,5,event,agree_balanced,0.6166666666666667,0.4,0.8,1.0,6,10,판단 가능
+rate,all_changes,full,6,block12,up_mean,7.972266492452738,-0.5251607879395587,22.80774717184062,0.95025,6,10,판단 가능
+rate,all_changes,full,6,block12,down_mean,0.5438436833055813,-7.970654521039958,9.999536670318772,0.962,6,10,판단 가능
+rate,all_changes,full,6,block12,diff,7.428422809147158,-5.458363853483861,25.70255754172343,0.91225,6,10,판단 가능
+rate,all_changes,full,6,block12,agree_up,0.6666666666666666,0.3333333333333333,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,6,block12,agree_down,0.4,0.0,0.8333333333333334,0.962,6,10,판단 가능
+rate,all_changes,full,6,block12,agree_all,0.5,0.23802521008403363,0.8237745098039224,1.0,6,10,판단 가능
+rate,all_changes,full,6,block12,agree_balanced,0.5333333333333333,0.27095238095238094,0.8461538461538461,0.91225,6,10,판단 가능
+rate,all_changes,full,6,block12,base_rise,0.6666666666666666,0.4782608695652174,0.8405797101449275,1.0,6,10,판단 가능
+rate,all_changes,full,6,event,up_mean,7.972266492452738,-0.4642455506622036,16.841351937732785,1.0,6,10,판단 가능
+rate,all_changes,full,6,event,down_mean,0.5438436833055813,-6.076848845081548,6.9934783639706115,1.0,6,10,판단 가능
+rate,all_changes,full,6,event,diff,7.428422809147158,-3.114373374276782,18.460780213883318,1.0,6,10,판단 가능
+rate,all_changes,full,6,event,agree_up,0.6666666666666666,0.3333333333333333,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,6,event,agree_down,0.4,0.1,0.7,1.0,6,10,판단 가능
+rate,all_changes,full,6,event,agree_balanced,0.5333333333333333,0.2833333333333333,0.7666666666666666,1.0,6,10,판단 가능
+rate,all_changes,full,7,block12,up_mean,11.812153018267859,4.684335068034348,25.94904866446794,0.95025,6,10,판단 가능
+rate,all_changes,full,7,block12,down_mean,1.6103339144927602,-7.376031915460831,12.281975883968498,0.962,6,10,판단 가능
+rate,all_changes,full,7,block12,diff,10.2018191037751,-2.9404961977937387,27.65464458535271,0.91225,6,10,판단 가능
+rate,all_changes,full,7,block12,agree_up,1.0,1.0,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,7,block12,agree_down,0.5,0.0,1.0,0.962,6,10,판단 가능
+rate,all_changes,full,7,block12,agree_all,0.6875,0.3333333333333333,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,7,block12,agree_balanced,0.75,0.5,1.0,0.91225,6,10,판단 가능
+rate,all_changes,full,7,block12,base_rise,0.7101449275362319,0.4778985507246378,0.8985507246376812,1.0,6,10,판단 가능
+rate,all_changes,full,7,event,up_mean,11.812153018267859,4.866423599582879,20.464441918357966,1.0,6,10,판단 가능
+rate,all_changes,full,7,event,down_mean,1.6103339144927602,-5.087271460612082,8.254394831035352,1.0,6,10,판단 가능
+rate,all_changes,full,7,event,diff,10.2018191037751,0.540772338113494,20.780495369104518,1.0,6,10,판단 가능
+rate,all_changes,full,7,event,agree_up,1.0,1.0,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,7,event,agree_down,0.5,0.2,0.8,1.0,6,10,판단 가능
+rate,all_changes,full,7,event,agree_balanced,0.75,0.6,0.9,1.0,6,10,판단 가능
+rate,all_changes,full,8,block12,up_mean,13.24304512236929,4.677683773550285,29.995292813276464,0.95025,6,10,판단 가능
+rate,all_changes,full,8,block12,down_mean,1.6456149343511357,-7.613997953003755,11.552476698549894,0.962,6,10,판단 가능
+rate,all_changes,full,8,block12,diff,11.597430188018155,-3.014580600564319,32.283852015950146,0.91225,6,10,판단 가능
+rate,all_changes,full,8,block12,agree_up,0.8333333333333334,0.5,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,8,block12,agree_down,0.5,0.0,1.0,0.962,6,10,판단 가능
+rate,all_changes,full,8,block12,agree_all,0.625,0.29411764705882354,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,8,block12,agree_balanced,0.6666666666666667,0.3888888888888889,1.0,0.91225,6,10,판단 가능
+rate,all_changes,full,8,block12,base_rise,0.6956521739130435,0.4492753623188406,0.8985507246376812,1.0,6,10,판단 가능
+rate,all_changes,full,8,event,up_mean,13.24304512236929,3.760398538213003,22.83651197327093,1.0,6,10,판단 가능
+rate,all_changes,full,8,event,down_mean,1.6456149343511357,-4.725686385843503,8.070024014844156,1.0,6,10,판단 가능
+rate,all_changes,full,8,event,diff,11.597430188018155,0.4935192811533483,23.977589715402697,1.0,6,10,판단 가능
+rate,all_changes,full,8,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,8,event,agree_down,0.5,0.2,0.8,1.0,6,10,판단 가능
+rate,all_changes,full,8,event,agree_balanced,0.6666666666666667,0.43333333333333335,0.85,1.0,6,10,판단 가능
+rate,all_changes,full,9,block12,up_mean,10.855695361715334,-0.14563610156341436,31.638555731183814,0.95025,6,10,판단 가능
+rate,all_changes,full,9,block12,down_mean,1.35985777091356,-9.008237651420322,10.89565904151417,0.962,6,10,판단 가능
+rate,all_changes,full,9,block12,diff,9.495837590801774,-7.285579499439712,34.10390946659416,0.91225,6,10,판단 가능
+rate,all_changes,full,9,block12,agree_up,0.8333333333333334,0.6666666666666666,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,9,block12,agree_down,0.5,0.0,1.0,0.962,6,10,판단 가능
+rate,all_changes,full,9,block12,agree_all,0.625,0.3,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,9,block12,agree_balanced,0.6666666666666667,0.3896825396825397,1.0,0.91225,6,10,판단 가능
+rate,all_changes,full,9,block12,base_rise,0.7536231884057971,0.5072463768115942,0.9420289855072463,1.0,6,10,판단 가능
+rate,all_changes,full,9,event,up_mean,10.855695361715334,-0.03553548721533338,23.18032475904032,1.0,6,10,판단 가능
+rate,all_changes,full,9,event,down_mean,1.35985777091356,-5.249844822525163,8.087748943206368,1.0,6,10,판단 가능
+rate,all_changes,full,9,event,diff,9.495837590801774,-3.359437805296493,23.55363239968467,1.0,6,10,판단 가능
+rate,all_changes,full,9,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,9,event,agree_down,0.5,0.2,0.8,1.0,6,10,판단 가능
+rate,all_changes,full,9,event,agree_balanced,0.6666666666666667,0.43333333333333335,0.85,1.0,6,10,판단 가능
+rate,all_changes,full,10,block12,up_mean,13.302095779023645,3.732256728710206,30.67280850060252,0.95025,6,10,판단 가능
+rate,all_changes,full,10,block12,down_mean,1.2951005053693467,-10.404636729963174,11.374106961230229,0.962,6,10,판단 가능
+rate,all_changes,full,10,block12,diff,12.006995273654299,-3.224461239719598,34.25169493471646,0.91225,6,10,판단 가능
+rate,all_changes,full,10,block12,agree_up,1.0,1.0,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,10,block12,agree_down,0.6,0.26666666666666666,1.0,0.962,6,10,판단 가능
+rate,all_changes,full,10,block12,agree_all,0.75,0.47368421052631576,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,10,block12,agree_balanced,0.8,0.625,1.0,0.91225,6,10,판단 가능
+rate,all_changes,full,10,block12,base_rise,0.7391304347826086,0.4927536231884058,0.927536231884058,1.0,6,10,판단 가능
+rate,all_changes,full,10,event,up_mean,13.302095779023645,3.699939124440107,24.524354832446033,1.0,6,10,판단 가능
+rate,all_changes,full,10,event,down_mean,1.2951005053693467,-5.696614203204249,8.347531358012377,1.0,6,10,판단 가능
+rate,all_changes,full,10,event,diff,12.006995273654299,0.322468601554291,25.193053410325383,1.0,6,10,판단 가능
+rate,all_changes,full,10,event,agree_up,1.0,1.0,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,10,event,agree_down,0.6,0.3,0.9,1.0,6,10,판단 가능
+rate,all_changes,full,10,event,agree_balanced,0.8,0.65,0.95,1.0,6,10,판단 가능
+rate,all_changes,full,11,block12,up_mean,16.660800290222785,8.12538756814528,31.63543082737217,0.95025,6,10,판단 가능
+rate,all_changes,full,11,block12,down_mean,0.8287712470244679,-11.001795369745137,10.317843332030735,0.962,6,10,판단 가능
+rate,all_changes,full,11,block12,diff,15.832029043198316,2.2482196800428746,36.572671982571045,0.91225,6,10,판단 가능
+rate,all_changes,full,11,block12,agree_up,1.0,1.0,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,11,block12,agree_down,0.5,0.0,1.0,0.962,6,10,판단 가능
+rate,all_changes,full,11,block12,agree_all,0.6875,0.3333333333333333,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,11,block12,agree_balanced,0.75,0.5,1.0,0.91225,6,10,판단 가능
+rate,all_changes,full,11,block12,base_rise,0.8405797101449275,0.6086956521739131,0.9855072463768116,1.0,6,10,판단 가능
+rate,all_changes,full,11,event,up_mean,16.660800290222785,8.483421748111299,25.48799284886839,1.0,6,10,판단 가능
+rate,all_changes,full,11,event,down_mean,0.8287712470244679,-5.671586279162056,7.5291503193425715,1.0,6,10,판단 가능
+rate,all_changes,full,11,event,diff,15.832029043198316,5.431928325530407,27.279307228254577,1.0,6,10,판단 가능
+rate,all_changes,full,11,event,agree_up,1.0,1.0,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,11,event,agree_down,0.5,0.2,0.8,1.0,6,10,판단 가능
+rate,all_changes,full,11,event,agree_balanced,0.75,0.6,0.9,1.0,6,10,판단 가능
+rate,all_changes,full,12,block12,up_mean,15.008746406003938,5.916100523086338,30.99261368116883,0.95025,6,10,판단 가능
+rate,all_changes,full,12,block12,down_mean,0.669816559925698,-13.967697728268737,9.154483112870336,0.962,6,10,판단 가능
+rate,all_changes,full,12,block12,diff,14.33892984607824,0.3400849817452567,36.75550646769866,0.91225,6,10,판단 가능
+rate,all_changes,full,12,block12,agree_up,1.0,1.0,1.0,0.95025,6,10,판단 가능
+rate,all_changes,full,12,block12,agree_down,0.5,0.0,1.0,0.962,6,10,판단 가능
+rate,all_changes,full,12,block12,agree_all,0.6875,0.3333333333333333,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,12,block12,agree_balanced,0.75,0.5,1.0,0.91225,6,10,판단 가능
+rate,all_changes,full,12,block12,base_rise,0.7971014492753623,0.5652173913043478,0.9565217391304348,1.0,6,10,판단 가능
+rate,all_changes,full,12,event,up_mean,15.008746406003938,5.9149774608495465,24.812878889196977,1.0,6,10,판단 가능
+rate,all_changes,full,12,event,down_mean,0.669816559925698,-5.579433012055348,6.8917734279734795,1.0,6,10,판단 가능
+rate,all_changes,full,12,event,diff,14.33892984607824,3.298836457796122,26.323370366443665,1.0,6,10,판단 가능
+rate,all_changes,full,12,event,agree_up,1.0,1.0,1.0,1.0,6,10,판단 가능
+rate,all_changes,full,12,event,agree_down,0.5,0.2,0.8,1.0,6,10,판단 가능
+rate,all_changes,full,12,event,agree_balanced,0.75,0.6,0.9,1.0,6,10,판단 가능
+policy,reviewed,full,1,block12,up_mean,-4.130762017956143,-4.130762017956143,-4.130762017956143,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,1,block12,down_mean,0.11169862979815051,-3.1622558570035926,3.3539287843536973,0.99475,1,10,판단 가능
+policy,reviewed,full,1,block12,diff,-4.242460647754293,-7.461227948293974,-0.19713203764926046,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,1,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,1,block12,agree_down,0.3,0.0,0.6666666666666666,0.99475,1,10,판단 가능
+policy,reviewed,full,1,block12,agree_all,0.2727272727272727,0.0,0.5,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,1,block12,agree_balanced,0.15,0.0,0.35714285714285715,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,1,block12,base_rise,0.6521739130434783,0.5652173913043478,0.7391304347826086,1.0,1,10,판단 가능
+policy,reviewed,full,1,event,up_mean,-4.130762017956143,-4.130762017956143,-4.130762017956143,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,1,event,down_mean,0.11169862979815051,-2.5768272618025074,2.4506176666850017,1.0,1,10,판단 가능
+policy,reviewed,full,1,event,diff,-4.242460647754293,-6.581379684641145,-1.5539347561536352,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,1,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,1,event,agree_down,0.3,0.0,0.6,1.0,1,10,판단 가능
+policy,reviewed,full,1,event,agree_balanced,0.15,0.0,0.3,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,block12,up_mean,-8.160627894891675,-8.160627894891675,-8.160627894891675,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,block12,down_mean,0.301817891079961,-3.8335342187529355,4.807717765678128,0.99475,1,10,판단 가능
+policy,reviewed,full,2,block12,diff,-8.462445785971637,-12.968345660569803,-3.9048217990022245,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,block12,agree_down,0.4,0.0,0.8,0.99475,1,10,판단 가능
+policy,reviewed,full,2,block12,agree_all,0.36363636363636365,0.0,0.6666666666666666,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,block12,agree_balanced,0.2,0.0,0.5,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,block12,base_rise,0.6666666666666666,0.5503623188405798,0.7681159420289855,1.0,1,10,판단 가능
+policy,reviewed,full,2,event,up_mean,-8.160627894891675,-8.160627894891675,-8.160627894891675,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,event,down_mean,0.301817891079961,-2.652460067257582,3.257372893286057,1.0,1,10,판단 가능
+policy,reviewed,full,2,event,diff,-8.462445785971637,-11.418000788177732,-5.508167827634093,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,2,event,agree_down,0.4,0.1,0.7,1.0,1,10,판단 가능
+policy,reviewed,full,2,event,agree_balanced,0.2,0.05,0.35,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,block12,up_mean,-11.293026623191702,-11.293026623191702,-11.293026623191702,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,block12,down_mean,2.428805669672566,-1.1991568113074527,5.6863914591751135,0.99475,1,10,판단 가능
+policy,reviewed,full,3,block12,diff,-13.721832292864267,-16.914172198580463,-9.14266576038705,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,block12,agree_down,0.2,0.0,0.5,0.99475,1,10,판단 가능
+policy,reviewed,full,3,block12,agree_all,0.18181818181818182,0.0,0.4,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,block12,agree_balanced,0.1,0.0,0.3333333333333333,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,block12,base_rise,0.6521739130434783,0.5217391304347826,0.7681159420289855,1.0,1,10,판단 가능
+policy,reviewed,full,3,event,up_mean,-11.293026623191702,-11.293026623191702,-11.293026623191702,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,event,down_mean,2.428805669672566,-0.191434231127006,4.788423802970336,1.0,1,10,판단 가능
+policy,reviewed,full,3,event,diff,-13.721832292864267,-16.081450426162036,-11.101592392064696,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,3,event,agree_down,0.2,0.0,0.5,1.0,1,10,판단 가능
+policy,reviewed,full,3,event,agree_balanced,0.1,0.0,0.25,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,block12,up_mean,-11.647381127693384,-11.647381127693384,-11.647381127693384,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,block12,down_mean,4.246061749377598,-3.1382093470124808,9.499141394967573,0.99475,1,10,판단 가능
+policy,reviewed,full,4,block12,diff,-15.893442877070981,-21.145546807095606,-7.573474872548672,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,block12,agree_down,0.2,0.0,0.6,0.99475,1,10,판단 가능
+policy,reviewed,full,4,block12,agree_all,0.18181818181818182,0.0,0.42857142857142855,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,block12,agree_balanced,0.1,0.0,0.3333333333333333,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,block12,base_rise,0.6956521739130435,0.5507246376811594,0.8260869565217391,1.0,1,10,판단 가능
+policy,reviewed,full,4,event,up_mean,-11.647381127693384,-11.647381127693384,-11.647381127693384,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,event,down_mean,4.246061749377598,-0.1963412467634714,8.00382306236315,1.0,1,10,판단 가능
+policy,reviewed,full,4,event,diff,-15.893442877070981,-19.651204190056532,-11.451039880929912,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,4,event,agree_down,0.2,0.0,0.5,1.0,1,10,판단 가능
+policy,reviewed,full,4,event,agree_balanced,0.1,0.0,0.25,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,block12,up_mean,-10.808332613776662,-10.808332613776662,-10.808332613776662,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,block12,down_mean,5.988181393921264,-4.015013931413706,14.966817717632416,0.99475,1,10,판단 가능
+policy,reviewed,full,5,block12,diff,-16.796514007697926,-25.71173160616258,-6.793318682362956,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,block12,agree_down,0.4,0.0,1.0,0.99475,1,10,판단 가능
+policy,reviewed,full,5,block12,agree_all,0.36363636363636365,0.0,0.6666666666666666,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,block12,agree_balanced,0.2,0.0,0.5,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,block12,base_rise,0.6811594202898551,0.5217391304347826,0.8260869565217391,1.0,1,10,판단 가능
+policy,reviewed,full,5,event,up_mean,-10.808332613776662,-10.808332613776662,-10.808332613776662,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,event,down_mean,5.988181393921264,0.292176767492662,11.562055012101364,1.0,1,10,판단 가능
+policy,reviewed,full,5,event,diff,-16.796514007697926,-22.370387625878024,-11.100509381269324,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,5,event,agree_down,0.4,0.1,0.7,1.0,1,10,판단 가능
+policy,reviewed,full,5,event,agree_balanced,0.2,0.05,0.35,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,block12,up_mean,-5.625784613683996,-5.625784613683996,-5.625784613683996,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,block12,down_mean,7.765292345536818,-1.2195610156706547,17.08919759984725,0.99475,1,10,판단 가능
+policy,reviewed,full,6,block12,diff,-13.391076959220815,-22.39160355903386,-3.4259226916165924,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,block12,agree_down,0.4,0.0,0.8,0.99475,1,10,판단 가능
+policy,reviewed,full,6,block12,agree_all,0.36363636363636365,0.0,0.6666666666666666,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,block12,agree_balanced,0.2,0.0,0.5,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,block12,base_rise,0.6666666666666666,0.4782608695652174,0.8405797101449275,1.0,1,10,판단 가능
+policy,reviewed,full,6,event,up_mean,-5.625784613683996,-5.625784613683996,-5.625784613683996,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,event,down_mean,7.765292345536818,1.7623488822484037,13.83651438690268,1.0,1,10,판단 가능
+policy,reviewed,full,6,event,diff,-13.391076959220815,-19.462299000586675,-7.388133495932399,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,6,event,agree_down,0.4,0.1,0.7,1.0,1,10,판단 가능
+policy,reviewed,full,6,event,agree_balanced,0.2,0.05,0.35,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,block12,up_mean,-2.2922553886732557,-2.2922553886732557,-2.2922553886732557,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,block12,down_mean,8.769137778513429,0.6631268684471175,16.68179876198555,0.99475,1,10,판단 가능
+policy,reviewed,full,7,block12,diff,-11.061393167186685,-18.98166473136545,-0.37901328086718133,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,block12,agree_down,0.1,0.0,0.5,0.99475,1,10,판단 가능
+policy,reviewed,full,7,block12,agree_all,0.09090909090909091,0.0,0.375,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,block12,agree_balanced,0.05,0.0,0.3333333333333333,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,block12,base_rise,0.7101449275362319,0.4778985507246378,0.8985507246376812,1.0,1,10,판단 가능
+policy,reviewed,full,7,event,up_mean,-2.2922553886732557,-2.2922553886732557,-2.2922553886732557,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,event,down_mean,8.769137778513429,3.1998326955362617,14.49129191142729,1.0,1,10,판단 가능
+policy,reviewed,full,7,event,diff,-11.061393167186685,-16.783547300100544,-5.4920880842095166,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,7,event,agree_down,0.1,0.0,0.3,1.0,1,10,판단 가능
+policy,reviewed,full,7,event,agree_balanced,0.05,0.0,0.15,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,block12,up_mean,-0.3636089623289155,-0.36360896232891554,-0.3636089623289155,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,block12,down_mean,6.416868713576503,-2.0305502045313277,14.562641336286221,0.99475,1,10,판단 가능
+policy,reviewed,full,8,block12,diff,-6.780477675905418,-15.17708987003129,3.576584107925744,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,block12,agree_down,0.2,0.0,0.6,0.99475,1,10,판단 가능
+policy,reviewed,full,8,block12,agree_all,0.18181818181818182,0.0,0.42857142857142855,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,block12,agree_balanced,0.1,0.0,0.3333333333333333,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,block12,base_rise,0.6956521739130435,0.4492753623188406,0.8985507246376812,1.0,1,10,판단 가능
+policy,reviewed,full,8,event,up_mean,-0.3636089623289155,-0.3636089623289155,-0.3636089623289155,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,event,down_mean,6.416868713576503,0.861531984401161,12.335541045945707,1.0,1,10,판단 가능
+policy,reviewed,full,8,event,diff,-6.780477675905418,-12.699150008274621,-1.2251409467300742,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,8,event,agree_down,0.2,0.0,0.5,1.0,1,10,판단 가능
+policy,reviewed,full,8,event,agree_balanced,0.1,0.0,0.25,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,block12,up_mean,-1.4908294562598428,-1.4908294562598428,-1.4908294562598428,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,block12,down_mean,5.629329869370336,-5.226183561551787,14.498119874697933,0.99475,1,10,판단 가능
+policy,reviewed,full,9,block12,diff,-7.120159325630179,-16.014417744803247,6.461537747979011,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,block12,agree_down,0.2,0.0,0.6666666666666666,0.99475,1,10,판단 가능
+policy,reviewed,full,9,block12,agree_all,0.18181818181818182,0.0,0.4444444444444444,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,block12,agree_balanced,0.1,0.0,0.5,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,block12,base_rise,0.7536231884057971,0.5072463768115942,0.9420289855072463,1.0,1,10,판단 가능
+policy,reviewed,full,9,event,up_mean,-1.4908294562598428,-1.4908294562598428,-1.4908294562598428,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,event,down_mean,5.629329869370336,-0.684088774532803,11.934546952313811,1.0,1,10,판단 가능
+policy,reviewed,full,9,event,diff,-7.120159325630179,-13.42537640857365,-0.8067406817270378,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,9,event,agree_down,0.2,0.0,0.5,1.0,1,10,판단 가능
+policy,reviewed,full,9,event,agree_balanced,0.1,0.0,0.25,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,block12,up_mean,-0.4265284694232965,-0.4265284694232965,-0.4265284694232965,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,block12,down_mean,7.813593031637543,-7.288977585089917,18.41716859397242,0.99475,1,10,판단 가능
+policy,reviewed,full,10,block12,diff,-8.24012150106084,-19.205950013166863,10.4313348013549,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,block12,agree_up,0.0,0.0,0.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,block12,agree_down,0.1,0.0,0.5,0.99475,1,10,판단 가능
+policy,reviewed,full,10,block12,agree_all,0.09090909090909091,0.0,0.375,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,block12,agree_balanced,0.05,0.0,0.3333333333333333,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,block12,base_rise,0.7391304347826086,0.4927536231884058,0.927536231884058,1.0,1,10,판단 가능
+policy,reviewed,full,10,event,up_mean,-0.4265284694232965,-0.4265284694232965,-0.4265284694232965,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,event,down_mean,7.813593031637543,-0.35850914500646563,15.970018712207745,1.0,1,10,판단 가능
+policy,reviewed,full,10,event,diff,-8.24012150106084,-16.39654718163104,-0.06801932441683006,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,event,agree_up,0.0,0.0,0.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,10,event,agree_down,0.1,0.0,0.3,1.0,1,10,판단 가능
+policy,reviewed,full,10,event,agree_balanced,0.05,0.0,0.15,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,block12,up_mean,1.6626523878370485,1.6626523878370485,1.6626523878370485,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,block12,down_mean,9.506692350243755,-7.415729759928629,20.681468575465757,0.99475,1,10,판단 가능
+policy,reviewed,full,11,block12,diff,-7.844039962406707,-19.166038954437116,11.944308330229772,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,block12,agree_up,1.0,1.0,1.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,block12,agree_down,0.1,0.0,0.5,0.99475,1,10,판단 가능
+policy,reviewed,full,11,block12,agree_all,0.18181818181818182,0.0,0.75,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,block12,agree_balanced,0.55,0.5,0.8333333333333333,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,block12,base_rise,0.8405797101449275,0.6086956521739131,0.9855072463768116,1.0,1,10,판단 가능
+policy,reviewed,full,11,event,up_mean,1.6626523878370485,1.6626523878370485,1.6626523878370485,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,event,down_mean,9.506692350243755,0.6889271723051282,18.617848857975005,1.0,1,10,판단 가능
+policy,reviewed,full,11,event,diff,-7.844039962406707,-16.955196470137956,0.973725215531926,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,event,agree_up,1.0,1.0,1.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,11,event,agree_down,0.1,0.0,0.3,1.0,1,10,판단 가능
+policy,reviewed,full,11,event,agree_balanced,0.55,0.5,0.65,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,block12,up_mean,3.4515245284772416,3.4515245284772416,3.4515245284772416,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,block12,down_mean,10.994905701865838,-7.257200235893359,22.598922337050563,0.99475,1,10,판단 가능
+policy,reviewed,full,12,block12,diff,-7.543381173388596,-19.156309199572384,13.103320964585887,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,block12,agree_up,1.0,1.0,1.0,0.66625,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,block12,agree_down,0.1,0.0,0.5,0.99475,1,10,판단 가능
+policy,reviewed,full,12,block12,agree_all,0.18181818181818182,0.0,0.75,0.999,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,block12,agree_balanced,0.55,0.5,0.8333333333333333,0.662,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,block12,base_rise,0.7971014492753623,0.5652173913043478,0.9565217391304348,1.0,1,10,판단 가능
+policy,reviewed,full,12,event,up_mean,3.4515245284772416,3.4515245284772416,3.4515245284772416,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,event,down_mean,10.994905701865838,1.8991622700621678,20.161359469824028,1.0,1,10,판단 가능
+policy,reviewed,full,12,event,diff,-7.543381173388596,-16.709834941346777,1.5523622584150774,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,event,agree_up,1.0,1.0,1.0,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,reviewed,full,12,event,agree_down,0.1,0.0,0.3,1.0,1,10,판단 가능
+policy,reviewed,full,12,event,agree_balanced,0.55,0.5,0.65,1.0,1,10,판단 불가(5건 미만 그룹)
+policy,orig,full,1,block12,up_mean,0.4803765673271196,-2.712044704800393,4.350954860317017,0.98925,6,17,판단 가능
+policy,orig,full,1,block12,down_mean,-0.07651863970550149,-2.5515163992125416,2.4395140628128416,1.0,6,17,판단 가능
+policy,orig,full,1,block12,diff,0.5568952070326211,-2.6598236953521344,4.419425753040887,0.98925,6,17,판단 가능
+policy,orig,full,1,block12,agree_up,0.5,0.0,1.0,0.98925,6,17,판단 가능
+policy,orig,full,1,block12,agree_down,0.4117647058823529,0.1362878787878788,0.8125,1.0,6,17,판단 가능
+policy,orig,full,1,block12,agree_all,0.43478260869565216,0.21052631578947367,0.7142857142857143,1.0,6,17,판단 가능
+policy,orig,full,1,block12,agree_balanced,0.45588235294117646,0.21323529411764708,0.75,0.98925,6,17,판단 가능
+policy,orig,full,1,block12,base_rise,0.6521739130434783,0.5652173913043478,0.7391304347826086,1.0,6,17,판단 가능
+policy,orig,full,1,event,up_mean,0.4803765673271196,-1.8628732617454735,2.9279468804157514,1.0,6,17,판단 가능
+policy,orig,full,1,event,down_mean,-0.07651863970550149,-1.8971567979590451,1.665608782305927,1.0,6,17,판단 가능
+policy,orig,full,1,event,diff,0.5568952070326211,-2.303988978701653,3.6839633875337032,1.0,6,17,판단 가능
+policy,orig,full,1,event,agree_up,0.5,0.16666666666666666,0.8333333333333334,1.0,6,17,판단 가능
+policy,orig,full,1,event,agree_down,0.4117647058823529,0.17647058823529413,0.6470588235294118,1.0,6,17,판단 가능
+policy,orig,full,1,event,agree_balanced,0.45588235294117646,0.2303921568627451,0.6813725490196079,1.0,6,17,판단 가능
+policy,orig,full,2,block12,up_mean,0.20299965970859932,-2.9382673261239534,4.915378716044454,0.98925,6,17,판단 가능
+policy,orig,full,2,block12,down_mean,-0.3190547054820589,-3.114266556286702,2.5955388779632322,1.0,6,17,판단 가능
+policy,orig,full,2,block12,diff,0.5220543651906582,-2.8749668117418814,5.3377872754340645,0.98925,6,17,판단 가능
+policy,orig,full,2,block12,agree_up,0.5,0.0,1.0,0.98925,6,17,판단 가능
+policy,orig,full,2,block12,agree_down,0.47058823529411764,0.19968750000000013,0.7,1.0,6,17,판단 가능
+policy,orig,full,2,block12,agree_all,0.4782608695652174,0.2631578947368421,0.6551724137931034,1.0,6,17,판단 가능
+policy,orig,full,2,block12,agree_balanced,0.4852941176470588,0.23633838383838385,0.75,0.98925,6,17,판단 가능
+policy,orig,full,2,block12,base_rise,0.6666666666666666,0.5503623188405798,0.7681159420289855,1.0,6,17,판단 가능
+policy,orig,full,2,event,up_mean,0.20299965970859932,-3.080666115296261,3.2052876914033193,1.0,6,17,판단 가능
+policy,orig,full,2,event,down_mean,-0.3190547054820589,-3.1238102287601457,2.4444776359178935,1.0,6,17,판단 가능
+policy,orig,full,2,event,diff,0.5220543651906582,-3.7595162481736204,4.80503322217062,1.0,6,17,판단 가능
+policy,orig,full,2,event,agree_up,0.5,0.16666666666666666,0.8333333333333334,1.0,6,17,판단 가능
+policy,orig,full,2,event,agree_down,0.47058823529411764,0.23529411764705882,0.7058823529411765,1.0,6,17,판단 가능
+policy,orig,full,2,event,agree_balanced,0.4852941176470588,0.25980392156862747,0.7156862745098038,1.0,6,17,판단 가능
+policy,orig,full,3,block12,up_mean,0.6818617172237041,-1.6573705125212617,4.456585283017198,0.98925,6,17,판단 가능
+policy,orig,full,3,block12,down_mean,1.158690032439392,-3.9000950886891013,4.678488522802967,1.0,6,17,판단 가능
+policy,orig,full,3,block12,diff,-0.4768283152156879,-4.408470517146706,4.830454838768217,0.98925,6,17,판단 가능
+policy,orig,full,3,block12,agree_up,0.6666666666666666,0.5,1.0,0.98925,6,17,판단 가능
+policy,orig,full,3,block12,agree_down,0.35294117647058826,0.15789473684210525,0.6363636363636364,1.0,6,17,판단 가능
+policy,orig,full,3,block12,agree_all,0.43478260869565216,0.2857142857142857,0.631578947368421,1.0,6,17,판단 가능
+policy,orig,full,3,block12,agree_balanced,0.5098039215686274,0.38636363636363635,0.7,0.98925,6,17,판단 가능
+policy,orig,full,3,block12,base_rise,0.6521739130434783,0.5217391304347826,0.7681159420289855,1.0,6,17,판단 가능
+policy,orig,full,3,event,up_mean,0.6818617172237041,-2.4398279508677296,3.54818953379599,1.0,6,17,판단 가능
+policy,orig,full,3,event,down_mean,1.158690032439392,-2.166150308013451,4.422584612426205,1.0,6,17,판단 가능
+policy,orig,full,3,event,diff,-0.4768283152156879,-4.859768885995321,4.059593700406046,1.0,6,17,판단 가능
+policy,orig,full,3,event,agree_up,0.6666666666666666,0.3333333333333333,1.0,1.0,6,17,판단 가능
+policy,orig,full,3,event,agree_down,0.35294117647058826,0.11764705882352941,0.5882352941176471,1.0,6,17,판단 가능
+policy,orig,full,3,event,agree_balanced,0.5098039215686274,0.28431372549019607,0.7352941176470589,1.0,6,17,판단 가능
+policy,orig,full,4,block12,up_mean,-0.13617791573184723,-1.9725934644788055,3.352739578648773,0.98925,6,17,판단 가능
+policy,orig,full,4,block12,down_mean,1.3064681572012677,-5.494287521143986,6.590461107131655,1.0,6,17,판단 가능
+policy,orig,full,4,block12,diff,-1.442646072933115,-7.0054458966734545,5.506388369149317,0.98925,6,17,판단 가능
+policy,orig,full,4,block12,agree_up,0.3333333333333333,0.0,1.0,0.98925,6,17,판단 가능
+policy,orig,full,4,block12,agree_down,0.35294117647058826,0.15384615384615385,0.6504166666666682,1.0,6,17,판단 가능
+policy,orig,full,4,block12,agree_all,0.34782608695652173,0.19047619047619047,0.529509803921569,1.0,6,17,판단 가능
+policy,orig,full,4,block12,agree_balanced,0.3431372549019608,0.16651785714285713,0.6944444444444444,0.98925,6,17,판단 가능
+policy,orig,full,4,block12,base_rise,0.6956521739130435,0.5507246376811594,0.8260869565217391,1.0,6,17,판단 가능
+policy,orig,full,4,event,up_mean,-0.13617791573184723,-2.132701905404796,2.280351899394764,1.0,6,17,판단 가능
+policy,orig,full,4,event,down_mean,1.3064681572012677,-2.5586572517407857,4.984203478848886,1.0,6,17,판단 가능
+policy,orig,full,4,event,diff,-1.442646072933115,-5.714353184693569,3.169382894152106,1.0,6,17,판단 가능
+policy,orig,full,4,event,agree_up,0.3333333333333333,0.0,0.6666666666666666,1.0,6,17,판단 가능
+policy,orig,full,4,event,agree_down,0.35294117647058826,0.11764705882352941,0.5882352941176471,1.0,6,17,판단 가능
+policy,orig,full,4,event,agree_balanced,0.3431372549019608,0.14215686274509803,0.5686274509803921,1.0,6,17,판단 가능
+policy,orig,full,5,block12,up_mean,0.38249896477101303,-1.2655256770735694,4.672654364202686,0.98925,6,17,판단 가능
+policy,orig,full,5,block12,down_mean,1.5570110095214906,-6.08267952606877,8.250424421108459,1.0,6,17,판단 가능
+policy,orig,full,5,block12,diff,-1.1745120447504775,-7.074832653851746,6.0432621536036155,0.98925,6,17,판단 가능
+policy,orig,full,5,block12,agree_up,0.5,0.25,1.0,0.98925,6,17,판단 가능
+policy,orig,full,5,block12,agree_down,0.5882352941176471,0.3125,1.0,1.0,6,17,판단 가능
+policy,orig,full,5,block12,agree_all,0.5652173913043478,0.38461538461538464,0.785808270676692,1.0,6,17,판단 가능
+policy,orig,full,5,block12,agree_balanced,0.5441176470588236,0.4017857142857143,0.8043478260869565,0.98925,6,17,판단 가능
+policy,orig,full,5,block12,base_rise,0.6811594202898551,0.5217391304347826,0.8260869565217391,1.0,6,17,판단 가능
+policy,orig,full,5,event,up_mean,0.38249896477101303,-2.400239060010032,2.9328498368553535,1.0,6,17,판단 가능
+policy,orig,full,5,event,down_mean,1.5570110095214906,-2.9110681842430477,5.984481056696472,1.0,6,17,판단 가능
+policy,orig,full,5,event,diff,-1.1745120447504775,-6.2163842595852605,4.127981781107579,1.0,6,17,판단 가능
+policy,orig,full,5,event,agree_up,0.5,0.16666666666666666,0.8333333333333334,1.0,6,17,판단 가능
+policy,orig,full,5,event,agree_down,0.5882352941176471,0.35294117647058826,0.8235294117647058,1.0,6,17,판단 가능
+policy,orig,full,5,event,agree_balanced,0.5441176470588236,0.31862745098039214,0.7696078431372549,1.0,6,17,판단 가능
+policy,orig,full,6,block12,up_mean,2.9447956045334145,1.5764362933951195,5.896795755526773,0.98925,6,17,판단 가능
+policy,orig,full,6,block12,down_mean,2.997274990760878,-5.692922226056505,10.37329267735463,1.0,6,17,판단 가능
+policy,orig,full,6,block12,diff,-0.05247938622746373,-6.863738702218365,8.14938120490953,0.98925,6,17,판단 가능
+policy,orig,full,6,block12,agree_up,0.8333333333333334,0.5,1.0,0.98925,6,17,판단 가능
+policy,orig,full,6,block12,agree_down,0.5882352941176471,0.3125,0.9375,1.0,6,17,판단 가능
+policy,orig,full,6,block12,agree_all,0.6521739130434783,0.4374320652173913,0.8888888888888888,1.0,6,17,판단 가능
+policy,orig,full,6,block12,agree_balanced,0.7107843137254902,0.5298846153846154,0.9,0.98925,6,17,판단 가능
+policy,orig,full,6,block12,base_rise,0.6666666666666666,0.4782608695652174,0.8405797101449275,1.0,6,17,판단 가능
+policy,orig,full,6,event,up_mean,2.9447956045334145,0.6684822464956257,4.99898997071887,1.0,6,17,판단 가능
+policy,orig,full,6,event,down_mean,2.997274990760878,-2.068374985471912,8.108684334622668,1.0,6,17,판단 가능
+policy,orig,full,6,event,diff,-0.05247938622746373,-5.588077462510957,5.4784478530521366,1.0,6,17,판단 가능
+policy,orig,full,6,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,17,판단 가능
+policy,orig,full,6,event,agree_down,0.5882352941176471,0.35294117647058826,0.8235294117647058,1.0,6,17,판단 가능
+policy,orig,full,6,event,agree_balanced,0.7107843137254902,0.5147058823529411,0.8823529411764706,1.0,6,17,판단 가능
+policy,orig,full,7,block12,up_mean,4.507390721708548,3.0656027444328986,7.390966676259847,0.98925,6,17,판단 가능
+policy,orig,full,7,block12,down_mean,4.3011890550466285,-5.428898058313475,11.561085803857576,1.0,6,17,판단 가능
+policy,orig,full,7,block12,diff,0.20620166666191952,-6.813883782803466,9.662945744372513,0.98925,6,17,판단 가능
+policy,orig,full,7,block12,agree_up,1.0,1.0,1.0,0.98925,6,17,판단 가능
+policy,orig,full,7,block12,agree_down,0.35294117647058826,0.06666666666666667,0.9,1.0,6,17,판단 가능
+policy,orig,full,7,block12,agree_all,0.5217391304347826,0.21428571428571427,0.9411764705882353,1.0,6,17,판단 가능
+policy,orig,full,7,block12,agree_balanced,0.6764705882352942,0.5333333333333333,0.95,0.98925,6,17,판단 가능
+policy,orig,full,7,block12,base_rise,0.7101449275362319,0.4778985507246378,0.8985507246376812,1.0,6,17,판단 가능
+policy,orig,full,7,event,up_mean,4.507390721708548,2.0359673726923613,6.747143620187362,1.0,6,17,판단 가능
+policy,orig,full,7,event,down_mean,4.3011890550466285,-1.0058651282973698,9.717342662580416,1.0,6,17,판단 가능
+policy,orig,full,7,event,diff,0.20620166666191952,-5.7368996502173575,6.071933947303418,1.0,6,17,판단 가능
+policy,orig,full,7,event,agree_up,1.0,1.0,1.0,1.0,6,17,판단 가능
+policy,orig,full,7,event,agree_down,0.35294117647058826,0.11764705882352941,0.5882352941176471,1.0,6,17,판단 가능
+policy,orig,full,7,event,agree_balanced,0.6764705882352942,0.5588235294117647,0.7941176470588236,1.0,6,17,판단 가능
+policy,orig,full,8,block12,up_mean,5.318461954942109,1.572883390950234,10.713330640129408,0.98925,6,17,판단 가능
+policy,orig,full,8,block12,down_mean,3.665151859963341,-5.343904612916953,11.041510064416194,1.0,6,17,판단 가능
+policy,orig,full,8,block12,diff,1.6533100949787678,-5.193034350669673,11.361186440211878,0.98925,6,17,판단 가능
+policy,orig,full,8,block12,agree_up,0.8333333333333334,0.5,1.0,0.98925,6,17,판단 가능
+policy,orig,full,8,block12,agree_down,0.35294117647058826,0.08695652173913043,0.812642045454546,1.0,6,17,판단 가능
+policy,orig,full,8,block12,agree_all,0.4782608695652174,0.23076923076923078,0.8571428571428571,1.0,6,17,판단 가능
+policy,orig,full,8,block12,agree_balanced,0.5931372549019608,0.3611111111111111,0.875,0.98925,6,17,판단 가능
+policy,orig,full,8,block12,base_rise,0.6956521739130435,0.4492753623188406,0.8985507246376812,1.0,6,17,판단 가능
+policy,orig,full,8,event,up_mean,5.318461954942109,2.0238678905407377,8.797436194618237,1.0,6,17,판단 가능
+policy,orig,full,8,event,down_mean,3.665151859963341,-1.3819250899882094,8.893798098693654,1.0,6,17,판단 가능
+policy,orig,full,8,event,diff,1.6533100949787678,-4.623019303219334,7.823766852177993,1.0,6,17,판단 가능
+policy,orig,full,8,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,17,판단 가능
+policy,orig,full,8,event,agree_down,0.35294117647058826,0.11764705882352941,0.5882352941176471,1.0,6,17,판단 가능
+policy,orig,full,8,event,agree_balanced,0.5931372549019608,0.3970588235294118,0.7647058823529411,1.0,6,17,판단 가능
+policy,orig,full,9,block12,up_mean,6.500211543127246,2.2641367197673636,13.477472646763164,0.98925,6,17,판단 가능
+policy,orig,full,9,block12,down_mean,3.4625270522867675,-6.081358438559524,11.248056561841045,1.0,6,17,판단 가능
+policy,orig,full,9,block12,diff,3.037684490840478,-4.110030908716173,13.522084337639772,0.98925,6,17,판단 가능
+policy,orig,full,9,block12,agree_up,1.0,1.0,1.0,0.98925,6,17,판단 가능
+policy,orig,full,9,block12,agree_down,0.35294117647058826,0.08333333333333333,0.8181818181818182,1.0,6,17,판단 가능
+policy,orig,full,9,block12,agree_all,0.5217391304347826,0.25,0.8823529411764706,1.0,6,17,판단 가능
+policy,orig,full,9,block12,agree_balanced,0.6764705882352942,0.5416666666666666,0.9090909090909092,0.98925,6,17,판단 가능
+policy,orig,full,9,block12,base_rise,0.7536231884057971,0.5072463768115942,0.9420289855072463,1.0,6,17,판단 가능
+policy,orig,full,9,event,up_mean,6.500211543127246,2.889392471158389,10.1110306150961,1.0,6,17,판단 가능
+policy,orig,full,9,event,down_mean,3.4625270522867675,-1.8343943643330474,8.825931619586033,1.0,6,17,판단 가능
+policy,orig,full,9,event,diff,3.037684490840478,-3.460109929686401,9.4572046452719,1.0,6,17,판단 가능
+policy,orig,full,9,event,agree_up,1.0,1.0,1.0,1.0,6,17,판단 가능
+policy,orig,full,9,event,agree_down,0.35294117647058826,0.11764705882352941,0.5882352941176471,1.0,6,17,판단 가능
+policy,orig,full,9,event,agree_balanced,0.6764705882352942,0.5588235294117647,0.7941176470588236,1.0,6,17,판단 가능
+policy,orig,full,10,block12,up_mean,8.8432951871878,6.24775717095152,17.256347685273745,0.98925,6,17,판단 가능
+policy,orig,full,10,block12,down_mean,4.919324916229004,-5.8545299292395425,13.123574990917168,1.0,6,17,판단 가능
+policy,orig,full,10,block12,diff,3.9239702709587965,-3.7466944474868895,14.8295768418573,0.98925,6,17,판단 가능
+policy,orig,full,10,block12,agree_up,1.0,1.0,1.0,0.98925,6,17,판단 가능
+policy,orig,full,10,block12,agree_down,0.35294117647058826,0.06666666666666667,0.9,1.0,6,17,판단 가능
+policy,orig,full,10,block12,agree_all,0.5217391304347826,0.21428571428571427,0.9411764705882353,1.0,6,17,판단 가능
+policy,orig,full,10,block12,agree_balanced,0.6764705882352942,0.5333333333333333,0.95,0.98925,6,17,판단 가능
+policy,orig,full,10,block12,base_rise,0.7391304347826086,0.4927536231884058,0.927536231884058,1.0,6,17,판단 가능
+policy,orig,full,10,event,up_mean,8.8432951871878,5.490153391625607,12.618304331126192,1.0,6,17,판단 가능
+policy,orig,full,10,event,down_mean,4.919324916229004,-0.9182926317849496,10.99001453777424,1.0,6,17,판단 가능
+policy,orig,full,10,event,diff,3.9239702709587965,-3.2162155339340934,10.842946201345052,1.0,6,17,판단 가능
+policy,orig,full,10,event,agree_up,1.0,1.0,1.0,1.0,6,17,판단 가능
+policy,orig,full,10,event,agree_down,0.35294117647058826,0.11764705882352941,0.5882352941176471,1.0,6,17,판단 가능
+policy,orig,full,10,event,agree_balanced,0.6764705882352942,0.5588235294117647,0.7941176470588236,1.0,6,17,판단 가능
+policy,orig,full,11,block12,up_mean,7.744321183334666,4.758374186588448,15.677567734116115,0.98925,6,17,판단 가능
+policy,orig,full,11,block12,down_mean,6.550263544604305,-4.628702714260526,15.043171476308881,1.0,6,17,판단 가능
+policy,orig,full,11,block12,diff,1.194057638730361,-7.265673511195717,12.324857670734712,0.98925,6,17,판단 가능
+policy,orig,full,11,block12,agree_up,1.0,1.0,1.0,0.98925,6,17,판단 가능
+policy,orig,full,11,block12,agree_down,0.17647058823529413,0.0,0.5333333333333333,1.0,6,17,판단 가능
+policy,orig,full,11,block12,agree_all,0.391304347826087,0.15625,0.6842105263157895,1.0,6,17,판단 가능
+policy,orig,full,11,block12,agree_balanced,0.5882352941176471,0.5,0.7649019607843135,0.98925,6,17,판단 가능
+policy,orig,full,11,block12,base_rise,0.8405797101449275,0.6086956521739131,0.9855072463768116,1.0,6,17,판단 가능
+policy,orig,full,11,event,up_mean,7.744321183334666,4.616799473426666,11.524973243297836,1.0,6,17,판단 가능
+policy,orig,full,11,event,down_mean,6.550263544604305,0.32515785703845046,13.09888225203918,1.0,6,17,판단 가능
+policy,orig,full,11,event,diff,1.194057638730361,-6.097790327137462,8.592372972549505,1.0,6,17,판단 가능
+policy,orig,full,11,event,agree_up,1.0,1.0,1.0,1.0,6,17,판단 가능
+policy,orig,full,11,event,agree_down,0.17647058823529413,0.0,0.35294117647058826,1.0,6,17,판단 가능
+policy,orig,full,11,event,agree_balanced,0.5882352941176471,0.5,0.6764705882352942,1.0,6,17,판단 가능
+policy,orig,full,12,block12,up_mean,3.202024347360181,0.9064627416167906,7.814391459100637,0.98925,6,17,판단 가능
+policy,orig,full,12,block12,down_mean,8.202196618994494,-2.8175914259665387,16.967889584172347,1.0,6,17,판단 가능
+policy,orig,full,12,block12,diff,-5.000172271634312,-13.037062820091254,5.934682291905637,0.98925,6,17,판단 가능
+policy,orig,full,12,block12,agree_up,0.8333333333333334,0.625,1.0,0.98925,6,17,판단 가능
+policy,orig,full,12,block12,agree_down,0.17647058823529413,0.0,0.5333333333333333,1.0,6,17,판단 가능
+policy,orig,full,12,block12,agree_all,0.34782608695652173,0.14285714285714285,0.625,1.0,6,17,판단 가능
+policy,orig,full,12,block12,agree_balanced,0.5049019607843137,0.35714285714285715,0.725,0.98925,6,17,판단 가능
+policy,orig,full,12,block12,base_rise,0.7971014492753623,0.5652173913043478,0.9565217391304348,1.0,6,17,판단 가능
+policy,orig,full,12,event,up_mean,3.202024347360181,0.09141759531699233,5.974714781275465,1.0,6,17,판단 가능
+policy,orig,full,12,event,down_mean,8.202196618994494,1.679534947266152,14.656016482007969,1.0,6,17,판단 가능
+policy,orig,full,12,event,diff,-5.000172271634312,-12.075780178430096,2.097412761943087,1.0,6,17,판단 가능
+policy,orig,full,12,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,17,판단 가능
+policy,orig,full,12,event,agree_down,0.17647058823529413,0.0,0.35294117647058826,1.0,6,17,판단 가능
+policy,orig,full,12,event,agree_balanced,0.5049019607843137,0.3088235294117647,0.6764705882352942,1.0,6,17,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,block12,up_mean,2.07372118434779,0.880869102845471,4.838787721940833,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,block12,down_mean,-0.8317179311188969,-2.939063924136741,3.5077106414887123,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,block12,diff,2.9054391154666868,-1.5647684679469755,6.636624783079746,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,block12,agree_up,1.0,1.0,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,block12,agree_down,0.6,0.0,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,block12,agree_all,0.8181818181818182,0.5,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,block12,agree_balanced,0.8,0.5,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,block12,base_rise,0.6610169491525424,0.559322033898305,0.7457627118644068,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,event,up_mean,2.07372118434779,0.6557493856183277,4.079758433679099,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,event,down_mean,-0.8317179311188969,-3.096140544984684,1.6093864398529412,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,event,diff,2.9054391154666868,-0.006908283327806237,5.866875670070448,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,event,agree_up,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,event,agree_down,0.6,0.2,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,1,event,agree_balanced,0.8,0.6,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,block12,up_mean,2.1858130544197834,-1.2614220024741347,8.266528809343244,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,block12,down_mean,-1.260673670875775,-6.714359454490435,2.3751168515339978,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,block12,diff,3.4464867252955584,-2.4743894442363823,11.683144442346755,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,block12,agree_up,0.6666666666666666,0.3333333333333333,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,block12,agree_down,0.4,0.0,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,block12,agree_all,0.5454545454545454,0.25,0.900454545454543,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,block12,agree_balanced,0.5333333333333333,0.25,0.9,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,block12,base_rise,0.6610169491525424,0.559322033898305,0.7457627118644068,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,event,up_mean,2.1858130544197834,-1.6377631359540985,6.01971698187685,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,event,down_mean,-1.260673670875775,-5.352462310304752,2.378185100922595,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,event,diff,3.4464867252955584,-1.8060538001825461,9.197567358194698,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,event,agree_up,0.6666666666666666,0.3333333333333333,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,event,agree_down,0.4,0.0,0.8,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,2,event,agree_balanced,0.5333333333333333,0.26666666666666666,0.8166666666666667,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,block12,up_mean,5.872888986350978,1.2216090480527046,14.225693756678659,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,block12,down_mean,-5.167461780566067,-11.053697104122165,-1.2433048981953367,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,block12,diff,11.040350766917046,4.6055158980224995,21.21506234869608,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,block12,agree_up,0.8333333333333334,0.6666666666666666,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,block12,agree_down,0.8,0.6666666666666666,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,block12,agree_all,0.8181818181818182,0.7,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,block12,agree_balanced,0.8166666666666667,0.6904761904761905,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,block12,base_rise,0.6440677966101694,0.5084745762711864,0.7631355932203405,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,event,up_mean,5.872888986350978,0.7506184768431416,11.040852902726764,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,event,down_mean,-5.167461780566067,-9.871049615479691,-0.4638739456524448,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,event,diff,11.040350766917046,4.0902862073622375,18.15007988366617,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,event,agree_down,0.8,0.4,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,3,event,agree_balanced,0.8166666666666667,0.55,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,block12,up_mean,8.475328940834293,4.825808758698826,15.091879981923558,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,block12,down_mean,-5.478668932402506,-14.21611360770505,0.34629418446585625,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,block12,diff,13.9539978732368,6.069490724559821,24.873116382571617,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,block12,agree_up,1.0,1.0,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,block12,agree_down,0.6,0.3333333333333333,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,block12,agree_all,0.8181818181818182,0.5555555555555556,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,block12,agree_balanced,0.8,0.6666666666666666,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,block12,base_rise,0.6779661016949152,0.5084745762711864,0.847457627118644,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,event,up_mean,8.475328940834293,4.7220709251818365,12.314453545973505,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,event,down_mean,-5.478668932402506,-12.318418978636533,0.9117357480997115,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,event,diff,13.9539978732368,6.568768534188054,21.613558603347734,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,event,agree_up,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,event,agree_down,0.6,0.2,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,4,event,agree_balanced,0.8,0.6,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,block12,up_mean,7.730203522016026,1.8155980337139888,17.672074932993567,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,block12,down_mean,-6.156477922142644,-15.533125230589024,1.263567188706261,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,block12,diff,13.88668144415867,3.2013317976358326,27.428175354835318,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,block12,agree_up,0.8333333333333334,0.6666666666666666,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,block12,agree_down,0.8,0.5,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,block12,agree_all,0.8181818181818182,0.6864583333333334,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,block12,agree_balanced,0.8166666666666667,0.6590909090909092,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,block12,base_rise,0.6440677966101694,0.423728813559322,0.847457627118644,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,event,up_mean,7.730203522016026,1.280859568735293,14.347151423547393,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,event,down_mean,-6.156477922142644,-13.088907692639367,0.7759518483540792,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,event,diff,13.88668144415867,3.9504089207395157,23.617863587908595,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,event,agree_down,0.8,0.4,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,5,event,agree_balanced,0.8166666666666667,0.55,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,block12,up_mean,7.972266492452737,0.033569647221986534,22.80774717184062,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,block12,down_mean,-8.421852400221635,-15.218269726097702,-2.2964835193744397,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,block12,diff,16.39411889267437,5.476339955007678,33.531326193702995,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,block12,agree_up,0.6666666666666666,0.3333333333333333,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,block12,agree_down,0.8,0.5,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,block12,agree_all,0.7272727272727273,0.5,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,block12,agree_balanced,0.7333333333333334,0.5296717171717171,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,block12,base_rise,0.6271186440677966,0.3389830508474576,0.864406779661017,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,event,up_mean,7.972266492452737,-0.4642455506622036,16.841351937732785,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,event,down_mean,-8.421852400221635,-13.768746685086153,-2.417598875989101,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,event,diff,16.39411889267437,6.099074880687159,26.88980770852065,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,event,agree_up,0.6666666666666666,0.3333333333333333,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,event,agree_down,0.8,0.4,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,6,event,agree_balanced,0.7333333333333334,0.4666666666666667,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,block12,up_mean,11.812153018267859,5.147007900138873,25.94904866446794,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,block12,down_mean,-7.921351056959475,-12.979574072765224,-1.201033673894839,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,block12,diff,19.733504075227334,9.071639102147854,35.408206533162364,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,block12,agree_up,1.0,1.0,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,block12,agree_down,1.0,1.0,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,block12,agree_all,1.0,1.0,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,block12,agree_balanced,1.0,1.0,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,block12,base_rise,0.6779661016949152,0.3559322033898305,0.9322033898305084,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,event,up_mean,11.812153018267859,4.866423599582879,20.464441918357966,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,event,down_mean,-7.921351056959475,-12.988546573413478,-2.8541555405054706,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,event,diff,19.733504075227334,10.996478847269655,29.3062344192032,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,event,agree_up,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,event,agree_down,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,7,event,agree_balanced,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,block12,up_mean,13.24304512236929,4.777915127480476,29.995292813276464,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,block12,down_mean,-7.613997953003755,-10.743371008639308,-0.20602438280282787,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,block12,diff,20.857043075373046,8.671138240467709,38.78280566214355,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,block12,agree_up,0.8333333333333334,0.5,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,block12,agree_down,1.0,1.0,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,block12,agree_all,0.9090909090909091,0.75,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,block12,agree_balanced,0.9166666666666667,0.75,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,block12,base_rise,0.6949152542372882,0.3728813559322034,0.9491525423728814,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,event,up_mean,13.24304512236929,3.760398538213003,22.83651197327093,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,event,down_mean,-7.613997953003755,-11.810616338658985,-3.5958652372061044,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,event,diff,20.857043075373046,10.537361128727309,31.77713694386919,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,event,agree_down,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,8,event,agree_balanced,0.9166666666666667,0.75,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,block12,up_mean,10.855695361715334,-0.14563610156341436,31.638555731183814,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,block12,down_mean,-8.17594349968705,-9.605128617622453,-2.459203027945432,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,block12,diff,19.031638861402385,6.192361447146796,40.33630238925463,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,block12,agree_up,0.8333333333333334,0.6666666666666666,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,block12,agree_down,1.0,1.0,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,block12,agree_all,0.9090909090909091,0.75,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,block12,agree_balanced,0.9166666666666667,0.8333333333333333,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,block12,base_rise,0.7457627118644068,0.423728813559322,0.9661016949152542,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,event,up_mean,10.855695361715334,-0.03553548721533338,23.18032475904032,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,event,down_mean,-8.17594349968705,-11.632213739858566,-4.719673259515533,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,event,diff,19.031638861402385,7.271572661132069,32.174955298178446,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,event,agree_down,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,9,event,agree_balanced,0.9166666666666667,0.75,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,block12,up_mean,13.302095779023647,3.924007045754544,30.67280850060252,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,block12,down_mean,-8.92381163198772,-10.404636729963174,-5.979954722704024,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,block12,diff,22.225907411011367,11.509896371346477,39.925148859876764,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,block12,agree_up,1.0,1.0,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,block12,agree_down,1.0,1.0,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,block12,agree_all,1.0,1.0,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,block12,agree_balanced,1.0,1.0,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,block12,base_rise,0.7457627118644068,0.4406779661016949,0.9661016949152542,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,event,up_mean,13.302095779023647,3.699939124440107,24.524354832446033,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,event,down_mean,-8.92381163198772,-11.641427661922796,-6.33558771688751,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,event,diff,22.225907411011367,11.971356180539182,33.64540523403042,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,event,agree_up,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,event,agree_down,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,10,event,agree_balanced,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,block12,up_mean,16.660800290222785,8.364484794573887,31.63543082737217,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,block12,down_mean,-9.095331540381995,-11.868767251630622,-6.593141038847175,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,block12,diff,25.75613183060478,16.17994986511642,41.52317257096806,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,block12,agree_up,1.0,1.0,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,block12,agree_down,1.0,1.0,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,block12,agree_all,1.0,1.0,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,block12,agree_balanced,1.0,1.0,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,block12,base_rise,0.8135593220338984,0.559322033898305,0.9830508474576272,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,event,up_mean,16.660800290222785,8.483421748111299,25.48799284886839,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,event,down_mean,-9.095331540381995,-11.226965813695083,-6.663414746302438,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,event,diff,25.75613183060478,17.116533455064378,35.31039094718219,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,event,agree_up,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,event,agree_down,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,11,event,agree_balanced,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,block12,up_mean,15.008746406003937,5.916100523086338,30.99261368116883,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,block12,down_mean,-8.483960243877243,-15.00185469185005,-4.590252314169369,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,block12,diff,23.49270664988118,12.160681967775524,41.37311413549011,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,block12,agree_up,1.0,1.0,1.0,0.9555,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,block12,agree_down,1.0,1.0,1.0,0.892,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,block12,agree_all,1.0,1.0,1.0,0.99975,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,block12,agree_balanced,1.0,1.0,1.0,0.84775,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,block12,base_rise,0.7796610169491526,0.5084745762711864,0.9661016949152542,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,event,up_mean,15.008746406003937,5.9149774608495465,24.812878889196977,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,event,down_mean,-8.483960243877243,-12.191887908493019,-4.776032579261467,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,event,diff,23.49270664988118,13.471851426989296,34.21542685794359,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,event,agree_up,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,event,agree_down,1.0,1.0,1.0,1.0,6,5,판단 가능
+rate,all_changes,excl_2022-06_2023-03,12,event,agree_balanced,1.0,1.0,1.0,1.0,6,5,판단 가능
+policy,reviewed,excl_2022-06_2023-03,1,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,1,block12,down_mean,0.11169862979815046,-2.969897581252849,3.3340624262088765,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,1,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,1,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,1,block12,agree_down,0.3,0.0,0.625,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,1,block12,agree_all,0.3,0.0,0.625,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,1,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,1,block12,base_rise,0.6610169491525424,0.559322033898305,0.7457627118644068,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,1,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,1,event,down_mean,0.11169862979815046,-2.5768272618025074,2.4506176666850017,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,1,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,1,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,1,event,agree_down,0.3,0.0,0.6,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,1,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,block12,down_mean,0.30181789107996104,-3.5556733713027087,4.807717765678128,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,2,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,block12,agree_down,0.4,0.0,0.7777777777777778,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,2,block12,agree_all,0.4,0.0,0.7777777777777778,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,block12,base_rise,0.6610169491525424,0.559322033898305,0.7457627118644068,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,2,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,event,down_mean,0.30181789107996104,-2.652460067257582,3.257372893286057,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,2,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,2,event,agree_down,0.4,0.1,0.7,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,2,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,block12,down_mean,2.428805669672566,-1.1991568113074527,5.624284541527336,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,3,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,block12,agree_down,0.2,0.0,0.5611111111111097,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,3,block12,agree_all,0.2,0.0,0.5611111111111097,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,block12,base_rise,0.6440677966101694,0.5084745762711864,0.7631355932203405,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,3,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,event,down_mean,2.428805669672566,-0.191434231127006,4.788423802970336,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,3,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,3,event,agree_down,0.2,0.0,0.5,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,3,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,block12,down_mean,4.246061749377598,-2.2555183769772986,9.499141394967573,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,4,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,block12,agree_down,0.2,0.0,0.6,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,4,block12,agree_all,0.2,0.0,0.6,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,block12,base_rise,0.6779661016949152,0.5084745762711864,0.847457627118644,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,4,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,event,down_mean,4.246061749377598,-0.1963412467634714,8.00382306236315,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,4,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,4,event,agree_down,0.2,0.0,0.5,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,4,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,block12,down_mean,5.988181393921262,-2.975918306652829,15.036864581597182,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,5,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,block12,agree_down,0.4,0.0,0.8333333333333334,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,5,block12,agree_all,0.4,0.0,0.8333333333333334,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,block12,base_rise,0.6440677966101694,0.423728813559322,0.847457627118644,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,5,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,event,down_mean,5.988181393921262,0.292176767492662,11.562055012101364,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,5,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,5,event,agree_down,0.4,0.1,0.7,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,5,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,block12,down_mean,7.765292345536818,-1.0519343369688416,17.111935188929603,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,6,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,block12,agree_down,0.4,0.0,0.7777777777777778,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,6,block12,agree_all,0.4,0.0,0.7777777777777778,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,block12,base_rise,0.6271186440677966,0.3389830508474576,0.864406779661017,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,6,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,event,down_mean,7.765292345536818,1.7623488822484037,13.83651438690268,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,6,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,6,event,agree_down,0.4,0.1,0.7,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,6,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,block12,down_mean,8.769137778513429,0.9016384285769391,16.726422125329243,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,7,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,block12,agree_down,0.1,0.0,0.5,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,7,block12,agree_all,0.1,0.0,0.5,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,block12,base_rise,0.6779661016949152,0.3559322033898305,0.9322033898305084,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,7,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,event,down_mean,8.769137778513429,3.1998326955362617,14.49129191142729,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,7,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,7,event,agree_down,0.1,0.0,0.3,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,7,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,block12,down_mean,6.416868713576503,-2.024863125593546,14.738964223939941,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,8,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,block12,agree_down,0.2,0.0,0.6,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,8,block12,agree_all,0.2,0.0,0.6,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,block12,base_rise,0.6949152542372882,0.3728813559322034,0.9491525423728814,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,8,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,event,down_mean,6.416868713576503,0.861531984401161,12.335541045945707,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,8,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,8,event,agree_down,0.2,0.0,0.5,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,8,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,block12,down_mean,5.629329869370336,-5.053968574823986,14.740043887526873,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,9,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,block12,agree_down,0.2,0.0,0.6,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,9,block12,agree_all,0.2,0.0,0.6,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,block12,base_rise,0.7457627118644068,0.423728813559322,0.9661016949152542,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,9,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,event,down_mean,5.629329869370336,-0.684088774532803,11.934546952313811,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,9,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,9,event,agree_down,0.2,0.0,0.5,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,9,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,block12,down_mean,7.813593031637543,-6.9835453589971195,18.729795086120703,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,10,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,block12,agree_down,0.1,0.0,0.5,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,10,block12,agree_all,0.1,0.0,0.5,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,block12,base_rise,0.7457627118644068,0.4406779661016949,0.9661016949152542,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,10,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,event,down_mean,7.813593031637543,-0.35850914500646563,15.970018712207745,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,10,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,10,event,agree_down,0.1,0.0,0.3,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,10,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,block12,down_mean,9.506692350243755,-6.874454688175253,21.085205151604463,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,11,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,block12,agree_down,0.1,0.0,0.5,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,11,block12,agree_all,0.1,0.0,0.5,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,block12,base_rise,0.8135593220338984,0.559322033898305,0.9830508474576272,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,11,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,event,down_mean,9.506692350243755,0.6889271723051282,18.617848857975005,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,11,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,11,event,agree_down,0.1,0.0,0.3,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,11,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,block12,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,block12,down_mean,10.994905701865838,-6.264754805008212,22.75756106249354,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,12,block12,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,block12,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,block12,agree_down,0.1,0.0,0.5,0.99675,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,12,block12,agree_all,0.1,0.0,0.5,0.99675,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,block12,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,block12,base_rise,0.7796610169491526,0.5084745762711864,0.9661016949152542,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,12,event,up_mean,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,event,down_mean,10.994905701865838,1.8991622700621678,20.161359469824028,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,12,event,diff,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,event,agree_up,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,reviewed,excl_2022-06_2023-03,12,event,agree_down,0.1,0.0,0.3,1.0,0,10,판단 가능
+policy,reviewed,excl_2022-06_2023-03,12,event,agree_balanced,,,,0.0,0,10,판단 불가(5건 미만 그룹)
+policy,orig,excl_2022-06_2023-03,1,block12,up_mean,0.48037656732711964,-2.712044704800393,4.350954860317017,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,block12,down_mean,0.17687157143516366,-2.051013918937506,2.59412307061616,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,block12,diff,0.303504995891956,-2.5765459314741648,3.8413197443334868,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,block12,agree_up,0.5,0.0,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,block12,agree_down,0.375,0.13333333333333333,0.7142857142857143,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,block12,agree_all,0.4090909090909091,0.21739130434782608,0.6316985645933019,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,block12,agree_balanced,0.4375,0.2181985294117647,0.7,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,block12,base_rise,0.6610169491525424,0.559322033898305,0.7457627118644068,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,event,up_mean,0.48037656732711964,-1.8628732617454735,2.9279468804157514,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,event,down_mean,0.17687157143516366,-1.7865860318305247,2.021681641987222,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,event,diff,0.303504995891956,-2.6408745060532492,3.289988954222132,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,event,agree_up,0.5,0.16666666666666666,0.8333333333333334,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,event,agree_down,0.375,0.125,0.625,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,1,event,agree_balanced,0.4375,0.20833333333333331,0.6666666666666667,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,block12,up_mean,0.20299965970859946,-2.938267326123953,4.915378716044454,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,block12,down_mean,0.17104361885604225,-1.9123463473677604,2.9702302475405635,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,block12,diff,0.03195604085255721,-2.905739251054672,4.340861844560683,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,block12,agree_up,0.5,0.0,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,block12,agree_down,0.4375,0.1875,0.6428571428571429,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,block12,agree_all,0.45454545454545453,0.2631578947368421,0.6111111111111112,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,block12,agree_balanced,0.46875,0.23529411764705882,0.725,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,block12,base_rise,0.6610169491525424,0.559322033898305,0.7457627118644068,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,event,up_mean,0.20299965970859946,-3.080666115296261,3.2052876914033193,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,event,down_mean,0.17104361885604225,-2.4793869257459473,3.010581712841693,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,event,diff,0.03195604085255721,-4.287333702554878,4.058348426659995,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,event,agree_up,0.5,0.16666666666666666,0.8333333333333334,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,event,agree_down,0.4375,0.1875,0.6875,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,2,event,agree_balanced,0.46875,0.23958333333333331,0.6979166666666667,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,block12,up_mean,0.681861717223704,-1.6573705125212617,4.456585283017198,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,block12,down_mean,1.9369223234163353,-1.8553817663182857,4.89729360239659,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,block12,diff,-1.2550606061926313,-4.282020658699043,2.798228892774272,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,block12,agree_up,0.6666666666666666,0.5,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,block12,agree_down,0.3125,0.15384615384615385,0.5384615384615384,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,block12,agree_all,0.4090909090909091,0.2857142857142857,0.5714285714285714,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,block12,agree_balanced,0.4895833333333333,0.39300976800976806,0.6521739130434783,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,block12,base_rise,0.6440677966101694,0.5084745762711864,0.7631355932203405,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,event,up_mean,0.681861717223704,-2.4398279508677296,3.54818953379599,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,event,down_mean,1.9369223234163353,-1.1010635826147053,5.125225201883246,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,event,diff,-1.2550606061926313,-5.731317848845382,2.911596444926456,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,event,agree_up,0.6666666666666666,0.3333333333333333,1.0,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,event,agree_down,0.3125,0.125,0.5625,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,3,event,agree_balanced,0.4895833333333333,0.26041666666666663,0.6979166666666667,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,block12,up_mean,-0.13617791573184723,-1.9725934644788055,3.352739578648773,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,block12,down_mean,2.116083737507183,-3.647072773979443,7.158636951884894,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,block12,diff,-2.2522616532390303,-7.346115600298209,3.692415464794725,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,block12,agree_up,0.3333333333333333,0.0,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,block12,agree_down,0.3125,0.15384615384615385,0.5555555555555556,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,block12,agree_all,0.3181818181818182,0.2,0.4444444444444444,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,block12,agree_balanced,0.32291666666666663,0.16012820512820514,0.64760348583878,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,block12,base_rise,0.6779661016949152,0.5084745762711864,0.847457627118644,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,event,up_mean,-0.13617791573184723,-2.132701905404796,2.280351899394764,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,event,down_mean,2.116083737507183,-1.7864732664415013,5.819249209913697,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,event,diff,-2.2522616532390303,-6.484462278743041,2.2609945592445833,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,event,agree_up,0.3333333333333333,0.0,0.6666666666666666,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,event,agree_down,0.3125,0.125,0.5625,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,4,event,agree_balanced,0.32291666666666663,0.11458333333333333,0.5520833333333333,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,block12,up_mean,0.38249896477101314,-1.2140808416268336,4.672654364202686,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,block12,down_mean,2.3298449859776253,-4.941131758356655,9.157342612223355,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,block12,diff,-1.9473460212066123,-7.726238783879501,4.708335565871581,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,block12,agree_up,0.5,0.25,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,block12,agree_down,0.5625,0.26282894736842116,0.9333333333333333,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,block12,agree_all,0.5454545454545454,0.35,0.75,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,block12,agree_balanced,0.53125,0.384672619047619,0.7700320512820512,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,block12,base_rise,0.6440677966101694,0.423728813559322,0.847457627118644,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,event,up_mean,0.38249896477101314,-2.400239060010032,2.9328498368553535,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,event,down_mean,2.3298449859776253,-2.2879074691072345,6.852408972956691,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,event,diff,-1.9473460212066123,-7.2273949108075595,3.4801161815446733,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,event,agree_up,0.5,0.16666666666666666,0.8333333333333334,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,event,agree_down,0.5625,0.3125,0.8125,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,5,event,agree_balanced,0.53125,0.29166666666666663,0.7604166666666667,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,block12,up_mean,2.9447956045334145,1.5856398154942921,5.896795755526773,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,block12,down_mean,3.536216216038683,-5.335291302830197,11.46837583475209,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,block12,diff,-0.5914206115052685,-7.770792270655048,7.760060349010725,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,block12,agree_up,0.8333333333333334,0.5,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,block12,agree_down,0.5625,0.2665789473684211,0.9090909090909091,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,block12,agree_all,0.6363636363636364,0.4166666666666667,0.8636363636363636,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,block12,agree_balanced,0.6979166666666667,0.51875,0.875,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,block12,base_rise,0.6271186440677966,0.3389830508474576,0.864406779661017,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,event,up_mean,2.9447956045334145,0.6684822464956257,4.99898997071887,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,event,down_mean,3.536216216038683,-1.8151965203062308,8.83774900611371,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,event,diff,-0.5914206115052685,-6.490382786036671,5.2417956494164795,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,event,agree_down,0.5625,0.3125,0.8125,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,6,event,agree_balanced,0.6979166666666667,0.4895833333333333,0.875,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,block12,up_mean,4.507390721708547,3.1058236249740503,7.390966676259847,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,block12,down_mean,4.713279332779122,-5.932320545762626,12.617863023315659,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,block12,diff,-0.20588861107057443,-7.738112204736712,9.821205881095642,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,block12,agree_up,1.0,1.0,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,block12,agree_down,0.3125,0.043478260869565216,0.8461538461538461,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,block12,agree_all,0.5,0.17857142857142858,0.9,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,block12,agree_balanced,0.65625,0.5217391304347826,0.9230769230769231,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,block12,base_rise,0.6779661016949152,0.3559322033898305,0.9322033898305084,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,event,up_mean,4.507390721708547,2.0359673726923613,6.747143620187362,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,event,down_mean,4.713279332779122,-1.0040528179069648,10.40318316598458,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,event,diff,-0.20588861107057443,-6.394730461653969,5.8957626215109755,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,event,agree_up,1.0,1.0,1.0,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,event,agree_down,0.3125,0.125,0.5625,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,7,event,agree_balanced,0.65625,0.5625,0.78125,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,block12,up_mean,5.3184619549421095,1.5281879939393983,10.713330640129408,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,block12,down_mean,3.9169494113566072,-5.9146601977936895,11.958575430687926,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,block12,diff,1.4015125435855023,-6.181726927722929,11.677601770234354,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,block12,agree_up,0.8333333333333334,0.5,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,block12,agree_down,0.3125,0.049940476190476216,0.7692307692307693,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,block12,agree_all,0.45454545454545453,0.19047619047619047,0.8235294117647058,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,block12,agree_balanced,0.5729166666666667,0.33043478260869563,0.8553391053391053,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,block12,base_rise,0.6949152542372882,0.3728813559322034,0.9491525423728814,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,event,up_mean,5.3184619549421095,2.0238678905407377,8.797436194618237,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,event,down_mean,3.9169494113566072,-1.3891976242102417,9.511335542970663,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,event,diff,1.4015125435855023,-5.315649896839517,7.902133275082447,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,event,agree_down,0.3125,0.125,0.5625,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,8,event,agree_balanced,0.5729166666666667,0.375,0.75,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,block12,up_mean,6.500211543127246,2.050005387249391,13.477472646763164,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,block12,down_mean,3.7721118340709303,-6.684387103721109,12.222908549947457,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,block12,diff,2.7280997090563153,-5.134139964410833,13.713014125783841,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,block12,agree_up,1.0,1.0,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,block12,agree_down,0.3125,0.05,0.7777777777777778,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,block12,agree_all,0.5,0.21739130434782608,0.85,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,block12,agree_balanced,0.65625,0.525,0.8888888888888888,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,block12,base_rise,0.7457627118644068,0.423728813559322,0.9661016949152542,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,event,up_mean,6.500211543127246,2.889392471158389,10.1110306150961,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,event,down_mean,3.7721118340709303,-1.939033619680641,9.539193215534933,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,event,diff,2.7280997090563153,-4.1490736047191135,9.35181441694331,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,event,agree_up,1.0,1.0,1.0,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,event,agree_down,0.3125,0.125,0.5625,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,9,event,agree_balanced,0.65625,0.5625,0.78125,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,block12,up_mean,8.8432951871878,6.30439495342325,17.256347685273745,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,block12,down_mean,5.253440752832272,-6.391834365042037,13.949885520637965,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,block12,diff,3.5898544343555283,-4.5090037620429495,15.12980564131297,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,block12,agree_up,1.0,1.0,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,block12,agree_down,0.3125,0.043478260869565216,0.8461538461538461,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,block12,agree_all,0.5,0.17857142857142858,0.9,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,block12,agree_balanced,0.65625,0.5217391304347826,0.9230769230769231,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,block12,base_rise,0.7457627118644068,0.4406779661016949,0.9661016949152542,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,event,up_mean,8.8432951871878,5.490153391625607,12.618304331126192,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,event,down_mean,5.253440752832272,-1.032453485732877,11.648011628777923,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,event,diff,3.5898544343555283,-3.575001400767368,10.953533735843175,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,event,agree_up,1.0,1.0,1.0,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,event,agree_down,0.3125,0.125,0.5625,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,10,event,agree_balanced,0.65625,0.5625,0.78125,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,block12,up_mean,7.744321183334667,4.7583741865884495,15.677567734116115,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,block12,down_mean,6.855739241902259,-5.209983470255959,16.101089349856675,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,block12,diff,0.8885819414324079,-7.724372562059619,12.751682431640123,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,block12,agree_up,1.0,1.0,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,block12,agree_down,0.1875,0.0,0.5833333333333334,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,block12,agree_all,0.4090909090909091,0.16,0.7272727272727273,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,block12,agree_balanced,0.59375,0.5,0.7905701754385965,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,block12,base_rise,0.8135593220338984,0.559322033898305,0.9830508474576272,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,event,up_mean,7.744321183334667,4.616799473426666,11.524973243297836,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,event,down_mean,6.855739241902259,0.3674284765987574,13.576298072289466,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,event,diff,0.8885819414324079,-6.667631921746721,8.418796049154466,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,event,agree_up,1.0,1.0,1.0,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,event,agree_down,0.1875,0.0,0.375,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,11,event,agree_balanced,0.59375,0.5,0.6875,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,block12,up_mean,3.2020243473601813,0.9064627416167906,7.814391459100637,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,block12,down_mean,8.499113624651823,-3.4750227311216473,18.073608495160165,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,block12,diff,-5.297089277291642,-14.022193613598393,6.584308255190367,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,block12,agree_up,0.8333333333333334,0.625,1.0,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,block12,agree_down,0.1875,0.0,0.5833333333333334,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,block12,agree_all,0.36363636363636365,0.13793103448275862,0.6842105263157895,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,block12,agree_balanced,0.5104166666666667,0.35,0.75,0.99525,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,block12,base_rise,0.7796610169491526,0.5084745762711864,0.9661016949152542,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,event,up_mean,3.2020243473601813,0.09141759531699233,5.974714781275465,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,event,down_mean,8.499113624651823,1.8722853176939913,15.414631484939767,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,event,diff,-5.297089277291642,-12.766732937923985,1.9212596112202824,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,event,agree_up,0.8333333333333334,0.5,1.0,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,event,agree_down,0.1875,0.0,0.375,1.0,6,16,판단 가능
+policy,orig,excl_2022-06_2023-03,12,event,agree_balanced,0.5104166666666667,0.3125,0.6666666666666667,1.0,6,16,판단 가능

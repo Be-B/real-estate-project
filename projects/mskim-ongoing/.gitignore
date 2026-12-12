@@ -1,0 +1,95 @@
+# mskim-ongoing 브랜치의 제외 규칙. 팀 레포 AGENTS.md §4(올리기 전 점검)를 따른다.
+
+# 1) 비밀값
+.env
+.env.*
+!.env.example
+
+# 2) 로컬 환경
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+node_modules/
+
+# 3) 이 폴더 안에 받아 둔 팀 레포 클론
+/real-estate-project/
+
+# 4) 원자료, 기사·영상 단위 자료, 벡터와 모형 파일: 올리지 않는다
+/poc/data/
+*.parquet
+*.npz
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.safetensors
+
+# 5) 남의 저작물(논문·보고서 PDF)과 실명이 들어간 기획 문서: 올리지 않는다
+/프로젝트 참고자료/*
+!/프로젝트 참고자료/BOK_뉴스심리지수_방법론_프로젝트적용.md
+/기획/
+*.docx
+
+# 6) 점검 전 보류: 기사 ID·제목, 조원 실명, 발언자 이름이 들어 있다.
+#    해당 부분을 고치거나 올려도 된다고 확인한 뒤에 이 줄을 지운다.
+/진행상황.md
+/프롬프트.md
+/poc/report/
+/poc/*.pdf
+/poc/src/21_ax_embeddings.py
+/poc/src/41_outlet_scorecard.py
+/poc/out/*
+!/poc/out/article_clf_2026/
+/poc/out/article_clf_2026/finetune_trace.json
+
+#    2020년 이후 분석의 집계 결과표(2026-12-12 점검 통과). 아래 폴더만 올린다.
+!/poc/out/article_clean/
+!/poc/out/article_prefilter/
+!/poc/out/article_clf_2026_clean/
+!/poc/out/lag2020/
+!/poc/out/matched2020/
+!/poc/out/oos2020/
+!/poc/out/policy_rate2020/
+!/poc/out/media_alpha/
+!/poc/out/ds_supplement/
+!/poc/out/youtube_predictive/
+!/poc/out/youtube_predictive_2020/
+!/poc/out/youtube_predictive_3ch/
+!/poc/out/youtube_claims_2020/
+
+#    유튜브 주장 단위 표와 채널별 표는 발언자 이름(채널명), 영상 ID, 발언 인용이 들어 있어 보류한다.
+#    채널을 가리지 않은 합산 표(test_a, test_b 등)만 올린다.
+/poc/out/youtube_claims_2020/*
+/poc/out/lag2020/vector_check.csv
+/poc/out/youtube_predictive*/channel_*.csv
+/poc/out/youtube_predictive*/claims_used.csv
+/poc/out/youtube_predictive*/duplicate_claims_dropped.csv
+/poc/out/youtube_predictive*/lag_correlations.csv
+/poc/out/youtube_predictive*/lag_event_study.csv
+/poc/out/youtube_predictive*/signal_units.csv
+/poc/out/youtube_predictive*/test_b_aux.csv
+/poc/out/youtube_predictive*/unit_outcomes*.csv
+/poc/out/youtube_predictive*/units*.csv
+/poc/out/youtube_predictive*/youtube_monthly_index.csv
+/poc/out/youtube_predictive*/log*.txt
+
+#    같은 이유로 보류하는 스크립트(채널명·영상 ID가 코드에 들어 있다)
+/poc/src/61_youtube_claims_merge.py
+/poc/src/62_youtube_claims_check.py
+/poc/src/66_youtube_predictive.py
+/poc/src/67_youtube_claims_2020_prep.py
+/poc/src/68_youtube_claims_2020_check.py
+/poc/src/69_youtube_predictive_2020.py
+/poc/src/70_youtube_claims_wb_prep.py
+/poc/src/71_youtube_predictive_3ch.py
+
+# 7) 로컬 HTML 보고서 (개인정보·기사 제목이 들어갈 수 있다)
+/reports/
+
+#    로컬 절대경로(사용자 폴더명)가 찍힌 실행 로그
+/poc/out/ds_supplement/run_log.txt
+/poc/out/lag2020/log53.txt
+/poc/out/matched2020/log65.txt

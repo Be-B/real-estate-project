@@ -1,0 +1,98 @@
+{
+ "boundary_month": "2023-04",
+ "rows_first_half": 1996,
+ "rows_second_half": 1992,
+ "eligible_channels": 31,
+ "selected_by_rule": {
+  "label": "채널 37",
+  "first_half": {
+   "n": 13,
+   "share_up_calls": 0.5385,
+   "hit_rate": 0.6154,
+   "fixed_direction_hit_rate": 0.3077,
+   "diff": 0.3077
+  },
+  "second_half": {
+   "n": 21,
+   "share_up_calls": 0.619,
+   "hit_rate": 0.619,
+   "vs_always_up": {
+    "baseline_hit_rate": 1.0,
+    "diff": -0.381,
+    "ci95": [
+     -0.5,
+     -0.1765
+    ]
+   },
+   "vs_fixed_direction": {
+    "baseline_hit_rate": 1.0,
+    "diff": -0.381,
+    "ci95": [
+     -0.5,
+     -0.1765
+    ]
+   },
+   "vs_momentum": {
+    "baseline_hit_rate": 0.9524,
+    "diff": -0.3333,
+    "ci95": [
+     -0.4545,
+     0.0
+    ]
+   }
+  }
+ },
+ "first_half_top_raw_hit_rate": {
+  "label": "채널 H",
+  "first_half": {
+   "n": 26,
+   "share_up_calls": 0.0,
+   "hit_rate": 1.0,
+   "fixed_direction_hit_rate": 1.0,
+   "diff": 0.0
+  },
+  "second_half": {
+   "n": 101,
+   "share_up_calls": 0.0297,
+   "hit_rate": 0.0396,
+   "vs_always_up": {
+    "baseline_hit_rate": 0.9901,
+    "diff": -0.9505,
+    "ci95": [
+     -1.0,
+     -0.871
+    ]
+   },
+   "vs_fixed_direction": {
+    "baseline_hit_rate": 0.0099,
+    "diff": 0.0297,
+    "ci95": [
+     0.0,
+     0.0654
+    ]
+   },
+   "vs_momentum": {
+    "baseline_hit_rate": 0.4059,
+    "diff": -0.3663,
+    "ci95": [
+     -0.5862,
+     -0.1129
+    ]
+   }
+  }
+ },
+ "rank_correlation_first_vs_second_diff": {
+  "rho": -0.4493,
+  "ci95": [
+   -0.7296,
+   -0.0686
+  ]
+ },
+ "verdict": "앞 기간 1등의 성적은 뒤 기간에 유지되지 않았다",
+ "notes": [
+  "AI labels from video titles and descriptions; no transcripts.",
+  "Post-hoc and exploratory (protocol 17.17); one channel, no recommendation.",
+  "Boundary = lower median of scored publish months, from dates only; first half is m0 <= boundary. Selection uses first-half rows only.",
+  "Second-half fixed-direction baseline applies the first-half majority direction."
+ ]
+}

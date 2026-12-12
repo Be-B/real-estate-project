@@ -1,0 +1,10 @@
+check,rows_mine,rows_ref,rows_matched,max_abs_diff,worst_column,missing_mismatch,text_mismatch,match
+event_study,72,72,72,0.0,months,0.0,0.0,True
+event_study_intervals,1728,1728,1728,0.0,estimate,0.0,0.0,True
+lead_correlations,114,114,114,1.6653345369377348e-16,correlation,0.0,0.0,True
+granger_tests,72,72,72,0.0,n,0.0,0.0,True
+granger_sensitivity_excl_2026,72,72,72,0.0,n,0.0,0.0,True
+down_runs,14,14,14,0.0,months,0.0,0.0,True
+event_study_excl_2022,72,72,72,0.0,months,0.0,0.0,True
+event_study_vs_middle,36,36,36,0.0,top_n,0.0,0.0,True
+ax_sign_verdicts_vs_58,12,12,12,0.0,verdict,,,True

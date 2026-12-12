@@ -1,0 +1,13 @@
+check,value,n,ref_n,note
+articles_2014plus_same_ids_and_order,True,45548,45548.0,
+articles_2014plus_title_equal,True,45548,,
+articles_2014plus_excerpt_equal,True,45548,,
+articles_2014plus_ym_equal,True,45548,,
+articles_2014plus_provider_equal,True,45548,,
+articles_2014plus_rule_relevant_equal,True,45548,,
+articles_2014plus_rule_direction_equal,True,45548,,다른 건수 0
+rule_tone_index_2014plus_vs_seoul_news_monthly,True,155,,"최대 절대차 0.00e+00, 결측 달 일치 True"
+clean_2014plus_recleaned_with_full_corpus_lists,False,45548,,"제목 262건, 발췌문 0건이 달라진다(전체 기사로 코너·출처 목록을 다시 세어서). 2014년 이후는 기존 값을 쓴다"
+prefilter_2020plus_identical,True,24649,,2020-01 이후 다른 건수 0
+prefilter_2014_2019_identical,False,20899,,2014~2019 다른 건수 2 (달: ['2014-01']). 2013-12 기사와의 30일 중복이 새로 잡힌 것
+months_2007_01_to_2026_11_all_present,True,239,,

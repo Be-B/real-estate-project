@@ -60,10 +60,20 @@ node_modules/
 !/poc/out/youtube_predictive_3ch/
 !/poc/out/youtube_claims_2020/
 
+#    2007년 이후로 넓힌 견고성 분석의 집계 결과표(2026-12-12 점검 통과).
+!/poc/out/lag2007/
+!/poc/out/matched2007/
+!/poc/out/oos2007/
+!/poc/out/policy_rate2007/
+
 #    유튜브 주장 단위 표와 채널별 표는 발언자 이름(채널명), 영상 ID, 발언 인용이 들어 있어 보류한다.
 #    채널을 가리지 않은 합산 표(test_a, test_b 등)만 올린다.
 /poc/out/youtube_claims_2020/*
 /poc/out/lag2020/vector_check.csv
+/poc/out/lag2007/vector_check.csv
+/poc/out/lag2007/log73.txt
+/poc/out/policy_rate2007/log82.txt
+/poc/out/policy_rate2007/matched_pairs_by_gu_month.csv
 /poc/out/youtube_predictive*/channel_*.csv
 /poc/out/youtube_predictive*/claims_used.csv
 /poc/out/youtube_predictive*/duplicate_claims_dropped.csv

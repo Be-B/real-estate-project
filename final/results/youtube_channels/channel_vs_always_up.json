@@ -1,0 +1,1997 @@
+{
+ "channels_tested": 58,
+ "channels": [
+  {
+   "label": "채널 A",
+   "n": 325,
+   "share_up_calls": 0.6215,
+   "hit_rate": 0.5446,
+   "always_up": {
+    "baseline_hit_rate": 0.4862,
+    "diff": 0.0585,
+    "ci95": [
+     -0.1613,
+     0.3864
+    ],
+    "better": 71,
+    "worse": 52,
+    "p_better": 0.05210193320266297,
+    "p_worse": 0.9645491663124929,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.4862,
+    "diff": 0.0585,
+    "ci95": [
+     -0.1613,
+     0.3864
+    ],
+    "better": 71,
+    "worse": 52,
+    "p_better": 0.05210193320266297,
+    "p_worse": 0.9645491663124929,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 B",
+   "n": 290,
+   "share_up_calls": 0.0207,
+   "hit_rate": 0.5379,
+   "always_up": {
+    "baseline_hit_rate": 0.469,
+    "diff": 0.069,
+    "ci95": [
+     -0.5486,
+     0.5377
+    ],
+    "better": 152,
+    "worse": 132,
+    "p_better": 0.12975903453524812,
+    "p_worse": 0.8936768393921699,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.531,
+    "diff": 0.0069,
+    "ci95": [
+     -0.011,
+     0.0306
+    ],
+    "better": 4,
+    "worse": 2,
+    "p_better": 0.34375,
+    "p_worse": 0.890625,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 C",
+   "n": 193,
+   "share_up_calls": 0.5699,
+   "hit_rate": 0.5026,
+   "always_up": {
+    "baseline_hit_rate": 0.7979,
+    "diff": -0.2953,
+    "ci95": [
+     -0.5913,
+     0.0
+    ],
+    "better": 13,
+    "worse": 70,
+    "p_better": 0.9999999999880268,
+    "p_worse": 6.666596613149359e-11,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.7979,
+    "diff": -0.2953,
+    "ci95": [
+     -0.5913,
+     0.0
+    ],
+    "better": 13,
+    "worse": 70,
+    "p_better": 0.9999999999880268,
+    "p_worse": 6.666596613149359e-11,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0
+   }
+  },
+  {
+   "label": "채널 D",
+   "n": 164,
+   "share_up_calls": 0.0854,
+   "hit_rate": 0.0915,
+   "always_up": {
+    "baseline_hit_rate": 0.9939,
+    "diff": -0.9024,
+    "ci95": [
+     -0.9558,
+     -0.8018
+    ],
+    "better": 1,
+    "worse": 149,
+    "p_better": 1.0,
+    "p_worse": 1.0579803405652369e-43,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.0061,
+    "diff": 0.0854,
+    "ci95": [
+     0.0341,
+     0.1566
+    ],
+    "better": 14,
+    "worse": 0,
+    "p_better": 6.103515625e-05,
+    "p_worse": 1.0,
+    "holm_p_better": 0.0035,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 E",
+   "n": 163,
+   "share_up_calls": 0.0307,
+   "hit_rate": 0.3252,
+   "always_up": {
+    "baseline_hit_rate": 0.6687,
+    "diff": -0.3436,
+    "ci95": [
+     -0.8913,
+     0.4294
+    ],
+    "better": 51,
+    "worse": 107,
+    "p_better": 0.9999977172606513,
+    "p_worse": 4.94886162722085e-06,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0003
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.3313,
+    "diff": -0.0061,
+    "ci95": [
+     -0.0479,
+     0.026
+    ],
+    "better": 2,
+    "worse": 3,
+    "p_better": 0.8125,
+    "p_worse": 0.5,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 F",
+   "n": 147,
+   "share_up_calls": 0.7891,
+   "hit_rate": 0.8095,
+   "always_up": {
+    "baseline_hit_rate": 0.7755,
+    "diff": 0.034,
+    "ci95": [
+     -0.102,
+     0.2109
+    ],
+    "better": 18,
+    "worse": 13,
+    "p_better": 0.23656482994556427,
+    "p_worse": 0.8594792424701154,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.7755,
+    "diff": 0.034,
+    "ci95": [
+     -0.102,
+     0.2109
+    ],
+    "better": 18,
+    "worse": 13,
+    "p_better": 0.23656482994556427,
+    "p_worse": 0.8594792424701154,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 G",
+   "n": 139,
+   "share_up_calls": 0.7986,
+   "hit_rate": 0.7482,
+   "always_up": {
+    "baseline_hit_rate": 0.8633,
+    "diff": -0.1151,
+    "ci95": [
+     -0.2178,
+     0.0086
+    ],
+    "better": 6,
+    "worse": 22,
+    "p_better": 0.9995438829064369,
+    "p_worse": 0.0018595829606056213,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0948
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.8633,
+    "diff": -0.1151,
+    "ci95": [
+     -0.2178,
+     0.0086
+    ],
+    "better": 6,
+    "worse": 22,
+    "p_better": 0.9995438829064369,
+    "p_worse": 0.0018595829606056213,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.1041
+   }
+  },
+  {
+   "label": "채널 H",
+   "n": 127,
+   "share_up_calls": 0.0236,
+   "hit_rate": 0.2362,
+   "always_up": {
+    "baseline_hit_rate": 0.7874,
+    "diff": -0.5512,
+    "ci95": [
+     -0.9282,
+     0.6552
+    ],
+    "better": 27,
+    "worse": 97,
+    "p_better": 0.9999999999748835,
+    "p_worse": 9.272806442815813e-11,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.2126,
+    "diff": 0.0236,
+    "ci95": [
+     0.0,
+     0.0481
+    ],
+    "better": 3,
+    "worse": 0,
+    "p_better": 0.125,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 I",
+   "n": 111,
+   "share_up_calls": 0.7568,
+   "hit_rate": 0.7117,
+   "always_up": {
+    "baseline_hit_rate": 0.7568,
+    "diff": -0.045,
+    "ci95": [
+     -0.193,
+     0.1683
+    ],
+    "better": 11,
+    "worse": 16,
+    "p_better": 0.8761057183146477,
+    "p_worse": 0.22103416919708252,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.7568,
+    "diff": -0.045,
+    "ci95": [
+     -0.193,
+     0.1683
+    ],
+    "better": 11,
+    "worse": 16,
+    "p_better": 0.8761057183146477,
+    "p_worse": 0.22103416919708252,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 J",
+   "n": 92,
+   "share_up_calls": 0.0761,
+   "hit_rate": 0.6304,
+   "always_up": {
+    "baseline_hit_rate": 0.3804,
+    "diff": 0.25,
+    "ci95": [
+     -0.8149,
+     0.8016
+    ],
+    "better": 54,
+    "worse": 31,
+    "p_better": 0.008254411014267606,
+    "p_worse": 0.9955818970619528,
+    "holm_p_better": 0.4622,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.6196,
+    "diff": 0.0109,
+    "ci95": [
+     -0.0531,
+     0.1127
+    ],
+    "better": 4,
+    "worse": 3,
+    "p_better": 0.5,
+    "p_worse": 0.7734375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 K",
+   "n": 86,
+   "share_up_calls": 0.186,
+   "hit_rate": 0.4651,
+   "always_up": {
+    "baseline_hit_rate": 0.5349,
+    "diff": -0.0698,
+    "ci95": [
+     -0.5652,
+     0.4575
+    ],
+    "better": 32,
+    "worse": 38,
+    "p_better": 0.7985184624769601,
+    "p_worse": 0.2752062559112356,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.4651,
+    "diff": 0.0,
+    "ci95": [
+     -0.0909,
+     0.08
+    ],
+    "better": 8,
+    "worse": 8,
+    "p_better": 0.5981903076171875,
+    "p_worse": 0.5981903076171875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 L",
+   "n": 84,
+   "share_up_calls": 0.2024,
+   "hit_rate": 0.5476,
+   "always_up": {
+    "baseline_hit_rate": 0.6548,
+    "diff": -0.1071,
+    "ci95": [
+     -0.625,
+     0.375
+    ],
+    "better": 29,
+    "worse": 38,
+    "p_better": 0.8892256351775945,
+    "p_worse": 0.16421603134859494,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.3452,
+    "diff": 0.2024,
+    "ci95": [
+     0.0441,
+     0.4035
+    ],
+    "better": 17,
+    "worse": 0,
+    "p_better": 7.62939453125e-06,
+    "p_worse": 1.0,
+    "holm_p_better": 0.0004,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 M",
+   "n": 78,
+   "share_up_calls": 0.9231,
+   "hit_rate": 0.8846,
+   "always_up": {
+    "baseline_hit_rate": 0.9103,
+    "diff": -0.0256,
+    "ci95": [
+     -0.1014,
+     0.046
+    ],
+    "better": 2,
+    "worse": 4,
+    "p_better": 0.890625,
+    "p_worse": 0.34375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.9103,
+    "diff": -0.0256,
+    "ci95": [
+     -0.1014,
+     0.046
+    ],
+    "better": 2,
+    "worse": 4,
+    "p_better": 0.890625,
+    "p_worse": 0.34375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 N",
+   "n": 77,
+   "share_up_calls": 0.026,
+   "hit_rate": 0.3636,
+   "always_up": {
+    "baseline_hit_rate": 0.6623,
+    "diff": -0.2987,
+    "ci95": [
+     -0.9211,
+     0.3012
+    ],
+    "better": 26,
+    "worse": 49,
+    "p_better": 0.9973858784979929,
+    "p_worse": 0.005291058525852638,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.2487
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.3377,
+    "diff": 0.026,
+    "ci95": [
+     0.0,
+     0.0506
+    ],
+    "better": 2,
+    "worse": 0,
+    "p_better": 0.25,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 O",
+   "n": 72,
+   "share_up_calls": 0.1111,
+   "hit_rate": 0.4306,
+   "always_up": {
+    "baseline_hit_rate": 0.6806,
+    "diff": -0.25,
+    "ci95": [
+     -0.7381,
+     0.3374
+    ],
+    "better": 23,
+    "worse": 41,
+    "p_better": 0.9915709049778594,
+    "p_worse": 0.0163828795494116,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.7536
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.3194,
+    "diff": 0.1111,
+    "ci95": [
+     0.0263,
+     0.2273
+    ],
+    "better": 8,
+    "worse": 0,
+    "p_better": 0.00390625,
+    "p_worse": 1.0,
+    "holm_p_better": 0.2109,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 P",
+   "n": 72,
+   "share_up_calls": 0.9444,
+   "hit_rate": 0.6806,
+   "always_up": {
+    "baseline_hit_rate": 0.6528,
+    "diff": 0.0278,
+    "ci95": [
+     -0.0152,
+     0.1053
+    ],
+    "better": 3,
+    "worse": 1,
+    "p_better": 0.3125,
+    "p_worse": 0.9375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.6528,
+    "diff": 0.0278,
+    "ci95": [
+     -0.0152,
+     0.1053
+    ],
+    "better": 3,
+    "worse": 1,
+    "p_better": 0.3125,
+    "p_worse": 0.9375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 Q",
+   "n": 68,
+   "share_up_calls": 0.9853,
+   "hit_rate": 0.9118,
+   "always_up": {
+    "baseline_hit_rate": 0.9265,
+    "diff": -0.0147,
+    "ci95": [
+     -0.0476,
+     0.0
+    ],
+    "better": 0,
+    "worse": 1,
+    "p_better": 1.0,
+    "p_worse": 0.5,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.9265,
+    "diff": -0.0147,
+    "ci95": [
+     -0.0476,
+     0.0
+    ],
+    "better": 0,
+    "worse": 1,
+    "p_better": 1.0,
+    "p_worse": 0.5,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 R",
+   "n": 67,
+   "share_up_calls": 0.4179,
+   "hit_rate": 0.6119,
+   "always_up": {
+    "baseline_hit_rate": 0.5075,
+    "diff": 0.1045,
+    "ci95": [
+     -0.3208,
+     0.4321
+    ],
+    "better": 23,
+    "worse": 16,
+    "p_better": 0.1683918175949657,
+    "p_worse": 0.9002045665401965,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.4925,
+    "diff": 0.1194,
+    "ci95": [
+     -0.1265,
+     0.4423
+    ],
+    "better": 18,
+    "worse": 10,
+    "p_better": 0.09246667101979256,
+    "p_worse": 0.956420723348856,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 S",
+   "n": 64,
+   "share_up_calls": 0.2031,
+   "hit_rate": 0.6875,
+   "always_up": {
+    "baseline_hit_rate": 0.3906,
+    "diff": 0.2969,
+    "ci95": [
+     -0.3265,
+     0.7158
+    ],
+    "better": 35,
+    "worse": 16,
+    "p_better": 0.005486781449860256,
+    "p_worse": 0.9976993451441167,
+    "holm_p_better": 0.3127,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.6094,
+    "diff": 0.0781,
+    "ci95": [
+     -0.0649,
+     0.2453
+    ],
+    "better": 9,
+    "worse": 4,
+    "p_better": 0.1334228515625,
+    "p_worse": 0.953857421875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 T",
+   "n": 57,
+   "share_up_calls": 0.9474,
+   "hit_rate": 0.5965,
+   "always_up": {
+    "baseline_hit_rate": 0.5789,
+    "diff": 0.0175,
+    "ci95": [
+     -0.0441,
+     0.0833
+    ],
+    "better": 2,
+    "worse": 1,
+    "p_better": 0.5,
+    "p_worse": 0.875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.5789,
+    "diff": 0.0175,
+    "ci95": [
+     -0.0441,
+     0.0833
+    ],
+    "better": 2,
+    "worse": 1,
+    "p_better": 0.5,
+    "p_worse": 0.875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 U",
+   "n": 55,
+   "share_up_calls": 0.2182,
+   "hit_rate": 0.8545,
+   "always_up": {
+    "baseline_hit_rate": 0.1818,
+    "diff": 0.6727,
+    "ci95": [
+     0.05,
+     0.8551
+    ],
+    "better": 40,
+    "worse": 3,
+    "p_better": 1.5106706996448338e-09,
+    "p_worse": 0.9999999998923386,
+    "holm_p_better": 0.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.8182,
+    "diff": 0.0364,
+    "ci95": [
+     -0.09,
+     0.5
+    ],
+    "better": 7,
+    "worse": 5,
+    "p_better": 0.38720703125,
+    "p_worse": 0.80615234375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 V",
+   "n": 54,
+   "share_up_calls": 0.3519,
+   "hit_rate": 0.4815,
+   "always_up": {
+    "baseline_hit_rate": 0.7963,
+    "diff": -0.3148,
+    "ci95": [
+     -0.6232,
+     0.2632
+    ],
+    "better": 9,
+    "worse": 26,
+    "p_better": 0.9990608872612938,
+    "p_worse": 0.0029940602835267782,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.1497
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.2037,
+    "diff": 0.2778,
+    "ci95": [
+     0.04,
+     0.4348
+    ],
+    "better": 17,
+    "worse": 2,
+    "p_better": 0.0003643035888671875,
+    "p_worse": 0.9999618530273438,
+    "holm_p_better": 0.0204,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 W",
+   "n": 54,
+   "share_up_calls": 0.9815,
+   "hit_rate": 0.7407,
+   "always_up": {
+    "baseline_hit_rate": 0.7222,
+    "diff": 0.0185,
+    "ci95": [
+     0.0,
+     0.0645
+    ],
+    "better": 1,
+    "worse": 0,
+    "p_better": 0.5,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.7222,
+    "diff": 0.0185,
+    "ci95": [
+     0.0,
+     0.0645
+    ],
+    "better": 1,
+    "worse": 0,
+    "p_better": 0.5,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 X",
+   "n": 51,
+   "share_up_calls": 0.5882,
+   "hit_rate": 0.4314,
+   "always_up": {
+    "baseline_hit_rate": 0.6078,
+    "diff": -0.1765,
+    "ci95": [
+     -0.7084,
+     0.2188
+    ],
+    "better": 6,
+    "worse": 15,
+    "p_better": 0.9866981506347656,
+    "p_worse": 0.03917694091796875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.6078,
+    "diff": -0.1765,
+    "ci95": [
+     -0.7084,
+     0.2188
+    ],
+    "better": 6,
+    "worse": 15,
+    "p_better": 0.9866981506347656,
+    "p_worse": 0.03917694091796875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 Y",
+   "n": 50,
+   "share_up_calls": 0.52,
+   "hit_rate": 0.58,
+   "always_up": {
+    "baseline_hit_rate": 0.94,
+    "diff": -0.36,
+    "ci95": [
+     -0.6531,
+     -0.0908
+    ],
+    "better": 3,
+    "worse": 21,
+    "p_better": 0.9999820590019226,
+    "p_worse": 0.0001385807991027832,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0072
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.94,
+    "diff": -0.36,
+    "ci95": [
+     -0.6531,
+     -0.0908
+    ],
+    "better": 3,
+    "worse": 21,
+    "p_better": 0.9999820590019226,
+    "p_worse": 0.0001385807991027832,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0079
+   }
+  },
+  {
+   "label": "채널 Z",
+   "n": 50,
+   "share_up_calls": 0.68,
+   "hit_rate": 0.72,
+   "always_up": {
+    "baseline_hit_rate": 0.84,
+    "diff": -0.12,
+    "ci95": [
+     -0.2821,
+     0.2143
+    ],
+    "better": 5,
+    "worse": 11,
+    "p_better": 0.9615936279296875,
+    "p_worse": 0.1050567626953125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.84,
+    "diff": -0.12,
+    "ci95": [
+     -0.2821,
+     0.2143
+    ],
+    "better": 5,
+    "worse": 11,
+    "p_better": 0.9615936279296875,
+    "p_worse": 0.1050567626953125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 27",
+   "n": 49,
+   "share_up_calls": 0.3469,
+   "hit_rate": 0.551,
+   "always_up": {
+    "baseline_hit_rate": 0.6735,
+    "diff": -0.1224,
+    "ci95": [
+     -0.4324,
+     0.3
+    ],
+    "better": 13,
+    "worse": 19,
+    "p_better": 0.8923364251386374,
+    "p_worse": 0.18854279373772442,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.3265,
+    "diff": 0.2245,
+    "ci95": [
+     0.0,
+     0.4717
+    ],
+    "better": 14,
+    "worse": 3,
+    "p_better": 0.0063629150390625,
+    "p_worse": 0.9988250732421875,
+    "holm_p_better": 0.3372,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 28",
+   "n": 49,
+   "share_up_calls": 0.9184,
+   "hit_rate": 0.7959,
+   "always_up": {
+    "baseline_hit_rate": 0.8367,
+    "diff": -0.0408,
+    "ci95": [
+     -0.125,
+     0.0444
+    ],
+    "better": 1,
+    "worse": 3,
+    "p_better": 0.9375,
+    "p_worse": 0.3125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.8367,
+    "diff": -0.0408,
+    "ci95": [
+     -0.125,
+     0.0444
+    ],
+    "better": 1,
+    "worse": 3,
+    "p_better": 0.9375,
+    "p_worse": 0.3125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 29",
+   "n": 48,
+   "share_up_calls": 0.9583,
+   "hit_rate": 0.8958,
+   "always_up": {
+    "baseline_hit_rate": 0.9375,
+    "diff": -0.0417,
+    "ci95": [
+     -0.1143,
+     0.0
+    ],
+    "better": 0,
+    "worse": 2,
+    "p_better": 1.0,
+    "p_worse": 0.25,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.9375,
+    "diff": -0.0417,
+    "ci95": [
+     -0.1143,
+     0.0
+    ],
+    "better": 0,
+    "worse": 2,
+    "p_better": 1.0,
+    "p_worse": 0.25,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 30",
+   "n": 48,
+   "share_up_calls": 0.8125,
+   "hit_rate": 0.6667,
+   "always_up": {
+    "baseline_hit_rate": 0.7708,
+    "diff": -0.1042,
+    "ci95": [
+     -0.2,
+     0.0233
+    ],
+    "better": 2,
+    "worse": 7,
+    "p_better": 0.98046875,
+    "p_worse": 0.08984375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.7708,
+    "diff": -0.1042,
+    "ci95": [
+     -0.2,
+     0.0233
+    ],
+    "better": 2,
+    "worse": 7,
+    "p_better": 0.98046875,
+    "p_worse": 0.08984375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 31",
+   "n": 47,
+   "share_up_calls": 0.8298,
+   "hit_rate": 0.6809,
+   "always_up": {
+    "baseline_hit_rate": 0.766,
+    "diff": -0.0851,
+    "ci95": [
+     -0.2353,
+     0.0833
+    ],
+    "better": 2,
+    "worse": 6,
+    "p_better": 0.96484375,
+    "p_worse": 0.14453125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.766,
+    "diff": -0.0851,
+    "ci95": [
+     -0.2353,
+     0.0833
+    ],
+    "better": 2,
+    "worse": 6,
+    "p_better": 0.96484375,
+    "p_worse": 0.14453125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 32",
+   "n": 46,
+   "share_up_calls": 0.1304,
+   "hit_rate": 0.1304,
+   "always_up": {
+    "baseline_hit_rate": 1.0,
+    "diff": -0.8696,
+    "ci95": [
+     -0.9643,
+     -0.8286
+    ],
+    "better": 0,
+    "worse": 40,
+    "p_better": 1.0,
+    "p_worse": 9.094947017729282e-13,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.0,
+    "diff": 0.1304,
+    "ci95": [
+     0.0357,
+     0.1714
+    ],
+    "better": 6,
+    "worse": 0,
+    "p_better": 0.015625,
+    "p_worse": 1.0,
+    "holm_p_better": 0.8125,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 33",
+   "n": 38,
+   "share_up_calls": 0.6579,
+   "hit_rate": 0.6053,
+   "always_up": {
+    "baseline_hit_rate": 0.7368,
+    "diff": -0.1316,
+    "ci95": [
+     -0.4762,
+     0.087
+    ],
+    "better": 4,
+    "worse": 9,
+    "p_better": 0.953857421875,
+    "p_worse": 0.1334228515625,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.7368,
+    "diff": -0.1316,
+    "ci95": [
+     -0.4762,
+     0.087
+    ],
+    "better": 4,
+    "worse": 9,
+    "p_better": 0.953857421875,
+    "p_worse": 0.1334228515625,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 34",
+   "n": 37,
+   "share_up_calls": 0.3514,
+   "hit_rate": 0.4595,
+   "always_up": {
+    "baseline_hit_rate": 0.8378,
+    "diff": -0.3784,
+    "ci95": [
+     -0.7059,
+     0.0312
+    ],
+    "better": 5,
+    "worse": 19,
+    "p_better": 0.9992280602455139,
+    "p_worse": 0.003305375576019287,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.162
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.1622,
+    "diff": 0.2973,
+    "ci95": [
+     0.069,
+     0.4737
+    ],
+    "better": 12,
+    "worse": 1,
+    "p_better": 0.001708984375,
+    "p_worse": 0.9998779296875,
+    "holm_p_better": 0.094,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 35",
+   "n": 37,
+   "share_up_calls": 0.0,
+   "hit_rate": 0.4595,
+   "always_up": {
+    "baseline_hit_rate": 0.5405,
+    "diff": -0.0811,
+    "ci95": [
+     -0.9091,
+     0.8402
+    ],
+    "better": 17,
+    "worse": 20,
+    "p_better": 0.7443121092073852,
+    "p_worse": 0.3714146793645341,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.4595,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0,
+    "p_better": 1.0,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 36",
+   "n": 36,
+   "share_up_calls": 0.9444,
+   "hit_rate": 0.9444,
+   "always_up": {
+    "baseline_hit_rate": 1.0,
+    "diff": -0.0556,
+    "ci95": [
+     -0.1714,
+     0.0
+    ],
+    "better": 0,
+    "worse": 2,
+    "p_better": 1.0,
+    "p_worse": 0.25,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 1.0,
+    "diff": -0.0556,
+    "ci95": [
+     -0.1714,
+     0.0
+    ],
+    "better": 0,
+    "worse": 2,
+    "p_better": 1.0,
+    "p_worse": 0.25,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 37",
+   "n": 34,
+   "share_up_calls": 0.5882,
+   "hit_rate": 0.6176,
+   "always_up": {
+    "baseline_hit_rate": 0.7353,
+    "diff": -0.1176,
+    "ci95": [
+     -0.4348,
+     0.3572
+    ],
+    "better": 5,
+    "worse": 9,
+    "p_better": 0.91021728515625,
+    "p_worse": 0.21197509765625,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.7353,
+    "diff": -0.1176,
+    "ci95": [
+     -0.4348,
+     0.3572
+    ],
+    "better": 5,
+    "worse": 9,
+    "p_better": 0.91021728515625,
+    "p_worse": 0.21197509765625,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 38",
+   "n": 34,
+   "share_up_calls": 0.8235,
+   "hit_rate": 0.7647,
+   "always_up": {
+    "baseline_hit_rate": 0.8824,
+    "diff": -0.1176,
+    "ci95": [
+     -0.7002,
+     0.1667
+    ],
+    "better": 1,
+    "worse": 5,
+    "p_better": 0.984375,
+    "p_worse": 0.109375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.8824,
+    "diff": -0.1176,
+    "ci95": [
+     -0.7002,
+     0.1667
+    ],
+    "better": 1,
+    "worse": 5,
+    "p_better": 0.984375,
+    "p_worse": 0.109375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 39",
+   "n": 32,
+   "share_up_calls": 0.9688,
+   "hit_rate": 0.875,
+   "always_up": {
+    "baseline_hit_rate": 0.8438,
+    "diff": 0.0312,
+    "ci95": [
+     0.0,
+     0.16
+    ],
+    "better": 1,
+    "worse": 0,
+    "p_better": 0.5,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.8438,
+    "diff": 0.0312,
+    "ci95": [
+     0.0,
+     0.16
+    ],
+    "better": 1,
+    "worse": 0,
+    "p_better": 0.5,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 40",
+   "n": 30,
+   "share_up_calls": 0.9,
+   "hit_rate": 0.7667,
+   "always_up": {
+    "baseline_hit_rate": 0.8,
+    "diff": -0.0333,
+    "ci95": [
+     -0.2273,
+     0.1
+    ],
+    "better": 1,
+    "worse": 2,
+    "p_better": 0.875,
+    "p_worse": 0.5,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.8,
+    "diff": -0.0333,
+    "ci95": [
+     -0.2273,
+     0.1
+    ],
+    "better": 1,
+    "worse": 2,
+    "p_better": 0.875,
+    "p_worse": 0.5,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 41",
+   "n": 30,
+   "share_up_calls": 0.5,
+   "hit_rate": 0.5667,
+   "always_up": {
+    "baseline_hit_rate": 0.9333,
+    "diff": -0.3667,
+    "ci95": [
+     -0.5,
+     0.3083
+    ],
+    "better": 2,
+    "worse": 13,
+    "p_better": 0.99951171875,
+    "p_worse": 0.003692626953125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.1772
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.9333,
+    "diff": -0.3667,
+    "ci95": [
+     -0.5,
+     0.3083
+    ],
+    "better": 2,
+    "worse": 13,
+    "p_better": 0.99951171875,
+    "p_worse": 0.003692626953125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.2031
+   }
+  },
+  {
+   "label": "채널 42",
+   "n": 27,
+   "share_up_calls": 0.7407,
+   "hit_rate": 0.6667,
+   "always_up": {
+    "baseline_hit_rate": 0.6296,
+    "diff": 0.037,
+    "ci95": [
+     -0.1819,
+     0.3478
+    ],
+    "better": 4,
+    "worse": 3,
+    "p_better": 0.5,
+    "p_worse": 0.7734375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.6296,
+    "diff": 0.037,
+    "ci95": [
+     -0.1819,
+     0.3478
+    ],
+    "better": 4,
+    "worse": 3,
+    "p_better": 0.5,
+    "p_worse": 0.7734375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 43",
+   "n": 24,
+   "share_up_calls": 0.4583,
+   "hit_rate": 0.625,
+   "always_up": {
+    "baseline_hit_rate": 0.5,
+    "diff": 0.125,
+    "ci95": [
+     -0.2857,
+     0.5601
+    ],
+    "better": 8,
+    "worse": 5,
+    "p_better": 0.29052734375,
+    "p_worse": 0.8665771484375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.5,
+    "diff": 0.125,
+    "ci95": [
+     -0.3478,
+     0.4545
+    ],
+    "better": 7,
+    "worse": 4,
+    "p_better": 0.2744140625,
+    "p_worse": 0.88671875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 44",
+   "n": 23,
+   "share_up_calls": 0.0,
+   "hit_rate": 0.0435,
+   "always_up": {
+    "baseline_hit_rate": 0.9565,
+    "diff": -0.913,
+    "ci95": [
+     -1.0,
+     -0.6667
+    ],
+    "better": 1,
+    "worse": 22,
+    "p_better": 0.9999998807907104,
+    "p_worse": 2.86102294921875e-06,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 0.0002
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.0435,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0,
+    "p_better": 1.0,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 45",
+   "n": 22,
+   "share_up_calls": 0.8636,
+   "hit_rate": 0.7273,
+   "always_up": {
+    "baseline_hit_rate": 0.8636,
+    "diff": -0.1364,
+    "ci95": [
+     -0.2353,
+     0.0
+    ],
+    "better": 0,
+    "worse": 3,
+    "p_better": 1.0,
+    "p_worse": 0.125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.8636,
+    "diff": -0.1364,
+    "ci95": [
+     -0.2353,
+     0.0
+    ],
+    "better": 0,
+    "worse": 3,
+    "p_better": 1.0,
+    "p_worse": 0.125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 46",
+   "n": 21,
+   "share_up_calls": 0.8095,
+   "hit_rate": 0.8095,
+   "always_up": {
+    "baseline_hit_rate": 0.9048,
+    "diff": -0.0952,
+    "ci95": [
+     -0.2857,
+     0.1429
+    ],
+    "better": 1,
+    "worse": 3,
+    "p_better": 0.9375,
+    "p_worse": 0.3125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.9048,
+    "diff": -0.0952,
+    "ci95": [
+     -0.2857,
+     0.1429
+    ],
+    "better": 1,
+    "worse": 3,
+    "p_better": 0.9375,
+    "p_worse": 0.3125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 47",
+   "n": 20,
+   "share_up_calls": 0.25,
+   "hit_rate": 0.7,
+   "always_up": {
+    "baseline_hit_rate": 0.55,
+    "diff": 0.15,
+    "ci95": [
+     -0.7273,
+     0.6875
+    ],
+    "better": 9,
+    "worse": 6,
+    "p_better": 0.303619384765625,
+    "p_worse": 0.84912109375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.45,
+    "diff": 0.25,
+    "ci95": [
+     0.0,
+     0.6364
+    ],
+    "better": 5,
+    "worse": 0,
+    "p_better": 0.03125,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 48",
+   "n": 19,
+   "share_up_calls": 0.7368,
+   "hit_rate": 0.5263,
+   "always_up": {
+    "baseline_hit_rate": 0.6842,
+    "diff": -0.1579,
+    "ci95": [
+     -0.4375,
+     0.0769
+    ],
+    "better": 1,
+    "worse": 4,
+    "p_better": 0.96875,
+    "p_worse": 0.1875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.6842,
+    "diff": -0.1579,
+    "ci95": [
+     -0.4375,
+     0.0769
+    ],
+    "better": 1,
+    "worse": 4,
+    "p_better": 0.96875,
+    "p_worse": 0.1875,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 49",
+   "n": 19,
+   "share_up_calls": 0.8421,
+   "hit_rate": 0.7895,
+   "always_up": {
+    "baseline_hit_rate": 0.9474,
+    "diff": -0.1579,
+    "ci95": [
+     -0.3846,
+     0.0
+    ],
+    "better": 0,
+    "worse": 3,
+    "p_better": 1.0,
+    "p_worse": 0.125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.9474,
+    "diff": -0.1579,
+    "ci95": [
+     -0.3846,
+     0.0
+    ],
+    "better": 0,
+    "worse": 3,
+    "p_better": 1.0,
+    "p_worse": 0.125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 50",
+   "n": 18,
+   "share_up_calls": 0.0,
+   "hit_rate": 0.2778,
+   "always_up": {
+    "baseline_hit_rate": 0.7222,
+    "diff": -0.4444,
+    "ci95": [
+     -1.0,
+     -0.0667
+    ],
+    "better": 5,
+    "worse": 13,
+    "p_better": 0.98455810546875,
+    "p_worse": 0.048126220703125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.2778,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0,
+    "p_better": 1.0,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 51",
+   "n": 18,
+   "share_up_calls": 0.7778,
+   "hit_rate": 0.6667,
+   "always_up": {
+    "baseline_hit_rate": 0.7778,
+    "diff": -0.1111,
+    "ci95": [
+     -0.5,
+     0.0
+    ],
+    "better": 1,
+    "worse": 3,
+    "p_better": 0.9375,
+    "p_worse": 0.3125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.7778,
+    "diff": -0.1111,
+    "ci95": [
+     -0.5,
+     0.0
+    ],
+    "better": 1,
+    "worse": 3,
+    "p_better": 0.9375,
+    "p_worse": 0.3125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 52",
+   "n": 17,
+   "share_up_calls": 1.0,
+   "hit_rate": 1.0,
+   "always_up": {
+    "baseline_hit_rate": 1.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0,
+    "p_better": 1.0,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 1.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0,
+    "p_better": 1.0,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 53",
+   "n": 14,
+   "share_up_calls": 0.7857,
+   "hit_rate": 0.7857,
+   "always_up": {
+    "baseline_hit_rate": 0.5714,
+    "diff": 0.2143,
+    "ci95": [
+     0.0,
+     0.6154
+    ],
+    "better": 3,
+    "worse": 0,
+    "p_better": 0.125,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.5714,
+    "diff": 0.2143,
+    "ci95": [
+     0.0,
+     0.6154
+    ],
+    "better": 3,
+    "worse": 0,
+    "p_better": 0.125,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 54",
+   "n": 14,
+   "share_up_calls": 0.9286,
+   "hit_rate": 0.6429,
+   "always_up": {
+    "baseline_hit_rate": 0.5714,
+    "diff": 0.0714,
+    "ci95": [
+     0.0,
+     0.25
+    ],
+    "better": 1,
+    "worse": 0,
+    "p_better": 0.5,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.5714,
+    "diff": 0.0714,
+    "ci95": [
+     0.0,
+     0.25
+    ],
+    "better": 1,
+    "worse": 0,
+    "p_better": 0.5,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 55",
+   "n": 10,
+   "share_up_calls": 0.8,
+   "hit_rate": 0.4,
+   "always_up": {
+    "baseline_hit_rate": 0.2,
+    "diff": 0.2,
+    "ci95": [
+     0.0,
+     0.6667
+    ],
+    "better": 2,
+    "worse": 0,
+    "p_better": 0.25,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.2,
+    "diff": 0.2,
+    "ci95": [
+     0.0,
+     0.6667
+    ],
+    "better": 2,
+    "worse": 0,
+    "p_better": 0.25,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 56",
+   "n": 10,
+   "share_up_calls": 1.0,
+   "hit_rate": 1.0,
+   "always_up": {
+    "baseline_hit_rate": 1.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0,
+    "p_better": 1.0,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 1.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0,
+    "p_better": 1.0,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 57",
+   "n": 10,
+   "share_up_calls": 0.4,
+   "hit_rate": 0.6,
+   "always_up": {
+    "baseline_hit_rate": 0.8,
+    "diff": -0.2,
+    "ci95": [
+     -1.0,
+     0.4286
+    ],
+    "better": 2,
+    "worse": 4,
+    "p_better": 0.890625,
+    "p_worse": 0.34375,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.2,
+    "diff": 0.4,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "better": 4,
+    "worse": 0,
+    "p_better": 0.0625,
+    "p_worse": 1.0,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  },
+  {
+   "label": "채널 58",
+   "n": 10,
+   "share_up_calls": 0.6,
+   "hit_rate": 0.7,
+   "always_up": {
+    "baseline_hit_rate": 0.9,
+    "diff": -0.2,
+    "ci95": [
+     -1.0,
+     0.2
+    ],
+    "better": 1,
+    "worse": 3,
+    "p_better": 0.9375,
+    "p_worse": 0.3125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   },
+   "fixed_direction": {
+    "baseline_hit_rate": 0.9,
+    "diff": -0.2,
+    "ci95": [
+     -1.0,
+     0.2
+    ],
+    "better": 1,
+    "worse": 3,
+    "p_better": 0.9375,
+    "p_worse": 0.3125,
+    "holm_p_better": 1.0,
+    "holm_p_worse": 1.0
+   }
+  }
+ ],
+ "summary": {
+  "always_up": {
+   "ci_lower_above_0": 1,
+   "holm_better": 1,
+   "ci_upper_below_0": 5,
+   "holm_worse": 7
+  },
+  "fixed_direction": {
+   "ci_lower_above_0": 6,
+   "holm_better": 3,
+   "ci_upper_below_0": 1,
+   "holm_worse": 2
+  }
+ },
+ "notes": [
+  "AI labels from video titles and descriptions; no transcripts.",
+  "Post-hoc and exploratory (protocol 17.16); not a confirmatory test.",
+  "Always-up and fixed-direction baselines use the realized direction only; no forecasts are recommended and no channel is recommended.",
+  "p-values: one-sided exact McNemar on paired hits (channel better), Holm over all tested channels; 'worse' uses the opposite side, Holm separately."
+ ]
+}

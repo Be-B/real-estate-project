@@ -1,0 +1,17 @@
+check,price,k,max_abs_diff,month_keys_match,valid_mask_match,match,review_up,got_up,review_down,got_down,review_diff,got_diff,review_balanced,got_balanced,review_bal_lo,got_bal_lo,review_bal_hi,got_bal_hi,got_diff_lo,got_diff_hi,review_diff_lo,review_diff_hi,used_cells,possible_cells,min_districts,max_districts,coverage_match
+A_vs_lag2020_event_months,A,1.0,2.6645352591003757e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,2.0,5.329070518200751e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,3.0,5.329070518200751e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,4.0,3.552713678800501e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,5.0,7.105427357601002e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,6.0,7.105427357601002e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,7.0,5.329070518200751e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,8.0,1.0658141036401503e-14,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,9.0,7.105427357601002e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,10.0,7.105427357601002e-15,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,11.0,1.4210854715202004e-14,True,True,True,,,,,,,,,,,,,,,,,,,,,
+A_vs_lag2020_event_months,A,12.0,1.4210854715202004e-14,True,True,True,,,,,,,,,,,,,,,,,,,,,
+review_table_k4,A,,,,,True,2.42,2.42,5.66,5.66,-3.24,-3.24,0.328,0.328,0.197,0.197,0.426,0.426,-7.32,-0.86,-7.32,-0.86,1721.0,1725.0,24.0,25.0,True
+review_table_k4,B,,,,,True,2.55,2.55,4.63,4.63,-2.08,-2.08,0.393,0.393,0.264,0.264,0.518,0.518,-5.85,-0.0,,,1475.0,1725.0,3.0,25.0,True
+review_table_k4,C,,,,,True,3.39,3.39,0.83,0.83,2.56,2.56,0.547,0.547,0.389,0.389,0.657,0.657,-1.88,4.96,-1.88,4.96,1475.0,1725.0,3.0,25.0,True
+B_C_same_district_months_all_k,,,,,,True,,,,,,,,,,,,,,,,,,,,,

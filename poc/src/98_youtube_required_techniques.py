@@ -65,8 +65,8 @@ def r1(v, k=1):
     return None if v is None or pd.isna(v) else round(float(v), k)
 
 
-def boot_diff(rows, stat, rng, L=3):
-    lo, hi, _ = m66.block_boot(rows, stat, L, rng)
+def boot_diff(rows, stat, rng, L=None):
+    lo, hi, _ = m66.block_boot(rows, stat, max(H, 3) if L is None else L, rng)
     return (None, None) if pd.isna(lo) else (lo, hi)
 
 
@@ -122,7 +122,7 @@ def part1(cells, claims, months, order, past, d, rng):
         if len(dn) and len(up):
             row['차이_pp'] = r1(100 * (dn.miss.mean() - up.miss.mean()))
             per = sub.assign(a=sub.miss * sub.down, b=sub.down, c=sub.miss * (1 - sub.down), e=1 - sub.down).groupby('ym')[['a', 'b', 'c', 'e']].sum()
-            lo, hi = boot_diff({m: per.loc[m].to_numpy(float) for m in per.index}, lambda s: s[0] / s[1] - s[2] / s[3] if s[1] > 0 and s[3] > 0 else np.nan, rng)
+            lo, hi = boot_diff({m: per.loc[m].to_numpy(float) for m in per.index}, lambda s: s[0] / s[1] - s[2] / s[3] if s[1] > 0 and s[3] > 0 else np.nan, rng, 3)
             row.update(lo=r1(100 * lo) if lo is not None else None, hi=r1(100 * hi) if hi is not None else None)
             tab = pd.crosstab(sub.down, sub.miss)
             row['카이제곱_p'] = round(chi2_contingency(tab)[1], 4) if tab.shape == (2, 2) and tab.to_numpy().min() >= 1 else None
@@ -159,7 +159,7 @@ def month_table(cells, months, past, fut):
     for name in ('부동산원 지수', 'KB 지수'):
         m[f'{name} 직전3개월'] = m.ym.map(past[name])
     for name in MEASURES:
-        m[f'{name} 이후3개월'] = m.ym.map(fut[name]) if name in fut.columns else np.nan
+        m[f'{name} 이후변화율'] = m.ym.map(fut[name]) if name in fut.columns else np.nan
     return m, w
 
 
@@ -170,13 +170,13 @@ def part2(cells, months, order, past, fut):
     # 목표 변수 분포
     tgt = []
     for name in MEASURES:
-        v = m[f'{name} 이후3개월'].dropna()
+        v = m[f'{name} 이후변화율'].dropna()
         tgt.append(dict(가격기준=name, 달=len(v), 평균=r1(v.mean(), 2), 중앙값=r1(v.median(), 2), 표준편차=r1(v.std(), 2), 최소=r1(v.min(), 2), 최대=r1(v.max(), 2),
                         오른달_pct=r1(100 * (v > 0).mean()), 보합_1pct이내_pct=r1(100 * (v.abs() < 1).mean())))
     tgt = pd.DataFrame(tgt)
     fig, axes = plt.subplots(1, 4, figsize=(13, 3.0), sharey=True)
     for ax, name in zip(axes, MEASURES):
-        v = m[f'{name} 이후3개월'].dropna()
+        v = m[f'{name} 이후변화율'].dropna()
         ax.hist(v, bins=np.arange(-14, 15, 1), color=BLUE, edgecolor='white', linewidth=1.2)
         ax.axvline(0, color=AXIS, linewidth=1)
         ax.set_title(name)
@@ -195,8 +195,8 @@ def part2(cells, months, order, past, fut):
     a1.axhline(0, color=AXIS, linewidth=1)
     a1.set_ylabel('월 평균 점수 (-2 ~ +2)')
     a1.set_title('유튜브 채널들의 월 평균 점수 (채널 3곳 이상인 달)')
-    a2.plot(x, mm['부동산원 지수 이후3개월'], color=BLUE, linewidth=2, label='부동산원 지수')
-    a2.plot(x, mm['KB 지수 이후3개월'], color=ORANGE, linewidth=2, label='KB 지수')
+    a2.plot(x, mm['부동산원 지수 이후변화율'], color=BLUE, linewidth=2, label='부동산원 지수')
+    a2.plot(x, mm['KB 지수 이후변화율'], color=ORANGE, linewidth=2, label='KB 지수')
     a2.axhline(0, color=AXIS, linewidth=1)
     a2.set_ylabel('이후 3개월 변화율(%)')
     a2.set_title('그 달에서 3개월 뒤까지 서울 아파트 매매지수 변화율')
@@ -264,7 +264,7 @@ def part2(cells, months, order, past, fut):
     # 구간별 채널 평균 점수
     ph = cells.assign(phase=cells.ym.map(m90.phase)).pivot_table(index='channel', columns='phase', values='score', aggfunc='mean').round(2).reindex(ordm).reset_index().rename(columns={'channel': '채널'})
     # 주요 변수 관계(순위 상관)
-    cols = ['월평균점수', '의견갈림', '상승전망비율', 'KB 지수 직전3개월', '부동산원 지수 이후3개월', 'KB 지수 이후3개월', '같은 단지·면적 짝 이후3개월', '구 중위가 평균 이후3개월']
+    cols = ['월평균점수', '의견갈림', '상승전망비율', 'KB 지수 직전3개월', '부동산원 지수 이후변화율', 'KB 지수 이후변화율', '같은 단지·면적 짝 이후변화율', '구 중위가 평균 이후변화율']
     corr = mm[cols].corr(method='spearman').round(2).reset_index().rename(columns={'index': '변수'})
     return dict(target=tgt, dist=dist_tab, phase=ph, corr=corr, month=m, wide=w)
 
@@ -280,7 +280,7 @@ def part4(d):
         names = ['월 평균 점수'] + [f'직전 추세: {mname if f == "own" else f}' for f in feats]
         X = g[['score'] + feats].to_numpy(float)
         Xc = sm.add_constant(X)
-        fit = sm.OLS(g.actual.to_numpy(float), Xc).fit(cov_type='HAC', cov_kwds={'maxlags': 3})
+        fit = sm.OLS(g.actual.to_numpy(float), Xc).fit(cov_type='HAC', cov_kwds={'maxlags': max(H, 3)})
         ci = fit.conf_int()
         for i, nm in enumerate(names, start=1):
             coef_rows.append(dict(가격기준=mname, 모델='선형회귀', 변수=nm, 계수=round(fit.params[i], 3), lo=round(ci[i][0], 3), hi=round(ci[i][1], 3), p=round(fit.pvalues[i], 4),
@@ -424,7 +424,7 @@ def part6(cells, months, order, past, fut, futdir):
     for name in ('부동산원 지수', 'KB 지수', '같은 단지·면적 짝', '구 중위가 평균'):
         f = fut[name].reindex(w.index) if name in fut.columns else pd.Series(index=w.index, dtype=float)
         k = f.notna()
-        rel.append(dict(비교=f'1축 점수 대 {name} 이후 3개월 변화율', 순위상관=round(spearmanr(pc1[k], f[k])[0], 2), 달=int(k.sum())))
+        rel.append(dict(비교=f'1축 점수 대 {name} 이후 변화율', 순위상관=round(spearmanr(pc1[k], f[k])[0], 2), 달=int(k.sum())))
     rel = pd.DataFrame(rel)
 
     # 달의 군집
@@ -443,7 +443,7 @@ def part6(cells, months, order, past, fut, futdir):
         row = dict(군집=None, 달=len(ms), 월평균점수=round(raw_mean[lab == c].mean(), 2), 직전3개월_KB=round(past['KB 지수'].reindex(ms).mean(), 2))
         for name in ('부동산원 지수', 'KB 지수'):
             f = fut[name].reindex(ms).dropna()
-            row[f'{name}_이후3개월_평균'] = round(f.mean(), 2) if len(f) else None
+            row[f'{name}_이후변화율_평균'] = round(f.mean(), 2) if len(f) else None
             row[f'{name}_이후_오른달_pct'] = r1(100 * (f > 0).mean()) if len(f) else None
         ph = pd.Series([m90.phase(m) for m in ms]).value_counts()
         row['많이 속한 구간'] = ', '.join(f'{k} {v}개월' for k, v in ph.head(2).items())
@@ -546,9 +546,9 @@ def write_html(P, n_ch, n_cell):
           + img('그림2_월평균점수와_지수.png', '그림 2. 월 평균 점수(위)와 이후 3개월 지수 변화율(아래)') + img('그림3_채널별_월별_점수.png', '그림 3. 채널 × 월 전망 점수')
           + img('그림4_채널별_점수분포.png', '그림 4. 채널별 전망 점수 분포') + '<h3>채널별 점수 분포(달 수)</h3>' + table_html(p2['dist'])
           + '<h3>시장 구간별 채널 평균 점수</h3>' + table_html(p2['phase']) + '<h3>주요 변수의 순위 상관(월 단위)</h3>' + table_html(p2['corr']))
-    block(4, '<h3>계수와 오즈비</h3>' + table_html(p4['coef']) + '<h3>잔차 진단(선형회귀)</h3>' + table_html(p4['diag']))
+    block(4, '<h3>계수와 오즈비</h3>' + table_html(p4['coef'], 200) + '<h3>잔차 진단(선형회귀)</h3>' + table_html(p4['diag']))
     block(5, f'<p>입력으로 쓴 채널({len(p5["chans"])}곳, 점수 있는 달 {MIN_CH_MONTHS}개월 이상): {html.escape(", ".join(p5["chans"]))}</p><h3>모델 비교(순차 검증, 3개월 뒤 방향)</h3>' + table_html(p5['res'])
-          + img('그림5_순열중요도.png', '그림 5. 순열 중요도(KB 지수 기준)') + '<h3>순열 중요도</h3>' + table_html(p5['imp'], 200))
+          + img('그림5_순열중요도.png', '그림 5. 순열 중요도(KB 지수 기준)') + '<h3>순열 중요도</h3>' + table_html(p5['imp'], 400))
     block(6, '<h3>PCA: 축마다 설명한 변동</h3>' + table_html(p6['var']) + '<h3>채널별 적재값(그 축에 얼마나 실렸는가)</h3>' + table_html(p6['load'])
           + '<h3>채널끼리의 순위 상관(겹치는 달 12개월 이상)</h3>' + table_html(p6['chcorr']) + '<h3>1축 점수와 다른 값의 관계</h3>' + table_html(p6['rel']) + '<h3>달의 군집: 군집 수 고르기</h3>' + table_html(p6['sil'])
           + f'<h3>달의 군집 프로파일 (K = {p6["K"]})</h3>' + table_html(p6['prof']) + '<h3>채널의 군집: 군집 수 고르기</h3>' + table_html(p6['csil'])
@@ -563,18 +563,34 @@ table{{border-collapse:collapse;font-size:12.5px;margin:6px 0 4px;display:block;
 th{{background:#f3f3f3;color:#333}} td:first-child,th:first-child{{text-align:left}} figure{{margin:14px 0}} img{{max-width:100%;height:auto}} figcaption{{font-size:12.5px;color:#666}}
 </style></head><body><main>
 <h1>유튜브 월별 대표 점수로 본 필수 기법 ①②④⑤⑥</h1>
-<p>채널 {n_ch}곳, 점수 있는 채널·월 {n_cell}칸 기준. 작성 {pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")}. 기한은 3개월.</p>
+<p>채널 {n_ch}곳, 점수 있는 채널·월 {n_cell}칸 기준. 작성 {pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")}. 기한(h)은 1·3·6개월이고 그림은 3개월 기준이다.</p>
 <p class="note">결과를 본 뒤 추가한 사후 분석이다. 점수는 AI가 매겼다(월 1편의 대표 영상). 모든 결과는 상관관계이며 인과가 아니다. ③ 통계적 추론은 채널별_분석.xlsx와 가설검정.xlsx에 있다.</p>
 {"".join(sec)}
 </main></body></html>'''
     (YT / '필수기법_유튜브.html').write_text(page, encoding='utf-8')
 
 
-def main():
+HDEP = {1: ['sens'], 2: ['target', 'corr'], 4: ['coef', 'diag'], 5: ['res', 'imp'], 6: ['rel', 'prof']}     # 기한에 따라 달라지는 표
+
+
+def run_all(h):
+    global H
+    H = h
     rng = np.random.default_rng(SEED)
     d, cells, claims, months, order, past, fut, futdir = load()
     P = {1: part1(cells, claims, months, order, past, d, rng), 2: part2(cells, months, order, past, fut), 4: part4(d),
          5: part5(d, cells, months, rng), 6: part6(cells, months, order, past, fut, futdir)}
+    return P, cells
+
+
+def main():
+    # [2026-12-13 사용자 지시] 1·3·6개월을 모두 본다. 그림은 3개월 기준으로 남긴다(3개월을 마지막에 돌린다).
+    runs = {h: run_all(h) for h in (1, 6, 3)}
+    P, cells = runs[3]
+    for k, names in HDEP.items():
+        for n in names:
+            P[k][n] = pd.concat([runs[h][0][k][n].assign(h=h) for h in (1, 3, 6)], ignore_index=True)
+            P[k][n] = P[k][n][['h'] + [c for c in P[k][n].columns if c != 'h']]
     sheets = [('①빈 달 종류', P[1]['stat']), ('①연도별 빈 달', P[1]['year']), ('①결측과 시장', P[1]['mech']), ('①이상치', P[1]['out']), ('①이상치 민감도', P[1]['sens']), ('①파생 변수', P[1]['derived']),
               ('②목표 변수', P[2]['target']), ('②채널별 분포', P[2]['dist']), ('②구간별 점수', P[2]['phase']), ('②변수 상관', P[2]['corr']), ('②월별 표', P[2]['month']),
               ('④계수·오즈비', P[4]['coef']), ('④잔차 진단', P[4]['diag']), ('⑤모델 비교', P[5]['res']), ('⑤순열 중요도', P[5]['imp']),

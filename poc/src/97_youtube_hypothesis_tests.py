@@ -31,18 +31,18 @@ _s = importlib.util.spec_from_file_location('m96', POC / 'src/96_youtube_model_v
 m96 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(m96)
 m95, m90, m66 = m96.m95, m96.m90, m96.m66
-H, LAGS, MIN_N = 3, 3, 20
+HORIZONS, MIN_N = (1, 3, 6), 20      # [2026-12-13 사용자 지시] 1·3·6개월을 모두 본다. HAC 시차는 max(h, 3)
 
 
-def ols(y, X, groups=None):
+def ols(y, X, groups=None, lags=3):
     X = sm.add_constant(X, has_constant='add')
     model = sm.OLS(y, X)
     if groups is not None:
         return model.fit(cov_type='cluster', cov_kwds={'groups': groups})
-    return model.fit(cov_type='HAC', cov_kwds={'maxlags': LAGS})
+    return model.fit(cov_type='HAC', cov_kwds={'maxlags': lags})
 
 
-def tests(x, feats, pooled=False):
+def tests(x, feats, pooled=False, lags=3):
     x = x.sort_values('ym')
     out = dict(달=x.ym.nunique(), 셀=len(x))
     g = pd.factorize(x.ym)[0] if pooled else None
@@ -53,11 +53,11 @@ def tests(x, feats, pooled=False):
     out.update(방향_셀=len(d), 상승전망=int(up.sum()), 하락전망=int((1 - up).sum()),
                상승전망뒤_오른비율=round(100 * y[up == 1].mean(), 1) if up.sum() else None, 하락전망뒤_오른비율=round(100 * y[up == 0].mean(), 1) if (1 - up).sum() else None)
     if len(d) >= MIN_N and up.nunique() == 2 and y.nunique() == 2:
-        r = ols(y.to_numpy(), up.to_numpy(), pd.factorize(d.ym)[0] if pooled else None)
+        r = ols(y.to_numpy(), up.to_numpy(), pd.factorize(d.ym)[0] if pooled else None, lags)
         out.update(방향_차이_pp=round(100 * r.params[1], 1), 방향_p=float(r.pvalues[1]))
     # 검정 2: 추세 이상의 정보
     if len(x) >= MIN_N and x.score.nunique() > 1:
-        r = ols(x.actual.to_numpy(float), x[['score'] + feats].to_numpy(float), g)
+        r = ols(x.actual.to_numpy(float), x[['score'] + feats].to_numpy(float), g, lags)
         out.update(점수계수=round(float(r.params[1]), 3), 점수_p=float(r.pvalues[1]))
     return out
 
@@ -66,20 +66,22 @@ def main():
     d, cells = m95.all_rows()
     order = [c for c in m90.CH_ORDER if c in set(cells.channel)]
     res = []
-    for measure in m95.MEASURES:
-        x, feats = m96.frame(d, measure, H)
-        g = x.groupby('ym').agg(score=('score', 'mean'), n=('score', 'size'), actual=('actual', 'first'), actual_dir=('actual_dir', 'first'),
-                                **{f: (f, 'first') for f in feats}).reset_index()
-        g = g[g.n >= 3]
-        for ch in order:
-            res.append(dict(가격기준=measure, 대상=ch, 묶음='채널', **tests(x[x.channel == ch], feats)))
-        res.append(dict(가격기준=measure, 대상='(월 평균 점수)', 묶음='합산', **tests(g, feats)))
-        res.append(dict(가격기준=measure, 대상='(전 채널 합침)', 묶음='합산', **tests(x, feats, pooled=True)))
+    for H in HORIZONS:
+        lags = max(H, 3)
+        for measure in m95.MEASURES:
+            x, feats = m96.frame(d, measure, H)
+            g = x.groupby('ym').agg(score=('score', 'mean'), n=('score', 'size'), actual=('actual', 'first'), actual_dir=('actual_dir', 'first'),
+                                    **{f: (f, 'first') for f in feats}).reset_index()
+            g = g[g.n >= 3]
+            for ch in order:
+                res.append(dict(h=H, 가격기준=measure, 대상=ch, 묶음='채널', **tests(x[x.channel == ch], feats, lags=lags)))
+            res.append(dict(h=H, 가격기준=measure, 대상='(월 평균 점수)', 묶음='합산', **tests(g, feats, lags=lags)))
+            res.append(dict(h=H, 가격기준=measure, 대상='(전 채널 합침)', 묶음='합산', **tests(x, feats, pooled=True, lags=lags)))
     res = pd.DataFrame(res)
     for col in ('방향_p', '점수_p'):
         res[col.replace('_p', '_p_Holm')] = np.nan
-        for measure in m95.MEASURES:
-            k = (res.가격기준 == measure) & (res.묶음 == '채널') & res[col].notna()
+        for H, measure in [(h, m) for h in HORIZONS for m in m95.MEASURES]:
+            k = (res.h == H) & (res.가격기준 == measure) & (res.묶음 == '채널') & res[col].notna()
             if k.sum():
                 res.loc[k, col.replace('_p', '_p_Holm')] = multipletests(res.loc[k, col], method='holm')[1]
     for col in ('방향_p', '점수_p', '방향_p_Holm', '점수_p_Holm'):
@@ -94,7 +96,7 @@ def main():
                                  'p가 작으면 "관련이 없다"는 가설을 버린다는 뜻이다. p가 크다고 "관련이 없다"가 증명되는 것은 아니다.',
                                  '채널당 수십 개월뿐이고 내린 달이 적다. 20셀 미만이거나 전망이 한쪽뿐이면 검정하지 않았다. 채점은 AI가 했다. 상관관계이며 인과가 아니다.']})
     with pd.ExcelWriter(YT / '가설검정.xlsx', engine='openpyxl') as xw:
-        res.to_excel(xw, sheet_name='가설검정(3개월)', index=False)
+        res.to_excel(xw, sheet_name='가설검정(1·3·6개월)', index=False)
         guide.to_excel(xw, sheet_name='읽는 법', index=False)
         for ws in xw.book.worksheets:
             ws.freeze_panes = 'C2'

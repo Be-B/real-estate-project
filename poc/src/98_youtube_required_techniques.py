@@ -563,7 +563,7 @@ table{{border-collapse:collapse;font-size:12.5px;margin:6px 0 4px;display:block;
 th{{background:#f3f3f3;color:#333}} td:first-child,th:first-child{{text-align:left}} figure{{margin:14px 0}} img{{max-width:100%;height:auto}} figcaption{{font-size:12.5px;color:#666}}
 </style></head><body><main>
 <h1>유튜브 월별 대표 점수로 본 필수 기법 ①②④⑤⑥</h1>
-<p>채널 {n_ch}곳, 점수 있는 채널·월 {n_cell}칸 기준. 작성 {pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")}. 기한(h)은 1·3·6개월이고 그림은 3개월 기준이다.</p>
+<p>채널 {n_ch}곳, 점수 있는 채널·월 {n_cell}칸 기준. 작성 {pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")}. 기한(h)은 1·2·3개월이고 그림은 3개월 기준이다.</p>
 <p class="note">결과를 본 뒤 추가한 사후 분석이다. 점수는 AI가 매겼다(월 1편의 대표 영상). 모든 결과는 상관관계이며 인과가 아니다. ③ 통계적 추론은 채널별_분석.xlsx와 가설검정.xlsx에 있다.</p>
 {"".join(sec)}
 </main></body></html>'''
@@ -584,12 +584,12 @@ def run_all(h):
 
 
 def main():
-    # [2026-12-13 사용자 지시] 1·3·6개월을 모두 본다. 그림은 3개월 기준으로 남긴다(3개월을 마지막에 돌린다).
-    runs = {h: run_all(h) for h in (1, 6, 3)}
+    # [2026-12-13 사용자 지시] 1·2·3개월을 본다(처음 1·3·6에서 바꿈). 그림은 3개월 기준으로 남긴다(3개월을 마지막에 돌린다).
+    runs = {h: run_all(h) for h in (1, 2, 3)}
     P, cells = runs[3]
     for k, names in HDEP.items():
         for n in names:
-            P[k][n] = pd.concat([runs[h][0][k][n].assign(h=h) for h in (1, 3, 6)], ignore_index=True)
+            P[k][n] = pd.concat([runs[h][0][k][n].assign(h=h) for h in (1, 2, 3)], ignore_index=True)
             P[k][n] = P[k][n][['h'] + [c for c in P[k][n].columns if c != 'h']]
     sheets = [('①빈 달 종류', P[1]['stat']), ('①연도별 빈 달', P[1]['year']), ('①결측과 시장', P[1]['mech']), ('①이상치', P[1]['out']), ('①이상치 민감도', P[1]['sens']), ('①파생 변수', P[1]['derived']),
               ('②목표 변수', P[2]['target']), ('②채널별 분포', P[2]['dist']), ('②구간별 점수', P[2]['phase']), ('②변수 상관', P[2]['corr']), ('②월별 표', P[2]['month']),

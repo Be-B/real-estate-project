@@ -3,7 +3,7 @@
 사용자 지시(2026-12-13): 1·3·6개월 단위로 다시 점검하고, 놓친 부분이 없는지 본다. 결과를 본 뒤의 사후 확인이다.
 
 (1) 업로드 주 기준: 지금까지는 '전망한 달의 월 평균 지수 → h개월 뒤 월 평균 지수'를 봤다. 영상이 월말에 올라오면 그 달 지수는 이미 나온 값이다.
-    주간 지수가 있으므로 '영상을 올린 날 직전 조사 주 → 4·13·26주 뒤'로 다시 잰다. 직전 추세는 같은 시점에서 13주 전까지.
+    주간 지수가 있으므로 '영상을 올린 날 직전 조사 주 → 2·4·9·13주 뒤(보름·1·2·3개월)'로 다시 잰다. 직전 추세는 같은 시점에서 13주 전까지.
 (2) 전망의 기한·지역: 유튜버가 말한 기한(없음/단기/장기)과 지역(서울/수도권/미특정)에 따라 결과가 달라지는지.
 (3) 하락 달의 수: 가격 기준·기한별로 내린 달이 몇 달이고 몇 번의 하락 구간에 몰려 있는지.
 (4) 검정의 개수: 97번 채널별 검정이 몇 개였고, 보정 전 p<0.05가 우연으로 기대되는 수보다 많은지.
@@ -30,7 +30,8 @@ m95 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(m95)
 m90, m66 = m95.m94.m90, m95.m94.m66
 SEED = 42
-WEEKS = {1: 4, 3: 13, 6: 26}
+WEEKS = {0.5: 2, 1: 4, 2: 9, 3: 13}      # [2026-12-13 사용자 지시] 1·2·3개월. 보름(2주)은 주간 지수로만 잴 수 있어 여기서만 본다
+HS = (1, 2, 3)
 r1 = lambda v, k=1: None if v is None or pd.isna(v) else round(float(v), k)
 
 
@@ -56,7 +57,7 @@ def compare(x, rng, h):
     mo = (x.mom_dir == x.actual_dir).astype(float)
     per = pd.DataFrame({'ym': x.ym, 'hit': hit, 'up': up, 'mo': mo, 'n': 1.0}).groupby('ym').sum()
     rows = {m: per.loc[m].to_numpy(float) for m in per.index}
-    L = max(h, 3)
+    L = max(int(np.ceil(h)), 3)
     out = dict(셀=len(x), 달=len(per), 유튜브_pct=r1(100 * hit.mean()), 항상상승_pct=r1(100 * up.mean()), 직전추세_pct=r1(100 * mo.mean()))
     for name, j in (('항상상승', 1), ('직전추세', 2)):
         lo, hi, _ = m66.block_boot(rows, lambda s, j=j: (s[0] - s[j]) / s[3] if s[3] > 0 else np.nan, L, rng)
@@ -84,7 +85,7 @@ def main():
     order = [c for c in m90.CH_ORDER if c in set(claims.channel)]
 
     # ---------- (1) 업로드 주 기준
-    one, one_ch = [], []
+    one, one_ch, size = [], [], []
     for name, s in wk.items():
         dates = s.index
         for h, w in WEEKS.items():
@@ -99,12 +100,15 @@ def main():
             x = pd.DataFrame(rows)
             mm = d[(d.measure == name) & (d.h == h)]
             one.append(dict(가격기준=name, h=h, 기준='업로드 주 → %d주 뒤' % w, **compare(x, rng, h), 점수_순위상관=round(spearmanr(x.s5, x.actual)[0], 3)))
-            one.append(dict(가격기준=name, h=h, 기준='월 평균 → h개월 뒤(기존)', **compare(mm, rng, h), 점수_순위상관=round(spearmanr(mm.score, mm.actual)[0], 3)))
+            if len(mm):
+                one.append(dict(가격기준=name, h=h, 기준='월 평균 → h개월 뒤(기존)', **compare(mm, rng, h), 점수_순위상관=round(spearmanr(mm.score, mm.actual)[0], 3)))
+            # 주간 지수의 크기: 변화율 절댓값의 중앙값, 직전 13주 추세와 같은 방향으로 간 비율
+            size.append(dict(가격기준=name, h=h, 주=w, 변화율_절댓값_중앙값=round(float(x.actual.abs().median()), 3), 변화율_02pct_이내_pct=r1(100 * (x.actual.abs() < 0.2).mean())))
             for ch in order:
                 c = compare(x[x.channel == ch], rng, h)
                 if c:
                     one_ch.append(dict(가격기준=name, h=h, 채널=ch, **c))
-    one, one_ch = pd.DataFrame(one), pd.DataFrame(one_ch)
+    one, one_ch, size = pd.DataFrame(one), pd.DataFrame(one_ch), pd.DataFrame(size).drop_duplicates()
 
     # ---------- (2) 기한·지역별
     meta = claims[['channel', 'ym', 'score_horizon', 'target']]
@@ -115,7 +119,7 @@ def main():
                ('지역: 서울+수도권', lambda x: x[x.target.isin(['서울', '수도권'])])]
     two = []
     for mname in m95.MEASURES:
-        for h in (1, 3, 6):
+        for h in HS:
             x = dm[(dm.measure == mname) & (dm.h == h)]
             for label, f in subsets:
                 c = compare(f(x), rng, h)
@@ -126,7 +130,7 @@ def main():
     # ---------- (3) 하락 달의 수와 하락 구간
     three = []
     for mname in m95.MEASURES:
-        for h in (1, 3, 6):
+        for h in HS:
             x = d[(d.measure == mname) & (d.h == h)].drop_duplicates('ym').sort_values('ym')
             dn = x[x.actual_dir == 'D'].ym.tolist()
             runs, prev = 0, None
@@ -143,7 +147,7 @@ def main():
     t = pd.read_csv(YT / '가설검정.csv')
     t = t[t.묶음 == '채널']
     four = []
-    for h in (1, 3, 6):
+    for h in HS:
         for label, pc, hc, sign in (('방향 검정', '방향_p', '방향_p_Holm', '방향_차이_pp'), ('추세 이상의 정보', '점수_p', '점수_p_Holm', '점수계수')):
             x = t[(t.h == h) & t[pc].notna()]
             four.append(dict(h=h, 검정=label, 검정_수=len(x), 보정전_p005=int((x[pc] < 0.05).sum()), 우연_기대=round(0.05 * len(x), 1), Holm_p005=int((x[hc] < 0.05).sum()),
@@ -152,12 +156,12 @@ def main():
 
     with pd.ExcelWriter(YT / '기한별_추가확인.xlsx', engine='openpyxl') as xw:
         pd.DataFrame({'항목': ['(1) 업로드 주 기준', '(2) 기한·지역별', '(3) 하락 달', '(4) 검정의 개수', '공통'],
-                      '설명': ['월 평균 지수 대신, 영상을 올린 날 직전 조사 주의 지수에서 4·13·26주 뒤 지수까지의 변화로 다시 잰 것. 직전 추세는 같은 시점에서 13주 전까지.',
+                      '설명': ['월 평균 지수 대신, 영상을 올린 날 직전 조사 주의 지수에서 2·4·9·13주 뒤(보름·1·2·3개월) 지수까지의 변화로 다시 잰 것. 직전 추세는 같은 시점에서 13주 전까지.',
                              '유튜버가 말한 기한과 지역으로 표본을 나눈 것. 기한과 지역은 AI가 분류했다.',
                              '기한이 길수록 겹치는 구간이 많아 실제로 독립인 표본은 달 수보다 적다. 하락 구간 수는 내린 달이 이어진 덩어리의 수.',
                              '97번 채널별 검정의 수와, 보정 전 p<0.05가 우연으로 기대되는 수(검정 수의 5%)보다 많은지.',
                              '사후 확인. 점수는 AI가 매겼다. 상관관계이며 인과가 아니다. 구간은 월 단위 이동 블록 붓스트랩(블록 max(h, 3)개월, 4000회).']}).to_excel(xw, sheet_name='설명', index=False)
-        for name, df in (('(1)업로드 주 기준', one), ('(1)채널별', one_ch), ('(2)기한·지역별', two), ('(3)하락 달', three), ('(4)검정의 개수', four)):
+        for name, df in (('(1)업로드 주 기준', one), ('(1)변화율 크기', size), ('(1)채널별', one_ch), ('(2)기한·지역별', two), ('(3)하락 달', three), ('(4)검정의 개수', four)):
             df.to_excel(xw, sheet_name=name, index=False)
         for ws in xw.book.worksheets:
             ws.freeze_panes = 'A2'
@@ -166,7 +170,7 @@ def main():
         xw.book['설명'].column_dimensions['B'].width = 130
     pd.set_option('display.width', 250)
     pd.set_option('display.max_columns', 30)
-    for title, df in (('(1) 업로드 주 기준', one), ('(1) 채널별: 균형 적중률', one_ch.pivot_table(index='채널', columns=['가격기준', 'h'], values='균형적중률_pct').reindex(order)),
+    for title, df in (('(1) 업로드 주 기준', one), ('(1) 변화율 크기', size), ('(1) 채널별: 균형 적중률', one_ch.pivot_table(index='채널', columns=['가격기준', 'h'], values='균형적중률_pct').reindex(order)),
                       ('(2) 기한·지역별', two[two.가격기준.isin(['부동산원 지수', 'KB 지수', '같은 단지·면적 짝'])]), ('(3) 하락 달', three), ('(4) 검정의 개수', four)):
         print(f'\n== {title}')
         print(df.to_string(index=not isinstance(df.index, pd.RangeIndex)))

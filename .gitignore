@@ -55,6 +55,7 @@ node_modules/
 !/poc/out/policy_rate2020/
 !/poc/out/media_alpha/
 !/poc/out/ds_supplement/
+!/poc/out/youtube_news_ensemble/
 !/poc/out/youtube_predictive/
 !/poc/out/youtube_predictive_2020/
 !/poc/out/youtube_predictive_3ch/

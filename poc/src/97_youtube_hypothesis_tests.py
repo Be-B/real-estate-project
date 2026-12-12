@@ -31,7 +31,7 @@ _s = importlib.util.spec_from_file_location('m96', POC / 'src/96_youtube_model_v
 m96 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(m96)
 m95, m90, m66 = m96.m95, m96.m90, m96.m66
-HORIZONS, MIN_N = (1, 3, 6), 20      # [2026-12-13 사용자 지시] 1·3·6개월을 모두 본다. HAC 시차는 max(h, 3)
+HORIZONS, MIN_N = (1, 2, 3), 20      # [2026-12-13 사용자 지시] 1·2·3개월을 본다(처음 1·3·6에서 바꿈. 6개월은 전망하기 어렵다는 판단). HAC 시차는 max(h, 3)
 
 
 def ols(y, X, groups=None, lags=3):
@@ -96,7 +96,7 @@ def main():
                                  'p가 작으면 "관련이 없다"는 가설을 버린다는 뜻이다. p가 크다고 "관련이 없다"가 증명되는 것은 아니다.',
                                  '채널당 수십 개월뿐이고 내린 달이 적다. 20셀 미만이거나 전망이 한쪽뿐이면 검정하지 않았다. 채점은 AI가 했다. 상관관계이며 인과가 아니다.']})
     with pd.ExcelWriter(YT / '가설검정.xlsx', engine='openpyxl') as xw:
-        res.to_excel(xw, sheet_name='가설검정(1·3·6개월)', index=False)
+        res.to_excel(xw, sheet_name='가설검정(1·2·3개월)', index=False)
         guide.to_excel(xw, sheet_name='읽는 법', index=False)
         for ws in xw.book.worksheets:
             ws.freeze_panes = 'C2'

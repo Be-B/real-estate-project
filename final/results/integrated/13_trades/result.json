@@ -1,0 +1,27 @@
+{
+ "stage": {
+  "slug": "13_trades",
+  "title": "거래 단위 자료",
+  "nature": "사후·탐색적(보충 8)"
+ },
+ "summary": {
+  "source": "국토교통부 아파트 매매 실거래(상세) 구 × 계약월 스냅숏, data/raw/seoul-history-201101-202610",
+  "months": [
+   "201101",
+   "202610"
+  ],
+  "input_rows": 1116853,
+  "canceled": 17764,
+  "direct": 13439,
+  "trade_type_unknown": 861046,
+  "accepted_rows": 1085650,
+  "accepted_60_85m2": 466760,
+  "districts": 25,
+  "complex_area_keys": 35625,
+  "complex_area_jibun_keys": 35627,
+  "rows_missing_complex_name": 0,
+  "rules": "해제(cdealType O/Y/1 또는 해제일 있음)·직거래 제외는 기존 패널(panel._normalize)과 같습니다. 면적 제한 없음. 면적당 가격 = 거래금액(만원) / 전용면적(㎡).",
+  "cache": "data/processed/integrated-v1/trades.parquet (git 제외, 비공개)"
+ },
+ "seconds": 18.6
+}

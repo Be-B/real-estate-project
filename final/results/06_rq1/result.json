@@ -1,0 +1,47 @@
+{
+ "stage": {
+  "slug": "06_rq1",
+  "act": "전",
+  "title": "RQ1",
+  "proposal": "§4.1 ③"
+ },
+ "unit": "one Seoul-average observation per calendar month",
+ "horizon_months": 24,
+ "available_months": 130,
+ "eligible_calendar_months": 130,
+ "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
+ "measurement": "declared news direction measure (lexicon or classifier per bundle manifest news block); unvalidated proxy",
+ "causal": false,
+ "status": "computed_exploratory_proxy",
+ "positive_months": 102,
+ "negative_months": 28,
+ "positive_mean_pct": 20.45422771867216,
+ "negative_mean_pct": 26.527975061468773,
+ "difference_pp": -6.0737473427966115,
+ "cohens_d": -0.3467964660574589,
+ "welch_p_naive": 0.1865931688643703,
+ "welch_ci_95_naive": [
+  -15.227024897466398,
+  3.079530211873175
+ ],
+ "levene_p_naive": 0.01231932222087488,
+ "mann_whitney_p_naive": 0.3486095294925158,
+ "shapiro_positive_p_naive": 0.26998892474168035,
+ "shapiro_negative_p_naive": 0.13523503203789028,
+ "block_months": 24,
+ "effective_nonoverlap_blocks": 5,
+ "valid_bootstrap_draws": 2000,
+ "block_ci_95": [
+  -20.963513957226045,
+  4.949566224530531
+ ],
+ "note": "방향 지수에 대한 탐색 연관성입니다. 미보정 p값·CI는 시계열 독립성을 만족하지 않으며, 월 블록 CI도 적은 블록과 논조 측정 오차에 민감합니다. 인과 효과나 검증된 감성 분류 성능이 아닙니다.",
+ "decision": {
+  "criterion": "Welch p < 0.05 이고 |d| ≥ 0.2",
+  "reject_h0": false,
+  "block_ci_excludes_zero": false,
+  "assumption_route": "Levene p < 0.05면 등분산 가정 위배 → Welch가 맞는 선택. Shapiro p < 0.05면 Mann–Whitney 결과를 함께 읽음",
+  "levene_violated": true,
+  "normality_violated": false
+ }
+}

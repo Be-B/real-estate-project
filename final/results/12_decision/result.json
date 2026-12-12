@@ -1,0 +1,1235 @@
+{
+ "stage": {
+  "slug": "12_decision",
+  "act": "결",
+  "title": "KPI·제안",
+  "proposal": "§2.4, §6"
+ },
+ "assumptions": {
+  "area_m2": 84,
+  "equity_share": 0.3,
+  "loan_spread_pp": 1.5,
+  "months": 24,
+  "price_unit_conversion": "만원/㎡ × 84㎡ × 10,000 → 원 (손익분기 %는 단위와 무관)"
+ },
+ "rules": {
+  "truth": "실제 24개월 변동률 ≥ 손익분기 변동률이면 매수 유리",
+  "model": "예측 24개월 변동률 ≥ 손익분기(+ 안전 여유)면 매수",
+  "conventional": "전세가율 ≥ 그 예측의 학습 기간(패널 시작~학습 종료 월, 전 구) 전세가율 중앙값이면 매수",
+  "realized_advantage": "매수 신호면 실제 변동률 − 손익분기(%p), 전세 신호면 0",
+  "primary_model": "XGBoost B1(+뉴스)"
+ },
+ "conventional_thresholds": {
+  "holdout": {
+   "train_end": "2019-11",
+   "rows": 1769,
+   "threshold": 0.738198958798698
+  },
+  "rolling": [
+   {
+    "train_end": "2016-04",
+    "rows": 700,
+    "threshold": 0.7502431621827754,
+    "fold": 3
+   },
+   {
+    "train_end": "2016-10",
+    "rows": 850,
+    "threshold": 0.7556158942723671,
+    "fold": 4
+   },
+   {
+    "train_end": "2017-04",
+    "rows": 1000,
+    "threshold": 0.7618688434145604,
+    "fold": 5
+   }
+  ]
+ },
+ "scopes": {
+  "holdout": {
+   "rows_dropped_missing_panel_values": 0,
+   "district_months": 748,
+   "months": 34,
+   "first_month": "2022-01",
+   "last_month": "2024-10",
+   "actual_buy_share": 0.6229946524064172,
+   "mean_break_even_pct": 4.261615335174854,
+   "models": [
+    {
+     "model": "과거 평균",
+     "feature_group": "baseline",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "직전 변동률 지속",
+     "feature_group": "baseline",
+     "n": 748,
+     "buy_signals": 313,
+     "actual_buy": 466,
+     "true_positive": 123,
+     "precision": 0.3929712460063898,
+     "recall": 0.26394849785407726,
+     "accuracy": 0.2874331550802139,
+     "mean_realized_advantage_pp": -1.537260888499435
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B0",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B0",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B0",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "n": 748,
+     "buy_signals": 748,
+     "actual_buy": 466,
+     "true_positive": 466,
+     "precision": 0.6229946524064172,
+     "recall": 1.0,
+     "accuracy": 0.6229946524064172,
+     "mean_realized_advantage_pp": 4.643429094185508
+    }
+   ],
+   "conventional": {
+    "n": 748,
+    "buy_signals": 9,
+    "actual_buy": 466,
+    "true_positive": 8,
+    "precision": 0.8888888888888888,
+    "recall": 0.017167381974248927,
+    "accuracy": 0.38636363636363635,
+    "mean_realized_advantage_pp": 0.3500027585581229
+   },
+   "primary_comparison": {
+    "model": "XGBoost",
+    "feature_group": "B1",
+    "reference": "conventional_jeonse_ratio_rule",
+    "paired_rows": 748,
+    "months": 34,
+    "mean_advantage_difference_pp": 4.293426335627386,
+    "block_months": 24,
+    "effective_nonoverlap_blocks": 1,
+    "ci_95": null,
+    "status": "insufficient_blocks"
+   }
+  },
+  "rolling": {
+   "rows_dropped_missing_panel_values": 0,
+   "district_months": 442,
+   "months": 18,
+   "first_month": "2018-06",
+   "last_month": "2019-11",
+   "actual_buy_share": 0.9886877828054299,
+   "mean_break_even_pct": 2.244388734205908,
+   "models": [
+    {
+     "model": "과거 평균",
+     "feature_group": "baseline",
+     "n": 442,
+     "buy_signals": 442,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9886877828054299,
+     "recall": 1.0,
+     "accuracy": 0.9886877828054299,
+     "mean_realized_advantage_pp": 46.04417099337753
+    },
+    {
+     "model": "직전 변동률 지속",
+     "feature_group": "baseline",
+     "n": 442,
+     "buy_signals": 439,
+     "actual_buy": 437,
+     "true_positive": 434,
+     "precision": 0.9886104783599089,
+     "recall": 0.9931350114416476,
+     "accuracy": 0.9819004524886877,
+     "mean_realized_advantage_pp": 45.64559952075411
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B0",
+     "n": 442,
+     "buy_signals": 439,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9954441913439636,
+     "recall": 1.0,
+     "accuracy": 0.995475113122172,
+     "mean_realized_advantage_pp": 46.11942047042607
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B0",
+     "n": 442,
+     "buy_signals": 442,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9886877828054299,
+     "recall": 1.0,
+     "accuracy": 0.9886877828054299,
+     "mean_realized_advantage_pp": 46.04417099337753
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B0",
+     "n": 442,
+     "buy_signals": 442,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9886877828054299,
+     "recall": 1.0,
+     "accuracy": 0.9886877828054299,
+     "mean_realized_advantage_pp": 46.04417099337753
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "n": 442,
+     "buy_signals": 439,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9954441913439636,
+     "recall": 1.0,
+     "accuracy": 0.995475113122172,
+     "mean_realized_advantage_pp": 46.11942047042607
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "n": 442,
+     "buy_signals": 442,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9886877828054299,
+     "recall": 1.0,
+     "accuracy": 0.9886877828054299,
+     "mean_realized_advantage_pp": 46.04417099337753
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "n": 442,
+     "buy_signals": 442,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9886877828054299,
+     "recall": 1.0,
+     "accuracy": 0.9886877828054299,
+     "mean_realized_advantage_pp": 46.04417099337753
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "n": 442,
+     "buy_signals": 439,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9954441913439636,
+     "recall": 1.0,
+     "accuracy": 0.995475113122172,
+     "mean_realized_advantage_pp": 46.11942047042607
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "n": 442,
+     "buy_signals": 442,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9886877828054299,
+     "recall": 1.0,
+     "accuracy": 0.9886877828054299,
+     "mean_realized_advantage_pp": 46.04417099337753
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "n": 442,
+     "buy_signals": 442,
+     "actual_buy": 437,
+     "true_positive": 437,
+     "precision": 0.9886877828054299,
+     "recall": 1.0,
+     "accuracy": 0.9886877828054299,
+     "mean_realized_advantage_pp": 46.04417099337753
+    }
+   ],
+   "conventional": {
+    "n": 442,
+    "buy_signals": 58,
+    "actual_buy": 437,
+    "true_positive": 58,
+    "precision": 1.0,
+    "recall": 0.13272311212814644,
+    "accuracy": 0.1425339366515837,
+    "mean_realized_advantage_pp": 8.27809886906996
+   },
+   "primary_comparison": {
+    "model": "XGBoost",
+    "feature_group": "B1",
+    "reference": "conventional_jeonse_ratio_rule",
+    "paired_rows": 442,
+    "months": 18,
+    "mean_advantage_difference_pp": 37.766072124307556,
+    "block_months": 24,
+    "effective_nonoverlap_blocks": 0,
+    "ci_95": null,
+    "status": "insufficient_blocks"
+   }
+  },
+  "pooled": {
+   "rows_dropped_missing_panel_values": 0,
+   "district_months": 1190,
+   "months": 52,
+   "first_month": "2018-06",
+   "last_month": "2024-10",
+   "actual_buy_share": 0.7588235294117647,
+   "mean_break_even_pct": 3.512359740529246,
+   "models": [
+    {
+     "model": "과거 평균",
+     "feature_group": "baseline",
+     "n": 1190,
+     "buy_signals": 1190,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7588235294117647,
+     "recall": 1.0,
+     "accuracy": 0.7588235294117647,
+     "mean_realized_advantage_pp": 20.020847513885403
+    },
+    {
+     "model": "직전 변동률 지속",
+     "feature_group": "baseline",
+     "n": 1190,
+     "buy_signals": 752,
+     "actual_buy": 903,
+     "true_positive": 557,
+     "precision": 0.7406914893617021,
+     "recall": 0.6168327796234773,
+     "accuracy": 0.5453781512605042,
+     "mean_realized_advantage_pp": 15.987801549223308
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B0",
+     "n": 1190,
+     "buy_signals": 1187,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7607413647851727,
+     "recall": 1.0,
+     "accuracy": 0.761344537815126,
+     "mean_realized_advantage_pp": 20.048797319646294
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B0",
+     "n": 1190,
+     "buy_signals": 1190,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7588235294117647,
+     "recall": 1.0,
+     "accuracy": 0.7588235294117647,
+     "mean_realized_advantage_pp": 20.020847513885403
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B0",
+     "n": 1190,
+     "buy_signals": 1190,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7588235294117647,
+     "recall": 1.0,
+     "accuracy": 0.7588235294117647,
+     "mean_realized_advantage_pp": 20.020847513885403
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B1",
+     "n": 1190,
+     "buy_signals": 1187,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7607413647851727,
+     "recall": 1.0,
+     "accuracy": 0.761344537815126,
+     "mean_realized_advantage_pp": 20.048797319646294
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B1",
+     "n": 1190,
+     "buy_signals": 1190,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7588235294117647,
+     "recall": 1.0,
+     "accuracy": 0.7588235294117647,
+     "mean_realized_advantage_pp": 20.020847513885403
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B1",
+     "n": 1190,
+     "buy_signals": 1190,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7588235294117647,
+     "recall": 1.0,
+     "accuracy": 0.7588235294117647,
+     "mean_realized_advantage_pp": 20.020847513885403
+    },
+    {
+     "model": "선형회귀",
+     "feature_group": "B2",
+     "n": 1190,
+     "buy_signals": 1187,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7607413647851727,
+     "recall": 1.0,
+     "accuracy": 0.761344537815126,
+     "mean_realized_advantage_pp": 20.048797319646294
+    },
+    {
+     "model": "랜덤포레스트",
+     "feature_group": "B2",
+     "n": 1190,
+     "buy_signals": 1190,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7588235294117647,
+     "recall": 1.0,
+     "accuracy": 0.7588235294117647,
+     "mean_realized_advantage_pp": 20.020847513885403
+    },
+    {
+     "model": "XGBoost",
+     "feature_group": "B2",
+     "n": 1190,
+     "buy_signals": 1190,
+     "actual_buy": 903,
+     "true_positive": 903,
+     "precision": 0.7588235294117647,
+     "recall": 1.0,
+     "accuracy": 0.7588235294117647,
+     "mean_realized_advantage_pp": 20.020847513885403
+    }
+   ],
+   "conventional": {
+    "n": 1190,
+    "buy_signals": 67,
+    "actual_buy": 903,
+    "true_positive": 66,
+    "precision": 0.9850746268656716,
+    "recall": 0.07308970099667775,
+    "accuracy": 0.2957983193277311,
+    "mean_realized_advantage_pp": 3.2947241710339488
+   },
+   "primary_comparison": {
+    "model": "XGBoost",
+    "feature_group": "B1",
+    "reference": "conventional_jeonse_ratio_rule",
+    "paired_rows": 1190,
+    "months": 52,
+    "mean_advantage_difference_pp": 16.726123342851455,
+    "block_months": 24,
+    "effective_nonoverlap_blocks": 1,
+    "ci_95": null,
+    "status": "insufficient_blocks"
+   }
+  }
+ },
+ "sensitivity": {
+  "grid": {
+   "equity_share": [
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "loan_spread_pp": [
+    1.0,
+    1.5,
+    2.0
+   ],
+   "margin_pp": [
+    0.0,
+    2.0
+   ]
+  },
+  "rule": {
+   "buy_share_at_least": 0.95,
+   "precision_gap_below": 0.05
+  },
+  "cells": [
+   {
+    "equity_share": 0.2,
+    "loan_spread_pp": 1.0,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6310160427807486,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6310160427807486,
+     "primary_mean_advantage_pp": 5.116283681053771,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.35239123333967776,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7638655462184873,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7638655462184873,
+     "primary_mean_advantage_pp": 20.453663201874928,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.3055857869606395,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.2,
+    "loan_spread_pp": 1.0,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6310160427807486,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6310160427807486,
+     "primary_mean_advantage_pp": 5.116283681053771,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.35239123333967776,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7638655462184873,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7638655462184873,
+     "primary_mean_advantage_pp": 20.453663201874928,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.3055857869606395,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.2,
+    "loan_spread_pp": 1.5,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6229946524064172,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6229946524064172,
+     "primary_mean_advantage_pp": 4.642388611943109,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3500027585581229,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7588235294117647,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7588235294117647,
+     "primary_mean_advantage_pp": 20.020193496475894,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.2947241710339488,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.2,
+    "loan_spread_pp": 1.5,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6229946524064172,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6229946524064172,
+     "primary_mean_advantage_pp": 4.642388611943109,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3500027585581229,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7588235294117647,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7588235294117647,
+     "primary_mean_advantage_pp": 20.020193496475894,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.2947241710339488,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.2,
+    "loan_spread_pp": 2.0,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.606951871657754,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.606951871657754,
+     "primary_mean_advantage_pp": 4.168493542832447,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.34761428377656806,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7478991596638656,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7478991596638656,
+     "primary_mean_advantage_pp": 19.586723791076857,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.283862555107258,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.2,
+    "loan_spread_pp": 2.0,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.606951871657754,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.606951871657754,
+     "primary_mean_advantage_pp": 4.168493542832447,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.34761428377656806,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7478991596638656,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7478991596638656,
+     "primary_mean_advantage_pp": 19.586723791076857,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.283862555107258,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.3,
+    "loan_spread_pp": 1.0,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6310160427807486,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6310160427807486,
+     "primary_mean_advantage_pp": 5.117188339788661,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3523912333396778,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7638655462184873,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7638655462184873,
+     "primary_mean_advantage_pp": 20.454231844508286,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.3055857869606395,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.3,
+    "loan_spread_pp": 1.0,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6310160427807486,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6310160427807486,
+     "primary_mean_advantage_pp": 5.117188339788661,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3523912333396778,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7638655462184873,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7638655462184873,
+     "primary_mean_advantage_pp": 20.454231844508286,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.3055857869606395,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.3,
+    "loan_spread_pp": 1.5,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6229946524064172,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6229946524064172,
+     "primary_mean_advantage_pp": 4.643429094185508,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3500027585581229,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7588235294117647,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7588235294117647,
+     "primary_mean_advantage_pp": 20.020847513885403,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.2947241710339488,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.3,
+    "loan_spread_pp": 1.5,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6229946524064172,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6229946524064172,
+     "primary_mean_advantage_pp": 4.643429094185508,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3500027585581229,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7588235294117647,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7588235294117647,
+     "primary_mean_advantage_pp": 20.020847513885403,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.2947241710339488,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.3,
+    "loan_spread_pp": 2.0,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.606951871657754,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.606951871657754,
+     "primary_mean_advantage_pp": 4.169669848582355,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.34761428377656806,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7478991596638656,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7478991596638656,
+     "primary_mean_advantage_pp": 19.587463183262518,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.283862555107258,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.3,
+    "loan_spread_pp": 2.0,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.606951871657754,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.606951871657754,
+     "primary_mean_advantage_pp": 4.169669848582355,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.34761428377656806,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7478991596638656,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7478991596638656,
+     "primary_mean_advantage_pp": 19.587463183262518,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.283862555107258,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.4,
+    "loan_spread_pp": 1.0,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6310160427807486,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6310160427807486,
+     "primary_mean_advantage_pp": 5.179044549218555,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3523912333396778,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7638655462184873,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7638655462184873,
+     "primary_mean_advantage_pp": 20.49727300406343,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.3055857869606395,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.4,
+    "loan_spread_pp": 1.0,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6310160427807486,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6310160427807486,
+     "primary_mean_advantage_pp": 5.179044549218555,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3523912333396778,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7638655462184873,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7638655462184873,
+     "primary_mean_advantage_pp": 20.49727300406343,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.3055857869606395,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.4,
+    "loan_spread_pp": 1.5,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6229946524064172,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6229946524064172,
+     "primary_mean_advantage_pp": 4.713270628508068,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3500027585581229,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7588235294117647,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7588235294117647,
+     "primary_mean_advantage_pp": 20.069704305430324,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.2947241710339488,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.4,
+    "loan_spread_pp": 1.5,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6229946524064172,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6229946524064172,
+     "primary_mean_advantage_pp": 4.713270628508068,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3500027585581229,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7588235294117647,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7588235294117647,
+     "primary_mean_advantage_pp": 20.069704305430324,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.2947241710339488,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.4,
+    "loan_spread_pp": 2.0,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6082887700534759,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6082887700534759,
+     "primary_mean_advantage_pp": 4.247496707797583,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.34761428377656806,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7495798319327731,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7495798319327731,
+     "primary_mean_advantage_pp": 19.642135606797222,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.283862555107258,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.4,
+    "loan_spread_pp": 2.0,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6082887700534759,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6082887700534759,
+     "primary_mean_advantage_pp": 4.247496707797583,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.34761428377656806,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7495798319327731,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7495798319327731,
+     "primary_mean_advantage_pp": 19.642135606797222,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.283862555107258,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.5,
+    "loan_spread_pp": 1.0,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6336898395721925,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6336898395721925,
+     "primary_mean_advantage_pp": 5.360043959074455,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3523912333396778,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7655462184873949,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7655462184873949,
+     "primary_mean_advantage_pp": 20.629083062348826,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.3055857869606395,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.5,
+    "loan_spread_pp": 1.0,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6336898395721925,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6336898395721925,
+     "primary_mean_advantage_pp": 5.360043959074455,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3523912333396778,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7655462184873949,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7655462184873949,
+     "primary_mean_advantage_pp": 20.629083062348826,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.3055857869606395,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.5,
+    "loan_spread_pp": 1.5,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6243315508021391,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6243315508021391,
+     "primary_mean_advantage_pp": 4.917276079827186,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3500027585581229,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7596638655462185,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7596638655462185,
+     "primary_mean_advantage_pp": 20.219460655556247,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.2947241710339488,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.5,
+    "loan_spread_pp": 1.5,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6243315508021391,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6243315508021391,
+     "primary_mean_advantage_pp": 4.917276079827186,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.3500027585581229,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7596638655462185,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7596638655462185,
+     "primary_mean_advantage_pp": 20.219460655556247,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.2947241710339488,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.5,
+    "loan_spread_pp": 2.0,
+    "margin_pp": 0.0,
+    "holdout": {
+     "actual_buy_share": 0.6122994652406417,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6122994652406417,
+     "primary_mean_advantage_pp": 4.474508200579918,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.34761428377656806,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7521008403361344,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7521008403361344,
+     "primary_mean_advantage_pp": 19.80983824876367,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.283862555107258,
+     "no_discrimination": true
+    }
+   },
+   {
+    "equity_share": 0.5,
+    "loan_spread_pp": 2.0,
+    "margin_pp": 2.0,
+    "holdout": {
+     "actual_buy_share": 0.6122994652406417,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.6122994652406417,
+     "primary_mean_advantage_pp": 4.474508200579918,
+     "conventional_precision": 0.8888888888888888,
+     "conventional_mean_advantage_pp": 0.34761428377656806,
+     "no_discrimination": true
+    },
+    "pooled": {
+     "actual_buy_share": 0.7521008403361344,
+     "primary_buy_share": 1.0,
+     "primary_precision": 0.7521008403361344,
+     "primary_mean_advantage_pp": 19.80983824876367,
+     "conventional_precision": 0.9850746268656716,
+     "conventional_mean_advantage_pp": 3.283862555107258,
+     "no_discrimination": true
+    }
+   }
+  ],
+  "no_discrimination_everywhere": {
+   "holdout": true,
+   "pooled": true
+  }
+ },
+ "expected_vs_actual": {
+  "model": "XGBoost B1",
+  "by_origin_year": [
+   {
+    "origin_year": "2022",
+    "rows": 246,
+    "mean_predicted_pct": 56.294642665521884,
+    "mean_actual_pct": -0.017162923773046547,
+    "mean_break_even_pct": 3.37463566149571,
+    "buy_signal_share": 1.0,
+    "false_buy": 156,
+    "missed_buy": 0
+   },
+   {
+    "origin_year": "2023",
+    "rows": 293,
+    "mean_predicted_pct": 54.97048998367257,
+    "mean_actual_pct": 10.948238543910403,
+    "mean_break_even_pct": 4.802206280117971,
+    "buy_signal_share": 1.0,
+    "false_buy": 90,
+    "missed_buy": 0
+   },
+   {
+    "origin_year": "2024",
+    "rows": 209,
+    "mean_predicted_pct": 47.22493874399286,
+    "mean_actual_pct": 16.542399134181686,
+    "mean_break_even_pct": 4.5477581718099565,
+    "buy_signal_share": 1.0,
+    "false_buy": 36,
+    "missed_buy": 0
+   }
+  ],
+  "false_buy_total": 282,
+  "missed_buy_total": 0,
+  "mean_realized_advantage_pp": 4.643429094185508,
+  "example_8eok_won": 37147432.75348406,
+  "district_buy_share": {
+   "min": 1.0,
+   "max": 1.0,
+   "districts_never_buy": 0,
+   "districts_always_buy": 25
+  }
+ },
+ "today_break_even": {
+  "month": "2026-10",
+  "seoul_median_price_per_m2": 1456.4826457106342,
+  "seoul_median_jeonse_per_m2": 824.9852681202121,
+  "base_rate": 3.0,
+  "break_even_pct": 3.902193009337757,
+  "extra_buy_cost_won": 47741201.7458359,
+  "note": "25개 구 중위값의 중위값, 84㎡, 자기자본 30%, 대출 금리 = 기준금리 + 1.5%p, 단리 24개월. 세금·거래비용 제외"
+ },
+ "proposals": [
+  {
+   "id": 1,
+   "proposal": "예측 2년 변동률이 매수·전세 비용 차이 + 안전 여유보다 높을 때만 매수 검토",
+   "adopted": false,
+   "evidence": {
+    "pooled_mean_advantage_difference_pp": 16.726123342851455,
+    "ci_95": null,
+    "status": "insufficient_blocks",
+    "no_discrimination_everywhere": {
+     "holdout": true,
+     "pooled": true
+    }
+   },
+   "why": "모델이 통념보다 낫다는 근거가 없음(CI 미계산 또는 0 포함). 모델 신호는 판별력이 없어 비용 계산(손익분기)만 참고로 남김"
+  },
+  {
+   "id": 2,
+   "proposal": "뉴스 논조 상위 25% 달에는 매수 결정을 한 달 이상 미루고 다시 점검",
+   "adopted": false,
+   "why": "RQ1에서 낙관·비관 시점의 차이가 유의하지 않아 조건 미충족"
+  },
+  {
+   "id": 3,
+   "proposal": "오차가 큰 국면(1.5배 규칙 해당 세그먼트)에서는 예측값 대신 범위로 보고 대출 비율을 낮춤",
+   "adopted": true,
+   "segments": [
+    {
+     "dimension": "realized_regime",
+     "segment": "실현 하락",
+     "model": "과거 평균",
+     "feature_group": "baseline",
+     "ratio": 1.7817781451305748
+    },
+    {
+     "dimension": "realized_regime",
+     "segment": "실현 하락",
+     "model": "직전 변동률 지속",
+     "feature_group": "baseline",
+     "ratio": 1.5780079098178308
+    }
+   ],
+   "why": "1.5배를 넘는 세그먼트가 있음"
+  }
+ ],
+ "limitations": [
+  "실거래가는 거래된 아파트만 보여 주고, 구 중위값은 단지별 차이를 반영하지 못합니다.",
+  "2년 뒤 정답이 필요해 최근 2년은 학습·평가에 쓸 수 없고, 상승·하락기가 한두 번뿐입니다.",
+  "공급 물량, 대출 규제 수치, 통근·학군은 넣지 않았습니다. 유튜브는 2020년 이후 월 집계만 있습니다.",
+  "비용 차이는 자기자본·금리 가정에 따라 달라집니다(민감도 표).",
+  "현재 스냅숏 기반 회고 분석이며, 시험 기간을 이미 본 뒤의 재현 실행입니다.",
+  "뉴스 논조는 미검증 사전 지표이고 LLM·사람 라벨은 쓰지 않았습니다.",
+  "투자 권유가 아니며 확률과 범위로만 참고해야 합니다."
+ ]
+}

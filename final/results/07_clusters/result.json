@@ -1,0 +1,161 @@
+{
+ "stage": {
+  "slug": "07_clusters",
+  "act": "전",
+  "title": "군집",
+  "proposal": "§4.1 ⑥, §5"
+ },
+ "features": {
+  "mean_price_per_m2": "학습 기간의 관측 월별 중위 면적당 가격 평균(만원/㎡)",
+  "mean_jeonse_ratio": "학습 기간의 월별 전세가율 평균(0..1)",
+  "mean_trade_cnt": "학습 기간의 월별 매매 거래 건수 평균(건)",
+  "return_volatility": "달력상 연속한 관측 월의 면적당 가격 변동률 표준편차(%)"
+ },
+ "training_end": "2019-11",
+ "eligible_districts": 25,
+ "excluded_districts": [],
+ "candidates": [
+  {
+   "k": 3,
+   "valid": true,
+   "silhouette": 0.2715949661781987,
+   "mean_pairwise_ari": 0.8951659138291297,
+   "stable": true
+  },
+  {
+   "k": 4,
+   "valid": true,
+   "silhouette": 0.29037008973865,
+   "mean_pairwise_ari": 0.6723125792028155,
+   "stable": false
+  },
+  {
+   "k": 5,
+   "valid": true,
+   "silhouette": 0.23938241456503612,
+   "mean_pairwise_ari": 0.544257223130761,
+   "stable": false
+  },
+  {
+   "k": 6,
+   "valid": true,
+   "silhouette": 0.2770317776012079,
+   "mean_pairwise_ari": 0.5862963765409805,
+   "stable": false
+  }
+ ],
+ "selected_k": 3,
+ "selected_silhouette": 0.2715949661781987,
+ "selected_mean_pairwise_ari": 0.8951659138291297,
+ "stability_rule": "초기값 10개 seed, 45쌍 평균 ARI ≥ 0.7인 K 중 실루엣 최대",
+ "status": "stable",
+ "elbow": {
+  "sse_by_k": {
+   "2": 50.952580838361314,
+   "3": 38.448153960019475,
+   "4": 31.260683499405058,
+   "5": 26.331210519917384,
+   "6": 21.06185507271656,
+   "7": 13.836583287910878,
+   "8": 10.14893558045711
+  },
+  "second_difference_k3_6": {
+   "3": 5.316956417727422,
+   "4": 2.2579974811267434,
+   "5": -0.33988246771314934,
+   "6": -1.9559163376048598
+  },
+  "elbow_k": 3,
+  "elbow_agrees": true
+ },
+ "pca_explained_variance_ratio": [
+  0.5778541476425153,
+  0.2518651886759206
+ ],
+ "profiles": [
+  {
+   "cluster": 1,
+   "cluster_name": "유형1",
+   "label": "전세가율 높음 · 거래 적음",
+   "districts": 9,
+   "members": [
+    "종로구",
+    "중구",
+    "광진구",
+    "동대문구",
+    "중랑구",
+    "강북구",
+    "서대문구",
+    "금천구",
+    "관악구"
+   ],
+   "representative": "강북구",
+   "mean_price_per_m2": 590.2601044553053,
+   "mean_jeonse_ratio": 0.7634853523865458,
+   "mean_trade_cnt": 85.49139280125196,
+   "return_volatility": 5.226152581380364
+  },
+  {
+   "cluster": 2,
+   "cluster_name": "유형2",
+   "label": "거래 많음",
+   "districts": 12,
+   "members": [
+    "성동구",
+    "성북구",
+    "도봉구",
+    "노원구",
+    "은평구",
+    "마포구",
+    "양천구",
+    "강서구",
+    "구로구",
+    "영등포구",
+    "동작구",
+    "강동구"
+   ],
+   "representative": "강서구",
+   "mean_price_per_m2": 604.915843179658,
+   "mean_jeonse_ratio": 0.7397368504887464,
+   "mean_trade_cnt": 176.60915492957747,
+   "return_volatility": 5.255648471752926
+  },
+  {
+   "cluster": 3,
+   "cluster_name": "유형3",
+   "label": "가격 높음 · 전세가율 낮음 · 변동 큼",
+   "districts": 4,
+   "members": [
+    "용산구",
+    "서초구",
+    "강남구",
+    "송파구"
+   ],
+   "representative": "서초구",
+   "mean_price_per_m2": 1123.0179479546287,
+   "mean_jeonse_ratio": 0.5647755359090798,
+   "mean_trade_cnt": 152.15140845070422,
+   "return_volatility": 11.27589954714363
+  }
+ ],
+ "feature_added": {
+  "columns": [
+   "gu_type_1",
+   "gu_type_2",
+   "gu_type_3"
+  ],
+  "rule": "군집 번호를 원-핫으로 예측 변수에 추가(기획안 §4.3 '군집 번호를 피처로 추가')",
+  "rows_by_type": {
+   "gu_type_1": 1386,
+   "gu_type_2": 1848,
+   "gu_type_3": 616
+  }
+ },
+ "distinct_labels": true,
+ "all_valid_k_stable": false,
+ "figures": [
+  "pca_map.png",
+  "elbow.png"
+ ],
+ "seed": 42
+}

@@ -308,9 +308,10 @@ uv run python -m housing_workbench.proposal_run --out artifacts/proposal-run-v1
 uv run --extra analysis python -m housing_workbench.integrated --out artifacts/<새 폴더>
 ```
 
-- 코드: `projects/integrated-term-project/src/housing_workbench/integrated/`, 테스트 `tests/test_integrated.py`(전체 623개 통과). 방법은 `projects/integrated-term-project/docs/proposal-run-plan.md`의 "보충 8"과 "보충 8 정정"에 계산 전에 적었습니다.
+- 코드: `projects/integrated-term-project/src/housing_workbench/integrated/`, 테스트 `tests/test_integrated.py`(전체 625개 통과). 방법은 `projects/integrated-term-project/docs/proposal-run-plan.md`의 "보충 8"과 "보충 8 정정"에 계산 전에 적었습니다.
 - 결과(집계만): `results/integrated/`. `README.md`가 단계별 설명이고 `compare.md`가 원래 분석들과 나란히 놓은 표입니다. 원자료가 있어야 다시 돌릴 수 있습니다.
 - 기존 단계를 그대로 다시 돌린 값 7,134개(18개 파일)가 발표된 값과 일치했고, 같은 명령을 한 번 더 돌린 결과도 숫자가 같았습니다.
 - 다시 구현한 결과는 원래 분석들과 부호·판정이 대체로 같았습니다. 뉴스를 더해도 예측이 나아진다는 근거는 얻지 못했고, 집단 간 차이는 달 사이의 겹침을 보정하면 구간이 0을 포함했습니다.
 - 첫 실행의 방향 분류 결과는 독립 코드 검토에서 변수 시점 오류로 확인되어 고쳤습니다. 고친 결과는 `17b_c_direction_lagged`이고, 처음 값(`17_c_direction`)은 근거로 쓰지 않습니다.
 - 최종 발표(부록 2장)와 보고서(5.6절)에 이 결과를 반영했습니다. 재현 대조는 18개 파일 7,134개 값입니다.
+- 고친 코드는 독립 코드 검토를 한 번 더 받았고(방향 분류 17b를 별도 코드로 다시 계산해 일치), 최종 코드로 전체를 다시 돌린 결과도 숫자가 같았습니다. 대조표의 방향 분류 부분에는 지연 2개월 결과와 판정이 달라지는 칸을 함께 적었습니다.

@@ -39,6 +39,7 @@ STEPS = (
     "10f_model_error_diagnosis",
     "02b_dropped_rows",
     "06x_rq1_from_2011",
+    "06s_rq1_sopmi",
     "12f_rules_from_2011",
     "12g_equity_share",
     "12h_rate_path",
@@ -63,7 +64,7 @@ COUNCIL = {
     "06q_12j_few_block_intervals",
     "12k_random_abstention",
 }
-FROM_2011 = {"06x_rq1_from_2011", "12f_rules_from_2011"}
+FROM_2011 = {"06x_rq1_from_2011", "12f_rules_from_2011", "06s_rq1_sopmi"}  # 06s: 보충 15
 RULE_STEPS = {
     "12c_rules_lagged",
     "12d_rule_updating_threshold",
@@ -189,6 +190,12 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
         r06x, f06x = from_2011.run_06x(ctx["panel"], panel_long, m_dir, ctx["as_of_month"])
         write_step(out, "06x_rq1_from_2011", r06x, f06x)
         log["06x_rq1_from_2011"] = round(time.perf_counter() - began, 1)
+    if "06s_rq1_sopmi" in steps:
+        from housing_workbench.select import rq1_sopmi
+
+        began = time.perf_counter()
+        write_step(out, "06s_rq1_sopmi", *rq1_sopmi.run_06s(ctx["panel"], panel_long, ctx["as_of_month"]))
+        log["06s_rq1_sopmi"] = round(time.perf_counter() - began, 1)
     if "12f_rules_from_2011" in steps:
         began = time.perf_counter()
         r12f, f12f = from_2011.run_12f(panel_long)

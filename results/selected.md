@@ -128,6 +128,12 @@
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), LLM 라벨 대 2번 라벨러: Cohen κ | 0.3926 [0.3088, 0.4811] | 300 | 0.69 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), LLM 라벨 대 두 사람 일치 항목: Cohen κ | 0.4932 [0.3931, 0.5937] | 261 | 0.751 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주): 기획안 규칙 판정(확정) | — | 300 | 불허(< 0.6) | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 보충 15(LLM 지시문 재검정) | 기획안 재현 분석 | 사람 안내문 지시문 LLM 라벨(claude-sonnet-5-5) 대 1번 라벨러: Cohen κ(무작위 300건) | 0.5829 [0.4941, 0.6675] | 300 | 0.8033 | `results/source/integrated-term-project/llm-kappa/codebook_random300.json` |
+| 보충 15(LLM 지시문 재검정) | 기획안 재현 분석 | 사람 안내문 지시문 LLM 라벨(claude-sonnet-5-5) 대 2번 라벨러: Cohen κ(무작위 300건) | 0.5102 [0.406, 0.6095] | 300 | 0.7967 | `results/source/integrated-term-project/llm-kappa/codebook_random300.json` |
+| 보충 15(LLM 지시문 재검정) | 기획안 재현 분석 | 사람 안내문 지시문 LLM 라벨(claude-sonnet-5-5) 대 두 사람 일치 항목: Cohen κ(무작위 300건) | 0.6214 [0.5084, 0.7258] | 261 | 0.8467 | `results/source/integrated-term-project/llm-kappa/codebook_random300.json` |
+| 보충 15(LLM 지시문 재검정) | 기획안 재현 분석 | 사람 안내문 지시문 LLM 라벨(claude-opus-5-5) 대 1번 라벨러: Cohen κ(무작위 300건) | 0.6174 [0.5242, 0.7077] | 300 | 0.83 | `results/source/integrated-term-project/llm-kappa/codebook_random300.json` |
+| 보충 15(LLM 지시문 재검정) | 기획안 재현 분석 | 사람 안내문 지시문 LLM 라벨(claude-opus-5-5) 대 2번 라벨러: Cohen κ(무작위 300건) | 0.5574 [0.4458, 0.6585] | 300 | 0.8333 | `results/source/integrated-term-project/llm-kappa/codebook_random300.json` |
+| 보충 15(LLM 지시문 재검정) | 기획안 재현 분석 | 사람 안내문 지시문 LLM 라벨(claude-opus-5-5) 대 두 사람 일치 항목: Cohen κ(무작위 300건) | 0.6773 [0.5631, 0.7765] | 261 | 0.8812 | `results/source/integrated-term-project/llm-kappa/codebook_random300.json` |
 
 ## RQ1
 
@@ -216,6 +222,20 @@
 | 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: 이동 블록 12개월 구간(%p) | 6.422 [-8.086, 15.15] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
 | 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: 이동 블록 24개월 구간(%p) | 6.422 [-17.23, 13.22] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
 | 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: 이동 블록 36개월 구간(%p) | 6.422 [-22.87, 13.34] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06s SO-PMI 자동 사전 지수, 상·하위 1/3 달: 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | 5.078 [-7.904, 14.18] | 5 |  | `results/source/integrated-term-project/select-v5/06s_rq1_sopmi/rq1_sopmi.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06s SO-PMI 자동 사전 지수, 상·하위 1/3 달: 낙관 달 수 / 비관 달 수 | 44 | 44 |  | `results/source/integrated-term-project/select-v5/06s_rq1_sopmi/rq1_sopmi.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06s SO-PMI 자동 사전 지수, 상·하위 1/3 달: Welch p(독립 가정) / Cohen's d | 0.1878 | — | 0.2832 | `results/source/integrated-term-project/select-v5/06s_rq1_sopmi/rq1_sopmi.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06s 16단어 사전 지수, 상·하위 1/3 달(애매한 달 제외): 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | -6.713 [-21.38, 5.239] | 5 |  | `results/source/integrated-term-project/select-v5/06s_rq1_sopmi/rq1_sopmi.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06s 16단어 사전 지수, 상·하위 1/3 달(애매한 달 제외): 낙관 달 수 / 비관 달 수 | 44 | 44 |  | `results/source/integrated-term-project/select-v5/06s_rq1_sopmi/rq1_sopmi.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06s 16단어 사전 지수, 상·하위 1/3 달(애매한 달 제외): Welch p(독립 가정) / Cohen's d | 0.09117 | — | -0.3644 | `results/source/integrated-term-project/select-v5/06s_rq1_sopmi/rq1_sopmi.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06k 로컬 KLUE 금융뉴스 감성 지수, 0 기준: 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | 0.5426 [-14.3, 14.67] | 5 |  | `results/source/integrated-term-project/select-v5/06k_rq1_klue/rq1_klue.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06k 로컬 KLUE 금융뉴스 감성 지수, 0 기준: 낙관 달 수 / 비관 달 수 | 62 | 68 |  | `results/source/integrated-term-project/select-v5/06k_rq1_klue/rq1_klue.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06k 로컬 KLUE 금융뉴스 감성 지수, 0 기준: Welch p(독립 가정) / Cohen's d | 0.8584 | — | 0.03067 | `results/source/integrated-term-project/select-v5/06k_rq1_klue/rq1_klue.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06k 로컬 KLUE 금융뉴스 감성 지수, 상·하위 1/3 달: 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | 1.075 [-19.81, 20.43] | 5 |  | `results/source/integrated-term-project/select-v5/06k_rq1_klue/rq1_klue.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06k 로컬 KLUE 금융뉴스 감성 지수, 상·하위 1/3 달: 낙관 달 수 / 비관 달 수 | 44 | 44 |  | `results/source/integrated-term-project/select-v5/06k_rq1_klue/rq1_klue.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06k 로컬 KLUE 금융뉴스 감성 지수, 상·하위 1/3 달: Welch p(독립 가정) / Cohen's d | 0.763 | — | 0.0646 | `results/source/integrated-term-project/select-v5/06k_rq1_klue/rq1_klue.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06s SO-PMI 자동 사전 지수, 0 기준: 낙관 달 수 / 비관 달 수 | 130 | 0 | insufficient_polarity_groups | `results/source/integrated-term-project/select-v5/06s_rq1_sopmi/rq1_sopmi.csv` |
+| 보충 15(측정 바꾸기) | 기획안 재현 분석 | 06s 06단계 사전 지수로 같은 경로를 돌렸을 때 06단계와의 최대 차이 | 0 | — |  | `results/source/integrated-term-project/select-v5/06s_rq1_sopmi/result.json` |
 
 - 표에서 읽음: 짝 − 구 중위가(C − A) 구간이 0을 벗어난 시차 k = 1, 2, 3, 4, 5, 6, 7.
 
@@ -422,6 +442,12 @@
 | 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 서울 거래 수: h=24개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.2088 | 130 | 0.04264 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
 | 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 h=1개월 계절 성분 변화의 평균 절대값(%p) / 연구 v2 R1 F+ 시험 MAE | 0.9836 | — | 0.2585 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/result.json` |
 | 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 h=3개월 계절 성분 변화의 평균 절대값(%p) / 연구 v2 R1 F+ 시험 MAE | 0.3381 | — | 1.201 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/result.json` |
+| 보충 15(규칙 지수) | 기획안 재현 분석 | 13r 규칙 지수(방향·사건연구 분석) Q2 h=1: 뉴스 추가 MAE 차이(%p) | -0.007441 | 81 | 0.485 | `results/source/integrated-term-project/select-v5/13r_rq2_rule/rq2_rule.csv` |
+| 보충 15(규칙 지수) | 기획안 재현 분석 | 13r 규칙 지수 Q2 h=1: 디볼드–마리아노 p | 0.3493 | — |  | `results/source/integrated-term-project/select-v5/13r_rq2_rule/rq2_rule.csv` |
+| 보충 15(규칙 지수) | 기획안 재현 분석 | 13r 규칙 지수(방향·사건연구 분석) R1 h=1: 뉴스 추가 MAE 차이(%p) | -0.002659 | 81 | 0.485 | `results/source/integrated-term-project/select-v5/13r_rq2_rule/rq2_rule.csv` |
+| 보충 15(규칙 지수) | 기획안 재현 분석 | 13r 규칙 지수 R1 h=1: 디볼드–마리아노 p | 0.485 | — |  | `results/source/integrated-term-project/select-v5/13r_rq2_rule/rq2_rule.csv` |
+| 보충 15(규칙 지수) | 기획안 재현 분석 | 13r 규칙 지수(방향·사건연구 분석) R1 h=3: 뉴스 추가 MAE 차이(%p) | -0.08354 | 79 | 0.09352 | `results/source/integrated-term-project/select-v5/13r_rq2_rule/rq2_rule.csv` |
+| 보충 15(규칙 지수) | 기획안 재현 분석 | 13r 규칙 지수 R1 h=3: 디볼드–마리아노 p | 0.03117 | — |  | `results/source/integrated-term-project/select-v5/13r_rq2_rule/rq2_rule.csv` |
 
 ## RQ3
 

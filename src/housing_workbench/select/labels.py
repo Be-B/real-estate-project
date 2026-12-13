@@ -97,14 +97,16 @@ def stratum_weights(frame: pd.DataFrame) -> np.ndarray:
     return (frame.stratum_population / n).to_numpy(float)
 
 
-def kappa_with_interval(frame: pd.DataFrame, a: str, b: str) -> dict:
+def kappa_with_interval(
+    frame: pd.DataFrame, a: str, b: str, seed: int = KAPPA_SEED, reps: int = KAPPA_REPS
+) -> dict:
     from sklearn.metrics import cohen_kappa_score
 
     est = weighted_kappa(frame[a], frame[b], stratum_weights(frame))
-    rng = np.random.default_rng(KAPPA_SEED)
+    rng = np.random.default_rng(seed)
     groups = [g.index.to_numpy() for _, g in frame.groupby("stratum")]
     draws = []
-    for _ in range(KAPPA_REPS):
+    for _ in range(reps):
         idx = np.concatenate([rng.choice(g, size=len(g), replace=True) for g in groups])
         part = frame.loc[idx]
         draws.append(

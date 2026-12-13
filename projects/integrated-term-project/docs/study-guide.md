@@ -144,8 +144,7 @@
 | 검정 | `forecast_tests.py`(DM, Clark–West), `diagnostics.py`(블록 부트스트랩) |
 | RQ3 | `clustering.py`, `plan_tests.py` |
 | 연구 v2 | `kb_data.py`, `direction_classifier.py`, `study_v2*.py`, `direction_dl.py` |
-| 공개 결과 만들기 | `scripts/package_*.py`, `scripts/export_web_data.py` |
-| 웹 | `web/src/steps/`, `web/src/lib/` |
+| 공개 결과 만들기 | `scripts/package_*.py` |
 
 **스스로 해 보기:** `uv run --all-extras pytest -q`로 테스트를 돌려 보고, `public_artifacts/current/study_v2.json`을 열어 발표 숫자를 직접 찾아보세요.
 

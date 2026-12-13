@@ -17,7 +17,6 @@
 |---|---|
 | `news_pipeline.py` | 빅카인즈 전체 내보내기를 검증한 뒤 고정 뉴스 실험 실행(v1) |
 | `package_public.py` | 검토한 구·월 집계와 시험 출력만 `public_artifacts/`로 패키징 |
-| `export_web_data.py` | 공개 집계를 웹(`web/`)용 JSON으로 내보내기 |
 
 ## 공개 집계 패키징: 개선 계획서 부록 (`docs/improvement-protocol.md`)
 | 스크립트 | 부록 |

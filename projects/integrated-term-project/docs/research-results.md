@@ -1131,3 +1131,5 @@ uv run --all-extras python scripts/package_proposal_s5.py        # → study_v2.
 ```
 
 KB 원 파일과 기사 원문이 있어야 하며, 각 단계는 앞 단계 산출물이 없으면 실행을 거부합니다. 외부 API 호출은 없습니다(딥러닝 단계는 고정 revision의 공개 모델 가중치만 내려받습니다). 유튜브 Q4는 `data/raw/youtube-study-v2`의 비공개 자료(2026-12-27 삭제·갱신 기한)가 있어야 합니다. `--all-extras`는 선택 extra `youtube-content`(비공식 자막 도구)도 설치하지만, 위 분석 단계는 그것을 쓰지 않습니다.
+
+> 2026-12-13 덧붙임: 본문이 가리키는 `qa-prep.md`는 main판에서 지웠습니다(원격 브랜치 이력에 있음).

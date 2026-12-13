@@ -46,23 +46,22 @@ docs/                    계획서, 결과, 검증 기록 (2부는 docs/nsi/)
 prompts/nsi/             2부 LLM 주석 프롬프트
 public_artifacts/current/ 공개 집계 (원문, 식별자 없음)
 data/reference/          공개 참조표 (정책 이벤트, 법정동→구)
-app.py, web/             처음 목표였던 웹 워크벤치 (선택, docs/workbench-guide.md)
 ```
 
 ## 문서 안내
 
 | 보려는 것 | 문서 |
 |---|---|
-| **최종 보고서 (기획안 목차대로, 전체 요약)** | [`docs/final-report.md`](docs/final-report.md) |
 | 1부 결과와 연결 분석 | [`docs/research-results.md`](docs/research-results.md) |
 | 1부 계획서 (사전등록, §13·§14 추가) | [`docs/study-v2-protocol.md`](docs/study-v2-protocol.md), 앞선 개선 계획 [`docs/improvement-protocol.md`](docs/improvement-protocol.md) |
 | 2부 계획서·결과·분류기·라벨 보고 | [`docs/nsi/`](docs/nsi/README.md) |
 | 자료 출처와 수집 경로 | [`docs/data-sources.md`](docs/data-sources.md), [`docs/data-overview.md`](docs/data-overview.md) |
 | 선행연구 | [`docs/literature-review.md`](docs/literature-review.md) |
 | 출력 해시와 재실행 검증 | [`docs/study-v2-output-hashes.md`](docs/study-v2-output-hashes.md), [`docs/repo-merge-verification.md`](docs/repo-merge-verification.md) |
-| 발표 준비 (통합 전 판) | [`docs/presentation-guide.md`](docs/presentation-guide.md), [`docs/qa-prep.md`](docs/qa-prep.md), [`docs/study-guide.md`](docs/study-guide.md) |
-| 웹 워크벤치와 1차 연구(v1) 명령 | [`docs/workbench-guide.md`](docs/workbench-guide.md) |
+| 공부 안내 | [`docs/study-guide.md`](docs/study-guide.md) |
 | 기획안 (이름 가림 추출본) | [`docs/proposal.txt`](docs/proposal.txt) |
+
+통합 전 판의 최종 보고서(`docs/final-report.md`), 발표 가이드(`docs/presentation-guide.md`), 질의응답 준비(`docs/qa-prep.md`)와 웹 워크벤치(`app.py`, `web/`, `docs/workbench-guide.md`)는 2026-12-13 main판에서 지웠습니다. 원본은 원격 브랜치 이력에 있습니다.
 
 ## 알아 둘 것
 

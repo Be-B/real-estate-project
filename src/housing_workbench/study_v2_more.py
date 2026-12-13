@@ -1,7 +1,9 @@
 """Study v2 §12: RQ5–RQ8 and the human label kit (exploratory; docs/study-v2-protocol.md §12).
 
     python -m housing_workbench.study_v2_more label-kit --files-list F [--copy-to PATH]
-    python -m housing_workbench.study_v2_more label-score --labeler human|ai:<model> [--sheet XLSX|CSV] [--sheet2 XLSX|CSV]
+    python -m housing_workbench.study_v2_more label-kit-ext --files-list F    # §12.5 추가 2 (100건)
+    python -m housing_workbench.study_v2_more label-score --labeler human|ai:<model> [--sheet XLSX|CSV ...]
+        [--sheet2 XLSX|CSV ...] [--key CSV ...] [--out JSON]
     python -m housing_workbench.study_v2_more items       # RQ5 survey-item decomposition
     python -m housing_workbench.study_v2_more direction   # RQ6 direction and turning points
     python -m housing_workbench.study_v2_more combine     # RQ7 equal-weight combinations
@@ -83,6 +85,11 @@ TO_CLASSIFIER = {"상승": "낙관", "하락": "비관", "중립": "중립"}
 PER_CLASS = {"낙관": 67, "중립": 67, "비관": 66}
 HOLDOUT = ("2020-01", "2026-10")
 KIT_SEED = 42
+# §12.5 추가 2: 같은 모집단·예측에서 기존 200건을 뺀 100건(seed 43), 별도 폴더
+EXT_DIR = KIT / "ext100"
+EXT_PER_CLASS = {"낙관": 34, "중립": 33, "비관": 33}
+EXT_SEED = 43
+EXT_FIRST_ID = 201
 XLSX_COLUMNS = ["id", "날짜", "제목", "라벨_1", "라벨_2", "메모"]
 XLSX_RENAME = {
     "id": "id", "날짜": "month", "제목": "title", "라벨_1": "label_1", "라벨_2": "label_2",
@@ -632,6 +639,18 @@ def stratified_sample(frame: pd.DataFrame, per_class=PER_CLASS, seed: int = KIT_
     return sample
 
 
+def extend_sample(frame: pd.DataFrame, exclude_ids, per_class, seed: int, first_id: int):
+    """§12.5 추가 2: ``stratified_sample`` 그대로를 기존 제목(``exclude_ids``)을 뺀 나머지에 적용.
+
+    id는 ``first_id``부터 이어 붙이고(기존 L001–L200과 겹치지 않음), stratum_population은 기존 키와
+    같은 전체 모집단 크기로 둡니다(합친 300건의 모집단 가중이 같은 비율을 쓰도록)."""
+    population = frame.predicted.value_counts()
+    sample = stratified_sample(frame.loc[~frame.title_id.isin(set(exclude_ids))], per_class, seed)
+    sample["id"] = [f"L{i:03d}" for i in range(first_id, first_id + len(sample))]
+    sample["stratum_population"] = sample.stratum.map(population).astype(int)
+    return sample
+
+
 def write_workbook(sample: pd.DataFrame, path: Path) -> None:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -1047,6 +1066,68 @@ def _stage_label_kit(args) -> None:
     print(f"kit: {len(sample)} titles, population {population}")
 
 
+def _stage_label_kit_ext(args) -> None:
+    import joblib
+
+    from housing_workbench.direction_classifier import earliest_titles
+    from housing_workbench.news_sentiment import load_articles
+
+    if EXT_DIR.exists() and any(EXT_DIR.iterdir()):
+        raise ValueError(f"{EXT_DIR}가 이미 있습니다. 덮어쓰지 않습니다.")
+    old_key = pd.read_csv(KEY, dtype={"title_id": str}, encoding="utf-8-sig")
+    files = [Path(p) for p in args.files_list.read_text().split()]
+    titles = earliest_titles(load_articles(files))
+    holdout = titles.loc[titles.month.between(*HOLDOUT)].reset_index(drop=True)
+    scored = classify_titles(holdout, joblib.load(CLASSIFIER))
+    # 같은 모집단·같은 예측인지: 기존 추출(seed 42)이 키와 똑같이 다시 나와야 합니다.
+    again = stratified_sample(scored, PER_CLASS, KIT_SEED)
+    same = again[["id", "title_id", "stratum", "stratum_population"]].reset_index(drop=True)
+    if not same.equals(old_key[["id", "title_id", "stratum", "stratum_population"]]):
+        raise ValueError(
+            "기존 키트 추출이 재현되지 않습니다. 같은 기사 묶음(--files-list)인지 확인하세요."
+        )
+    sample = extend_sample(scored, old_key.title_id, EXT_PER_CLASS, EXT_SEED, EXT_FIRST_ID)
+    EXT_DIR.mkdir(parents=True, exist_ok=True)
+    write_workbook(sample, EXT_DIR / "뉴스제목-라벨링-추가100.xlsx")
+    sheet = sample[["id", "month", "title"]].assign(
+        annotator_1="", annotator_2="", adjudicated="", memo=""
+    )
+    sheet.to_csv(EXT_DIR / "sheet.csv", index=False, encoding="utf-8-sig")
+    key_columns = ["id", "title_id", "month", "stratum", "stratum_population", "predicted",
+                   "p_낙관", "p_중립", "p_비관", "polarity"]  # fmt: skip
+    sample[key_columns].to_csv(EXT_DIR / "key_private.csv", index=False, encoding="utf-8-sig")
+    files_out = ["뉴스제목-라벨링-추가100.xlsx", "sheet.csv", "key_private.csv"]
+    summary = {
+        "created_at": v2._now(),
+        "protocol": f"{PROTOCOL}.5 추가 2",
+        "holdout_months": list(HOLDOUT),
+        "holdout_unique_titles": int(len(scored)),
+        "population_by_predicted_class": scored.predicted.value_counts().to_dict(),
+        "excluded_existing_kit": int(len(old_key)),
+        "sample_by_predicted_class": EXT_PER_CLASS,
+        "seed": EXT_SEED,
+        "existing_kit_reproduced": True,
+        "classifier_sha256": _sha(CLASSIFIER),
+        "files": {name: _sha(EXT_DIR / name) for name in files_out},
+        "llm_used": False,
+        "labels_filled": False,
+    }
+    v2._write_json(EXT_DIR / "kit_summary.json", summary)
+    print(f"ext: {len(sample)} titles, by stratum {sample.stratum.value_counts().to_dict()}")
+
+
+def read_keys(paths) -> pd.DataFrame:
+    """키 파일 하나 이상을 이어 붙입니다(§12.5 추가 2의 300건). 같은 층은 같은 모집단 크기여야 합니다."""
+    key = pd.concat(
+        [pd.read_csv(p, dtype=str, encoding="utf-8-sig") for p in paths], ignore_index=True
+    ).astype({"stratum_population": int})
+    if key.id.duplicated().any() or key.title_id.duplicated().any():
+        raise ValueError("키 파일들 사이에 id 또는 제목이 겹칩니다.")
+    if key.groupby("stratum").stratum_population.nunique().gt(1).any():
+        raise ValueError("같은 층의 모집단 크기가 키 파일마다 다릅니다.")
+    return key
+
+
 def label_scores_path(base: Path, labeler: str) -> Path:
     """Human scores keep the original file name; AI scores get a labeler-suffixed name."""
     labeler = parse_labeler(labeler)
@@ -1057,18 +1138,22 @@ def label_scores_path(base: Path, labeler: str) -> Path:
 
 def _stage_label_score(args) -> None:
     labeler = parse_labeler(args.labeler)
-    for sheet in (args.sheet, args.sheet2):
-        if sheet:
-            check_sheet_labeler(sheet, labeler)
-    key = pd.read_csv(KEY, dtype=str, encoding="utf-8-sig").astype({"stratum_population": int})
-    labels = read_labels(args.sheet)
-    if args.sheet2:
-        second = read_labels(args.sheet2)[["id", "label_2"]]
-        labels = labels.drop(columns="label_2").merge(second, on="id", how="left")
+    sheets, sheets2 = list(args.sheet), list(args.sheet2 or [])
+    for sheet in sheets + sheets2:
+        check_sheet_labeler(sheet, labeler)
+    # 여러 파일이면 이어 붙입니다(§12.5 추가 2: 200건 + 100건). 채점 정의는 그대로입니다.
+    key = read_keys(args.key)
+    labels = pd.concat([read_labels(p) for p in sheets], ignore_index=True)
+    if labels.id.duplicated().any():
+        raise ValueError("라벨 파일들 사이에 id가 겹칩니다.")
+    if sheets2:
+        second = pd.concat([read_labels(p)[["id", "label_2"]] for p in sheets2], ignore_index=True)
+        labels = labels.drop(columns="label_2").merge(second, on="id", how="left", validate="1:1")
     result = {**labeler_fields(labeler), **score_labels(labels, key)}
     result.update(created_at=v2._now(), protocol=f"{PROTOCOL}.5", llm_used=labeler != "human")
-    result["sheets"] = {str(p): _sha(p) for p in (args.sheet, args.sheet2) if p}
-    v2._write_json(label_scores_path(LABEL_SCORES, labeler), result)
+    result["sheets"] = {str(p): _sha(p) for p in sheets + sheets2}
+    result["keys"] = {str(p): _sha(p) for p in args.key}
+    v2._write_json(args.out or label_scores_path(LABEL_SCORES, labeler), result)
     print(json.dumps({k: result[k] for k in ("n", "annotators")}, ensure_ascii=False),
           result["vs_label_1"]["accuracy"], (result["inter_annotator"] or {}).get("cohen_kappa"))  # fmt: skip
 
@@ -1217,9 +1302,15 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("label-kit")
     p.add_argument("--files-list", type=Path, required=True)
     p.add_argument("--copy-to", type=Path)
+    p = sub.add_parser("label-kit-ext")
+    p.add_argument("--files-list", type=Path, required=True)
     p = sub.add_parser("label-score")
-    p.add_argument("--sheet", type=Path, default=WORKBOOK)
-    p.add_argument("--sheet2", type=Path)
+    p.add_argument("--sheet", type=Path, nargs="+", default=[WORKBOOK])
+    p.add_argument("--sheet2", type=Path, nargs="+")
+    p.add_argument(
+        "--key", type=Path, nargs="+", default=[KEY], help="키 파일(여러 개면 이어 붙임)"
+    )
+    p.add_argument("--out", type=Path, help="결과 JSON 경로(기본: 기존 사람 채점 파일)")
     p.add_argument("--labeler", required=True, help="human 또는 ai:<모델 id> (출력에 기록)")
     for name in ("items", "direction", "combine", "forecast"):
         sub.add_parser(name)
@@ -1229,6 +1320,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     stages = {
         "label-kit": _stage_label_kit,
+        "label-kit-ext": _stage_label_kit_ext,
         "label-score": _stage_label_score,
         "items": _stage_items,
         "direction": _stage_direction,

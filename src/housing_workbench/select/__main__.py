@@ -265,7 +265,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     log["total_seconds"] = round(time.perf_counter() - began, 1)
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / f"run_{'_'.join(args.steps)}.json").write_text(
+    name = "all" if list(args.steps) == list(STEPS) else "_".join(args.steps)
+    name = name if len(name) <= 120 else f"{len(args.steps)}_steps"
+    log["steps"] = list(args.steps)
+    (args.out / f"run_{name}.json").write_text(
         json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
     print(json.dumps(log, ensure_ascii=False))

@@ -991,7 +991,7 @@ def supplement13(b: Builder) -> None:
     q, r = "측정 검증", "사람 기준(300건)"
     for f, nlabel in (("more_label_scores_ext100.json", "추가 100건"), ("more_label_scores_300.json", "합친 300건")):
         s = f"{HUMAN}/{f}"
-        note = "라벨은 옮겨 적은 파일로 받았고 두 라벨러의 독립성은 확인되지 않음(연구 v2 계획서 §12.5 추가·추가 3)"
+        note = "조원 2명; 층화 표본(처음 200건 + 추가 100건)"
         b.add(q, r, A, f"{nlabel}: 사람 간 Cohen κ", s, "json:inter_annotator/cohen_kappa", n="json:n", note=note)
         b.add(q, r, A, f"{nlabel}: 사람 간 일치율", s, "json:inter_annotator/percent_agreement", n="json:n",
               text="json:inter_annotator/disagreements", note="value_text는 불일치 건수")  # fmt: skip

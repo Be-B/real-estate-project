@@ -105,7 +105,14 @@ python analysis/build_results.py   # results/selected.csv, .md, .json을 저장�
 pytest analysis/                   # 모든 값이 출처 파일과 같은지, 원래 선정 출력과 같은지 확인
 ```
 
-- 매수 손해 패턴 분석 노트북 02는 입력(`projects/apt-price-direction/data/모델데이터.csv`)이 저장소에 있어 그 폴더의 `requirements.txt`로 다시 실행할 수 있습니다. 원본에는 문자열 오류가 있어 고쳐서 실행한 사본을 [`results/notebook02_executed/`](results/notebook02_executed/README.md)에 두었습니다.
+- 매수 손해 패턴 분석 노트북 02도 입력(`projects/apt-price-direction/data/모델데이터.csv`)이 저장소에 있어 다시 실행할 수 있습니다. 원본에는 문자열 오류가 있어, 고쳐서 실행한 사본을 [`results/notebook02_executed/`](results/notebook02_executed/README.md)에 두었습니다. 그 사본을 `projects/apt-price-direction/` 안에 복사한 뒤 그 폴더에서 아래처럼 실행하면 오류 없이 끝납니다(새로 복제한 저장소에서 확인, 선형회귀 MAE 60.49%p 등 같은 값).
+
+```bash
+cd projects/apt-price-direction
+cp ../../results/notebook02_executed/02_분석_재실행.ipynb ./02_check.ipynb
+uv run --no-project --python 3.12 --with-requirements requirements.txt --with nbconvert --with ipykernel \
+    jupyter nbconvert --to notebook --execute --output 02_check_out.ipynb 02_check.ipynb
+```
 
 ### 저장소에 없는 원자료가 필요한 것
 

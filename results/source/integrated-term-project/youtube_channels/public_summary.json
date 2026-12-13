@@ -1,0 +1,1515 @@
+{
+ "status": "사후·탐색적, AI 라벨(claude-sonnet-5-5), 계획서 §17",
+ "collection": {
+  "queries": [
+   "집값 전망",
+   "부동산 전망",
+   "서울 아파트 전망",
+   "집값 예측"
+  ],
+  "halves": "2015H1..2025H2",
+  "search": {
+   "pages_expected": 88,
+   "returned_in_window": 4394,
+   "news_excluded": 1533,
+   "duplicates": 510,
+   "videos_unique": 2351,
+   "title_candidates": 1548
+  },
+  "channels_final": 75,
+  "upload_videos_in_window": 79119,
+  "upload_title_candidates": 17337,
+  "title_candidates": 18562
+ },
+ "labels": {
+  "items": 18562,
+  "parsed": 18518,
+  "forecasts": 5224,
+  "by_region": {
+   "전국_불명": 2657,
+   "기타지역": 964,
+   "서울": 862,
+   "서울_구": 400,
+   "수도권": 341
+  },
+  "by_direction": {
+   "하락": 2766,
+   "상승": 2311,
+   "보합": 147
+  },
+  "status": {
+   "scored": 3988,
+   "other_region": 947,
+   "not_directional": 147,
+   "not_yet_realized": 142
+  }
+ },
+ "main_default_h12": {
+  "scored": 3988,
+  "vs_momentum": {
+   "n": 3988,
+   "diff": -0.0507,
+   "ci95": [
+    -0.252,
+    0.1568
+   ],
+   "rate_a": 0.575,
+   "rate_b": 0.6256
+  },
+  "vs_always_up": {
+   "n": 3988,
+   "diff": -0.1236,
+   "ci95": [
+    -0.383,
+    0.1741
+   ],
+   "rate_a": 0.575,
+   "rate_b": 0.6986
+  },
+  "vs_outlook": {
+   "n": 3988,
+   "diff": -0.1113,
+   "ci95": [
+    -0.223,
+    0.028
+   ],
+   "rate_a": 0.575,
+   "rate_b": 0.6863
+  },
+  "splits": {
+   "direction": {
+    "상승": {
+     "n": 1883,
+     "hit": 0.7897,
+     "momentum": 0.6814,
+     "always_up": 0.7897
+    },
+    "하락": {
+     "n": 2105,
+     "hit": 0.3829,
+     "momentum": 0.5758,
+     "always_up": 0.6171
+    }
+   },
+   "stance": {
+    "단정": {
+     "n": 3079,
+     "hit": 0.5888,
+     "momentum": 0.6392,
+     "always_up": 0.6976
+    },
+    "조건부": {
+     "n": 909,
+     "hit": 0.5281,
+     "momentum": 0.5798,
+     "always_up": 0.7019
+    }
+   },
+   "horizon_stated": {
+    "False": {
+     "n": 3213,
+     "hit": 0.5761,
+     "momentum": 0.6284,
+     "always_up": 0.704
+    },
+    "True": {
+     "n": 775,
+     "hit": 0.5703,
+     "momentum": 0.6142,
+     "always_up": 0.6761
+    }
+   },
+   "year": {
+    "2015": {
+     "n": 2,
+     "hit": 0.5,
+     "momentum": 1.0,
+     "always_up": 1.0
+    },
+    "2016": {
+     "n": 7,
+     "hit": 0.5714,
+     "momentum": 1.0,
+     "always_up": 1.0
+    },
+    "2017": {
+     "n": 8,
+     "hit": 0.375,
+     "momentum": 1.0,
+     "always_up": 1.0
+    },
+    "2018": {
+     "n": 56,
+     "hit": 0.6786,
+     "momentum": 1.0,
+     "always_up": 1.0
+    },
+    "2019": {
+     "n": 215,
+     "hit": 0.7023,
+     "momentum": 0.6698,
+     "always_up": 1.0
+    },
+    "2020": {
+     "n": 211,
+     "hit": 0.7156,
+     "momentum": 1.0,
+     "always_up": 1.0
+    },
+    "2021": {
+     "n": 573,
+     "hit": 0.6038,
+     "momentum": 0.7347,
+     "always_up": 0.7347
+    },
+    "2022": {
+     "n": 666,
+     "hit": 0.7492,
+     "momentum": 0.2057,
+     "always_up": 0.021
+    },
+    "2023": {
+     "n": 898,
+     "hit": 0.4666,
+     "momentum": 0.4588,
+     "always_up": 0.5579
+    },
+    "2024": {
+     "n": 791,
+     "hit": 0.4602,
+     "momentum": 0.6776,
+     "always_up": 0.9987
+    },
+    "2025": {
+     "n": 561,
+     "hit": 0.5651,
+     "momentum": 1.0,
+     "always_up": 1.0
+    }
+   }
+  },
+  "seoul_only_vs_momentum": {
+   "n": 1175,
+   "diff": -0.0655,
+   "ci95": [
+    -0.2196,
+    0.1222
+   ],
+   "rate_a": 0.623,
+   "rate_b": 0.6885
+  }
+ },
+ "sensitivity_default_h6": {
+  "scored": 4034,
+  "vs_momentum": {
+   "n": 4034,
+   "diff": -0.1438,
+   "ci95": [
+    -0.3045,
+    0.0526
+   ],
+   "rate_a": 0.5766,
+   "rate_b": 0.7204
+  },
+  "vs_always_up": {
+   "n": 4034,
+   "diff": -0.1113,
+   "ci95": [
+    -0.3435,
+    0.1585
+   ],
+   "rate_a": 0.5766,
+   "rate_b": 0.6879
+  },
+  "vs_outlook": {
+   "n": 4034,
+   "diff": -0.0808,
+   "ci95": [
+    -0.2034,
+    0.0633
+   ],
+   "rate_a": 0.5766,
+   "rate_b": 0.6574
+  }
+ },
+ "channels": [
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 325,
+   "hits": 177,
+   "hit_rate": 0.5446,
+   "wilson95": [
+    0.4903,
+    0.5979
+   ],
+   "momentum_rate": 0.5662,
+   "share_down_calls": 0.3785,
+   "better": 80,
+   "worse": 87,
+   "p_one_sided": 0.7319974688101821,
+   "holm_p": 1.0,
+   "label": "채널 A"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 290,
+   "hits": 156,
+   "hit_rate": 0.5379,
+   "wilson95": [
+    0.4804,
+    0.5944
+   ],
+   "momentum_rate": 0.4931,
+   "share_down_calls": 0.9793,
+   "better": 118,
+   "worse": 105,
+   "p_one_sided": 0.21085123775667802,
+   "holm_p": 1.0,
+   "label": "채널 B"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 193,
+   "hits": 97,
+   "hit_rate": 0.5026,
+   "wilson95": [
+    0.4327,
+    0.5724
+   ],
+   "momentum_rate": 0.5907,
+   "share_down_calls": 0.4301,
+   "better": 62,
+   "worse": 79,
+   "p_one_sided": 0.9353711682112085,
+   "holm_p": 1.0,
+   "label": "채널 C"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 164,
+   "hits": 15,
+   "hit_rate": 0.0915,
+   "wilson95": [
+    0.0562,
+    0.1454
+   ],
+   "momentum_rate": 0.6524,
+   "share_down_calls": 0.9146,
+   "better": 5,
+   "worse": 97,
+   "p_one_sided": 1.0,
+   "holm_p": 1.0,
+   "label": "채널 D"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 163,
+   "hits": 53,
+   "hit_rate": 0.3252,
+   "wilson95": [
+    0.258,
+    0.4004
+   ],
+   "momentum_rate": 0.7791,
+   "share_down_calls": 0.9693,
+   "better": 22,
+   "worse": 96,
+   "p_one_sided": 0.9999999999996364,
+   "holm_p": 1.0,
+   "label": "채널 E"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 147,
+   "hits": 119,
+   "hit_rate": 0.8095,
+   "wilson95": [
+    0.7385,
+    0.8648
+   ],
+   "momentum_rate": 0.6259,
+   "share_down_calls": 0.2109,
+   "better": 42,
+   "worse": 15,
+   "p_one_sided": 0.00023000250432439473,
+   "holm_p": 0.0129,
+   "label": "채널 F"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 139,
+   "hits": 104,
+   "hit_rate": 0.7482,
+   "wilson95": [
+    0.67,
+    0.813
+   ],
+   "momentum_rate": 0.8129,
+   "share_down_calls": 0.2014,
+   "better": 16,
+   "worse": 25,
+   "p_one_sided": 0.9413623970212939,
+   "holm_p": 1.0,
+   "label": "채널 G"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 127,
+   "hits": 30,
+   "hit_rate": 0.2362,
+   "wilson95": [
+    0.1708,
+    0.3172
+   ],
+   "momentum_rate": 0.4409,
+   "share_down_calls": 0.9764,
+   "better": 13,
+   "worse": 39,
+   "p_one_sided": 0.9999362306080721,
+   "holm_p": 1.0,
+   "label": "채널 H"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 111,
+   "hits": 79,
+   "hit_rate": 0.7117,
+   "wilson95": [
+    0.6215,
+    0.7878
+   ],
+   "momentum_rate": 0.6667,
+   "share_down_calls": 0.2432,
+   "better": 25,
+   "worse": 20,
+   "p_one_sided": 0.2757421649012599,
+   "holm_p": 1.0,
+   "label": "채널 I"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 92,
+   "hits": 58,
+   "hit_rate": 0.6304,
+   "wilson95": [
+    0.5284,
+    0.722
+   ],
+   "momentum_rate": 0.2174,
+   "share_down_calls": 0.9239,
+   "better": 48,
+   "worse": 10,
+   "p_one_sided": 2.2583095815598142e-07,
+   "holm_p": 0.0,
+   "label": "채널 J"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "1만–10만",
+   "n": 86,
+   "hits": 40,
+   "hit_rate": 0.4651,
+   "wilson95": [
+    0.3635,
+    0.5698
+   ],
+   "momentum_rate": 0.5814,
+   "share_down_calls": 0.814,
+   "better": 15,
+   "worse": 25,
+   "p_one_sided": 0.9596547661240038,
+   "holm_p": 1.0,
+   "label": "채널 K"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 84,
+   "hits": 46,
+   "hit_rate": 0.5476,
+   "wilson95": [
+    0.4414,
+    0.6496
+   ],
+   "momentum_rate": 0.619,
+   "share_down_calls": 0.7976,
+   "better": 27,
+   "worse": 33,
+   "p_one_sided": 0.8168529966483544,
+   "holm_p": 1.0,
+   "label": "채널 L"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 78,
+   "hits": 69,
+   "hit_rate": 0.8846,
+   "wilson95": [
+    0.795,
+    0.9381
+   ],
+   "momentum_rate": 0.6026,
+   "share_down_calls": 0.0769,
+   "better": 28,
+   "worse": 6,
+   "p_one_sided": 9.756279177963734e-05,
+   "holm_p": 0.0056,
+   "label": "채널 M"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 77,
+   "hits": 28,
+   "hit_rate": 0.3636,
+   "wilson95": [
+    0.2651,
+    0.4752
+   ],
+   "momentum_rate": 0.6623,
+   "share_down_calls": 0.974,
+   "better": 8,
+   "worse": 31,
+   "p_one_sided": 0.9999648726079613,
+   "holm_p": 1.0,
+   "label": "채널 N"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 72,
+   "hits": 31,
+   "hit_rate": 0.4306,
+   "wilson95": [
+    0.3226,
+    0.5456
+   ],
+   "momentum_rate": 0.6111,
+   "share_down_calls": 0.8889,
+   "better": 10,
+   "worse": 23,
+   "p_one_sided": 0.9932345065753907,
+   "holm_p": 1.0,
+   "label": "채널 O"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 72,
+   "hits": 49,
+   "hit_rate": 0.6806,
+   "wilson95": [
+    0.5661,
+    0.7767
+   ],
+   "momentum_rate": 0.6528,
+   "share_down_calls": 0.0556,
+   "better": 5,
+   "worse": 3,
+   "p_one_sided": 0.36328125,
+   "holm_p": 1.0,
+   "label": "채널 P"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 68,
+   "hits": 62,
+   "hit_rate": 0.9118,
+   "wilson95": [
+    0.8206,
+    0.9589
+   ],
+   "momentum_rate": 0.7206,
+   "share_down_calls": 0.0147,
+   "better": 15,
+   "worse": 2,
+   "p_one_sided": 0.0011749267578125,
+   "holm_p": 0.0634,
+   "label": "채널 Q"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 67,
+   "hits": 41,
+   "hit_rate": 0.6119,
+   "wilson95": [
+    0.4922,
+    0.7195
+   ],
+   "momentum_rate": 0.4925,
+   "share_down_calls": 0.5821,
+   "better": 21,
+   "worse": 13,
+   "p_one_sided": 0.11474050651304424,
+   "holm_p": 1.0,
+   "label": "채널 R"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 64,
+   "hits": 44,
+   "hit_rate": 0.6875,
+   "wilson95": [
+    0.5661,
+    0.7877
+   ],
+   "momentum_rate": 0.375,
+   "share_down_calls": 0.7969,
+   "better": 34,
+   "worse": 14,
+   "p_one_sided": 0.0027576007427505544,
+   "holm_p": 0.1434,
+   "label": "채널 S"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 57,
+   "hits": 34,
+   "hit_rate": 0.5965,
+   "wilson95": [
+    0.467,
+    0.7138
+   ],
+   "momentum_rate": 0.6491,
+   "share_down_calls": 0.0526,
+   "better": 17,
+   "worse": 20,
+   "p_one_sided": 0.7443121092073852,
+   "holm_p": 1.0,
+   "label": "채널 T"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "10만–50만",
+   "n": 55,
+   "hits": 47,
+   "hit_rate": 0.8545,
+   "wilson95": [
+    0.7384,
+    0.9244
+   ],
+   "momentum_rate": 0.5818,
+   "share_down_calls": 0.7818,
+   "better": 19,
+   "worse": 4,
+   "p_one_sided": 0.001299738883972168,
+   "holm_p": 0.0689,
+   "label": "채널 U"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 54,
+   "hits": 26,
+   "hit_rate": 0.4815,
+   "wilson95": [
+    0.3539,
+    0.6115
+   ],
+   "momentum_rate": 0.6852,
+   "share_down_calls": 0.6481,
+   "better": 12,
+   "worse": 23,
+   "p_one_sided": 0.9795202042441815,
+   "holm_p": 1.0,
+   "label": "채널 V"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 54,
+   "hits": 40,
+   "hit_rate": 0.7407,
+   "wilson95": [
+    0.6107,
+    0.8388
+   ],
+   "momentum_rate": 0.5926,
+   "share_down_calls": 0.0185,
+   "better": 14,
+   "worse": 6,
+   "p_one_sided": 0.057659149169921875,
+   "holm_p": 1.0,
+   "label": "채널 W"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "1만–10만",
+   "n": 51,
+   "hits": 22,
+   "hit_rate": 0.4314,
+   "wilson95": [
+    0.305,
+    0.5673
+   ],
+   "momentum_rate": 0.4706,
+   "share_down_calls": 0.4118,
+   "better": 12,
+   "worse": 14,
+   "p_one_sided": 0.7214014530181885,
+   "holm_p": 1.0,
+   "label": "채널 X"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "50만 이상",
+   "n": 50,
+   "hits": 29,
+   "hit_rate": 0.58,
+   "wilson95": [
+    0.4423,
+    0.7063
+   ],
+   "momentum_rate": 0.42,
+   "share_down_calls": 0.48,
+   "better": 16,
+   "worse": 8,
+   "p_one_sided": 0.07579481601715088,
+   "holm_p": 1.0,
+   "label": "채널 Y"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 50,
+   "hits": 36,
+   "hit_rate": 0.72,
+   "wilson95": [
+    0.5833,
+    0.8253
+   ],
+   "momentum_rate": 0.72,
+   "share_down_calls": 0.32,
+   "better": 12,
+   "worse": 12,
+   "p_one_sided": 0.5805901288986206,
+   "holm_p": 1.0,
+   "label": "채널 Z"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 49,
+   "hits": 27,
+   "hit_rate": 0.551,
+   "wilson95": [
+    0.4131,
+    0.6815
+   ],
+   "momentum_rate": 0.6735,
+   "share_down_calls": 0.6531,
+   "better": 11,
+   "worse": 17,
+   "p_one_sided": 0.9075333289802074,
+   "holm_p": 1.0,
+   "label": "채널 27"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 49,
+   "hits": 39,
+   "hit_rate": 0.7959,
+   "wilson95": [
+    0.6636,
+    0.8852
+   ],
+   "momentum_rate": 0.8776,
+   "share_down_calls": 0.0816,
+   "better": 3,
+   "worse": 7,
+   "p_one_sided": 0.9453125,
+   "holm_p": 1.0,
+   "label": "채널 28"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 48,
+   "hits": 43,
+   "hit_rate": 0.8958,
+   "wilson95": [
+    0.7783,
+    0.9547
+   ],
+   "momentum_rate": 0.8333,
+   "share_down_calls": 0.0417,
+   "better": 5,
+   "worse": 2,
+   "p_one_sided": 0.2265625,
+   "holm_p": 1.0,
+   "label": "채널 29"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 48,
+   "hits": 32,
+   "hit_rate": 0.6667,
+   "wilson95": [
+    0.5254,
+    0.7832
+   ],
+   "momentum_rate": 0.625,
+   "share_down_calls": 0.1875,
+   "better": 11,
+   "worse": 9,
+   "p_one_sided": 0.41190147399902344,
+   "holm_p": 1.0,
+   "label": "채널 30"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 47,
+   "hits": 32,
+   "hit_rate": 0.6809,
+   "wilson95": [
+    0.5383,
+    0.796
+   ],
+   "momentum_rate": 0.766,
+   "share_down_calls": 0.1702,
+   "better": 4,
+   "worse": 8,
+   "p_one_sided": 0.927001953125,
+   "holm_p": 1.0,
+   "label": "채널 31"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "1만–10만",
+   "n": 46,
+   "hits": 6,
+   "hit_rate": 0.1304,
+   "wilson95": [
+    0.0612,
+    0.2567
+   ],
+   "momentum_rate": 0.7826,
+   "share_down_calls": 0.8696,
+   "better": 2,
+   "worse": 32,
+   "p_one_sided": 0.9999999979627319,
+   "holm_p": 1.0,
+   "label": "채널 32"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 38,
+   "hits": 23,
+   "hit_rate": 0.6053,
+   "wilson95": [
+    0.4472,
+    0.744
+   ],
+   "momentum_rate": 0.7105,
+   "share_down_calls": 0.3421,
+   "better": 4,
+   "worse": 8,
+   "p_one_sided": 0.927001953125,
+   "holm_p": 1.0,
+   "label": "채널 33"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "10만–50만",
+   "n": 37,
+   "hits": 17,
+   "hit_rate": 0.4595,
+   "wilson95": [
+    0.3104,
+    0.6162
+   ],
+   "momentum_rate": 0.7027,
+   "share_down_calls": 0.6486,
+   "better": 4,
+   "worse": 13,
+   "p_one_sided": 0.9936370849609375,
+   "holm_p": 1.0,
+   "label": "채널 34"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 37,
+   "hits": 17,
+   "hit_rate": 0.4595,
+   "wilson95": [
+    0.3104,
+    0.6162
+   ],
+   "momentum_rate": 0.4865,
+   "share_down_calls": 1.0,
+   "better": 2,
+   "worse": 3,
+   "p_one_sided": 0.8125,
+   "holm_p": 1.0,
+   "label": "채널 35"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 36,
+   "hits": 34,
+   "hit_rate": 0.9444,
+   "wilson95": [
+    0.8186,
+    0.9846
+   ],
+   "momentum_rate": 0.75,
+   "share_down_calls": 0.0556,
+   "better": 9,
+   "worse": 2,
+   "p_one_sided": 0.03271484375,
+   "holm_p": 1.0,
+   "label": "채널 36"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "10만–50만",
+   "n": 34,
+   "hits": 21,
+   "hit_rate": 0.6176,
+   "wilson95": [
+    0.4504,
+    0.761
+   ],
+   "momentum_rate": 0.7353,
+   "share_down_calls": 0.4118,
+   "better": 5,
+   "worse": 9,
+   "p_one_sided": 0.91021728515625,
+   "holm_p": 1.0,
+   "label": "채널 37"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "1만–10만",
+   "n": 34,
+   "hits": 26,
+   "hit_rate": 0.7647,
+   "wilson95": [
+    0.6,
+    0.8756
+   ],
+   "momentum_rate": 0.7647,
+   "share_down_calls": 0.1765,
+   "better": 1,
+   "worse": 1,
+   "p_one_sided": 0.75,
+   "holm_p": 1.0,
+   "label": "채널 38"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 32,
+   "hits": 28,
+   "hit_rate": 0.875,
+   "wilson95": [
+    0.7193,
+    0.9503
+   ],
+   "momentum_rate": 0.5625,
+   "share_down_calls": 0.0312,
+   "better": 10,
+   "worse": 0,
+   "p_one_sided": 0.0009765625,
+   "holm_p": 0.0537,
+   "label": "채널 39"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 30,
+   "hits": 23,
+   "hit_rate": 0.7667,
+   "wilson95": [
+    0.5907,
+    0.8821
+   ],
+   "momentum_rate": 0.8,
+   "share_down_calls": 0.1,
+   "better": 1,
+   "worse": 2,
+   "p_one_sided": 0.875,
+   "holm_p": 1.0,
+   "label": "채널 40"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 30,
+   "hits": 17,
+   "hit_rate": 0.5667,
+   "wilson95": [
+    0.392,
+    0.7262
+   ],
+   "momentum_rate": 0.6333,
+   "share_down_calls": 0.5,
+   "better": 5,
+   "worse": 7,
+   "p_one_sided": 0.80615234375,
+   "holm_p": 1.0,
+   "label": "채널 41"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 27,
+   "hits": 18,
+   "hit_rate": 0.6667,
+   "wilson95": [
+    0.4782,
+    0.8136
+   ],
+   "momentum_rate": 0.5185,
+   "share_down_calls": 0.2593,
+   "better": 7,
+   "worse": 3,
+   "p_one_sided": 0.171875,
+   "holm_p": 1.0,
+   "label": "채널 42"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 24,
+   "hits": 15,
+   "hit_rate": 0.625,
+   "wilson95": [
+    0.4271,
+    0.7884
+   ],
+   "momentum_rate": 0.7083,
+   "share_down_calls": 0.5417,
+   "better": 4,
+   "worse": 6,
+   "p_one_sided": 0.828125,
+   "holm_p": 1.0,
+   "label": "채널 43"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 23,
+   "hits": 1,
+   "hit_rate": 0.0435,
+   "wilson95": [
+    0.0077,
+    0.2099
+   ],
+   "momentum_rate": 0.913,
+   "share_down_calls": 1.0,
+   "better": 0,
+   "worse": 20,
+   "p_one_sided": 1.0,
+   "holm_p": 1.0,
+   "label": "채널 44"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 22,
+   "hits": 16,
+   "hit_rate": 0.7273,
+   "wilson95": [
+    0.5185,
+    0.8685
+   ],
+   "momentum_rate": 0.8182,
+   "share_down_calls": 0.1364,
+   "better": 2,
+   "worse": 4,
+   "p_one_sided": 0.890625,
+   "holm_p": 1.0,
+   "label": "채널 45"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 21,
+   "hits": 17,
+   "hit_rate": 0.8095,
+   "wilson95": [
+    0.6,
+    0.9233
+   ],
+   "momentum_rate": 0.9048,
+   "share_down_calls": 0.1905,
+   "better": 1,
+   "worse": 3,
+   "p_one_sided": 0.9375,
+   "holm_p": 1.0,
+   "label": "채널 46"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 20,
+   "hits": 14,
+   "hit_rate": 0.7,
+   "wilson95": [
+    0.481,
+    0.8545
+   ],
+   "momentum_rate": 0.4,
+   "share_down_calls": 0.75,
+   "better": 7,
+   "worse": 1,
+   "p_one_sided": 0.03515625,
+   "holm_p": 1.0,
+   "label": "채널 47"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 19,
+   "hits": 10,
+   "hit_rate": 0.5263,
+   "wilson95": [
+    0.3171,
+    0.7267
+   ],
+   "momentum_rate": 0.5789,
+   "share_down_calls": 0.2632,
+   "better": 4,
+   "worse": 5,
+   "p_one_sided": 0.74609375,
+   "holm_p": 1.0,
+   "label": "채널 48"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "1만–10만",
+   "n": 19,
+   "hits": 15,
+   "hit_rate": 0.7895,
+   "wilson95": [
+    0.5667,
+    0.9149
+   ],
+   "momentum_rate": 0.6842,
+   "share_down_calls": 0.1579,
+   "better": 5,
+   "worse": 3,
+   "p_one_sided": 0.36328125,
+   "holm_p": 1.0,
+   "label": "채널 49"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 18,
+   "hits": 5,
+   "hit_rate": 0.2778,
+   "wilson95": [
+    0.125,
+    0.5087
+   ],
+   "momentum_rate": 0.5,
+   "share_down_calls": 1.0,
+   "better": 0,
+   "worse": 4,
+   "p_one_sided": 1.0,
+   "holm_p": 1.0,
+   "label": "채널 50"
+  },
+  {
+   "type": "인터뷰·토크",
+   "tier": "10만–50만",
+   "n": 18,
+   "hits": 12,
+   "hit_rate": 0.6667,
+   "wilson95": [
+    0.4375,
+    0.8372
+   ],
+   "momentum_rate": 0.7222,
+   "share_down_calls": 0.2222,
+   "better": 2,
+   "worse": 3,
+   "p_one_sided": 0.8125,
+   "holm_p": 1.0,
+   "label": "채널 51"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "1만–10만",
+   "n": 17,
+   "hits": 17,
+   "hit_rate": 1.0,
+   "wilson95": [
+    0.8157,
+    1.0
+   ],
+   "momentum_rate": 0.7059,
+   "share_down_calls": 0.0,
+   "better": 5,
+   "worse": 0,
+   "p_one_sided": 0.03125,
+   "holm_p": 1.0,
+   "label": "채널 52"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 14,
+   "hits": 11,
+   "hit_rate": 0.7857,
+   "wilson95": [
+    0.5241,
+    0.9243
+   ],
+   "momentum_rate": 0.7143,
+   "share_down_calls": 0.2143,
+   "better": 3,
+   "worse": 2,
+   "p_one_sided": 0.5,
+   "holm_p": 1.0,
+   "label": "채널 53"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "1만–10만",
+   "n": 14,
+   "hits": 9,
+   "hit_rate": 0.6429,
+   "wilson95": [
+    0.3876,
+    0.8366
+   ],
+   "momentum_rate": 0.6429,
+   "share_down_calls": 0.0714,
+   "better": 3,
+   "worse": 3,
+   "p_one_sided": 0.65625,
+   "holm_p": 1.0,
+   "label": "채널 54"
+  },
+  {
+   "type": "경제 일반",
+   "tier": "10만–50만",
+   "n": 10,
+   "hits": 4,
+   "hit_rate": 0.4,
+   "wilson95": [
+    0.1682,
+    0.6873
+   ],
+   "momentum_rate": 0.4,
+   "share_down_calls": 0.2,
+   "better": 4,
+   "worse": 4,
+   "p_one_sided": 0.63671875,
+   "holm_p": 1.0,
+   "label": "채널 55"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 10,
+   "hits": 10,
+   "hit_rate": 1.0,
+   "wilson95": [
+    0.7225,
+    1.0
+   ],
+   "momentum_rate": 1.0,
+   "share_down_calls": 0.0,
+   "better": 0,
+   "worse": 0,
+   "p_one_sided": 1.0,
+   "holm_p": 1.0,
+   "label": "채널 56"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 10,
+   "hits": 6,
+   "hit_rate": 0.6,
+   "wilson95": [
+    0.3127,
+    0.8318
+   ],
+   "momentum_rate": 0.7,
+   "share_down_calls": 0.6,
+   "better": 1,
+   "worse": 2,
+   "p_one_sided": 0.875,
+   "holm_p": 1.0,
+   "label": "채널 57"
+  },
+  {
+   "type": "1인 분석가",
+   "tier": "10만–50만",
+   "n": 10,
+   "hits": 7,
+   "hit_rate": 0.7,
+   "wilson95": [
+    0.3968,
+    0.8922
+   ],
+   "momentum_rate": 0.6,
+   "share_down_calls": 0.4,
+   "better": 1,
+   "worse": 0,
+   "p_one_sided": 0.5,
+   "holm_p": 1.0,
+   "label": "채널 58"
+  }
+ ],
+ "speakers": [
+  {
+   "n": 37,
+   "hits": 10,
+   "hit_rate": 0.2703,
+   "wilson95": [
+    0.154,
+    0.4298
+   ],
+   "momentum_rate": 0.7027,
+   "share_down_calls": 0.973,
+   "better": 2,
+   "worse": 18,
+   "p_one_sided": 0.9999799728393555,
+   "holm_p": 1.0,
+   "label": "출연자 1"
+  },
+  {
+   "n": 27,
+   "hits": 1,
+   "hit_rate": 0.037,
+   "wilson95": [
+    0.0066,
+    0.1828
+   ],
+   "momentum_rate": 0.8889,
+   "share_down_calls": 0.963,
+   "better": 1,
+   "worse": 24,
+   "p_one_sided": 0.9999999701976776,
+   "holm_p": 1.0,
+   "label": "출연자 2"
+  },
+  {
+   "n": 22,
+   "hits": 19,
+   "hit_rate": 0.8636,
+   "wilson95": [
+    0.6666,
+    0.9525
+   ],
+   "momentum_rate": 0.5909,
+   "share_down_calls": 0.9545,
+   "better": 9,
+   "worse": 3,
+   "p_one_sided": 0.072998046875,
+   "holm_p": 0.803,
+   "label": "출연자 3"
+  },
+  {
+   "n": 21,
+   "hits": 11,
+   "hit_rate": 0.5238,
+   "wilson95": [
+    0.3237,
+    0.7166
+   ],
+   "momentum_rate": 0.4286,
+   "share_down_calls": 0.8571,
+   "better": 7,
+   "worse": 5,
+   "p_one_sided": 0.38720703125,
+   "holm_p": 1.0,
+   "label": "출연자 4"
+  },
+  {
+   "n": 17,
+   "hits": 12,
+   "hit_rate": 0.7059,
+   "wilson95": [
+    0.4687,
+    0.8672
+   ],
+   "momentum_rate": 0.7647,
+   "share_down_calls": 0.3529,
+   "better": 1,
+   "worse": 2,
+   "p_one_sided": 0.875,
+   "holm_p": 1.0,
+   "label": "출연자 5"
+  },
+  {
+   "n": 16,
+   "hits": 3,
+   "hit_rate": 0.1875,
+   "wilson95": [
+    0.0659,
+    0.4301
+   ],
+   "momentum_rate": 0.625,
+   "share_down_calls": 0.875,
+   "better": 1,
+   "worse": 8,
+   "p_one_sided": 0.998046875,
+   "holm_p": 1.0,
+   "label": "출연자 6"
+  },
+  {
+   "n": 15,
+   "hits": 6,
+   "hit_rate": 0.4,
+   "wilson95": [
+    0.1982,
+    0.6425
+   ],
+   "momentum_rate": 0.6667,
+   "share_down_calls": 1.0,
+   "better": 2,
+   "worse": 6,
+   "p_one_sided": 0.96484375,
+   "holm_p": 1.0,
+   "label": "출연자 7"
+  },
+  {
+   "n": 14,
+   "hits": 13,
+   "hit_rate": 0.9286,
+   "wilson95": [
+    0.6853,
+    0.9873
+   ],
+   "momentum_rate": 1.0,
+   "share_down_calls": 0.0714,
+   "better": 0,
+   "worse": 1,
+   "p_one_sided": 1.0,
+   "holm_p": 1.0,
+   "label": "출연자 8"
+  },
+  {
+   "n": 12,
+   "hits": 10,
+   "hit_rate": 0.8333,
+   "wilson95": [
+    0.552,
+    0.953
+   ],
+   "momentum_rate": 0.5833,
+   "share_down_calls": 0.1667,
+   "better": 4,
+   "worse": 1,
+   "p_one_sided": 0.1875,
+   "holm_p": 1.0,
+   "label": "출연자 9"
+  },
+  {
+   "n": 11,
+   "hits": 4,
+   "hit_rate": 0.3636,
+   "wilson95": [
+    0.1517,
+    0.6462
+   ],
+   "momentum_rate": 0.3636,
+   "share_down_calls": 0.3636,
+   "better": 2,
+   "worse": 2,
+   "p_one_sided": 0.6875,
+   "holm_p": 1.0,
+   "label": "출연자 10"
+  },
+  {
+   "n": 10,
+   "hits": 7,
+   "hit_rate": 0.7,
+   "wilson95": [
+    0.3968,
+    0.8922
+   ],
+   "momentum_rate": 0.8,
+   "share_down_calls": 0.2,
+   "better": 1,
+   "worse": 2,
+   "p_one_sided": 0.875,
+   "holm_p": 1.0,
+   "label": "출연자 11"
+  }
+ ],
+ "by_channel_type": {
+  "1인 분석가": {
+   "channels": 30,
+   "n": 1789,
+   "hit": 0.5355,
+   "momentum": 0.6708
+  },
+  "경제 일반": {
+   "channels": 32,
+   "n": 1545,
+   "hit": 0.6207,
+   "momentum": 0.5476
+  },
+  "인터뷰·토크": {
+   "channels": 12,
+   "n": 394,
+   "hit": 0.5457,
+   "momentum": 0.6472
+  }
+ },
+ "by_channel_tier": {
+  "10만–50만": {
+   "channels": 34,
+   "n": 1824,
+   "hit": 0.5954,
+   "momentum": 0.6228
+  },
+  "1만–10만": {
+   "channels": 38,
+   "n": 1852,
+   "hit": 0.5486,
+   "momentum": 0.6172
+  },
+  "50만 이상": {
+   "channels": 2,
+   "n": 52,
+   "hit": 0.5769,
+   "momentum": 0.4231
+  }
+ },
+ "magnitude": {
+  "n": 220,
+  "mae_youtuber_pct": 52.47,
+  "mae_trend_pct": 11.13,
+  "median_said_pct": -50.0,
+  "median_actual_pct": 1.02
+ },
+ "aggregate_signal": {
+  "months": 87,
+  "corr_down_share_vs_next12m": -0.658,
+  "ci95": [
+   -0.8451,
+   -0.3953
+  ],
+  "mean_down_share": 0.4599
+ }
+}

@@ -42,6 +42,7 @@ RQ1·RQ2·RQ3·매수 판단 밖에서 세 분석이 더 해 본 것입니다(�
 - **자료 품질 진단**: 구·월 가격 결측률이 금리 인상기 6.87%(975행), 동결기 0.07%(1,450행)로 국면에 따라 달랐습니다(`results/source/integrated-term-project/proposal-run-v1/02_quality/result.json`).
 - **재현 장치**: 연구 v2의 사전등록 계획서와 계산 전 기록(자체 기록) 커밋, 출력 해시(`projects/integrated-term-project/docs/study-v2-output-hashes.md`), 한 명령 재실행. 같은 자료로 세 분석의 핵심 방법을 다시 구현한 교차 점검은 [`results/crosscheck_integrated/`](../../results/crosscheck_integrated/README.md)에 있습니다.
 - **유튜버 채널 분석**(제목·설명란에 AI가 붙인 예측 라벨, 자막 미사용; 결과 `results/source/integrated-term-project/youtube_channels/`, 코드 `src/housing_workbench/youtube_channel_baseline.py`): 예측이 10건 이상인 58개 채널 가운데 "항상 상승"보다 홀름 기준으로 나은 채널은 1개, 나쁜 채널은 7개였습니다. 예측을 게시 시점(경계 2023-04)으로 나누면 앞 기간 1등 채널의 성적이 뒤 기간에 유지되지 않았습니다. 채널은 익명 기호로만 적고, 어떤 채널도 추천하지 않습니다.
+  - 전체로 보면(12개월 기한, 채점된 예측 3,988개, 수집 채널 75개, 2015~2025년 게시) 유튜버 예측의 적중률은 57.5%였고, 같은 예측에 "직전 추세 지속"을 적용하면 62.6%(차이 −5.1%p [−25.2, 15.7]), "항상 상승"을 적용하면 69.9%(차이 −12.4%p [−38.3, 17.4])였습니다. 두 구간 모두 0을 포함합니다. "하락" 예측(2,105개)의 적중률은 38.3%, "상승" 예측(1,883개)은 79.0%입니다(`results/source/integrated-term-project/youtube_channels/public_summary.json`). 라벨은 AI 라벨(제목·설명란, 자막 미사용)이고 사후·탐색적입니다.
 
 ### 방향·사건연구 분석
 

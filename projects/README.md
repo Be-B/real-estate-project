@@ -23,6 +23,6 @@
 | 같은 README 그레인저 | "가격→뉴스 방향의 그레인저가 유의" | ax 지수 기준 12개 중 6개(HAC 홀름) 또는 2개(보통 홀름), 지수에 따라 0~7개 | 기준과 지수를 밝힘 |
 | 같은 README 유튜브 3채널 합산 | 1개월 적중률 47.3% 대 항상 상승 63.5% | 인용하지 않음. 16개 채널 앙상블 결과로 대체 | 자막 기반이고 생성 코드가 저장소에 없음([`analysis/extra/`](../analysis/extra/README.md)) |
 | `integrated-term-project/README.md` | 뉴스는 "설문 위에 더한 효과가 없었습니다" | "근거를 얻지 못했다"(효과가 없다고 증명한 것은 아님) | 표현 |
-| `integrated-term-project` 11단계 출력(`results/source/.../11_rq3_segments/result.json`) | 유형이 달라진 구 16개 | 번호를 맞추면 25개 구 중 7개, ARI 0.374 | 군집 번호를 그대로 비교한 값 |
+| `integrated-term-project` 11단계 출력(`results/source/integrated-term-project/proposal-run-v1/11_rq3_segments/result.json`) | 유형이 달라진 구 16개 | 번호를 맞추면 25개 구 중 7개, ARI 0.374 | 군집 번호를 그대로 비교한 값 |
 
 각 폴더를 다시 실행하는 방법은 그 폴더의 README에 있습니다. 원자료(개별 거래, 기사, 영상 자료)는 세 폴더 모두 git에 없고, 매수 손해 패턴 분석에는 가공한 구 × 월 표 `apt-price-direction/data/모델데이터.csv`가 들어 있습니다.

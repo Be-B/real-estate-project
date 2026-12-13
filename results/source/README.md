@@ -8,12 +8,12 @@
 
 | 이 저장소의 경로 | 원래 만든 단계 | 내용 |
 |---|---|---|
-| `proposal-run-v1/{06_rq1,07_clusters,10_rq2,10e_expanding,11_rq3_segments,12_decision,12b_rule_comparison}/result.json`, `report.md` | 기획안 재현 실행(`python -m housing_workbench.proposal_run`)의 출력 `proposal-run-v1` | 기획안 재현 실행의 단계별 집계 결과와 실행 보고서. 2026-12-12에 `final/results/`로 올렸던 것을 옮겼습니다. |
+| `proposal-run-v1/{06_rq1,07_clusters,10_rq2,10e_expanding,11_rq3_segments,12_decision,12b_rule_comparison}/result.json`, `report.md` | 기획안 재현 실행(`python -m housing_workbench.proposal_run`)의 출력 `proposal-run-v1` | 기획안 재현 실행의 단계별 집계 결과와 실행 보고서. |
 | `select-v1/12c_rules_lagged/`, `b_own_data/`, `cluster_match/` | 보충 9(`python -m housing_workbench.select`)의 출력 `select-v1` | 보충 9의 고친 계산(규칙 신호 시차, 매수 손해 패턴 분석 자료로 같은 규칙과 README 값, 군집 번호 맞춤). `result.json`과 요약 CSV |
 | `select-v1/selected_result.json`, `selected_owner.csv` | 같은 출력의 `selected` 단계 | 보충 9 `selected` 단계의 원래 출력(출처 열만 저장소 안 경로로 바꿈, `results/README.md`). `analysis/test_build_results.py`가 이 저장소에서 다시 만든 표와 대조합니다. |
 | `select-m-v1/14_gu24/`, `other_scripts.json` | 보충 9 추가 2(`python -m housing_workbench.select_m`)의 출력 `select-m-v1` | 방향·사건연구 분석의 `14_gu24.py`를 입력 일부를 바꿔 그대로 실행한 결과(보충 9 추가 2). 요약 CSV와 `result.json` |
 | `nsi-validation-v1/rq2.json`, `rq5.json` | 2부 검증(`housing-nsi validate`)의 출력 `validation-v1` | 2부(한국은행식 뉴스심리지수)의 선행성 검정(상관, 그레인저)과 가격 국소 투영 반응. 상관·검정 통계·계수만 있고 월별 지수 값과 KB 원 값은 없습니다. |
-| `youtube_channels/` | 연구 v2 §17.16–§17.17의 출력 `youtube-predictions-v1` | 유튜버 채널 분석의 집계(채널은 익명 기호). 2026-12-12에 `final/results/`로 올렸던 것을 옮겼습니다. |
+| `youtube_channels/` | 연구 v2 §17.16–§17.17의 출력 `youtube-predictions-v1` | 유튜버 채널 분석의 집계(채널은 익명 기호). |
 
 ## 복사하지 않은 것과 이유
 

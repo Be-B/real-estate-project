@@ -48,4 +48,4 @@
 
 ## 만든 방법
 
-비공개 원자료가 있는 환경에서 `housing_workbench.proposal_run.data.stage_data`로 패널을 만든 뒤 위 열만 골라 저장했습니다. 숫자는 유효숫자 10자리로 적었습니다. 원자료가 필요한 이유는 루트 `README.md`의 2절(자료)과 8절(다시 만들기)에 있습니다.
+비공개 원자료가 있는 환경에서 `housing_workbench.proposal_run.data.stage_data`로 패널을 만든 뒤 위 열만 골라 저장했습니다. 숫자는 유효숫자 10자리로 적었습니다. 원자료가 필요한 이유는 루트 `README.md`의 2절(자료)과 7절(다시 만들기)에 있습니다.

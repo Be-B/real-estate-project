@@ -531,10 +531,190 @@ def supplement11(b: Builder) -> None:
               f"json:loss_by_year/{i}/loss_share_C1", n=f"json:loss_by_year/{i}/rows")  # fmt: skip
 
 
+def supplement12(b: Builder) -> None:
+    """Rows for 보충 12 and its addendum, read from this command's own outputs."""
+    scope = "all_2014-01_2024-10"
+    names = {"R0_always_buy": "항상 매수", "R1_always_wait": "항상 대기", "R2_fixed_threshold": "통념(임계 고정)",
+             "R2_updating_threshold": "통념(임계 갱신)", "R4_warning": "경고 신호"}  # fmt: skip
+    s = "12g_equity_share/result.json"
+    for e in ("0.3", "0.4", "0.5", "0.6"):
+        for rule in ("R0_always_buy", "R2_updating_threshold", "R4_warning"):
+            v = f"results/{scope}/{e}/{rule}"
+            b.add("KPI", "강건성", A, f"12g 자기자본 {e}, {names[rule]}: 평균 자기자본 수익률(%)", "select", s,
+                  f"json:{v}/mean_equity_return_pct", n=f"json:{v}/rows")  # fmt: skip
+            if rule != "R0_always_buy":
+                b.add("KPI", "강건성", A, f"12g 자기자본 {e}, {names[rule]} − 항상 매수(자기자본 대비 %)", "select", s,
+                      f"json:{v}/diff_vs_always_buy_equity_pct", f"json:{v}/ci_95/0", f"json:{v}/ci_95/1")  # fmt: skip
+    s = "12h_rate_path/result.json"
+    for cost in ("C1_가", "C1_나", "C1_다_1", "C1_다_2"):
+        for rule in ("R2_fixed_threshold", "R2_updating_threshold", "R4_warning"):
+            v = f"results/{cost}/{rule}"
+            b.add("KPI", "강건성", A, f"12h 비용 {cost}: {names[rule]} − 항상 매수(%p)", "select", s,
+                  f"json:{v}/diff_vs_always_buy_pp", f"json:{v}/ci_95/0", f"json:{v}/ci_95/1", f"json:{v}/rows",
+                  text=f"json:{v}/reading")  # fmt: skip
+    s = "12i_symmetric_regret/result.json"
+    path = b.roots["select"] / s
+    for i, r in enumerate(_load(path)["rows"] if path.exists() else []):
+        v = f"rows/{i}"
+        b.add("KPI", "강건성", A, f"12i {r['sample']}, {names[r['rule']]}: 평균 후회(%p)", "select", s,
+              f"json:{v}/mean_regret_pp", n=f"json:{v}/rows")  # fmt: skip
+        if r["rule"] != "R0_always_buy":
+            b.add("KPI", "강건성", A, f"12i {r['sample']}, {names[r['rule']]} − 항상 매수: 평균 후회 차이(%p)", "select", s,
+                  f"json:{v}/diff_mean_regret_vs_always_buy_pp", f"json:{v}/ci_lo", f"json:{v}/ci_hi")  # fmt: skip
+    s = "06p_rq1_mde/result.json"
+    for run in ("06_dictionary_2014", "06x_ax_2011"):
+        v = f"results/{run}"
+        for key, label in (("mde_pp", "탐지 가능한 최소 차이(%p)"), ("bootstrap_se_pp", "블록 부트스트랩 표준오차(%p)"),
+                           ("observed_difference_pp", "관측 차이(%p)"), ("mean_24m_change_pp", "24개월 평균 변동률(%)")):  # fmt: skip
+            b.add("RQ1", "강건성", A, f"06p {run}: {label}", "select", s, f"json:{v}/{key}")
+    s = "06q_12j_few_block_intervals/result.json"
+    path = b.roots["select"] / s
+    for name in _load(path)["results"] if path.exists() else {}:
+        v = f"results/{name}"
+        question = "RQ1" if name.startswith("06") else "KPI"
+        b.add(question, "강건성", A, f"06q·12j {name}: Ibragimov–Müller q=5 구간", "select", s, f"json:{v}/estimate",
+              f"json:{v}/im/5/ci_95/0", f"json:{v}/im/5/ci_95/1", note="추정치는 전체 표본 값, 구간은 5개 연속 구간의 t(4) 구간")  # fmt: skip
+        b.add(question, "강건성", A, f"06q·12j {name}: 기존 24개월 블록 구간", "select", s, f"json:{v}/estimate",
+              f"json:{v}/published_block24_ci/0", f"json:{v}/published_block24_ci/1")  # fmt: skip
+    s = "12k_random_abstention/result.json"
+    path = b.roots["select"] / s
+    for name in _load(path)["results"] if path.exists() else {}:
+        v = f"results/{name}"
+        b.add(
+            "KPI",
+            "강건성",
+            A,
+            f"12k {name}: 같은 매수 비율 무작위 대기의 기대 평균(%p)",
+            "select",
+            s,
+            f"json:{v}/expected_mean_net_gain_pp",
+        )
+        b.add(
+            "KPI",
+            "강건성",
+            A,
+            f"12k {name}: 규칙의 실제 평균(%p)",
+            "select",
+            s,
+            f"json:{v}/actual_mean_net_gain_pp",
+        )
+        b.add("KPI", "강건성", A, f"12k {name}: 매수 달 − 대기 달 평균 순이득 차(%p), IM q=5", "select", s,
+              f"json:{v}/conditional_difference/estimate", f"json:{v}/conditional_difference/im/5/ci_95/0",
+              f"json:{v}/conditional_difference/im/5/ci_95/1")  # fmt: skip
+    s = "10g_skill_scores/result.json"
+    path = b.roots["select"] / s
+    for i, r in enumerate(_load(path)["rows"] if path.exists() else []):
+        b.add("RQ2", "강건성", A, f"10g {r['design']} {r['model']} {r['feature_group']}: 기술 점수(1 − MAE/과거 평균 MAE)", "select", s,
+              f"json:rows/{i}/skill")  # fmt: skip
+    s = "13x_measures_vs_humans/result.json"
+    b.add(
+        "측정",
+        "보완",
+        A,
+        "13x 16단어 사전: 점수가 매겨진 제목 비율",
+        "select",
+        s,
+        "json:dictionary/scored_share",
+        n="json:dictionary/titles",
+    )
+    for who in ("labeller_1", "labeller_2", "agreed"):
+        v = f"dictionary/vs_{who}"
+        b.add(
+            "측정",
+            "보완",
+            A,
+            f"13x 16단어 사전 대 {who}: 정확도(점수 있는 제목)",
+            "select",
+            s,
+            f"json:{v}/accuracy",
+            n=f"json:{v}/n",
+        )
+        b.add(
+            "측정",
+            "보완",
+            A,
+            f"13x 16단어 사전 대 {who}: κ",
+            "select",
+            s,
+            f"json:{v}/cohen_kappa",
+            n=f"json:{v}/n",
+        )
+    for who in ("agreed", "labeller_1"):
+        v = f"simulation/{who}"
+        b.add("측정", "보완", A, f"13x 월 지수 신뢰도 시뮬레이션({who}): 참·측정 지수 상관(중앙값, 95%)", "select", s,
+              f"json:{v}/correlation_q025_median_q975/1", f"json:{v}/correlation_q025_median_q975/0",
+              f"json:{v}/correlation_q025_median_q975/2", f"json:{v}/months")  # fmt: skip
+        b.add("측정", "보완", A, f"13x 월 지수 신뢰도 시뮬레이션({who}): 감쇠 기울기(중앙값, 95%)", "select", s,
+              f"json:{v}/attenuation_slope_q025_median_q975/1", f"json:{v}/attenuation_slope_q025_median_q975/0",
+              f"json:{v}/attenuation_slope_q025_median_q975/2")  # fmt: skip
+    s = "13y_weighted_kappa/result.json"
+    for pair in (
+        "classifier_vs_labeller_1",
+        "classifier_vs_labeller_2",
+        "classifier_vs_agreed",
+        "labeller_1_vs_labeller_2",
+    ):
+        v = f"results/{pair}"
+        b.add("측정", "보완", A, f"13y {pair}: 모집단 가중 κ", "select", s, f"json:{v}/kappa_population_weighted",
+              f"json:{v}/ci_95/0", f"json:{v}/ci_95/1", f"json:{v}/n")  # fmt: skip
+    b.add("측정", "보완", A, "13y 사람 대 AI 라벨 κ", "select", s, text="json:ai_labels/status")
+
+
+def v2_carried(b: Builder) -> None:
+    """Already computed study-v2 results carried without recomputation (보충 12 item 7, addendum item 11)."""
+    s = "public_artifacts/current/study_v2.json"
+    study = _load(b.roots["repo"] / s)
+    q, r = "RQ2", "보완(연구 v2, 옮김)"
+
+    def comp(label, path, q_key="bh_q", diff="diff_b_minus_a_pp"):
+        b.add(q, r, A, label, "repo", s, f"json:{path}/{diff}", f"json:{path}/ci_95/0", f"json:{path}/ci_95/1",
+              text=f"json:{path}/{q_key}" if q_key else None)  # fmt: skip
+
+    for i, c in enumerate(study["robustness"]["comparisons"]):
+        comp(
+            f"§8 시점 강건성 {c['check']} h={c['horizon']} {c['b']} − {c['a']} (판정 칸 = BH q)",
+            f"robustness/comparisons/{i}",
+        )
+    for name, path in (
+        ("Q1 h=1", "primary/Q1"),
+        ("Q2 h=1", "primary/Q2"),
+        ("C2 2016–2019 h=3", "replication/confirmatory/C2"),
+    ):
+        b.add(q, r, A, f"사전 지정 Clark–West, {name}: 통계량", "repo", s, f"json:{path}/clark_west/statistic",
+              text=f"json:{path}/clark_west/p_value")  # fmt: skip
+    b.add(
+        q,
+        r,
+        A,
+        "사전 검정력: 탐지 가능한 최소 MAE 차이(%p)",
+        "repo",
+        s,
+        "json:power/mde_mae_difference_pp",
+        n="json:power/months",
+    )
+    tests = study["excerpt"]["v2"]
+    for name in ("§8 R1 N+ − F+ h=1", "§8 R2 N_r2 − F h=1", "§8 R1 N+ − F+ h=3", "weekly Q2"):
+        i = find_index(tests, test=name)
+        b.add(q, r, A, f"딥러닝 제목+발췌(D): {name} (판정 칸 = BH q)", "repo", s, f"json:excerpt/v2/{i}/D/diff",
+              f"json:excerpt/v2/{i}/D/ci_95/0", f"json:excerpt/v2/{i}/D/ci_95/1", text=f"json:excerpt/v2/{i}/D/bh_q")  # fmt: skip
+    for i, c in enumerate(study["extensions"]["q2"]["indexes"]["dl"]["comparisons"]):
+        comp(
+            f"§9.4 딥러닝 제목 지수 h={c['horizon']} {c['b']} − {c['a']} (판정 칸 = BH q)",
+            f"extensions/q2/indexes/dl/comparisons/{i}",
+        )
+    i = find_index(study["weekly"]["comparisons"], question="Q2")
+    comp("주간 4주 뉴스 증분 N − F (판정 칸 = BH q)", f"weekly/comparisons/{i}")
+    for variant in ("before_reference_narrow", "before_reference_wide"):
+        rows = study["extensions"]["weekly_timing"]["variants"][variant]
+        i = find_index(rows, question="Q2")
+        comp(f"§9.4 주간 조사기준일 이전 기사만, {variant}, N − F (판정 칸 = BH q, 있을 때)",
+             f"extensions/weekly_timing/variants/{variant}/{i}", q_key="bh_q" if "bh_q" in rows[i] else None)  # fmt: skip
+
+
 def build(roots: dict[str, Path]) -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder(roots)
-    for part in (rq1, rq2, rq3, kpi, supplement10, supplement11):
+    for part in (rq1, rq2, rq3, kpi, supplement10, supplement11, supplement12, v2_carried):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (roots["m"] / p).exists()]

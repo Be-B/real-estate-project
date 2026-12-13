@@ -427,3 +427,132 @@ def test_selected_reports_status_when_a_06x_run_was_not_computed(tmp_path):
         and row.n.iloc[0] == 82
     )
     assert rows.quantity.str.contains("규칙 지수, 2011-01~2024-10: 낙관 − 비관").sum() == 1
+
+
+# --------------------------------------------------------------------------- supplement 12
+
+
+def test_ibragimov_mueller_by_hand_and_missing_segment():
+    from scipy import stats
+
+    from housing_workbench.select import council
+
+    r = council.ibragimov_mueller([1.0, 2.0, 3.0, 4.0, 5.0])
+    half = stats.t.ppf(0.975, 4) * np.std([1, 2, 3, 4, 5], ddof=1) / np.sqrt(5)
+    assert r["mean"] == 3.0 and r["ci_95"] == pytest.approx([3 - half, 3 + half])
+    assert council.ibragimov_mueller([1.0, None, 2.0, 3.0])["ci_95"] is None
+    parts = council.segments([str(i) for i in range(10)], 4)
+    assert [len(p) for p in parts] == [3, 3, 2, 2] and parts[0][0] == "0" and parts[-1][-1] == "9"
+
+
+def test_break_even_with_equal_rates_matches_plan_and_jeonse_gap_lowers_it():
+    from housing_workbench.plan_tests import break_even_pct
+    from housing_workbench.select import council
+
+    same = council.break_even(1000.0, 600.0, 4.0, 4.0)
+    assert same == pytest.approx(break_even_pct(1000.0, 600.0, 2.5))  # base 2.5 + spread 1.5
+    assert (
+        council.break_even(1000.0, 600.0, 4.0, 3.0) > same
+    )  # cheaper jeonse loan raises buying's extra cost
+    rates = pd.Series(1.0, index=pd.period_range("2020-01", "2022-12", freq="M").astype(str))
+    rates.loc["2021-01":] = 2.0
+    assert council.realised_rate(rates, "2020-01") == pytest.approx(1.5)
+    assert council.realised_rate(rates, "2021-06") is None
+
+
+def test_regret_random_abstention_and_conditional_difference_by_hand():
+    from housing_workbench.select import council
+
+    months = pd.period_range("2014-01", "2024-12", freq="M").astype(str)
+    n = len(months)
+    y = np.where(np.arange(n) % 2 == 0, 12.0, -6.0)
+    frame = pd.DataFrame({"month": months, "y_true": y, "C1": 2.0})
+    buy = pd.Series(np.arange(n) % 2 == 0)  # buys exactly the winning months
+    r = council.regret(frame, buy)
+    assert (r == 0).all()
+    always = council.regret(frame, pd.Series(True, index=frame.index))
+    assert always[1] == 8.0 and always[0] == 0.0  # bought a losing month: best 0, got -8
+    wait = council.regret(frame, pd.Series(False, index=frame.index))
+    assert wait[0] == 10.0  # missed a +10 month
+    ra = council.random_abstention(frame, buy)
+    assert ra["expected_mean_net_gain_pp"] == pytest.approx(0.5 * (10 - 8) / 2)
+    assert (
+        ra["actual_mean_net_gain_pp"] == pytest.approx(5.0) and ra["actual_loss_share_all"] == 0.0
+    )
+    cd = council.conditional_difference(frame, buy)
+    assert cd["estimate"] == pytest.approx(18.0) and cd["im"]["5"]["ci_95"] == pytest.approx(
+        [18.0, 18.0]
+    )
+
+
+def test_rq1_draws_reproduce_stage06_interval():
+    from housing_workbench.news_inference import news_direction_test
+    from housing_workbench.select import council, from_2011
+
+    panel = _full_panel()
+    months = sorted(panel.month.unique())
+    rng = np.random.default_rng(3)
+    tone = pd.Series(np.clip(rng.normal(0.2, 0.5, len(months)), -1, 1), index=months)
+    p = from_2011.with_tone(panel, tone)
+    ref = news_direction_test(p, horizon=24, reporting_lag=1, as_of_month="2026-11", seed=42)
+    monthly = council.rq1_monthly(p, "2026-11")
+    draws = council.rq1_draws(monthly)
+    assert np.quantile(draws, [0.025, 0.975]).tolist() == pytest.approx(
+        ref["block_ci_95"], abs=1e-12
+    )
+    assert council.rq1_difference(monthly) == pytest.approx(ref["difference_pp"])
+
+
+def test_weighted_kappa_and_dictionary_class():
+    from sklearn.metrics import cohen_kappa_score
+
+    from housing_workbench.select import labels
+
+    a = pd.Series(["상승", "중립", "하락", "중립", "상승", "하락"])
+    b = pd.Series(["상승", "중립", "중립", "중립", "하락", "하락"])
+    assert labels.weighted_kappa(a, b, np.ones(6)) == pytest.approx(
+        cohen_kappa_score(a, b, labels=labels.CLASSES)
+    )
+    assert labels.weighted_kappa(a, a, np.arange(1, 7.0)) == pytest.approx(1.0)
+    lexicon = {"positive": ["상승", "급등"], "negative": ["하락"]}
+    assert labels.dictionary_class("집값 급등", lexicon) == "상승"
+    assert labels.dictionary_class("상승 뒤 하락", lexicon) == "중립"
+    assert labels.dictionary_class("거래 소식", lexicon) is None
+
+
+def _kit(perfect: bool, per_stratum: int = 30) -> pd.DataFrame:
+    rng = np.random.default_rng(1)
+    rows = []
+    for stratum, human, pop in (
+        ("낙관", "상승", 1000),
+        ("중립", "중립", 3000),
+        ("비관", "하락", 600),
+    ):
+        for i in range(per_stratum):
+            truth = human if perfect or i % 3 else rng.choice(["상승", "중립", "하락"])
+            rows.append({"id": f"{stratum}{i}", "stratum": stratum, "stratum_population": pop,
+                         "predicted": stratum, "predicted_h": human, "label_1": truth, "label_2": truth})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def test_index_simulation_perfect_classifier_has_slope_near_one():
+    from housing_workbench.select import labels
+
+    months = pd.period_range("2020-01", "2021-12", freq="M").astype(str)
+    counts = pd.Series(4000, index=months)
+    shape = pd.Series(np.sin(np.arange(len(months)) / 3), index=months)
+    # 300 items per stratum: the Dirichlet(+0.5) draw then leaves almost no off-diagonal mass
+    perfect = labels.simulate(_kit(True, 300), "label_1", counts, shape, reps=20)
+    assert perfect["mean_correlation"] > 0.95 and perfect[
+        "mean_attenuation_slope"
+    ] == pytest.approx(1.0, abs=0.1)
+    noisy = labels.simulate(_kit(False), "label_1", counts, shape, reps=20)
+    assert noisy["mean_attenuation_slope"] < perfect["mean_attenuation_slope"]
+
+
+def test_weighted_kappa_interval_contains_estimate():
+    from housing_workbench.select import labels
+
+    kit = _kit(False)
+    r = labels.kappa_with_interval(kit, "predicted_h", "label_1")
+    assert r["ci_95"][0] <= r["kappa_population_weighted"] <= r["ci_95"][1] and r["n"] == 90

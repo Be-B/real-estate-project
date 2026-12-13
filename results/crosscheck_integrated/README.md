@@ -1,17 +1,20 @@
-> **이 폴더는 교차 점검입니다.** 기획안 재현 분석의 원자료 하나 위에서 세 분석의 방법을 다시 구현해 본 결과(2026-12-12, `artifacts/integrated-v2/`의 집계 사본)이며, 이 저장소의 대표 숫자의 출처가 아닙니다. 질문별 대표·보완 숫자는 각 분석이 자기 자료로 낸 결과에서 골랐고 [`results/selected.csv`](../selected.csv)에 있습니다. `compare.md`의 "final/b_rerun/…" 경로는 지금 [`results/notebook02_executed/`](../notebook02_executed/README.md)입니다.
+> **이 폴더는 교차 점검입니다.** 기획안 재현 분석의 원자료 하나 위에서 세 분석의 방법을 다시 구현해 본 결과(2026-12-12 실행 `integrated-v2`의 집계 사본)이며, 이 저장소의 대표 숫자의 출처가 아닙니다. 질문별 대표·보완 숫자는 각 분석이 자기 자료로 낸 결과에서 골랐고 [`results/selected.csv`](../selected.csv)에 있습니다. `compare.md`의 "final/b_rerun/…" 경로는 지금 [`results/notebook02_executed/`](../notebook02_executed/README.md)입니다.
 
 # 통합 실행 결과 (integrated-v2)
 
-기획안 재현 분석의 원자료 위에서 기획안 재현 실행(00~12단계와 추가 분석)을 그대로 다시 돌리고, 매수 손해 패턴 분석과 방향·사건연구 분석의 핵심 방법을 같은 자료로 다시 구현해 나란히 봅니다. 방법은 계산 전에 `docs/proposal-run-plan.md`의 보충 8에 고정했습니다. 모두 사후·탐색적 분석이며 확증 결과가 아닙니다.
+기획안 재현 분석의 원자료 위에서 기획안 재현 실행(00~12단계와 추가 분석)을 그대로 다시 돌리고, 매수 손해 패턴 분석과 방향·사건연구 분석의 핵심 방법을 같은 자료로 다시 구현해 나란히 봅니다. 방법은 계산 전에 `projects/integrated-term-project/docs/proposal-run-plan.md`의 보충 8에 고정했습니다. 모두 사후·탐색적 분석이며 확증 결과가 아닙니다.
 
-## 실행
+## 실행 (저장소에 없는 원자료가 필요함)
+
+`projects/integrated-term-project` 안에서 실행하고, 출력 폴더는 그 안에 새로 만들어집니다(git에 넣지 않음).
 
 ```bash
-uv run --extra analysis python -m housing_workbench.integrated --out artifacts/integrated-v2
+cd projects/integrated-term-project
+uv run --extra analysis python -m housing_workbench.integrated --out <새 출력 폴더>
 ```
 
 - 고정 파이프라인의 05단계(텍스트)는 kiwipiepy가 필요합니다. `uv sync --all-extras`로 설치합니다.
-- 원자료(`data/raw`, `data/processed`)는 git에 없습니다. 이 폴더(`artifacts/`)도 git에 넣지 않습니다(proposal-run-v1과 같은 방식).
+- 원자료(그 폴더의 `data/raw`, `data/processed`)는 git에 없습니다. 이 저장소에는 집계만 이 폴더에 사본으로 두었습니다.
 - 이미 결과가 있는 새 단계는 덮어쓰지 않고 멈춥니다. 고정 단계는 결과가 있으면 건너뜁니다.
 
 ## 단계

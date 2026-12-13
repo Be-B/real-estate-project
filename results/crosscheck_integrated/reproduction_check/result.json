@@ -1,6 +1,6 @@
 {
  "tolerance": 0.0005,
- "published": "artifacts/proposal-run-v1",
+ "published": "results/source/integrated-term-project/proposal-run-v1 (원래 실행 폴더 proposal-run-v1의 집계 사본)",
  "ignored_keys": [
   "finished_at",
   "runtime",

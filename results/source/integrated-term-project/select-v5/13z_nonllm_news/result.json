@@ -1,0 +1,253 @@
+{
+ "step": "13z_nonllm_news",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "rule": "기획안 4.2: 사람 2명 대비 LLM 라벨 κ < 0.6이면 LLM 라벨을 쓰지 않고 감성 사전만 씀. 분류기(LLM 라벨로 학습)의 사람 기준 층 가중 κ는 0.45~0.57",
+  "swap": "연구 v2 코드(study_v2.build_table·expanding_predictions·compare, study_v2_robustness.build_table)를 그대로 불러 뉴스 지수만 바꿈. 모형 릿지, 원점·재학습·블록 부트스트랩·seed는 v2와 같음. 설문 모형과 기준(F, F+)은 바꾸지 않음",
+  "indices": {
+   "dictionary": "기획안 재현 분석의 16단어 방향 사전 지수(06단계 지수와 같은 동결 함수, LLM 미사용)",
+   "sopmi": "SO-PMI 자동 사전 지수(v1 부록 G, 2014~2021 제목으로 학습, LLM 미사용)"
+  },
+  "seoul_tone": "각 지수가 서울 대체에 쓰는 서울 월 평균(대체 행에서 읽음; 대체 행이 없는 달은 SO-PMI 제목 점수의 월 평균)",
+  "multiplicity": "이 보충의 6개 비교(Q2 h=1, R1 h=1, R1 h=3 × 지수 2개)에 BH 10%. 원래 v2의 홀름·BH 가족과 다름",
+  "reading": "기획안 규칙에 따른 주 결과는 이 대체 지수의 결과이고, 분류기 지수 결과는 '기획안 규칙상 쓰지 않았어야 할 측정의 결과(참고)'. 사전 지수는 제목의 일부만 점수를 매겨(사람 라벨 200건 중 4%, 전체 기사 중 6.4%) 지수 자체가 약함"
+ },
+ "reproduction_with_classifier_index": {
+  "table": {
+   "same_columns_rows_and_missing": true,
+   "max_abs_difference": 0.0,
+   "passed": true
+  },
+  "comparisons": [
+   {
+    "check": "Q2",
+    "horizon": 1,
+    "max_abs_difference": 4.1096146642140285e-07
+   },
+   {
+    "check": "R1",
+    "horizon": 1,
+    "max_abs_difference": 4.6620564949501064e-07
+   },
+   {
+    "check": "R1",
+    "horizon": 3,
+    "max_abs_difference": 4.916185027681319e-07
+   }
+  ],
+  "passed": true
+ },
+ "coverage": {
+  "dictionary": {
+   "source": "기획안 재현 분석의 01단계 v1 패널(seoul-full-news-v1-panel, 저장소 밖; 대조: 같음)",
+   "titles_scored_share": 0.06424576301766963,
+   "articles": 415685,
+   "months": 154,
+   "months_without_scored_title": 0,
+   "district_months_seoul_fallback_share": 0.9636363636363636,
+   "district_months_missing": 64
+  },
+  "sopmi": {
+   "source": "data/processed/sopmi-v1 (v1 부록 G, LLM 미사용)",
+   "titles_scored_share": 0.8467950491357639,
+   "articles": 415685,
+   "months": 154,
+   "months_without_scored_title": 0,
+   "district_months_seoul_fallback_share": 0.9636363636363636,
+   "district_months_missing": 0,
+   "seoul_tone_from_scores_months": 0
+  }
+ },
+ "results": [
+  {
+   "index": "dictionary",
+   "check": "Q2",
+   "b": "N",
+   "a": "F",
+   "horizon": 1,
+   "months": 82,
+   "paired_rows": 2011,
+   "mae_a": 0.3861871026551988,
+   "mae_b": 0.38063597656997405,
+   "diff_b_minus_a": -0.005803383047711816,
+   "ci_95": [
+    -0.0264598246475803,
+    0.01528672154058011
+   ],
+   "dm_p": 0.5873648946276374,
+   "clark_west_p": 7.781505519661144e-05,
+   "complete_rows": 3786,
+   "bh_q": 0.634756086002609,
+   "significant_fdr_10pct": false
+  },
+  {
+   "index": "dictionary",
+   "check": "R1",
+   "b": "N+",
+   "a": "F+",
+   "horizon": 1,
+   "months": 82,
+   "paired_rows": 2011,
+   "mae_a": 0.25821334003535673,
+   "mae_b": 0.2538178520653955,
+   "diff_b_minus_a": -0.004456998503094457,
+   "ci_95": [
+    -0.015139354514602162,
+    0.005680015476639058
+   ],
+   "dm_p": 0.3971302494439293,
+   "clark_west_p": 1.867977914827471e-05,
+   "complete_rows": 3786,
+   "bh_q": 0.634756086002609,
+   "significant_fdr_10pct": false
+  },
+  {
+   "index": "dictionary",
+   "check": "R1",
+   "b": "N+",
+   "a": "F+",
+   "horizon": 3,
+   "months": 80,
+   "paired_rows": 1962,
+   "mae_a": 1.1963415299658717,
+   "mae_b": 1.142479508402919,
+   "diff_b_minus_a": -0.054708828791469634,
+   "ci_95": [
+    -0.11024352713075178,
+    -0.0020643775190046913
+   ],
+   "dm_p": 0.04843561306642133,
+   "clark_west_p": 0.003767097724217925,
+   "complete_rows": 3786,
+   "bh_q": 0.17965655968727245,
+   "significant_fdr_10pct": false
+  },
+  {
+   "index": "sopmi",
+   "check": "Q2",
+   "b": "N",
+   "a": "F",
+   "horizon": 1,
+   "months": 82,
+   "paired_rows": 2050,
+   "mae_a": 0.38714001337449044,
+   "mae_b": 0.38502830539533783,
+   "diff_b_minus_a": -0.002111707979152658,
+   "ci_95": [
+    -0.010709998802060436,
+    0.006363589685083038
+   ],
+   "dm_p": 0.634756086002609,
+   "clark_west_p": 0.0052778518790236595,
+   "complete_rows": 3850,
+   "bh_q": 0.634756086002609,
+   "significant_fdr_10pct": false
+  },
+  {
+   "index": "sopmi",
+   "check": "R1",
+   "b": "N+",
+   "a": "F+",
+   "horizon": 1,
+   "months": 82,
+   "paired_rows": 2050,
+   "mae_a": 0.25847205788679173,
+   "mae_b": 0.2597403138423569,
+   "diff_b_minus_a": 0.0012682559555651526,
+   "ci_95": [
+    -0.002556095053354811,
+    0.005256780167222566
+   ],
+   "dm_p": 0.5412339978382149,
+   "clark_west_p": 0.0084033083534803,
+   "complete_rows": 3850,
+   "bh_q": 0.634756086002609,
+   "significant_fdr_10pct": false
+  },
+  {
+   "index": "sopmi",
+   "check": "R1",
+   "b": "N+",
+   "a": "F+",
+   "horizon": 3,
+   "months": 80,
+   "paired_rows": 2000,
+   "mae_a": 1.2009994094089713,
+   "mae_b": 1.1793164982243043,
+   "diff_b_minus_a": -0.021682911184666986,
+   "ci_95": [
+    -0.04544205976634541,
+    -0.0013520278469666175
+   ],
+   "dm_p": 0.05988551989575748,
+   "clark_west_p": 0.004396660371502609,
+   "complete_rows": 3850,
+   "bh_q": 0.17965655968727245,
+   "significant_fdr_10pct": false
+  }
+ ],
+ "classifier_reference": [
+  {
+   "index": "classifier(참고)",
+   "check": "Q2",
+   "b": "N",
+   "a": "F",
+   "horizon": 1,
+   "months": 82,
+   "paired_rows": 2050,
+   "mae_a": 0.38714001337449044,
+   "mae_b": 0.3640139692616579,
+   "diff_b_minus_a": -0.023126044112832606,
+   "ci_95": [
+    -0.039923253233633674,
+    -0.006704410961466421
+   ],
+   "dm_p": 0.008928831934249946,
+   "clark_west_p": 4.1236168044083007e-07,
+   "complete_rows": 3850,
+   "stored_bh_or_holm": 0.017858
+  },
+  {
+   "index": "classifier(참고)",
+   "check": "R1",
+   "b": "N+",
+   "a": "F+",
+   "horizon": 1,
+   "months": 82,
+   "paired_rows": 2050,
+   "mae_a": 0.25847205788679173,
+   "mae_b": 0.2514660788507608,
+   "diff_b_minus_a": -0.007005979036031052,
+   "ci_95": [
+    -0.017599466205649495,
+    0.0031543514002694774
+   ],
+   "dm_p": 0.18993477363389905,
+   "clark_west_p": 3.215756187111382e-05,
+   "complete_rows": 3850,
+   "stored_bh_or_holm": 0.207202
+  },
+  {
+   "index": "classifier(참고)",
+   "check": "R1",
+   "b": "N+",
+   "a": "F+",
+   "horizon": 3,
+   "months": 80,
+   "paired_rows": 2000,
+   "mae_a": 1.2009994094089713,
+   "mae_b": 1.1225970931274252,
+   "diff_b_minus_a": -0.07840231628154629,
+   "ci_95": [
+    -0.12933849161850278,
+    -0.03572178563243968
+   ],
+   "dm_p": 0.0014294032316821748,
+   "clark_west_p": 6.778127044505968e-05,
+   "complete_rows": 3850,
+   "stored_bh_or_holm": 0.005484
+  }
+ ],
+ "status": [],
+ "not_done": "사람 라벨 키트 제목에 LLM 라벨을 새로 붙이는 일은 제목을 외부 AI 서비스로 다시 보내야 하므로 하지 않음(보충 13의 5)"
+}

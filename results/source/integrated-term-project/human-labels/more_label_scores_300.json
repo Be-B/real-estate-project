@@ -1,0 +1,258 @@
+{
+  "labeler": "human",
+  "labeler_kind": "human",
+  "basis": "사람 기준",
+  "metric_wording": "사람 기준 정확도",
+  "human_validation": true,
+  "n": 300,
+  "annotators": 2,
+  "label_counts_1": {
+    "중립": 169,
+    "상승": 71,
+    "하락": 60
+  },
+  "vs_label_1": {
+    "n": 300,
+    "accuracy": 0.6333333333333333,
+    "macro_f1": 0.6244589221233904,
+    "cohen_kappa": 0.4498991481771658,
+    "confusion_matrix": {
+      "labels": [
+        "낙관",
+        "중립",
+        "비관"
+      ],
+      "rows_true_cols_predicted": [
+        [
+          51,
+          6,
+          14
+        ],
+        [
+          41,
+          91,
+          37
+        ],
+        [
+          9,
+          3,
+          48
+        ]
+      ]
+    },
+    "per_class": {
+      "낙관": {
+        "precision": 0.504950495049505,
+        "recall": 0.7183098591549296,
+        "f1": 0.5930232558139535,
+        "support": 71
+      },
+      "중립": {
+        "precision": 0.91,
+        "recall": 0.5384615384615384,
+        "f1": 0.6765799256505576,
+        "support": 169
+      },
+      "비관": {
+        "precision": 0.48484848484848486,
+        "recall": 0.8,
+        "f1": 0.6037735849056604,
+        "support": 60
+      }
+    },
+    "accuracy_population_weighted": 0.7548422814378846,
+    "by_predicted_class": {
+      "낙관": {
+        "n": 101,
+        "population_share": 0.24174495941345903,
+        "accuracy": 0.504950495049505
+      },
+      "중립": {
+        "n": 100,
+        "population_share": 0.6236229379418696,
+        "accuracy": 0.91
+      },
+      "비관": {
+        "n": 99,
+        "population_share": 0.13463210264467138,
+        "accuracy": 0.48484848484848486
+      }
+    }
+  },
+  "inter_annotator": {
+    "cohen_kappa": 0.7913567606205204,
+    "percent_agreement": 0.88,
+    "disagreements": 36
+  },
+  "vs_adjudicated": {
+    "n": 264,
+    "accuracy": 0.6742424242424242,
+    "macro_f1": 0.6613342257920571,
+    "cohen_kappa": 0.5058977149075081,
+    "confusion_matrix": {
+      "labels": [
+        "낙관",
+        "중립",
+        "비관"
+      ],
+      "rows_true_cols_predicted": [
+        [
+          46,
+          2,
+          10
+        ],
+        [
+          33,
+          90,
+          33
+        ],
+        [
+          7,
+          1,
+          42
+        ]
+      ]
+    },
+    "per_class": {
+      "낙관": {
+        "precision": 0.5348837209302325,
+        "recall": 0.7931034482758621,
+        "f1": 0.6388888888888888,
+        "support": 58
+      },
+      "중립": {
+        "precision": 0.967741935483871,
+        "recall": 0.5769230769230769,
+        "f1": 0.7228915662650602,
+        "support": 156
+      },
+      "비관": {
+        "precision": 0.49411764705882355,
+        "recall": 0.84,
+        "f1": 0.6222222222222222,
+        "support": 50
+      }
+    },
+    "accuracy_population_weighted": 0.7993356101605689,
+    "by_predicted_class": {
+      "낙관": {
+        "n": 86,
+        "population_share": 0.24174495941345903,
+        "accuracy": 0.5348837209302325
+      },
+      "중립": {
+        "n": 93,
+        "population_share": 0.6236229379418696,
+        "accuracy": 0.967741935483871
+      },
+      "비관": {
+        "n": 85,
+        "population_share": 0.13463210264467138,
+        "accuracy": 0.49411764705882355
+      }
+    }
+  },
+  "label_counts_2": {
+    "중립": 179,
+    "상승": 66,
+    "하락": 55
+  },
+  "vs_label_2": {
+    "n": 300,
+    "accuracy": 0.65,
+    "macro_f1": 0.6401017264451686,
+    "cohen_kappa": 0.474903732350931,
+    "confusion_matrix": {
+      "labels": [
+        "낙관",
+        "중립",
+        "비관"
+      ],
+      "rows_true_cols_predicted": [
+        [
+          53,
+          3,
+          10
+        ],
+        [
+          40,
+          96,
+          43
+        ],
+        [
+          8,
+          1,
+          46
+        ]
+      ]
+    },
+    "per_class": {
+      "낙관": {
+        "precision": 0.5247524752475248,
+        "recall": 0.803030303030303,
+        "f1": 0.6347305389221557,
+        "support": 66
+      },
+      "중립": {
+        "precision": 0.96,
+        "recall": 0.5363128491620112,
+        "f1": 0.6881720430107527,
+        "support": 179
+      },
+      "비관": {
+        "precision": 0.46464646464646464,
+        "recall": 0.8363636363636363,
+        "f1": 0.5974025974025974,
+        "support": 55
+      }
+    },
+    "accuracy_population_weighted": 0.7880906167767863,
+    "by_predicted_class": {
+      "낙관": {
+        "n": 101,
+        "population_share": 0.24174495941345903,
+        "accuracy": 0.5247524752475248
+      },
+      "중립": {
+        "n": 100,
+        "population_share": 0.6236229379418696,
+        "accuracy": 0.96
+      },
+      "비관": {
+        "n": 99,
+        "population_share": 0.13463210264467138,
+        "accuracy": 0.46464646464646464
+      }
+    }
+  },
+  "adjudication": {
+    "rule": "두 사람이 같으면 그 값, 다르면 조정(adjudicated) 칸",
+    "covered": 264,
+    "complete": false
+  },
+  "created_at": "2026-12-13T07:26:59.731717+00:00",
+  "protocol": "docs/study-v2-protocol.md §12.5",
+  "llm_used": false,
+  "sheets": {
+    "labeller1_first200": {
+      "sha256": "0bafaddd923ea487c7db834c8684c29b563f2a93e672b443331d155cae3708da"
+    },
+    "labeller1_ext100": {
+      "sha256": "eee832a6077f23230fe92d56f54cc5092a541987c92f5e2b4fa2e416f935f0cf"
+    },
+    "labeller2_first200": {
+      "sha256": "c6841a5db80dc41b987ba561e3e625a8859b8fb51beee503ab4a1cf6105eca18"
+    },
+    "labeller2_ext100": {
+      "sha256": "1bef1fc2271773a53bf01bc903f8ff8a1914cf9c40fcf63deaaa539c93facc6b"
+    }
+  },
+  "keys": {
+    "key_first200": {
+      "sha256": "db75b1daa93668a9837b4bb814c8e7a109b70a127d35fd70d54e0273eb94cae1"
+    },
+    "key_ext100": {
+      "sha256": "c2286ddda3aa9a2d319785492349baca432fe85eb9b2a9f0de58abd479ccf567"
+    }
+  }
+}

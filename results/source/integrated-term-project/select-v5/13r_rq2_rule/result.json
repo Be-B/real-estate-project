@@ -1,0 +1,76 @@
+{
+ "step": "13r_rq2_rule",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "index": "방향·사건연구 분석의 규칙 지수(서울 월 값)를 25개 구에 같은 값으로 넣음, 기사 수는 06단계 패널 그대로",
+  "path": "13z와 같음(nonllm.run_index, 연구 v2 코드 그대로): Q2 N − F h=1, R1 N+ − F+ h=1·3, 릿지",
+  "multiplicity": "이 세 비교에 BH 10%",
+  "reading": "사후·탐색적. 기존 RQ2 주 결과(13z)를 바꾸지 않고 나란히 둠"
+ },
+ "reproduction_with_dictionary_index": {
+  "max_abs_difference": 0.0,
+  "passed": true
+ },
+ "coverage": {
+  "source": "poc/out/lag2007/monthly_index.csv tone_rule (방향·사건연구 분석, LLM 미사용)",
+  "months": 154,
+  "months_missing_tone": 5,
+  "news_count": "06단계 패널 값 그대로"
+ },
+ "results": [
+  {
+   "index": "rule",
+   "check": "Q2",
+   "b": "N",
+   "a": "F",
+   "horizon": 1,
+   "months": 81,
+   "paired_rows": 2025,
+   "mae_a": 0.3862851424714417,
+   "mae_b": 0.3788437178893223,
+   "diff_b_minus_a": -0.007441424582119428,
+   "ci_95": null,
+   "dm_p": 0.3493482400118761,
+   "clark_west_p": 4.319537849593701e-05,
+   "complete_rows": 3725,
+   "bh_q": 0.48502392791241294,
+   "significant_fdr_10pct": false
+  },
+  {
+   "index": "rule",
+   "check": "R1",
+   "b": "N+",
+   "a": "F+",
+   "horizon": 1,
+   "months": 81,
+   "paired_rows": 2025,
+   "mae_a": 0.25714476537924574,
+   "mae_b": 0.25448580809499777,
+   "diff_b_minus_a": -0.0026589572842480227,
+   "ci_95": null,
+   "dm_p": 0.485023927912413,
+   "clark_west_p": 0.00030663531063018974,
+   "complete_rows": 3725,
+   "bh_q": 0.48502392791241294,
+   "significant_fdr_10pct": false
+  },
+  {
+   "index": "rule",
+   "check": "R1",
+   "b": "N+",
+   "a": "F+",
+   "horizon": 3,
+   "months": 79,
+   "paired_rows": 1975,
+   "mae_a": 1.1907852957924092,
+   "mae_b": 1.1072414062543554,
+   "diff_b_minus_a": -0.08354388953805361,
+   "ci_95": null,
+   "dm_p": 0.031174914456781208,
+   "clark_west_p": 0.008335579309980228,
+   "complete_rows": 3725,
+   "bh_q": 0.09352474337034362,
+   "significant_fdr_10pct": true
+  }
+ ]
+}

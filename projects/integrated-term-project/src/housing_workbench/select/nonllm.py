@@ -217,3 +217,55 @@ def run(data: dict | None = None) -> tuple[dict, dict]:
     flat = [{**{k: v for k, v in r.items() if k != "ci_95"}, "ci_lo": r["ci_95"][0] if r["ci_95"] else None,
              "ci_hi": r["ci_95"][1] if r["ci_95"] else None} for r in rows + side]  # fmt: skip
     return result, {"nonllm_news.csv": pd.DataFrame(flat)}
+
+
+# --------------------------------------------------------------------------- 13r (보충 15 추가 2)
+
+
+def rule_index(m_dir: Path) -> tuple[pd.DataFrame, dict]:
+    """The direction/event-study rule index (Seoul monthly) on every district; counts from the frozen panel."""
+    from housing_workbench.select.from_2011 import load_index
+
+    tone = load_index(m_dir).set_index("month")["tone_rule"]
+    news, _ = dictionary_index()
+    news = news.copy()
+    news["news_tone"] = news.month.map(tone)
+    news["seoul_tone"] = news.news_tone
+    news["used_seoul_fallback"] = True
+    months = sorted(news.month.unique())
+    return news, {"source": "poc/out/lag2007/monthly_index.csv tone_rule (방향·사건연구 분석, LLM 미사용)",
+                  "months": len(months), "months_missing_tone": int(tone.reindex(months).isna().sum()),
+                  "news_count": "06단계 패널 값 그대로"}  # fmt: skip
+
+
+def run_13r(m_dir: Path, data: dict | None = None) -> tuple[dict, dict]:
+    from housing_workbench.signal_search import benjamini_hochberg
+
+    data = data or inputs()
+    stored = pd.read_csv(ROOT / "artifacts/select-v5/13z_nonllm_news/nonllm_news.csv")
+    stored = stored.loc[stored["index"].eq("dictionary")].set_index(["check", "horizon"])
+    _, dict_rows = run_index(dictionary_index()[0], data)
+    gaps = [abs(r["diff_b_minus_a"] - stored.loc[(r["check"], r["horizon"]), "diff_b_minus_a"]) for r in dict_rows]
+    check = {"max_abs_difference": float(max(gaps)), "passed": bool(max(gaps) < 1e-9)}
+    if not check["passed"]:
+        raise SystemExit(f"사전 지수로 13z 값을 재현하지 못했습니다: {check}")
+    news, coverage = rule_index(m_dir)
+    _, rows = run_index(news, data)
+    rows = [{"index": "rule", **r} for r in rows]
+    for r, q in zip(rows, benjamini_hochberg([r["dm_p"] for r in rows]), strict=True):
+        r["bh_q"] = float(q)
+        r["significant_fdr_10pct"] = bool(q < 0.10)
+    result = {
+        "definitions": {
+            "index": "방향·사건연구 분석의 규칙 지수(서울 월 값)를 25개 구에 같은 값으로 넣음, 기사 수는 06단계 패널 그대로",
+            "path": "13z와 같음(nonllm.run_index, 연구 v2 코드 그대로): Q2 N − F h=1, R1 N+ − F+ h=1·3, 릿지",
+            "multiplicity": "이 세 비교에 BH 10%",
+            "reading": "사후·탐색적. 기존 RQ2 주 결과(13z)를 바꾸지 않고 나란히 둠",
+        },
+        "reproduction_with_dictionary_index": check,
+        "coverage": coverage,
+        "results": rows,
+    }  # fmt: skip
+    flat = [{**{k: v for k, v in r.items() if k != "ci_95"}, "ci_lo": r["ci_95"][0] if r["ci_95"] else None,
+             "ci_hi": r["ci_95"][1] if r["ci_95"] else None} for r in rows]  # fmt: skip
+    return result, {"rq2_rule.csv": pd.DataFrame(flat)}

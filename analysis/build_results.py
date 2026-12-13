@@ -1090,6 +1090,48 @@ def supplement14(b: Builder) -> None:
               text=f"{p}/f_plus_test_mae_pp", note=f"value_text는 F+ 시험 MAE(%p); {nature}")  # fmt: skip
 
 
+def supplement15(b: Builder) -> None:
+    """Plan supplement 15 and its addenda (post hoc, exploratory, each fixed before computing): RQ1 with the SO-PMI
+    and local KLUE sentiment indices plus a tercile sensitivity (06s, 06k); LLM labels re-tested on the random 300
+    with the human labellers' instructions; RQ2 v2 design with the direction/event-study rule index (13r)."""
+    nature = "사후·탐색적(보충 15, 계산 전 기록); 06단계 결과와 기획안 판정을 바꾸지 않음"
+    q, r = "RQ1", "보충 15(측정 바꾸기)"
+    for step, csvn, items in (("06s_rq1_sopmi", "rq1_sopmi.csv", (("sopmi_tercile_2014", "SO-PMI 자동 사전 지수, 상·하위 1/3 달"),
+                                                                 ("dictionary_tercile_2014", "16단어 사전 지수, 상·하위 1/3 달(애매한 달 제외)"))),
+                              ("06k_rq1_klue", "rq1_klue.csv", (("klue_2014", "로컬 KLUE 금융뉴스 감성 지수, 0 기준"),
+                                                               ("klue_tercile_2014", "로컬 KLUE 금융뉴스 감성 지수, 상·하위 1/3 달")))):  # fmt: skip
+        src = f"{SEL5}/{step}/{csvn}"
+        for a, label in items:
+            sel = f"csv:analysis={a}"
+            b.add(q, r, A, f"{step[:3]} {label}: 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간", src, f"{sel}|difference_pp",
+                  f"{sel}|ci_lo", f"{sel}|ci_hi", n=f"{sel}|nonoverlap_blocks", note=f"매수월 2014-01~2024-10, 06단계 함수 그대로; {nature}")
+            b.add(q, r, A, f"{step[:3]} {label}: 낙관 달 수 / 비관 달 수", src, f"{sel}|optimistic_months", n=f"{sel}|pessimistic_months", note=nature)
+            b.add(q, r, A, f"{step[:3]} {label}: Welch p(독립 가정) / Cohen's d", src, f"{sel}|welch_p", text=f"{sel}|cohens_d",
+                  note=f"value_text는 Cohen's d; 기준 p < 0.05 그리고 |d| ≥ 0.2; {nature}")  # fmt: skip
+    src = f"{SEL5}/06s_rq1_sopmi/rq1_sopmi.csv"
+    b.add(q, r, A, "06s SO-PMI 자동 사전 지수, 0 기준: 낙관 달 수 / 비관 달 수", src, "csv:analysis=sopmi_2014|optimistic_months",
+          n="csv:analysis=sopmi_2014|pessimistic_months", text="csv:analysis=sopmi_2014|status",
+          note=f"지수가 모든 달 양수라 0 기준으로는 나눌 수 없음(계산 불가), 그래서 상·하위 1/3로 비교; {nature}")  # fmt: skip
+    b.add(q, r, A, "06s 06단계 사전 지수로 같은 경로를 돌렸을 때 06단계와의 최대 차이", f"{SEL5}/06s_rq1_sopmi/result.json",
+          "json:results/stage06_dictionary_2014_check/reproduces_stage06/max_abs_difference", note="재현 확인(0이어야 함)")
+    q, r = "RQ2", "보충 15(규칙 지수)"
+    src = f"{SEL5}/13r_rq2_rule/rq2_rule.csv"
+    for check, h in (("Q2", 1), ("R1", 1), ("R1", 3)):
+        sel = f"csv:check={check};horizon={h}"
+        b.add(q, r, A, f"13r 규칙 지수(방향·사건연구 분석) {check} h={h}: 뉴스 추가 MAE 차이(%p)", src, f"{sel}|diff_b_minus_a",
+              f"{sel}|ci_lo", f"{sel}|ci_hi", n=f"{sel}|months", text=f"{sel}|bh_q",
+              note=f"value_text는 세 비교의 BH q; 구간은 결측 달 때문에 계산되지 않음; 13z와 같은 경로(사전 지수로 13z 재현); {nature}")  # fmt: skip
+        b.add(q, r, A, f"13r 규칙 지수 {check} h={h}: 디볼드–마리아노 p", src, f"{sel}|dm_p", note=nature)
+    q, r = "측정 검증", "보충 15(LLM 지시문 재검정)"
+    s = f"{LLMK}/codebook_random300.json"
+    for model in ("claude-sonnet-5-5", "claude-opus-5-5"):
+        for key, label in (("llm_vs_labeller_1", "1번 라벨러"), ("llm_vs_labeller_2", "2번 라벨러"), ("llm_vs_agreed_items", "두 사람 일치 항목")):
+            p = f"json:models/{model}/{key}"
+            b.add(q, r, A, f"사람 안내문 지시문 LLM 라벨({model}) 대 {label}: Cohen κ(무작위 300건)", s, f"{p}/cohen_kappa", f"{p}/ci_95/0",
+                  f"{p}/ci_95/1", n=f"{p}/n", text=f"{p}/agreement",
+                  note="value_text는 일치율; 구간은 항목 부트스트랩 2000회 seed 48; 결과를 본 뒤 지시문·모델을 바꾼 재검정(보충 15의 2), 기획안 판정(불허)은 바꾸지 않고 이 라벨로 다시 계산하지 않음")  # fmt: skip
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -1100,7 +1142,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12, supplement13, llm_gate, supplement14):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12, supplement13, llm_gate, supplement14, supplement15):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

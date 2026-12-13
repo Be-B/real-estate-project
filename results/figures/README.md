@@ -4,24 +4,24 @@
 
 - 그림에는 사람 이름, 조원을 가리키는 표시, 유튜브 채널 이름, 기사 제목이 없습니다. 유튜브 채널은 익명 기호로만 적습니다.
 - 출처는 저장소 `main` 브랜치 기준 경로입니다. `results/selected.csv`는 보고서와 발표 자료가 인용한 숫자를 한 표로 모은 선정표입니다.
-- "패널에서 직접 그림"이라고 적은 그림은 실거래 원자료로 만든 구×월 패널에서 바로 그린 것이어서, 저장소의 집계 파일만으로는 다시 그릴 수 없습니다.
+- "패널에서 직접 그림"이라고 적은 그림은 기획안 재현 분석의 구×월 패널에서 바로 그린 것입니다. 그 패널의 집계 열은 [`results/data/panel_gu_month.csv`](../data/README.md)에 있습니다. 그림을 그린 코드는 저장소에 없고, PCA 좌표처럼 패널에 없는 파생 값은 그 파일만으로 바로 나오지 않습니다.
 - AI가 붙인 라벨로 만든 값은 AI 기준 값입니다. '사후·탐색적'이라고 적은 그림은 결과를 본 뒤에 더한 분석입니다. 투자 권유가 아닙니다.
 - 발표 자료는 차트를 파워포인트 도형으로 직접 그렸고 그림 파일을 넣지 않았습니다. 그래서 슬라이드 그림은 따로 내보내지 않았고, 아래 표의 마지막 칸에는 같은 내용이 나오는 슬라이드만 적었습니다(발표 자료 38쪽 판 기준, 슬라이드의 글과 숫자로 대조).
 - 보고서 그림 번호는 97쪽 판(그림 29개, 표 58개) 기준입니다.
 
 | 파일 | 무엇을 보여 주나 | 출처 | 보고서 그림 번호 | 발표 자료에서 같은 내용이 나오는 곳 |
 |---|---|---|---|---|
-| `price_and_base_rate.png` | 서울 25개 구 중위 면적당 매매가(60~85㎡)와 한국은행 기준금리. 색칠한 구간은 학습 원점과 시험 원점 | 기획안 재현 분석의 구×월 패널에서 직접 그림(패널은 원자료에서 만든 표여서 저장소에 없음). 자료 요약은 `results/source/integrated-term-project/proposal-run-v1/01_data/result.json` | 그림 1 | 없음 |
-| `target_24m_change_by_origin_year.png` | 원점(매수) 연도별 24개월 뒤 변동률의 분포(상자 그림) | 기획안 재현 분석의 구×월 패널에서 직접 그림(패널은 원자료에서 만든 표여서 저장소에 없음) | 그림 2 | 없음 |
-| `news_tone_index_monthly.png` | 월별 뉴스 논조 지수(검증되지 않은 사전 방식). 0보다 크면 낙관, 작으면 비관 | 기획안 재현 분석의 구×월 패널에서 직접 그림(패널은 원자료에서 만든 표여서 저장소에 없음) | 그림 3 | 없음 |
+| `price_and_base_rate.png` | 서울 25개 구 중위 면적당 매매가(60~85㎡)와 한국은행 기준금리. 색칠한 구간은 학습 원점과 시험 원점 | 기획안 재현 분석의 구×월 패널에서 직접 그림(패널: `results/data/panel_gu_month.csv`). 자료 요약은 `results/source/integrated-term-project/proposal-run-v1/01_data/result.json` | 그림 1 | 없음 |
+| `target_24m_change_by_origin_year.png` | 원점(매수) 연도별 24개월 뒤 변동률의 분포(상자 그림) | 기획안 재현 분석의 구×월 패널에서 직접 그림(패널: `results/data/panel_gu_month.csv`) | 그림 2 | 없음 |
+| `news_tone_index_monthly.png` | 월별 뉴스 논조 지수(검증되지 않은 사전 방식). 0보다 크면 낙관, 작으면 비관 | 기획안 재현 분석의 구×월 패널에서 직접 그림(패널: `results/data/panel_gu_month.csv`) | 그림 3 | 없음 |
 | `missing_prices_by_rate_phase_and_year.png` | 금리 국면별 가격 결측률과 연도별 가격 결측 구·월 수 | `results/source/integrated-term-project/proposal-run-v1/02_quality/result.json` | 그림 4 | 부록 "품질과 전처리"(28쪽)에 같은 내용. 결측률 6.87%는 부록 21쪽에도 있음 |
 | `data_quality_five_criteria.png` | 데이터 품질 5대 기준 점수 | `results/source/integrated-term-project/proposal-run-v1/02_quality/result.json` | 그림 5 | 부록 "품질과 전처리"(28쪽) |
 | `train_test_split_timeline.png` | 학습 원점, 시험 원점, 정답이 나오는 기간을 시간 축에 그린 분할 도식 | 도식. 행 수(학습 1,761, 시험 748)는 `results/source/integrated-term-project/proposal-run-v1/10_rq2/result.json` | 그림 6 | 본편 3쪽이 같은 설계를 설명(같은 그림은 없음) |
-| `rq1_optimistic_vs_pessimistic_months.png` | RQ1 주 분석: 매수 시점별 2년 뒤 변동률(낙관적인 달과 비관적인 달)과 두 그룹의 평균 | 그룹 평균과 구간은 `results/source/integrated-term-project/proposal-run-v1/06_rq1/result.json`, `results/selected.csv`의 RQ1 주 분석 행. 왼쪽 산점도의 월별 값은 기획안 재현 분석의 구×월 패널에서 직접 그림(패널은 원자료에서 만든 표여서 저장소에 없음) | 그림 7 | 본편 5쪽 |
+| `rq1_optimistic_vs_pessimistic_months.png` | RQ1 주 분석: 매수 시점별 2년 뒤 변동률(낙관적인 달과 비관적인 달)과 두 그룹의 평균 | 그룹 평균과 구간은 `results/source/integrated-term-project/proposal-run-v1/06_rq1/result.json`, `results/selected.csv`의 RQ1 주 분석 행. 왼쪽 산점도의 월별 값은 기획안 재현 분석의 구×월 패널에서 직접 그림(패널: `results/data/panel_gu_month.csv`) | 그림 7 | 본편 5쪽 |
 | `rq1_event_study_2007_window.png` | RQ1 둘째 분석: 2007년 이후 225개월에서 뉴스 신호 뒤 1~12개월의 가격 변동 차이와 95% 구간(규칙 지수, ax 지수) | `projects/mskim-ongoing/poc/out/lag2007/verdicts.csv` | 그림 8 | 본편 5쪽, 부록 "RQ1 시도 상세"(14쪽) |
 | `rq1_matched_pair_vs_district_median.png` | 짝 가격으로 잰 사건연구 차이에서 구 중위가로 잰 차이를 뺀 값(2007년 이후 창, ax 지수) | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` | 그림 9 | 부록 "RQ1 시도 상세"(14쪽), "기간을 넓히면 사라진 결과"(17쪽) |
 | `rq2_news_effect_after_published_price_control.png` | RQ2 주 분석: 뉴스나 설문을 더했을 때의 MAE 차이와 95% 구간. 공표된 가격을 통제한 뒤의 값 포함(통제는 사후) | `projects/integrated-term-project/public_artifacts/current/study_v2.json`, `results/selected.csv`의 RQ2 주 분석 행 | 그림 10 | 본편 6쪽 |
-| `rq2_youtube_news_ensemble.png` | RQ2 둘째 분석: 유튜브 + 뉴스 앙상블의 방향 적중률과 두 기준선, 입력을 더한 효과(Brier 점수 차이). 유튜브 점수는 자막을 포함한 AI 채점 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv`, `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` | 그림 11 | 부록 "RQ2 시도 상세"(15쪽), "그 밖의 시도 2"(21쪽) |
+| `rq2_youtube_news_ensemble.png` | 질문 밖 시도(보고서 v10에서는 RQ2 둘째 분석으로 실었으나 심사 뒤 옮김): 유튜브 + 뉴스 앙상블의 방향 적중률과 두 기준선, 입력을 더한 효과(Brier 점수 차이). 유튜브 점수는 자막을 포함한 AI 채점 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv`, `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` | 그림 11 | 부록 "RQ2 시도 상세"(15쪽), "그 밖의 시도 2"(21쪽) |
 | `rq2_24m_test_mae_by_model.png` | 기획안 원안(24개월) 예측의 시험 기간 모델별 평균 절대 오차 | `results/source/integrated-term-project/proposal-run-v1/10_rq2/result.json` | 그림 12 | 부록 "모델 성능"(29쪽), "시험 시점마다 다시 학습"(24쪽) |
 | `rq2_24m_fixed_split_vs_monthly_refit_mae.png` | 고정 분할과 시험 시점마다 다시 학습한 평가의 24개월 MAE(사후·탐색적) | `results/source/integrated-term-project/proposal-run-v1/10e_expanding/result.json` | 그림 13 | 부록 "시험 시점마다 다시 학습"(24쪽) |
 | `rq2_24m_error_diagnosis_target_shift.png` | 보충 10의 10f: 학습 원점과 시험 원점의 목표 변수 분포, 원점 연도별 평균 오차(사후·탐색적, 새 학습 없음) | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/`의 `target_distribution.csv`, `fixed_split_by_year.csv`, `expanding_by_year_10e.csv`. `results/selected.csv`의 10f 행 | 그림 14 | 부록 "손익분기 민감도, 모형 오차 진단(10f), 빠진 행(02b)"(36쪽) |
@@ -29,7 +29,7 @@
 | `direction_classifier_hits_by_year.png` | 연도별 실제 하락 구·월 수와 6개월 방향 모델이 맞힌 수 | `projects/mskim-ongoing/poc/out/ds_supplement/logit_downside_by_year_6m.csv` | 그림 16 | 부록 "RQ2 시도 상세"(15쪽)에 합계(176건)가 있음 |
 | `rq3_tone_slope_by_district_type.png` | RQ3 주 분석: 구 유형별 뉴스 논조 기울기와 95% 신뢰구간 | `projects/integrated-term-project/public_artifacts/current/plan_tests.json`, `results/selected.csv`의 RQ3 주 분석 행 | 그림 17 | 본편 7쪽, 부록 "RQ3·매수 판단 시도 상세"(16쪽) |
 | `rq3_cluster_assignment_match.png` | 군집을 만든 기간에 따른 구 유형 배정의 대응(번호를 맞춘 뒤, 일치도 0.374) | `results/source/integrated-term-project/select-v1/cluster_match/result.json` | 그림 18 | 본편 7쪽, 부록 "RQ3·매수 판단 시도 상세"(16쪽), "보완 계산 결과 (보충 9)"(18쪽) |
-| `rq3_district_type_pca_map.png` | 구 유형의 PCA 2차원 지도(군집 기간 2019-11까지의 배정) | 유형 배정은 `results/source/integrated-term-project/proposal-run-v1/07_clusters/result.json`. 좌표는 파이프라인이 패널 변수로 계산(패널은 저장소에 없음) | 그림 19 | 없음 |
+| `rq3_district_type_pca_map.png` | 구 유형의 PCA 2차원 지도(군집 기간 2019-11까지의 배정) | 유형 배정은 `results/source/integrated-term-project/proposal-run-v1/07_clusters/result.json`. 좌표는 파이프라인이 패널 변수로 계산(패널: `results/data/panel_gu_month.csv`) | 그림 19 | 없음 |
 | `decision_buy_beat_cost_share_by_year.png` | 매수 연도별 "매수가 2년 비용을 넘은" 구·월의 비율과 평균 비용(공통 비용 기준, 2014~2024년, 사후·탐색적) | `results/source/integrated-term-project/proposal-run-v1/12b_rule_comparison/result.json` | 그림 20 | 부록 "매수 규칙의 원 계산"(22쪽) |
 | `decision_rules_vs_always_buy_lagged_signal.png` | 기다리는 규칙에서 항상 매수를 뺀 평균 순이득 차이와 95% 구간. 신호를 한 달 전 값으로 계산한 값과 같은 달 신호의 원 계산(사후·탐색적) | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json`, `results/selected.csv`의 매수 판단 주 분석 행 | 그림 21 | 본편 11쪽, 부록 "보완 계산 결과 (보충 9)"(18쪽) |
 | `decision_equity_mean_vs_downside.png` | 보충 10의 12e: 규칙별 평균 자기자본 수익률, 전세보다 손해였던 구·월의 비율, 매수분 가운데 나쁜 쪽 10%(자기자본 30%, 사후·탐색적) | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv`, `results/selected.csv`의 12e 행 | 그림 22 | 부록 "계획 보충 10 결과"(38쪽). 본편 11쪽 아래 띠에 같은 문장 |

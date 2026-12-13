@@ -139,3 +139,14 @@ def test_no_missing_sources():
     result = json.loads((REPO / "results/selected.json").read_text(encoding="utf-8"))
     assert result["sources_not_found"] == []
     assert result["rows"] == len(pd.read_csv(SELECTED))
+
+
+def test_source_copies_match_recorded_hashes():
+    import hashlib
+
+    listing = pd.read_csv(REPO / "results/source/SHA256.csv")
+    for row in listing.itertuples():
+        data = (REPO / row.path).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == row.sha256, row.path
+    copied = {p.relative_to(REPO).as_posix() for p in (REPO / "results/source/integrated-term-project").rglob("*") if p.is_file()}
+    assert copied == set(listing.path), copied ^ set(listing.path)

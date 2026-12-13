@@ -34,6 +34,7 @@ PR = "results/source/integrated-term-project/proposal-run-v1"  # proposal-run st
 SEL = "results/source/integrated-term-project/select-v1"  # supplement 9 corrections (aggregate copies)
 SEL2 = "results/source/integrated-term-project/select-v2"  # plan supplement 10 (aggregate copies)
 SEL3 = "results/source/integrated-term-project/select-v3"  # plan supplement 11 (aggregate copies)
+SEL4 = "results/source/integrated-term-project/select-v4"  # plan supplement 12 (aggregate copies)
 HUMAN = "results/source/integrated-term-project/human-labels"  # study v2 §12.5 kit, two human labellers
 SELM = "results/source/integrated-term-project/select-m-v1"  # 14_gu24.py run (aggregate copies)
 NSI = "results/source/integrated-term-project/nsi-validation-v1"  # part 2 validation (aggregate copies)
@@ -862,6 +863,110 @@ def council(b: Builder) -> None:
           text="json:boundary_month", note="value_text는 앞·뒤 기간 경계 월")  # fmt: skip
 
 
+def supplement12(b: Builder) -> None:
+    """Plan supplement 12 and its addendum (post hoc, exploratory; answers to the review council):
+    few-block intervals, random abstention, symmetric regret, equity share, rate path, RQ1 MDE,
+    skill scores, the dictionary and the classifier against the human labels, population-weighted kappa."""
+    r = "고친 계산(보충 12)"
+    src = f"{SEL4}/06p_rq1_mde/result.json"
+    for key, label in (("06_dictionary_2014", "06단계 사전 지수 2014~2024(주)"), ("06x_ax_2011", "06x ax 지수 2011~2024")):
+        p = f"json:results/{key}"
+        b.add("RQ1", r, A, f"06p {label}: 탐지 가능한 최소 차이(%p, 양측 5%·검정력 80%)", src, f"{p}/mde_pp", text=f"{p}/mde_over_mean_change",
+              note="value_text는 24개월 평균 변동률 대비 배수")  # fmt: skip
+        b.add("RQ1", r, A, f"06p {label}: 24개월 평균 변동률(%) / 블록 부트스트랩 표준오차(%p)", src, f"{p}/mean_24m_change_pp",
+              text=f"{p}/bootstrap_se_pp", note="value_text는 표준오차")  # fmt: skip
+    src = f"{SEL4}/06q_12j_few_block_intervals/result.json"
+    comps = (("RQ1", "06_dictionary_2014", "RQ1 06단계 낙관 − 비관"), ("RQ1", "06x_ax_2011", "RQ1 06x ax 지수 2011~"),
+             ("KPI", "12c_L1_2014|R2_fixed_threshold", "12c 통념(임계 고정) − 항상 매수"),
+             ("KPI", "12c_L1_2014|R2_updating_threshold", "12c 통념(임계 갱신) − 항상 매수"),
+             ("KPI", "12c_L1_2014|R4_warning", "12c 경고 규칙 − 항상 매수"), ("KPI", "12c_L1_2014|R1_always_wait", "12c 항상 대기 − 항상 매수"),
+             ("KPI", "12f_2011|R2_fixed_threshold", "12f(2011-07~) 통념(임계 고정) − 항상 매수"),
+             ("KPI", "12f_2011|R2_updating_threshold", "12f(2011-07~) 통념(임계 갱신) − 항상 매수"),
+             ("KPI", "12f_2011|R4_warning", "12f(2011-07~) 경고 규칙 − 항상 매수"),
+             ("KPI", "12f_2011|R1_always_wait", "12f(2011-07~) 항상 대기 − 항상 매수"))  # fmt: skip
+    for q, key, label in comps:
+        p = f"json:results/{key}"
+        for k in ("4", "5", "6"):
+            b.add(q, r, A, f"06q·12j {label}: Ibragimov–Müller 구간 q={k}(%p)", src, f"{p}/estimate", f"{p}/im/{k}/ci_95/0",
+                  f"{p}/im/{k}/ci_95/1", text=f"{p}/im/{k}/status",
+                  note="추정값은 전체 표본의 차이, 구간은 시간 순서 q개 구간 추정치의 t 구간(구간이 비면 계산 불가)")  # fmt: skip
+        for k in ("12", "24", "36"):
+            b.add(q, r, A, f"06q·12j {label}: 이동 블록 {k}개월 구간(%p)", src, f"{p}/estimate", f"{p}/block/{k}/ci_95/0",
+                  f"{p}/block/{k}/ci_95/1", note="블록이 적어 실제보다 좁을 수 있는 구간; 24개월이 기존 보고 구간")  # fmt: skip
+    src = f"{SEL4}/12k_random_abstention/result.json"
+    for sample, slabel in (("12c_L1_2014", "12c 2014-02~2024-10"), ("12f_2011", "12f 2011-07~2024-10")):
+        for rule, name in (("R2_fixed_threshold", "통념(임계 고정)"), ("R2_updating_threshold", "통념(임계 갱신)"), ("R4_warning", "경고 규칙")):
+            p = f"json:results/{sample}|{rule}"
+            b.add("KPI", r, A, f"12k {slabel}, {name}: 규칙의 실제 평균 순이득(%p)", src, f"{p}/actual_mean_net_gain_pp",
+                  text=f"{p}/expected_mean_net_gain_pp", note="value_text는 같은 매수 비율로 무작위로 기다릴 때의 기대 평균")  # fmt: skip
+            b.add("KPI", r, A, f"12k {slabel}, {name}: 매수 달 − 대기 달 평균 순이득 차(%p), IM q=5", src, f"{p}/conditional_difference/estimate",
+                  f"{p}/conditional_difference/im/5/ci_95/0", f"{p}/conditional_difference/im/5/ci_95/1", text=f"{p}/buy_share",
+                  note="value_text는 규칙의 매수 비율")  # fmt: skip
+    src = f"{SEL4}/12i_symmetric_regret/symmetric_regret.csv"
+    for sample in ("2014-02~2024-10", "2011-07~2024-10", "2012-01~2024-10(갱신 임계 평가 달)"):
+        for rule, name in (("R0_always_buy", "항상 매수"), ("R2_updating_threshold", "통념(임계 갱신)"), ("R4_warning", "경고 규칙"), ("R1_always_wait", "항상 대기")):
+            sel = f"sample={sample};rule={rule}"
+            if lookup(src, f"count:{sel}|*") != 1:
+                continue
+            b.add("KPI", r, A, f"12i {sample}, {name}: 평균 후회(%p)", src, f"csv:{sel}|mean_regret_pp", n=f"csv:{sel}|rows",
+                  text=f"csv:{sel}|p90_regret_pp", note="후회 = 그 구·월의 max(순이득, 0) − 규칙의 이득; value_text는 90분위")  # fmt: skip
+    src = f"{SEL4}/12g_equity_share/result.json"
+    for e in ("0.3", "0.4", "0.5", "0.6"):
+        p = f"json:results/all_2014-01_2024-10/{e}/R0_always_buy"
+        b.add("KPI", r, A, f"12g 자기자본 비율 {e}, 항상 매수: 평균 자기자본 수익률(%)", src, f"{p}/mean_equity_return_pct",
+              text=f"{p}/p10_equity_return_pct_among_buys", note="value_text는 매수분 하위 10%(자기자본 대비 %); 손익분기는 30% 가정 그대로")  # fmt: skip
+    src = f"{SEL4}/12h_rate_path/rate_path.csv"
+    for cost, clabel in (("C1_가", "지금과 같음"), ("C1_나", "실현 기준금리 평균"), ("C1_다_1", "전세 대출 금리 −1%p"), ("C1_다_2", "전세 대출 금리 −2%p")):
+        for rule, name in (("R2_fixed_threshold", "통념(임계 고정)"), ("R2_updating_threshold", "통념(임계 갱신)"), ("R4_warning", "경고 규칙")):
+            sel = f"cost={cost};rule={rule}"
+            b.add("KPI", r, A, f"12h 비용 {cost}({clabel}): {name} − 항상 매수(%p)", src, f"csv:{sel}|diff_vs_always_buy_pp",
+                  f"csv:{sel}|ci_lo", f"csv:{sel}|ci_hi", n=f"csv:{sel}|rows", note="기존 24개월 블록 구간(블록이 적어 실제보다 좁을 수 있음)")  # fmt: skip
+        sel = f"cost={cost};rule=R0_always_buy"
+        b.add("KPI", r, A, f"12h 비용 {cost}({clabel}): 항상 매수 평균 순이득(%p)", src, f"csv:{sel}|mean_net_gain_pp", n=f"csv:{sel}|rows",
+              text=f"csv:{sel}|loss_share_among_buys", note="value_text는 매수 중 손해 비율")  # fmt: skip
+    src = f"{SEL4}/12h_rate_path/rate_path_loss_by_year.csv"
+    for cost in ("C1_가", "C1_나", "C1_다_1", "C1_다_2"):
+        for year in range(2014, 2025):
+            sel = f"cost={cost};purchase_year={year}"
+            b.add("KPI", r, A, f"12h 비용 {cost}, {year}년 매수: 항상 매수 중 손해 비율", src, f"csv:{sel}|loss_share", n=f"csv:{sel}|rows",
+                  text=f"csv:{sel}|mean_cost_pp", note="value_text는 평균 비용(%p); C1_가가 지금과 같은 비용")  # fmt: skip
+    src = f"{SEL4}/10g_skill_scores/skill_scores.csv"
+    for design, dlabel in (("fixed_split", "고정 분할"), ("expanding_10e", "매월 재학습(10e)")):
+        for model in ("직전 변동률 지속", "선형회귀", "랜덤포레스트", "XGBoost"):
+            for group in ("baseline", "B0", "B1", "B2"):
+                sel = f"design={design};model={model};feature_group={group}"
+                if lookup(src, f"count:{sel}|*") != 1:
+                    continue
+                b.add("RQ2", r, A, f"10g 24개월 {dlabel}, {model} {group}: 기술 점수(1 − MAE/과거 평균 MAE)", src, f"csv:{sel}|skill",
+                      text=f"csv:{sel}|mae_pp", note="0보다 작으면 과거 평균보다 나쁨; value_text는 MAE(%p)")  # fmt: skip
+    s = f"{ITP}/public_artifacts/current/study_v2.json"
+    b.add("RQ2", "대표", A, "C2 재현 창 2016~2019 h=3 Clark–West 검정 통계량", s, "json:replication/confirmatory/C2/clark_west/statistic",
+          text="json:replication/confirmatory/C2/clark_west/p_value", note="value_text는 p")  # fmt: skip
+    q = "측정 검증"
+    src = f"{SEL4}/13x_measures_vs_humans/result.json"
+    b.add(q, r, A, "13x 기획안 재현 분석의 16단어 방향 사전: 점수가 매겨진 제목 비율(사람 라벨 200건 중)", src, "json:dictionary/scored_share",
+          n="json:dictionary/scored", text="json:dictionary/titles", note="n은 점수가 매겨진 제목 수, value_text는 전체 제목 수")  # fmt: skip
+    for who, wlabel in (("labeller_1", "1번 라벨러"), ("labeller_2", "2번 라벨러"), ("agreed", "두 사람이 일치한 항목")):
+        p = f"json:dictionary/vs_{who}"
+        b.add(q, r, A, f"13x 16단어 사전 대 {wlabel}: 정확도(점수가 매겨진 제목)", src, f"{p}/accuracy", n=f"{p}/n", text=f"{p}/cohen_kappa",
+              note="사람 기준; value_text는 κ")  # fmt: skip
+    for truth, tlabel in (("agreed", "일치 항목 기준"), ("labeller_1", "1번 라벨러 기준")):
+        p = f"json:simulation/{truth}"
+        b.add(q, r, A, f"13x 월 지수 신뢰도 모의실험({tlabel}): 참 지수와 측정 지수의 상관(중앙값)", src, f"{p}/correlation_q025_median_q975/1",
+              f"{p}/correlation_q025_median_q975/0", f"{p}/correlation_q025_median_q975/2", n=f"{p}/months",
+              note="가정에 기댄 모의실험(분류기 혼동 행렬을 키트에서 추정, 보류 기간 월별 제목 수); 구간은 반복의 2.5·97.5% 분위")  # fmt: skip
+        b.add(q, r, A, f"13x 월 지수 신뢰도 모의실험({tlabel}): 측정 지수의 감쇠 기울기(중앙값)", src, f"{p}/attenuation_slope_q025_median_q975/1",
+              f"{p}/attenuation_slope_q025_median_q975/0", f"{p}/attenuation_slope_q025_median_q975/2", n=f"{p}/months",
+              note="가정에 기댄 모의실험; 1이면 크기 보존, 작을수록 효과가 작게 보임")  # fmt: skip
+    src = f"{SEL4}/13y_weighted_kappa/result.json"
+    for pair, plabel in (("classifier_vs_labeller_1", "분류기 대 1번 라벨러"), ("classifier_vs_labeller_2", "분류기 대 2번 라벨러"),
+                         ("classifier_vs_agreed", "분류기 대 두 사람 일치 항목"), ("labeller_1_vs_labeller_2", "1번 대 2번 라벨러(사람 간)")):  # fmt: skip
+        p = f"json:results/{pair}"
+        b.add(q, r, A, f"13y {plabel}: 모집단 가중 κ", src, f"{p}/kappa_population_weighted", f"{p}/ci_95/0", f"{p}/ci_95/1", n=f"{p}/n",
+              text=f"{p}/kappa_unweighted", note="층(분류기 예측 클래스)을 모집단 제목 수로 가중; 구간은 층별 부트스트랩 2000회; value_text는 가중 안 한 κ")  # fmt: skip
+    b.add(q, r, A, "13y 사람 대 AI 라벨 κ: 계산하지 못함(이유)", src, text="json:ai_labels/status")
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -872,7 +977,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

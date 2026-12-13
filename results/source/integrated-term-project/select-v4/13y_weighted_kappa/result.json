@@ -1,0 +1,54 @@
+{
+ "step": "13y_weighted_kappa",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "weighting": "항목 가중치 = 그 층(분류기 예측 클래스)의 모집단 제목 수 ÷ 표본의 층 항목 수. 가중 혼동 행렬로 κ = (p_o − p_e)/(1 − p_e)",
+  "interval": "층별 재추출 부트스트랩 2000회, seed 45, 2.5·97.5% 분위",
+  "agreed": "두 사람의 라벨이 같은 항목",
+  "classes": "상승·중립·하락(분류기의 낙관·중립·비관을 같은 이름으로 맞춤)"
+ },
+ "results": {
+  "classifier_vs_labeller_1": {
+   "n": 200,
+   "kappa_population_weighted": 0.4502347810376056,
+   "ci_95": [
+    0.3370413278040083,
+    0.5570943696248745
+   ],
+   "kappa_unweighted": 0.40692916932547574
+  },
+  "classifier_vs_labeller_2": {
+   "n": 200,
+   "kappa_population_weighted": 0.5408423080008498,
+   "ci_95": [
+    0.4402695818476191,
+    0.6325512955863615
+   ],
+   "kappa_unweighted": 0.45939858092127495
+  },
+  "classifier_vs_agreed": {
+   "n": 168,
+   "kappa_population_weighted": 0.568217624676998,
+   "ci_95": [
+    0.4681687629497215,
+    0.6683560245020623
+   ],
+   "kappa_unweighted": 0.49274815334016275
+  },
+  "labeller_1_vs_labeller_2": {
+   "n": 200,
+   "kappa_population_weighted": 0.6789588830710732,
+   "ci_95": [
+    0.5647325141366355,
+    0.787570463738785
+   ],
+   "kappa_unweighted": 0.7202552670687997
+  }
+ },
+ "ai_labels": {
+  "v2_kit_ai_label_files": [],
+  "v3_items_matching_v2": 0,
+  "used": false,
+  "status": "사용하지 않음: v2 키트 200건에는 AI 라벨이 없고, AI 라벨이 있는 v3 키트는 다른 제목이라(일치 0건) 사람 대 AI κ를 낼 수 없습니다."
+ }
+}

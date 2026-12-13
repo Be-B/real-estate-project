@@ -102,6 +102,25 @@
 | 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 2번 라벨러 기준: Cohen κ(가중 안 함) | 0.4749 | 300 |  | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
 | 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 두 사람이 일치한 항목 기준: 정확도 | 0.6742 | 264 | 0.7993 | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
 | 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 두 사람이 일치한 항목 기준: Cohen κ(가중 안 함) | 0.5059 | 264 |  | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, LLM 라벨 대 1번 라벨러: 층 가중 κ | 0.5009 [0.4132, 0.5969] | 300 | 0.5377 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, LLM 라벨 대 2번 라벨러: 층 가중 κ | 0.4967 [0.4131, 0.5882] | 300 | 0.5317 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, LLM 라벨 대 두 사람 일치 항목: 층 가중 κ | 0.5324 [0.4421, 0.6235] | 264 | 0.5756 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, 분류기 대 1번 라벨러: 층 가중 κ | 0.5059 [0.4179, 0.5896] | 300 | 0.4499 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, 분류기 대 2번 라벨러: 층 가중 κ | 0.5587 [0.4776, 0.634] | 300 | 0.4749 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, 분류기 대 두 사람 일치 항목: 층 가중 κ | 0.584 [0.5032, 0.659] | 264 | 0.5059 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, 1번 대 2번 라벨러(사람 간): 층 가중 κ | 0.7671 [0.6857, 0.8485] | 300 | 0.7914 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건: 기획안 규칙 판정(세 비교 모두 같을 때) | — | 300 | 불허(< 0.6) | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, LLM 라벨 대 1번 라벨러: 층 가중 κ | 0.4865 [0.3788, 0.5962] | 200 | 0.5278 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, LLM 라벨 대 2번 라벨러: 층 가중 κ | 0.4956 [0.3891, 0.6041] | 200 | 0.5419 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, LLM 라벨 대 두 사람 일치 항목: 층 가중 κ | 0.5359 [0.4226, 0.6556] | 168 | 0.5894 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, 분류기 대 1번 라벨러: 층 가중 κ | 0.4502 [0.337, 0.5571] | 200 | 0.4069 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, 분류기 대 2번 라벨러: 층 가중 κ | 0.5408 [0.4403, 0.6326] | 200 | 0.4594 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, 분류기 대 두 사람 일치 항목: 층 가중 κ | 0.5682 [0.4682, 0.6684] | 168 | 0.4927 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, 1번 대 2번 라벨러(사람 간): 층 가중 κ | 0.679 [0.5647, 0.7876] | 200 | 0.7203 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건: 기획안 규칙 판정(세 비교 모두 같을 때) | — | 200 | 불허(< 0.6) | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | LLM 배치: 보낸 제목 수 / 추정 비용(USD) | 300 | — | 0.0218 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 재현성: 원래 학습 라벨과 새 LLM 라벨의 일치율 | 0.8486 | 185 | 0.7695 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(확정 판정용) 상태 | — | — | 완료 파일 두 개 또는 LLM 라벨이 아직 없음 | `results/source/integrated-term-project/llm-kappa/result.json` |
 
 ## RQ1
 

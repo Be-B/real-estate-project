@@ -86,6 +86,22 @@
 | 고친 계산(보충 12) | 기획안 재현 분석 | 13y 분류기 대 두 사람 일치 항목: 모집단 가중 κ | 0.5682 [0.4682, 0.6684] | 168 | 0.4927 | `results/source/integrated-term-project/select-v4/13y_weighted_kappa/result.json` |
 | 고친 계산(보충 12) | 기획안 재현 분석 | 13y 1번 대 2번 라벨러(사람 간): 모집단 가중 κ | 0.679 [0.5647, 0.7876] | 200 | 0.7203 | `results/source/integrated-term-project/select-v4/13y_weighted_kappa/result.json` |
 | 고친 계산(보충 12) | 기획안 재현 분석 | 13y 사람 대 AI 라벨 κ: 계산하지 못함(이유) | — | — | 사용하지 않음: v2 키트 200건에는 AI 라벨이 없고, AI 라벨이 있는 v3 키트는 다른 제목이라(일치 0건) 사람 대 AI κ를 낼 수 없습니다. | `results/source/integrated-term-project/select-v4/13y_weighted_kappa/result.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 추가 100건: 사람 간 Cohen κ | 0.9312 | 100 |  | `results/source/integrated-term-project/human-labels/more_label_scores_ext100.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 추가 100건: 사람 간 일치율 | 0.96 | 100 | 4 | `results/source/integrated-term-project/human-labels/more_label_scores_ext100.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 추가 100건, 분류기, 1번 라벨러 기준: 정확도 | 0.69 | 100 | 0.8163 | `results/source/integrated-term-project/human-labels/more_label_scores_ext100.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 추가 100건, 분류기, 1번 라벨러 기준: Cohen κ(가중 안 함) | 0.5356 | 100 |  | `results/source/integrated-term-project/human-labels/more_label_scores_ext100.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 추가 100건, 분류기, 2번 라벨러 기준: 정확도 | 0.67 | 100 | 0.8051 | `results/source/integrated-term-project/human-labels/more_label_scores_ext100.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 추가 100건, 분류기, 2번 라벨러 기준: Cohen κ(가중 안 함) | 0.5057 | 100 |  | `results/source/integrated-term-project/human-labels/more_label_scores_ext100.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 추가 100건, 분류기, 두 사람이 일치한 항목 기준: 정확도 | 0.6875 | 96 | 0.8112 | `results/source/integrated-term-project/human-labels/more_label_scores_ext100.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 추가 100건, 분류기, 두 사람이 일치한 항목 기준: Cohen κ(가중 안 함) | 0.5278 | 96 |  | `results/source/integrated-term-project/human-labels/more_label_scores_ext100.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 합친 300건: 사람 간 Cohen κ | 0.7914 | 300 |  | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 합친 300건: 사람 간 일치율 | 0.88 | 300 | 36 | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 1번 라벨러 기준: 정확도 | 0.6333 | 300 | 0.7548 | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 1번 라벨러 기준: Cohen κ(가중 안 함) | 0.4499 | 300 |  | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 2번 라벨러 기준: 정확도 | 0.65 | 300 | 0.7881 | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 2번 라벨러 기준: Cohen κ(가중 안 함) | 0.4749 | 300 |  | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 두 사람이 일치한 항목 기준: 정확도 | 0.6742 | 264 | 0.7993 | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
+| 사람 기준(300건) | 기획안 재현 분석 | 합친 300건, 분류기, 두 사람이 일치한 항목 기준: Cohen κ(가중 안 함) | 0.5059 | 264 |  | `results/source/integrated-term-project/human-labels/more_label_scores_300.json` |
 
 ## RQ1
 
@@ -319,6 +335,18 @@
 | 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), XGBoost B0: 기술 점수(1 − MAE/과거 평균 MAE) | -0.9482 | — | 43.19 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
 | 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), XGBoost B1: 기술 점수(1 − MAE/과거 평균 MAE) | -0.8724 | — | 41.51 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
 | 대표 | 기획안 재현 분석 | C2 재현 창 2016~2019 h=3 Clark–West 검정 통계량 | 2.234 | — | 0.01273 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z 16단어 사전(LLM 미사용): Q2 h=1 N − F MAE 차이(%p) | -0.005803 [-0.02646, 0.01529] | 82 | 0.6348 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z 16단어 사전(LLM 미사용): §8 R1 h=1 N+ − F+ MAE 차이(%p) | -0.004457 [-0.01514, 0.00568] | 82 | 0.6348 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z 16단어 사전(LLM 미사용): §8 R1 h=3 N+ − F+ MAE 차이(%p) | -0.05471 [-0.1102, -0.002064] | 80 | 0.1797 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z SO-PMI 자동 사전(LLM 미사용): Q2 h=1 N − F MAE 차이(%p) | -0.002112 [-0.01071, 0.006364] | 82 | 0.6348 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z SO-PMI 자동 사전(LLM 미사용): §8 R1 h=1 N+ − F+ MAE 차이(%p) | 0.001268 [-0.002556, 0.005257] | 82 | 0.6348 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z SO-PMI 자동 사전(LLM 미사용): §8 R1 h=3 N+ − F+ MAE 차이(%p) | -0.02168 [-0.04544, -0.001352] | 80 | 0.1797 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z 분류기(LLM 라벨로 학습, 참고): Q2 h=1 N − F MAE 차이(%p) | -0.02313 [-0.03992, -0.006704] | 82 | 0.01786 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z 분류기(LLM 라벨로 학습, 참고): §8 R1 h=1 N+ − F+ MAE 차이(%p) | -0.007006 [-0.0176, 0.003154] | 82 | 0.2072 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z 분류기(LLM 라벨로 학습, 참고): §8 R1 h=3 N+ − F+ MAE 차이(%p) | -0.0784 [-0.1293, -0.03572] | 80 | 0.005484 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/nonllm_news.csv` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z 16단어 사전: 점수가 매겨진 제목 비율 | 0.06425 | 4.157e+05 | 0.9636 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/result.json` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z SO-PMI: 점수가 매겨진 제목 비율 | 0.8468 | 4.157e+05 | 0.9636 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/result.json` |
+| 고친 계산(보충 13) | 기획안 재현 분석 | 13z 분류기 지수 경로로 저장값 재현 확인 | — | — | True | `results/source/integrated-term-project/select-v5/13z_nonllm_news/result.json` |
 
 ## RQ3
 

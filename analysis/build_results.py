@@ -35,6 +35,7 @@ SEL = "results/source/integrated-term-project/select-v1"  # supplement 9 correct
 SEL2 = "results/source/integrated-term-project/select-v2"  # plan supplement 10 (aggregate copies)
 SEL3 = "results/source/integrated-term-project/select-v3"  # plan supplement 11 (aggregate copies)
 SEL4 = "results/source/integrated-term-project/select-v4"  # plan supplement 12 (aggregate copies)
+SEL5 = "results/source/integrated-term-project/select-v5"  # plan supplement 13 (aggregate copies)
 HUMAN = "results/source/integrated-term-project/human-labels"  # study v2 §12.5 kit, two human labellers
 SELM = "results/source/integrated-term-project/select-m-v1"  # 14_gu24.py run (aggregate copies)
 NSI = "results/source/integrated-term-project/nsi-validation-v1"  # part 2 validation (aggregate copies)
@@ -967,6 +968,38 @@ def supplement12(b: Builder) -> None:
     b.add(q, r, A, "13y 사람 대 AI 라벨 κ: 계산하지 못함(이유)", src, text="json:ai_labels/status")
 
 
+def supplement13(b: Builder) -> None:
+    """Plan supplement 13 (post hoc, exploratory): the proposal's LLM-label rule. The v2 news comparisons
+    rerun with two non-LLM indices; the human-label kit extended to 300 titles (200 + 100)."""
+    r = "고친 계산(보충 13)"
+    src = f"{SEL5}/13z_nonllm_news/nonllm_news.csv"
+    for index, ilabel in (("dictionary", "16단어 사전(LLM 미사용)"), ("sopmi", "SO-PMI 자동 사전(LLM 미사용)"),
+                          ("classifier(참고)", "분류기(LLM 라벨로 학습, 참고)")):  # fmt: skip
+        for check, h, label in (("Q2", 1, "Q2 h=1 N − F"), ("R1", 1, "§8 R1 h=1 N+ − F+"), ("R1", 3, "§8 R1 h=3 N+ − F+")):
+            sel = f"index={index};check={check};horizon={h}"
+            qcol = "stored_bh_or_holm" if index.startswith("classifier") else "bh_q"
+            b.add("RQ2", r, A, f"13z {ilabel}: {label} MAE 차이(%p)", src, f"csv:{sel}|diff_b_minus_a", f"csv:{sel}|ci_lo", f"csv:{sel}|ci_hi",
+                  f"csv:{sel}|months", text=f"csv:{sel}|{qcol}",
+                  note="value_text는 BH q(이 보충의 6개 비교 가족); 분류기 행은 원래 v2의 홀름(Q2) 또는 BH q")  # fmt: skip
+    s = f"{SEL5}/13z_nonllm_news/result.json"
+    for index, ilabel in (("dictionary", "16단어 사전"), ("sopmi", "SO-PMI")):
+        p = f"json:coverage/{index}"
+        b.add("RQ2", r, A, f"13z {ilabel}: 점수가 매겨진 제목 비율", s, f"{p}/titles_scored_share", n=f"{p}/articles",
+              text=f"{p}/district_months_seoul_fallback_share", note="value_text는 구·월 중 서울 값으로 대체한 비율")  # fmt: skip
+    b.add("RQ2", r, A, "13z 분류기 지수 경로로 저장값 재현 확인", s, text="json:reproduction_with_classifier_index/passed")
+    q, r = "측정 검증", "사람 기준(300건)"
+    for f, nlabel in (("more_label_scores_ext100.json", "추가 100건"), ("more_label_scores_300.json", "합친 300건")):
+        s = f"{HUMAN}/{f}"
+        note = "라벨은 옮겨 적은 파일로 받았고 두 라벨러의 독립성은 확인되지 않음(연구 v2 계획서 §12.5 추가·추가 3)"
+        b.add(q, r, A, f"{nlabel}: 사람 간 Cohen κ", s, "json:inter_annotator/cohen_kappa", n="json:n", note=note)
+        b.add(q, r, A, f"{nlabel}: 사람 간 일치율", s, "json:inter_annotator/percent_agreement", n="json:n",
+              text="json:inter_annotator/disagreements", note="value_text는 불일치 건수")  # fmt: skip
+        for key, label in (("vs_label_1", "1번 라벨러 기준"), ("vs_label_2", "2번 라벨러 기준"), ("vs_adjudicated", "두 사람이 일치한 항목 기준")):
+            b.add(q, r, A, f"{nlabel}, 분류기, {label}: 정확도", s, f"json:{key}/accuracy", n=f"json:{key}/n",
+                  text=f"json:{key}/accuracy_population_weighted", note="value_text는 모집단 가중 정확도")  # fmt: skip
+            b.add(q, r, A, f"{nlabel}, 분류기, {label}: Cohen κ(가중 안 함)", s, f"json:{key}/cohen_kappa", n=f"json:{key}/n")
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -977,7 +1010,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12, supplement13):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

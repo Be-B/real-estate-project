@@ -201,14 +201,22 @@ def _row(name: str, res: dict, rule: str) -> dict:
             "reading": zero_reading(ci) if paired else None}  # fmt: skip
 
 
-def run_12f(panel_long: pd.DataFrame) -> tuple[dict, dict]:
+def frames_12f(panel_long: pd.DataFrame) -> dict:
+    """12f's frames: L=1 sample, the updating-rule rows (window of at least 12 months) and more."""
     frame, fixed = rule_ext.build_frame(panel_long)
     lagged, lost = lag_frame(frame, panel_long, 1)
     thresholds = updating_thresholds(panel_long, sorted(lagged.month.unique()))
     ok = thresholds[thresholds.window_months.ge(MIN_WINDOW)]
     sub = lagged[lagged.month.isin(ok.month)].reset_index(drop=True)
-    upd = with_updating(sub, ok)
-    excluded = lagged[~lagged.month.isin(ok.month)]
+    return {"lagged": lagged, "lost": lost, "fixed": fixed, "ok": ok, "upd": with_updating(sub, ok),
+            "excluded": lagged[~lagged.month.isin(ok.month)]}  # fmt: skip
+
+
+def run_12f(panel_long: pd.DataFrame) -> tuple[dict, dict]:
+    f = frames_12f(panel_long)
+    lagged, lost, fixed, ok, upd, excluded = (
+        f[k] for k in ("lagged", "lost", "fixed", "ok", "upd", "excluded")
+    )
     results, rows = {}, []
     for cost in COSTS:
         res = evaluate(lagged, cost, fixed, False)

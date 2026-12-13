@@ -17,9 +17,11 @@ from pathlib import Path
 from housing_workbench.select import (
     b_own,
     clusters,
+    council,
     diagnosis,
     dropped,
     from_2011,
+    labels,
     rules_lagged,
     selected,
     updating,
@@ -36,8 +38,25 @@ STEPS = (
     "02b_dropped_rows",
     "06x_rq1_from_2011",
     "12f_rules_from_2011",
+    "12g_equity_share",
+    "12h_rate_path",
+    "12i_symmetric_regret",
+    "06p_rq1_mde",
+    "06q_12j_few_block_intervals",
+    "12k_random_abstention",
+    "10g_skill_scores",
+    "13x_measures_vs_humans",
+    "13y_weighted_kappa",
     "selected",
 )
+COUNCIL = {
+    "12g_equity_share",
+    "12h_rate_path",
+    "12i_symmetric_regret",
+    "06p_rq1_mde",
+    "06q_12j_few_block_intervals",
+    "12k_random_abstention",
+}
 FROM_2011 = {"06x_rq1_from_2011", "12f_rules_from_2011"}
 RULE_STEPS = {
     "12c_rules_lagged",
@@ -60,10 +79,62 @@ def frozen_context(with_features: bool) -> dict:
     return ctx
 
 
-def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Path | None) -> dict:
+def council_steps(out, steps, ctx, panel_long, scopes, threshold, frames, m_dir, log) -> None:
+    """Supplement 12 and its addendum (12g, 12h, 12i, 06p, 06q/12j, 12k)."""
+    import json as _json
+
+    began = time.perf_counter()
+    lagged, upd = frames["all_2014-01_2024-10"]
+    f12f = from_2011.frames_12f(panel_long)
+    long = (f12f["lagged"], f12f["upd"])
+    rates = panel_long.groupby("month").base_rate.first()
+    if "12g_equity_share" in steps:
+        write_step(out, "12g_equity_share", *council.run_12g(frames, threshold))
+    if "12h_rate_path" in steps:
+        write_step(out, "12h_rate_path", *council.run_12h(lagged, upd, threshold, rates))
+    if "12i_symmetric_regret" in steps:
+        write_step(out, "12i_symmetric_regret", *council.run_12i((lagged, upd), long, threshold))
+    idx = from_2011.load_index(m_dir).set_index("month")
+    monthly06 = council.rq1_monthly(ctx["panel"], ctx["as_of_month"])
+    monthly_ax = council.rq1_monthly(
+        from_2011.with_tone(panel_long, idx["tone_ax"]), ctx["as_of_month"]
+    )
+    pub06 = _json.loads((PUBLISHED / "06_rq1/result.json").read_text(encoding="utf-8"))
+    pub_ax = from_2011.rq1(panel_long, idx["tone_ax"], ctx["as_of_month"])
+    if "06p_rq1_mde" in steps:
+        write_step(out, "06p_rq1_mde", *council.run_06p(monthly06, monthly_ax, pub06, pub_ax))
+    samples = {"12c_L1_2014": (lagged, upd), "12f_2011": long}
+    if "06q_12j_few_block_intervals" in steps:
+        r12c, _ = rules_lagged.run(ctx["panel"], scopes, threshold)
+        r12d, _, _ = updating.run_12d(scopes, ctx["panel"], panel_long, threshold)
+        r12f, _ = from_2011.run_12f(panel_long)
+        c12c = r12c["results"]["1"]["all_2014-01_2024-10"]["costs"]["C1"]["rules"]
+        c12d = r12d["results"]["all_2014-01_2024-10"]["costs"]["C1"]
+        c12f = r12f["results"]["C1"]
+        published = {("12c_L1_2014", "R2_fixed_threshold"): c12d["R2_fixed_threshold"]["ci_95"],
+                     ("12c_L1_2014", "R2_updating_threshold"): c12d["R2_updating_threshold"]["ci_95"],
+                     ("12c_L1_2014", "R4_warning"): c12c["R4"]["vs_always_buy"]["ci_95"],
+                     ("12c_L1_2014", "R1_always_wait"): c12c["R1"]["vs_always_buy"]["ci_95"],
+                     **{("12f_2011", k): c12f[k]["ci_95"] for k in ("R2_fixed_threshold", "R2_updating_threshold", "R4_warning", "R1_always_wait")}}  # fmt: skip
+        rq1 = {
+            "06_dictionary_2014": (monthly06, pub06["block_ci_95"]),
+            "06x_ax_2011": (monthly_ax, pub_ax["block_ci_95"]),
+        }
+        write_step(
+            out,
+            "06q_12j_few_block_intervals",
+            *council.run_06q_12j(rq1, samples, threshold, published),
+        )
+    if "12k_random_abstention" in steps:
+        write_step(out, "12k_random_abstention", *council.run_12k(samples, threshold))
+    log["council"] = round(time.perf_counter() - began, 1)
+
+
+def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Path | None,
+        kit_dir: Path = labels.KIT, labels_1: Path = labels.LABELS_1, labels_2: Path = labels.LABELS_2) -> dict:  # fmt: skip
     log = {}
     ctx = None
-    rule_steps = RULE_STEPS & set(steps)
+    rule_steps = (RULE_STEPS | COUNCIL) & set(steps)
     if rule_steps or {"cluster_match", "10f_model_error_diagnosis", *FROM_2011} & set(steps):
         began = time.perf_counter()
         ctx = frozen_context(bool(rule_steps))
@@ -82,7 +153,7 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
         result, files = rules_lagged.run(ctx["panel"], scopes, threshold)
         write_step(out, "12c_rules_lagged", result, files)
         log["12c_rules_lagged"] = round(time.perf_counter() - began, 1)
-    if (rule_steps - {"12c_rules_lagged"}) or (FROM_2011 & set(steps)):
+    if (rule_steps - {"12c_rules_lagged"}) or (FROM_2011 & set(steps)):  # also every council step
         from housing_workbench.history import build_history_panel
         from housing_workbench.integrated import trades
 
@@ -116,6 +187,18 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
         r12f["panel_check"] = from_2011.panel_check(ctx["panel"], panel_long)
         write_step(out, "12f_rules_from_2011", r12f, f12f)
         log["12f_rules_from_2011"] = round(time.perf_counter() - began, 1)
+    if COUNCIL & set(steps):
+        council_steps(out, steps, ctx, panel_long, scopes, threshold, frames, m_dir, log)
+    if "10g_skill_scores" in steps:
+        write_step(out, "10g_skill_scores", *council.run_10g())
+    if {"13x_measures_vs_humans", "13y_weighted_kappa"} & set(steps):
+        began = time.perf_counter()
+        kit = labels.load_kit(kit_dir, labels_1, labels_2)
+        if "13x_measures_vs_humans" in steps:
+            write_step(out, "13x_measures_vs_humans", *labels.run_13x(kit))
+        if "13y_weighted_kappa" in steps:
+            write_step(out, "13y_weighted_kappa", *labels.run_13y(kit))
+        log["13x_13y"] = round(time.perf_counter() - began, 1)
     if "10f_model_error_diagnosis" in steps:
         began = time.perf_counter()
         write_step(out, "10f_model_error_diagnosis", *diagnosis.run(ctx["panel"]))
@@ -155,13 +238,31 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--b-numbers", type=Path, default=None,
                         help="02 노트북 실행본의 _numbers.json(선택. 주면 H2 행 단위 값 대조에만 쓰고, 없으면 대조를 건너뜀)")  # fmt: skip
+    parser.add_argument(
+        "--kit-dir", type=Path, default=labels.KIT, help="사람 라벨 키트 폴더(13x·13y, 비공개)"
+    )
+    parser.add_argument(
+        "--labels-1", type=Path, default=labels.LABELS_1, help="1번 라벨러 통합 문서"
+    )
+    parser.add_argument(
+        "--labels-2", type=Path, default=labels.LABELS_2, help="2번 라벨러 완료 통합 문서"
+    )
     args = parser.parse_args(argv)
     if args.out.resolve() == PUBLISHED.resolve():
         parser.error("발표된 proposal-run-v1 폴더에는 쓰지 않습니다.")
     for step in args.steps:
         refuse_existing(args.out, step)
     began = time.perf_counter()
-    log = run(args.out, args.steps, args.b_dir, args.m_dir, args.b_numbers)
+    log = run(
+        args.out,
+        args.steps,
+        args.b_dir,
+        args.m_dir,
+        args.b_numbers,
+        args.kit_dir,
+        args.labels_1,
+        args.labels_2,
+    )
     log["total_seconds"] = round(time.perf_counter() - began, 1)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / f"run_{'_'.join(args.steps)}.json").write_text(

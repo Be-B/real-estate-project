@@ -1,0 +1,59 @@
+{
+ "step": "cluster_match",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "assignments": {
+  "fit_2019_11": "이번 실행의 구 유형(07단계, 학습 원점 ~2019-11, proposal_run.modeling.get_clusters)",
+  "fit_2021_12": "v1 RQ3 구 유형(학습 ~2021-12, clustering.cluster_districts, seed 42)",
+  "how_obtained": "2021-12 배정은 구별로 저장된 출력이 없어 동결 함수로 다시 만들고, 저장된 값(07단계 구성, plan_tests의 유형별 구 수, 11단계의 ARI·번호 비교 목록)과 같은지 확인했습니다."
+ },
+ "stored_value_checks": {
+  "fit_2019_11_equals_stage07_members": true,
+  "fit_2021_12_sizes": {
+   "유형1": 18,
+   "유형2": 4,
+   "유형3": 3
+  },
+  "fit_2021_12_sizes_equal_plan_tests": true,
+  "stage11_ari": 0.37402190923317685,
+  "stage11_ari_reproduced": true,
+  "stage11_raw_list_reproduced": true,
+  "stage11_raw_count": 16
+ },
+ "districts": 25,
+ "mapping_2021_12_to_2019_11": {
+  "2": 1,
+  "1": 2,
+  "3": 3
+ },
+ "districts_same_after_matching": 18,
+ "districts_differing_after_matching": 7,
+ "adjusted_rand_index": 0.37402190923317685,
+ "differing_after_matching": [
+  "용산구",
+  "동대문구",
+  "중랑구",
+  "강북구",
+  "서대문구",
+  "금천구",
+  "관악구"
+ ],
+ "raw_label_differing_count": 16,
+ "contingency": {
+  "1": {
+   "1": 6,
+   "2": 3,
+   "3": 0
+  },
+  "2": {
+   "1": 12,
+   "2": 0,
+   "3": 0
+  },
+  "3": {
+   "1": 0,
+   "2": 1,
+   "3": 3
+  }
+ },
+ "note": "11단계 출력의 districts_differing(16개)은 두 군집의 번호를 그대로 비교한 값입니다. 번호는 실행마다 바뀔 수 있어 의미가 없으므로, 번호를 헝가리안 방법으로 맞춘 뒤 다시 셌습니다. 기존 출력은 바꾸지 않았습니다."
+}

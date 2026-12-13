@@ -17,7 +17,7 @@
 - 코드: `projects/integrated-term-project/src/housing_workbench/study_v2.py`, `study_v2_robustness.py`(§8), `study_v2_replication.py`(§9). 결과 파일: `projects/integrated-term-project/public_artifacts/current/study_v2.json`. 계획서는 `docs/study-v2-protocol.md`에 사전등록했습니다.
 - KB 구별 매매가격지수, 매월 다시 학습, 시험 82개월, MAE(%p).
 - **뉴스 추가(Q2, 1개월):** 0.3871 → 0.3640, −0.0231 [−0.0399, −0.0067], 홀름 p .018.
-- **이미 공표된 KB 주간 시세를 통제하면(§8, 결과를 본 뒤 더한 통제):** 뉴스 1개월 −0.0070 [−0.0176, 0.0032], BH q .21로 0을 포함합니다. 같은 통제에서 3개월은 −0.0784 [−0.1293, −0.0357](탐색)이지만, 넓힌 α 격자로 다시 계산하면 −0.0464 [−0.0991, +0.0005]로 상한이 0에 닿습니다(`projects/integrated-term-project/docs/research-results.md` §9.4).
+- **이미 공표된 KB 주간 시세를 통제하면(§8, 결과를 본 뒤 더한 통제):** 뉴스 1개월 −0.0070 [−0.0176, 0.0032], BH q .21로 0을 포함합니다. 같은 통제에서 3개월은 −0.0784 [−0.1293, −0.0357] (탐색)이지만, 넓힌 α 격자로 다시 계산하면 −0.0464 [−0.0991, +0.0005]로 상한이 0에 닿습니다(`projects/integrated-term-project/docs/research-results.md` §9.4).
 - **설문 위에 뉴스(Q2b, 1개월):** −0.0049 [−0.0126, 0.0028], BH q .30.
 - **설문 심리(재현 창 2016~2019, 3개월, 확증 검정 C2):** 1.191 → 1.124, −0.067 [−0.113, −0.020], 홀름 p .0054. 이 연구에서 버틴 신호는 뉴스가 아니라 KB 설문 심리입니다.
 

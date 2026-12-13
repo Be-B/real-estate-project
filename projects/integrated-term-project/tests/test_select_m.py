@@ -8,6 +8,10 @@ import pytest
 
 from housing_workbench.select_m import adapters, gu24
 
+# Team repo: the direction/event-study analysis is projects/mskim-ongoing next to this project.
+M_DIR = adapters.DEFAULT_M_DIR
+NO_M_DIR = "projects/mskim-ongoing 이 이웃 폴더로 없습니다(팀 저장소 밖 체크아웃)"
+
 
 def _sale(gu="11680", ym="2015-03", day=5, amount="80,000", area="84.97", build="2005", **extra):
     year, month = ym.split("-")
@@ -171,9 +175,9 @@ def test_city_news_monthly_rejects_inconsistent_index():
 
 
 def test_city_news_from_committed_rule_monthly():
-    if not adapters.RULE_MONTHLY.exists():
-        pytest.skip("방향·사건연구 분석 폴더가 없습니다.")
-    out = adapters.city_news_monthly(pd.read_csv(adapters.RULE_MONTHLY))
+    if M_DIR is None:
+        pytest.skip(NO_M_DIR)
+    out = adapters.city_news_monthly(pd.read_csv(adapters.rule_monthly_path(M_DIR)))
     assert (out.ym.iloc[0], out.ym.iloc[-1], len(out)) == ("2014-01", "2026-11", 155)
 
 
@@ -233,9 +237,9 @@ def _synthetic_inputs(work):
 
 
 def test_partial_run_on_synthetic_inputs(tmp_path):
-    script = adapters.ANALYSIS_DIR / "src/14_gu24.py"
-    if not script.exists():
-        pytest.skip("방향·사건연구 분석 폴더가 없습니다.")
+    if M_DIR is None:
+        pytest.skip(NO_M_DIR)
+    script = adapters.script_path(M_DIR)
     work = tmp_path / "poc"
     _synthetic_inputs(work)
     module = gu24.load_module(adapters.copy_script(script, work))
@@ -250,3 +254,24 @@ def test_partial_run_on_synthetic_inputs(tmp_path):
     assert sorted(decision.equity.unique()) == [0.2, 0.3, 0.5]
     panel = pd.read_parquet(module.OUT / "panel.parquet")
     assert not set(gu24.PLACEHOLDER_PANEL_COLUMNS_DROPPED) & set(panel.columns)
+
+
+def test_sibling_project_walks_up_to_projects_folder(tmp_path):
+    from housing_workbench.select.common import sibling_project
+
+    here = tmp_path / "repo/projects/integrated-term-project/src/housing_workbench/select_m/x.py"
+    here.parent.mkdir(parents=True)
+    here.touch()
+    assert sibling_project("mskim-ongoing", here) is None
+    (tmp_path / "repo/projects/mskim-ongoing").mkdir()
+    assert (
+        sibling_project("mskim-ongoing", here)
+        == (tmp_path / "repo/projects/mskim-ongoing").resolve()
+    )
+
+
+def test_cli_refuses_a_folder_without_the_script(tmp_path):
+    from housing_workbench.select_m.__main__ import main
+
+    with pytest.raises(SystemExit):
+        main(["--m-dir", str(tmp_path)])

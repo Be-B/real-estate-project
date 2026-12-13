@@ -192,9 +192,23 @@ def _same(a, b) -> bool:
 
 
 # Team repo: projects/apt-price-direction and projects/mskim-ongoing next to this project (else skipped).
-B_DIR = sibling_project("apt-price-direction")
-M_DIR = sibling_project("mskim-ongoing")
-OUT = ROOT / "artifacts/select-v1"
+def _project(name: str, env: str) -> Path | None:
+    """Sibling projects/<name> (team-repo layout), else $env, else this checkout's final-submission worktree."""
+    import os
+
+    found = sibling_project(name)
+    if found is None and os.environ.get(env):
+        found = Path(os.environ[env])
+    if found is None and (ROOT / ".worktrees/final-submission/projects" / name).is_dir():
+        found = ROOT / ".worktrees/final-submission/projects" / name
+    return found
+
+
+B_DIR = _project("apt-price-direction", "SELECT_B_DIR")
+M_DIR = _project("mskim-ongoing", "SELECT_M_DIR")
+OUT = max(
+    (ROOT / "artifacts").glob("select-v[0-9]*"), default=ROOT / "artifacts/select-v1"
+)  # newest run
 
 
 def _roots():
@@ -226,3 +240,107 @@ def test_every_selected_value_equals_its_source():
                     assert _same(
                         getattr(r, col), _independent_read(roots[r.root], r.source, key)
                     ), (r.quantity, col)
+
+
+# --------------------------------------------------------------------------- supplement 10
+
+
+def _full_panel(start="2011-01", end="2026-10") -> pd.DataFrame:
+    """Synthetic panel with the frozen panel columns (25 districts)."""
+    rng = np.random.default_rng(5)
+    months = pd.period_range(start, end, freq="M").astype(str)
+    rows = []
+    for g, gu in enumerate(GUS):
+        for i, m in enumerate(months):
+            price = (
+                None
+                if (g == 0 and m in ("2015-03", "2017-08"))
+                else 1000 * 1.004**i * (1 + 0.01 * g)
+            )
+            ratio = 0.55 + 0.002 * g + 0.05 * np.sin(i / 20) + rng.normal(0, 0.005)
+            rows.append({"gu_code": gu, "gu": DISTRICTS[gu], "month": m, "price_per_m2": price,
+                         "jeonse_per_m2": None if price is None else price * ratio,
+                         "jeonse_ratio": None if price is None else ratio, "base_rate": 1.5 + 0.25 * (i // 9 % 3),
+                         "trade_cnt": 10, "news_tone": np.nan, "news_count": np.nan, "missing_price": price is None})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def test_updating_threshold_is_the_median_of_the_36_months_before_t():
+    from housing_workbench.select import updating
+
+    panel = _full_panel()
+    th = updating.updating_thresholds(panel, ["2014-01", "2020-06"]).set_index("month")
+    window = panel[panel.month.between("2017-06", "2020-05")].jeonse_ratio.dropna()
+    assert th.loc["2020-06", "threshold"] == pytest.approx(window.median())
+    assert th.loc["2020-06", "window_months"] == 36 and th.loc["2014-01", "window_months"] == 36
+    assert th.loc["2020-06", "values"] == len(window)
+    lagged = pd.DataFrame({"month": ["2020-06", "2020-06"], "jeonse_ratio": [0.9, 0.1]})
+    upd = updating.with_updating(lagged, th.reset_index())
+    assert upd.jeonse_ratio.ge(0).tolist() == [True, False]
+
+
+def test_equity_view_metrics_by_hand():
+    from housing_workbench.select import updating
+
+    months = pd.period_range("2014-01", "2024-12", freq="M").astype(str)
+    n = len(months)
+    lagged = pd.DataFrame({"month": months, "y_true": np.where(np.arange(n) % 4 == 0, -10.0, 20.0),
+                           "C1": 5.0, "jeonse_ratio": np.where(np.arange(n) % 2 == 0, 0.8, 0.5),
+                           "warnings": np.where(np.arange(n) % 4 == 0, 2, 0)})  # fmt: skip
+    upd = lagged.assign(jeonse_ratio=lagged.jeonse_ratio - 0.6)
+    result, files = updating.run_12e({"s": (lagged, upd)}, 0.7)
+    r = result["results"]["s"]["0.3"]
+    gain = lagged.y_true - 5.0  # -15 every 4th month, else +15
+    assert r["R0_always_buy"]["mean_equity_return_pct"] == pytest.approx(gain.mean() / 0.3)
+    assert r["R0_always_buy"]["loss_probability_all"] == pytest.approx(0.25, abs=0.01)
+    assert r["R0_always_buy"]["p10_net_gain_pp_all"] == pytest.approx(gain.quantile(0.1))
+    assert (
+        r["R4_warning"]["loss_probability_among_buys"] == 0.0
+    )  # the warning skips every losing month
+    assert (
+        r["R1_always_wait"]["loss_probability_all"] == 0.0
+        and r["R1_always_wait"]["p10_net_gain_pp_all"] == 0.0
+    )
+    assert r["R2_fixed_threshold"]["buy_share"] == pytest.approx(0.5, abs=0.01)
+    assert r["R4_warning"]["ci_95"] is not None and r["R0_always_buy"]["ci_95"] is None
+    assert len(result["not_modelled"]) >= 3
+    assert set(files["equity_view.csv"].equity_share) == {0.3, 0.2, 0.5}
+
+
+def test_dropped_rows_counts_missing_targets_and_sample_losses():
+    from housing_workbench.select import dropped
+
+    panel = _full_panel()
+    frozen_panel = panel[panel.month.ge("2014-01")].reset_index(drop=True)
+    rates = panel.groupby("month").base_rate.first()
+    sample_12b = frozen_panel[frozen_panel.month.le("2024-10") & frozen_panel.price_per_m2.notna()][
+        ["gu_code", "month"]
+    ]
+    sample_12b = sample_12b[
+        ~((sample_12b.gu_code == GUS[0]) & sample_12b.month.isin(["2013-03", "2017-08", "2019-08"]))
+    ]
+    sample_12c = sample_12b[sample_12b.month.ne("2014-01")]
+    result, files = dropped.run(frozen_panel, sample_12b, sample_12c, rates)
+    t = result["totals"]
+    assert t["district_months"] == 25 * 130
+    # district 0 misses 2015-03 and 2017-08: origins 2015-03, 2017-08 (no price) and 2015-08 (no later price)
+    assert t["no_target"] == 3 and t["price_now_missing"] == 2 and t["price_later_missing"] == 1
+    assert t["dropped_12b_other"] == 1  # 2019-08 has a target but is left out of the 12b sample
+    assert t["dropped_12c_lag"] == 25
+    assert set(files["dropped_by_rate_regime.csv"].rate_regime) <= {"인상기", "동결기", "인하기"}
+
+
+def test_target_distribution_and_fixed_split_tables():
+    from housing_workbench.select import diagnosis
+
+    panel = _full_panel()
+    dist = diagnosis.target_distribution(panel[panel.month.ge("2014-01")].reset_index(drop=True))
+    names = [d["origins"] for d in dist]
+    assert names == ["train_origins", "test_origins", "test_2022", "test_2023", "test_2024"]
+    assert dist[3]["rows"] == 25 * 12 and dist[4]["last"] == "2024-10"
+    s12 = {"expected_vs_actual": {"by_origin_year": [{"origin_year": "2022", "rows": 2, "mean_predicted_pct": 50.0,
+                                                       "mean_actual_pct": 10.0}]}}  # fmt: skip
+    s10 = {"holdout": {"metrics": [{"model": m, "feature_group": g, "n_test": 3, "mae_pp": 1.0, "rmse_pp": 2.0, "r2": 0.0}
+                                   for m, g in diagnosis.MODELS]}}  # fmt: skip
+    by_year, overall = diagnosis.fixed_split_tables(s10, s12)
+    assert by_year[0]["mean_error_pp"] == 40.0 and len(overall) == len(diagnosis.MODELS)

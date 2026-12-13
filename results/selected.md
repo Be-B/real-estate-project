@@ -636,3 +636,17 @@
 | 그 밖의 시도 | 기획안 재현 분석 | NSI 충격 뒤 KB 서울 아파트 가격 누적 반응 k=6 | 0.1663 [-0.07694, 0.4096] | 145 | 0.1802 | `results/source/integrated-term-project/nsi-validation-v1/rq5.json` |
 | 그 밖의 시도 | 기획안 재현 분석 | §8 이미 공표된 KB 주간 시세를 더한 h=1: MAE 변화(F+ − F, %p) | -0.1287 [-0.1616, -0.09736] | 82 | 0.2585 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | 노트북 02 재실행: 선형회귀 시험 MAE(%p) | — | — | 60.49 | `results/notebook02_executed/rerun_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측: 채점된 예측 수 / 수집 채널 수 | 3,988 | 75 | 2015H1..2025H2 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측 적중률 − 직전 추세 지속 기준 적중률(12개월) | -0.0507 [-0.252, 0.1568] | 3,988 | 0.6256 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측 적중률 − 항상 상승 기준 적중률(12개월) | -0.1236 [-0.383, 0.1741] | 3,988 | 0.6986 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측 적중률 − 연구기관 전망 기준 적중률(12개월) | -0.1113 [-0.223, 0.028] | 3,988 | 0.6863 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측 전체 적중률(12개월) | 0.575 | 3,988 |  | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 '상승' 예측의 적중률(12개월) | 0.7897 | 1,883 | 0.7897 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 '하락' 예측의 적중률(12개월) | 0.3829 | 2,105 | 0.6171 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측(서울만) − 직전 추세 지속(12개월) | -0.0655 [-0.2196, 0.1222] | 1,175 | 0.623 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측 − 직전 추세 지속(6개월 기한, 민감도) | -0.1438 [-0.3045, 0.0526] | 4,034 | 0.5766 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측 − 항상 상승(6개월 기한, 민감도) | -0.1113 [-0.3435, 0.1585] | 4,034 | 0.5766 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 채널별 비교: 대상 채널 수(예측 10건 이상) | 58 | — |  | `results/source/integrated-term-project/youtube_channels/channel_vs_always_up.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 채널별 비교: 항상 상승보다 홀름 기준 나은 채널 수 / 나쁜 채널 수 | 1 | 7 |  | `results/source/integrated-term-project/youtube_channels/channel_vs_always_up.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 채널별 비교: 한 방향 고정보다 홀름 기준 나은 채널 수 / 나쁜 채널 수 | 3 | 2 |  | `results/source/integrated-term-project/youtube_channels/channel_vs_always_up.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 앞 기간 1등 채널의 뒤 기간 판정 | — | 31 | 앞 기간 1등의 성적은 뒤 기간에 유지되지 않았다 | `results/source/integrated-term-project/youtube_channels/best_channel_split.json` |

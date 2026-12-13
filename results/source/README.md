@@ -16,7 +16,7 @@
 | `human-labels/more_label_scores.json`, `more_label_scores_labeller1_only_20261203.json` | 연구 v2 §12.5 키트의 채점 출력(`label-score`) | 조원 2명이 라벨한 제목 200건의 사람 간 일치도와 분류기의 사람 기준 성능(혼동 행렬, 클래스별 값). 제목·라벨 원문은 없습니다. |
 | `select-m-v1/14_gu24/`, `other_scripts.json` | 보충 9 추가 2(`python -m housing_workbench.select_m`)의 출력 `select-m-v1` | 방향·사건연구 분석의 `14_gu24.py`를 입력 일부를 바꿔 그대로 실행한 결과(보충 9 추가 2). 요약 CSV와 `result.json` |
 | `nsi-validation-v1/rq2.json`, `rq5.json`, `rq6.json` | 2부 검증(`housing-nsi validate`)의 출력 `validation-v1` | 2부(한국은행식 뉴스심리지수)의 선행성 검정(상관, 그레인저)과 가격 국소 투영 반응. 상관·검정 통계·계수만 있고 월별 지수 값과 KB 원 값은 없습니다. |
-| `youtube_channels/` | 연구 v2 §17.16–§17.17의 출력 `youtube-predictions-v1` | 유튜버 채널 분석의 집계(채널은 익명 기호). |
+| `youtube_channels/` | `data/processed/youtube-predictions-v1/`(연구 v2 §17의 출력) | 유튜버 예측 분석의 집계: 전체 적중률과 기준선 비교, 방향별 적중률, 채널·출연자별 표(`public_summary.json`, 채널은 "채널 A"·"채널 1", 출연자는 "출연자 1" 같은 익명 기호), 채널별 비교(`channel_vs_always_up.json`), 앞·뒤 기간 비교(`best_channel_split.json`). 영상 제목·ID·주소·자막과 실제 채널명은 없습니다. |
 
 ## 복사하지 않은 것과 이유
 

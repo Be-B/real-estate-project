@@ -785,6 +785,38 @@ def human_labels(b: Builder) -> None:
           text="json:inter_annotator_status")  # fmt: skip
 
 
+def youtuber_channels(b: Builder) -> None:
+    """Study v2 §17 YouTuber forecasts (titles/descriptions labelled by AI, no transcripts; channels anonymised)."""
+    q, r = "RQ 밖", "그 밖의 시도"
+    s = f"{PR.rsplit('/', 1)[0]}/youtube_channels/public_summary.json"
+    note = "제목·설명란 AI 라벨(자막 미사용), 12개월 기한, 사후·탐색적"
+    b.add(q, r, A, "유튜버 예측: 채점된 예측 수 / 수집 채널 수", s, "json:main_default_h12/scored", n="json:collection/channels_final",
+          text="json:collection/halves", note="value_text는 수집 기간(반기)")  # fmt: skip
+    for key, label in (("vs_momentum", "직전 추세 지속"), ("vs_always_up", "항상 상승"), ("vs_outlook", "연구기관 전망")):
+        p = f"main_default_h12/{key}"
+        b.add(q, r, A, f"유튜버 예측 적중률 − {label} 기준 적중률(12개월)", s, f"json:{p}/diff", f"json:{p}/ci95/0", f"json:{p}/ci95/1",
+              f"json:{p}/n", text=f"json:{p}/rate_b", note=f"value_text는 {label} 기준의 적중률; " + note)  # fmt: skip
+    b.add(q, r, A, "유튜버 예측 전체 적중률(12개월)", s, "json:main_default_h12/vs_momentum/rate_a", n="json:main_default_h12/vs_momentum/n", note=note)
+    for d in ("상승", "하락"):
+        p = f"main_default_h12/splits/direction/{d}"
+        b.add(q, r, A, f"유튜버 '{d}' 예측의 적중률(12개월)", s, f"json:{p}/hit", n=f"json:{p}/n", text=f"json:{p}/always_up",
+              note="value_text는 같은 예측에 '항상 상승'을 적용한 적중률")  # fmt: skip
+    p = "main_default_h12/seoul_only_vs_momentum"
+    b.add(q, r, A, "유튜버 예측(서울만) − 직전 추세 지속(12개월)", s, f"json:{p}/diff", f"json:{p}/ci95/0", f"json:{p}/ci95/1", f"json:{p}/n",
+          text=f"json:{p}/rate_a", note="value_text는 서울 예측의 적중률")  # fmt: skip
+    for key, label in (("vs_momentum", "직전 추세 지속"), ("vs_always_up", "항상 상승")):
+        p = f"sensitivity_default_h6/{key}"
+        b.add(q, r, A, f"유튜버 예측 − {label}(6개월 기한, 민감도)", s, f"json:{p}/diff", f"json:{p}/ci95/0", f"json:{p}/ci95/1", f"json:{p}/n",
+              text=f"json:{p}/rate_a", note="value_text는 유튜버 적중률")  # fmt: skip
+    s2 = f"{PR.rsplit('/', 1)[0]}/youtube_channels/channel_vs_always_up.json"
+    b.add(q, r, A, "채널별 비교: 대상 채널 수(예측 10건 이상)", s2, "json:channels_tested")
+    for base, label in (("always_up", "항상 상승"), ("fixed_direction", "한 방향 고정")):
+        b.add(q, r, A, f"채널별 비교: {label}보다 홀름 기준 나은 채널 수 / 나쁜 채널 수", s2, f"json:summary/{base}/holm_better",
+              n=f"json:summary/{base}/holm_worse", note="estimate = 나은 채널, n = 나쁜 채널")  # fmt: skip
+    s3 = f"{PR.rsplit('/', 1)[0]}/youtube_channels/best_channel_split.json"
+    b.add(q, r, A, "앞 기간 1등 채널의 뒤 기간 판정", s3, n="json:eligible_channels", text="json:verdict", note="n은 대상 채널 수")
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -795,7 +827,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

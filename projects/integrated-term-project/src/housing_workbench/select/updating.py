@@ -138,6 +138,29 @@ def run_12d(
     return result, {"rules_updating.csv": pd.DataFrame(rows), "thresholds.csv": thresholds}, frames
 
 
+def equity_block(
+    frame: pd.DataFrame, gain: pd.Series, buy: pd.Series, base: pd.Series | None, e: float
+) -> dict:
+    """Equity-view metrics of one rule (``base`` = always-buy gains on the same rows, or None)."""
+    bought = gain[buy]
+    paired = None if base is None else _paired(frame, (gain - base) / e)
+    return {
+        "rows": len(gain), "buy_share": float(buy.mean()),
+        "mean_net_gain_pp": float(gain.mean()),
+        "mean_equity_return_pct": float(gain.mean() / e),
+        "mean_equity_return_among_buys_pct": float(bought.mean() / e) if len(bought) else None,
+        "loss_probability_among_buys": float((bought < 0).mean()) if len(bought) else None,
+        "loss_probability_all": float((gain < 0).mean()),
+        "p10_net_gain_pp_all": float(gain.quantile(0.1)),
+        "p10_equity_return_pct_all": float(gain.quantile(0.1) / e),
+        "p10_net_gain_pp_among_buys": float(bought.quantile(0.1)) if len(bought) else None,
+        "p10_equity_return_pct_among_buys": float(bought.quantile(0.1) / e) if len(bought) else None,
+        "diff_vs_always_buy_equity_pct": None if paired is None else paired["mean_difference_pp"],
+        "ci_95": None if paired is None else paired["ci_95"],
+        "status": None if paired is None else paired["status"],
+    }  # fmt: skip
+
+
 def run_12e(frames: dict, fixed: float) -> tuple[dict, dict]:
     """``frames[scope] = (lagged, updating)`` from 12d. Cost C1 only."""
     out, rows = {}, []
@@ -156,23 +179,9 @@ def run_12e(frames: dict, fixed: float) -> tuple[dict, dict]:
             block = {}
             for rule, gain in gains.items():
                 buy = buys[rule]
-                bought = gain[buy]
-                paired = None if rule == "R0_always_buy" else _paired(lagged, (gain - base) / e)
-                block[rule] = {
-                    "rows": len(gain), "buy_share": float(buy.mean()),
-                    "mean_net_gain_pp": float(gain.mean()),
-                    "mean_equity_return_pct": float(gain.mean() / e),
-                    "mean_equity_return_among_buys_pct": float(bought.mean() / e) if len(bought) else None,
-                    "loss_probability_among_buys": float((bought < 0).mean()) if len(bought) else None,
-                    "loss_probability_all": float((gain < 0).mean()),
-                    "p10_net_gain_pp_all": float(gain.quantile(0.1)),
-                    "p10_equity_return_pct_all": float(gain.quantile(0.1) / e),
-                    "p10_net_gain_pp_among_buys": float(bought.quantile(0.1)) if len(bought) else None,
-                    "p10_equity_return_pct_among_buys": float(bought.quantile(0.1) / e) if len(bought) else None,
-                    "diff_vs_always_buy_equity_pct": None if paired is None else paired["mean_difference_pp"],
-                    "ci_95": None if paired is None else paired["ci_95"],
-                    "status": None if paired is None else paired["status"],
-                }  # fmt: skip
+                block[rule] = equity_block(
+                    lagged, gain, buy, None if rule == "R0_always_buy" else base, e
+                )
                 ci = block[rule]["ci_95"]
                 rows.append({"scope": name, "equity_share": e, "rule": rule,
                              **{k: v for k, v in block[rule].items() if k != "ci_95"},

@@ -343,3 +343,87 @@ def test_target_distribution_and_fixed_split_tables():
                                    for m, g in diagnosis.MODELS]}}  # fmt: skip
     by_year, overall = diagnosis.fixed_split_tables(s10, s12)
     assert by_year[0]["mean_error_pp"] == 40.0 and len(overall) == len(diagnosis.MODELS)
+
+
+# --------------------------------------------------------------------------- supplement 11
+
+
+def test_06x_uses_stage06_test_with_the_index_broadcast_and_agreement_by_hand():
+    from housing_workbench.select import from_2011
+
+    panel = _full_panel()
+    months = sorted(panel.month.unique())
+    tone = pd.Series(np.where(np.arange(len(months)) % 3 == 0, -0.2, 0.3), index=months)
+    tone.iloc[5] = 0.0
+    p = from_2011.with_tone(panel, tone)
+    assert p.groupby("month").news_tone.nunique().max() == 1
+    r = from_2011.rq1(panel, tone, "2026-11")
+    assert r["status"] == "computed_exploratory_proxy"
+    target_months = pd.period_range("2011-01", "2024-10", freq="M").astype(str)
+    t = tone.reindex(target_months)
+    assert r["positive_months"] == int((t > 0).sum()) and r["negative_months"] == int((t < 0).sum())
+    assert r["eligible_calendar_months"] == len(target_months)
+    narrow = from_2011.rq1(panel, tone, "2026-11", start="2014-01")
+    assert narrow["eligible_calendar_months"] == len(
+        pd.period_range("2014-01", "2024-10", freq="M")
+    )
+    other = pd.Series([0.1, -0.1, 0.0, np.nan], index=["a", "b", "c", "d"])
+    mine = pd.Series([0.2, 0.3, 0.0, 0.5], index=["a", "b", "c", "d"])
+    agree = from_2011.agreement(mine, other, ["a", "b", "c", "d"])
+    assert agree["months_both_available"] == 3 and agree["share_same_class"] == pytest.approx(2 / 3)
+    assert agree["months_both_directional"] == 2 and agree["share_same_direction"] == 0.5
+
+
+def test_12f_sample_from_2011_and_updating_window_minimum():
+    from housing_workbench.select import from_2011
+
+    panel = _full_panel()
+    result, files = from_2011.run_12f(panel)
+    assert result["months"][0] == "2011-07" and result["months"][1] == "2024-10"
+    u = result["updating_threshold"]
+    # 2011-07 .. 2011-12 have 6..11 months of history: left out of the updating rule only
+    assert (
+        u["months_left_out"] == [f"2011-{m:02d}" for m in range(7, 13)]
+        and u["first_month_evaluated"] == "2012-01"
+    )
+    rules = files["rules_from_2011.csv"]
+    c1 = rules[rules.cost.eq("C1")].set_index("rule")
+    assert (
+        c1.loc["R2_updating_threshold", "rows"]
+        == c1.loc["R0_always_buy", "rows"] - u["rows_left_out"]
+    )
+    assert c1.loc["R4_warning", "nonoverlap_blocks"] >= 5
+    assert set(files["loss_by_year.csv"].purchase_year) == {str(y) for y in range(2011, 2025)}
+    assert set(result["equity_C1_e0.3"]) >= {"R0_always_buy", "R2_updating_threshold", "R4_warning"}
+    frozen_like = panel[panel.month.ge("2014-01")].reset_index(drop=True)
+    assert from_2011.panel_check(frozen_like, panel)["identical"]
+
+
+def test_selected_reports_status_when_a_06x_run_was_not_computed(tmp_path):
+    from housing_workbench.select.common import write_step
+
+    ok = {"status": "computed_exploratory_proxy", "difference_pp": 1.0, "block_ci_95": [-1.0, 3.0],
+          "available_months": 150, "positive_months": 100, "negative_months": 40, "welch_p_naive": 0.5,
+          "cohens_d": 0.1, "effective_nonoverlap_blocks": 6}  # fmt: skip
+    results = {k: dict(ok) for k in ("rule_2011", "ax_2011", "rule_2014", "ax_2014")}
+    for k in ("rule_2014", "ax_2014"):
+        results[k]["agreement_with_stage06_dictionary_index"] = {
+            "share_same_class": 0.6,
+            "months_both_available": 120,
+        }
+    results["rule_2011_min5_directional"] = {
+        "status": "insufficient_news_coverage",
+        "available_months": 82,
+    }
+    write_step(tmp_path, "06x_rq1_from_2011", {"results": results}, {})
+    selected._cache.clear()
+    b = selected.Builder({"select": tmp_path})
+    selected.supplement11(b)
+    rows = pd.DataFrame(b.rows)
+    row = rows[rows.quantity.str.contains("5건 미만")]
+    assert (
+        len(row) == 1
+        and row.value_text.iloc[0] == "insufficient_news_coverage"
+        and row.n.iloc[0] == 82
+    )
+    assert rows.quantity.str.contains("규칙 지수, 2011-01~2024-10: 낙관 − 비관").sum() == 1

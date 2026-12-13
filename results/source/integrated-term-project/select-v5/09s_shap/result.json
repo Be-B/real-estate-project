@@ -1,0 +1,400 @@
+{
+ "step": "09s_shap",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "model": {
+  "analysis": "기획안 재현 분석",
+  "estimator": "XGBoost",
+  "feature_group": "B1(+뉴스)",
+  "horizon_months": 24,
+  "train_origins": "2014-01~2019-11",
+  "test_origins": "2022-01~2024-10",
+  "n_train": 1761,
+  "n_test": 748,
+  "features": [
+   "price_per_m2",
+   "bldg_age",
+   "jeonse_ratio",
+   "ret_6m",
+   "ret_12m",
+   "trade_cnt",
+   "base_rate",
+   "rate_chg",
+   "policy_gap",
+   "policy_dir_tighten",
+   "policy_dir_ease",
+   "policy_dir_supply",
+   "gu_type_1",
+   "gu_type_2",
+   "gu_type_3",
+   "rr_hike",
+   "rr_cut",
+   "rr_hike_x_jeonse",
+   "rr_cut_x_jeonse",
+   "cf_flag",
+   "news_tone",
+   "news_count"
+  ],
+  "refit_mae_pp": 44.4887268545509,
+  "stored_mae_pp": 44.4887268545509,
+  "selected_csv_rows": "RQ2 기획안 원안 'XGBoost B1' 24개월 시험 MAE 44.49 등"
+ },
+ "explainer": "shap.TreeExplainer(tree_path_dependent, 배경 자료 없음), 09단계와 같은 tree_shap; 결측 표시 열은 원 변수에 합산",
+ "expected_value_pp": 30.395597457885742,
+ "stage09_check": {
+  "stored": "artifacts/proposal-run-v1/09_trees/result.json shap.holdout_ranking",
+  "same_order": true,
+  "max_abs_difference": 0.0,
+  "tolerance": 1e-06
+ },
+ "features_ranked": 22,
+ "news_ranks": {
+  "news_tone": {
+   "rank": 6,
+   "mean_abs_shap_pp": 1.9952150583267212,
+   "share_of_total": 0.050468556036032036
+  },
+  "news_count": {
+   "rank": 22,
+   "mean_abs_shap_pp": 0.0,
+   "share_of_total": 0.0
+  }
+ },
+ "top5": [
+  {
+   "rank": 1,
+   "feature": "ret_12m",
+   "label": "직전 12개월 변동률",
+   "mean_abs_shap_pp": 10.351000785827637,
+   "share_of_total": 0.2618264437251503,
+   "mean_shap_pp": 8.534546852111816,
+   "news_or_text": false
+  },
+  {
+   "rank": 2,
+   "feature": "rate_chg",
+   "label": "기준금리 12개월 변화",
+   "mean_abs_shap_pp": 9.238948822021484,
+   "share_of_total": 0.2336973171850779,
+   "mean_shap_pp": 8.952590942382812,
+   "news_or_text": false
+  },
+  {
+   "rank": 3,
+   "feature": "price_per_m2",
+   "label": "㎡당 가격",
+   "mean_abs_shap_pp": 5.499375820159912,
+   "share_of_total": 0.1391055844254216,
+   "mean_shap_pp": 5.424503326416016,
+   "news_or_text": false
+  },
+  {
+   "rank": 4,
+   "feature": "ret_6m",
+   "label": "직전 6개월 변동률",
+   "mean_abs_shap_pp": 2.692727565765381,
+   "share_of_total": 0.06811199197572648,
+   "mean_shap_pp": 1.9594908952713013,
+   "news_or_text": false
+  },
+  {
+   "rank": 5,
+   "feature": "bldg_age",
+   "label": "건축 연수",
+   "mean_abs_shap_pp": 2.273589611053467,
+   "share_of_total": 0.05750998330206189,
+   "mean_shap_pp": 1.8099554777145386,
+   "news_or_text": false
+  }
+ ],
+ "news_by_test_origin_year": [
+  {
+   "origin_year": 2022,
+   "feature": "news_tone",
+   "rows": 246,
+   "mean_shap_pp": 2.025501251220703,
+   "mean_abs_shap_pp": 2.9648847579956055,
+   "mean_value": -0.08548328162471815,
+   "direction": "올림"
+  },
+  {
+   "origin_year": 2022,
+   "feature": "news_count",
+   "rows": 246,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 1.9227642276422765,
+   "direction": "0"
+  },
+  {
+   "origin_year": 2023,
+   "feature": "news_tone",
+   "rows": 293,
+   "mean_shap_pp": 0.4844745695590973,
+   "mean_abs_shap_pp": 1.781337022781372,
+   "mean_value": 0.28547493493831044,
+   "direction": "올림"
+  },
+  {
+   "origin_year": 2023,
+   "feature": "news_count",
+   "rows": 293,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 2.6689419795221845,
+   "direction": "0"
+  },
+  {
+   "origin_year": 2024,
+   "feature": "news_tone",
+   "rows": 209,
+   "mean_shap_pp": -0.3349854350090027,
+   "mean_abs_shap_pp": 1.1537206172943115,
+   "mean_value": 0.4597942420911171,
+   "direction": "내림"
+  },
+  {
+   "origin_year": 2024,
+   "feature": "news_count",
+   "rows": 209,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 2.6937799043062203,
+   "direction": "0"
+  }
+ ],
+ "news_by_train_origin_year": [
+  {
+   "origin_year": 2014,
+   "feature": "news_tone",
+   "rows": 300,
+   "mean_shap_pp": -1.0419689416885376,
+   "mean_abs_shap_pp": 1.0419689416885376,
+   "mean_value": 0.4526816766864942,
+   "direction": "내림"
+  },
+  {
+   "origin_year": 2014,
+   "feature": "news_count",
+   "rows": 300,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 1.37,
+   "direction": "0"
+  },
+  {
+   "origin_year": 2015,
+   "feature": "news_tone",
+   "rows": 300,
+   "mean_shap_pp": -0.9198435544967651,
+   "mean_abs_shap_pp": 0.920195996761322,
+   "mean_value": 0.7340188885335374,
+   "direction": "내림"
+  },
+  {
+   "origin_year": 2015,
+   "feature": "news_count",
+   "rows": 300,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 2.6866666666666665,
+   "direction": "0"
+  },
+  {
+   "origin_year": 2016,
+   "feature": "news_tone",
+   "rows": 297,
+   "mean_shap_pp": -0.2745317220687866,
+   "mean_abs_shap_pp": 1.3095192909240723,
+   "mean_value": 0.429298459758059,
+   "direction": "내림"
+  },
+  {
+   "origin_year": 2016,
+   "feature": "news_count",
+   "rows": 297,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 1.6430976430976432,
+   "direction": "0"
+  },
+  {
+   "origin_year": 2017,
+   "feature": "news_tone",
+   "rows": 297,
+   "mean_shap_pp": -1.0152913331985474,
+   "mean_abs_shap_pp": 1.0152913331985474,
+   "mean_value": 0.47209890076430194,
+   "direction": "내림"
+  },
+  {
+   "origin_year": 2017,
+   "feature": "news_count",
+   "rows": 297,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 1.1043771043771045,
+   "direction": "0"
+  },
+  {
+   "origin_year": 2018,
+   "feature": "news_tone",
+   "rows": 297,
+   "mean_shap_pp": 1.140215277671814,
+   "mean_abs_shap_pp": 2.776024580001831,
+   "mean_value": 0.2326847128684169,
+   "direction": "올림"
+  },
+  {
+   "origin_year": 2018,
+   "feature": "news_count",
+   "rows": 297,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 2.164983164983165,
+   "direction": "0"
+  },
+  {
+   "origin_year": 2019,
+   "feature": "news_tone",
+   "rows": 270,
+   "mean_shap_pp": 3.0126712322235107,
+   "mean_abs_shap_pp": 3.4778685569763184,
+   "mean_value": 0.21167150635227502,
+   "direction": "올림"
+  },
+  {
+   "origin_year": 2019,
+   "feature": "news_count",
+   "rows": 270,
+   "mean_shap_pp": 0.0,
+   "mean_abs_shap_pp": 0.0,
+   "mean_value": 1.7296296296296296,
+   "direction": "0"
+  }
+ ],
+ "figure": "shap_beeswarm_b1.png",
+ "b2_secondary": {
+  "features": 24,
+  "text_ranks": [
+   {
+    "rank": 6,
+    "feature": "news_tone",
+    "mean_abs_shap_pp": 2.02517032623291,
+    "share_of_total": 0.04978456295354921,
+    "mean_shap_pp": 0.8802527189254761
+   },
+   {
+    "rank": 14,
+    "feature": "topic_2_share",
+    "mean_abs_shap_pp": 0.21022209525108337,
+    "share_of_total": 0.005167869092138243,
+    "mean_shap_pp": 0.16765882074832916
+   },
+   {
+    "rank": 16,
+    "feature": "topic_1_share",
+    "mean_abs_shap_pp": 0.13526278734207153,
+    "share_of_total": 0.0033251517980860627,
+    "mean_shap_pp": -0.10951294004917145
+   },
+   {
+    "rank": 19,
+    "feature": "news_count",
+    "mean_abs_shap_pp": 0.011892170645296574,
+    "share_of_total": 0.00029234406137403936,
+    "mean_shap_pp": 0.0045037404634058475
+   }
+  ],
+  "top3": [
+   "ret_12m",
+   "rate_chg",
+   "price_per_m2"
+  ]
+ },
+ "notebook02_secondary": {
+  "analysis": "매수 손해 패턴 분석(노트북 02)",
+  "features": [
+   "전세가율",
+   "기준금리",
+   "금리변동_12m",
+   "거래건수",
+   "중위건축연수",
+   "ret_6m",
+   "ret_12m",
+   "계약월",
+   "구_code"
+  ],
+  "n_test": 875,
+  "test_months": "2022-01~2024-11",
+  "refit_mae_pp": 43.97837717953081,
+  "rerun_mae_pp": 43.98,
+  "explainer": "xgboost pred_contribs=True(정확한 TreeSHAP)",
+  "news_features": "없음",
+  "ranking": [
+   {
+    "rank": 1,
+    "feature": "금리변동_12m",
+    "mean_abs_shap_pp": 12.339156150817871,
+    "share_of_total": 0.3022848062210957,
+    "mean_shap_pp": 11.221290588378906
+   },
+   {
+    "rank": 2,
+    "feature": "ret_12m",
+    "mean_abs_shap_pp": 9.205537796020508,
+    "share_of_total": 0.22551738342711447,
+    "mean_shap_pp": 8.116813659667969
+   },
+   {
+    "rank": 3,
+    "feature": "기준금리",
+    "mean_abs_shap_pp": 5.107493877410889,
+    "share_of_total": 0.1251234507560915,
+    "mean_shap_pp": 3.2755849361419678
+   },
+   {
+    "rank": 4,
+    "feature": "구_code",
+    "mean_abs_shap_pp": 3.081636667251587,
+    "share_of_total": 0.07549397474333971,
+    "mean_shap_pp": 0.3204948306083679
+   },
+   {
+    "rank": 5,
+    "feature": "전세가율",
+    "mean_abs_shap_pp": 3.0444374084472656,
+    "share_of_total": 0.07458266682229624,
+    "mean_shap_pp": -1.1824902296066284
+   },
+   {
+    "rank": 6,
+    "feature": "ret_6m",
+    "mean_abs_shap_pp": 2.949737071990967,
+    "share_of_total": 0.07226269676074,
+    "mean_shap_pp": 1.6503232717514038
+   },
+   {
+    "rank": 7,
+    "feature": "거래건수",
+    "mean_abs_shap_pp": 1.9097294807434082,
+    "share_of_total": 0.046784577402642816,
+    "mean_shap_pp": -1.236639380455017
+   },
+   {
+    "rank": 8,
+    "feature": "중위건축연수",
+    "mean_abs_shap_pp": 1.7516640424728394,
+    "share_of_total": 0.04291228826116012,
+    "mean_shap_pp": 0.9669698476791382
+   },
+   {
+    "rank": 9,
+    "feature": "계약월",
+    "mean_abs_shap_pp": 1.4302446842193604,
+    "share_of_total": 0.03503815268512871,
+    "mean_shap_pp": -0.5086945295333862
+   }
+  ]
+ },
+ "reading": "SHAP은 학습된 모델이 무엇에 기대는지의 설명입니다. 예측력이나 인과의 증거가 아닙니다. 이 모델의 시험 MAE는 과거 평균보다 컸습니다(10g 기술 점수 −0.92)."
+}

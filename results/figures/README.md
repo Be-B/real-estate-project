@@ -1,6 +1,6 @@
 # 최종보고서 그림 (v10)
 
-최종보고서에 실제로 쓴 그림 29개입니다. 쓰지 않는 그림은 이 폴더에 없습니다. 파일 이름에는 그림 번호를 넣지 않았습니다. 보고서를 고치면 번호가 밀릴 수 있기 때문입니다.
+최종보고서(v10)에 실제로 쓴 그림 29개와 계획 보충 14로 더한 그림 2개(표의 마지막 두 줄)입니다. 그 밖에 쓰지 않는 그림은 이 폴더에 없습니다. 파일 이름에는 그림 번호를 넣지 않았습니다. 보고서를 고치면 번호가 밀릴 수 있기 때문입니다.
 
 - 그림에는 사람 이름, 조원을 가리키는 표시, 유튜브 채널 이름, 기사 제목이 없습니다. 유튜브 채널은 익명 기호로만 적습니다.
 - 출처는 저장소 `main` 브랜치 기준 경로입니다. `results/selected.csv`는 보고서와 발표 자료가 인용한 숫자를 한 표로 모은 선정표입니다.
@@ -40,3 +40,5 @@
 | `decision_predicted_vs_actual_vs_breakeven.png` | 시험 원점 연도별 모델 예측 2년 변동률, 실제 변동률, 손익분기(XGBoost + 뉴스) | `results/source/integrated-term-project/proposal-run-v1/12_decision/result.json` | 그림 27 | 부록 36쪽에 같은 값(예측 56.3%)이 있음 |
 | `policy_announcements_volume_and_price.png` | 대책 발표 앞뒤의 거래량 변화와 가격의 누적 초과 변동(대책 12건, 인과 아님) | `projects/apt-price-direction/outputs/policy_event/pooled_test.csv` | 그림 28 | 부록 "그 밖의 시도 1"(20쪽) |
 | `window_2020_vs_2007_event_study.png` | 2020년 이후 창과 2007년 이후 창의 사건연구 차이(ax 지수, 구별 중위가). 기간을 넓히면 4개월 결과가 사라짐 | `projects/mskim-ongoing/poc/out/lag2007/verdicts.csv` | 그림 29 | 부록 "기간을 넓히면 사라진 결과"(17쪽) |
+| `rq2_24m_xgboost_shap_beeswarm.png` | 보충 14의 09s: 24개월 XGBoost B1(+뉴스) 시험 원점 748행의 SHAP beeswarm(상위 변수와 뉴스 변수, 색은 변수 값). 모델 설명이지 예측력·인과의 증거가 아님(사후·탐색적) | `results/source/integrated-term-project/select-v5/09s_shap/`, `results/selected.csv`의 09s 행 | 보고서 v10에 없음(보충 14로 더함) | 없음 |
+| `stl_seasonal_profile_kb_price_trades.png` | 보충 14의 03t: KB 서울 매매지수, 25개 구 ㎡당 중위가의 중앙값, 서울 거래 수의 STL 달별 계절 성분(2014-01~2026-10, KB 원 지수 값은 그리지 않음, 사후·탐색적) | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/`, `results/selected.csv`의 03t 행 | 보고서 v10에 없음(보충 14로 더함) | 없음 |

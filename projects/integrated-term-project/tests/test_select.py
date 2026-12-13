@@ -586,3 +586,73 @@ def test_nonllm_comparisons_are_the_three_planned_ones():
     from housing_workbench.select import nonllm
 
     assert nonllm.COMPARISONS == [("Q2", "N", "F", 1), ("R1", "N+", "F+", 1), ("R1", "N+", "F+", 3)]
+
+
+# --------------------------------------------------------------------------- supplement 14
+
+
+def test_shap_ranking_shares_and_stage09_check():
+    from housing_workbench.select import explain
+
+    values = pd.DataFrame({"a": [1.0, -3.0], "news_tone": [0.5, 0.5], "b": [-2.0, 2.0]})
+    rows = explain.ranking(values)
+    assert [r["feature"] for r in rows] == ["a", "b", "news_tone"]
+    assert rows[0]["mean_abs_shap_pp"] == 2.0 and rows[0]["mean_shap_pp"] == -1.0
+    assert math.isclose(sum(r["share_of_total"] for r in rows), 1.0)
+    assert [r["news_or_text"] for r in rows] == [False, False, True]
+    stored = [{"feature": r["feature"], "mean_abs_shap_pp": r["mean_abs_shap_pp"]} for r in rows]
+    wide = pd.concat([values] * 4, axis=1)
+    wide.columns = [f"{c}{i}" for i in range(4) for c in values.columns]
+    rows10 = explain.ranking(wide)
+    stored10 = [
+        {"feature": r["feature"], "mean_abs_shap_pp": r["mean_abs_shap_pp"]} for r in rows10[:10]
+    ]
+    assert explain.top10_check(rows10, stored10)["max_abs_difference"] == 0
+    stored10[0] = {**stored10[0], "mean_abs_shap_pp": stored10[0]["mean_abs_shap_pp"] + 1e-3}
+    with pytest.raises(ValueError):
+        explain.top10_check(rows10, stored10)
+    assert len(stored) == 3
+
+
+def test_news_by_origin_year_signs():
+    from housing_workbench.select import explain
+
+    rows = pd.DataFrame({"month": ["2022-01", "2022-02", "2023-01"], "news_tone": [-0.1, 0.1, 0.4]})
+    values = pd.DataFrame({"news_tone": [2.0, 1.0, -0.5]})
+    out = explain.by_origin_year(values, rows, ["news_tone"])
+    assert [(r["origin_year"], r["rows"], r["mean_shap_pp"], r["direction"]) for r in out] == [
+        (2022, 2, 1.5, "올림"), (2023, 1, -0.5, "내림")]  # fmt: skip
+
+
+def test_xgboost_contribs_sum_to_prediction():
+    pytest.importorskip("xgboost")
+    from xgboost import XGBRegressor
+
+    from housing_workbench.select import explain
+
+    rng = np.random.default_rng(1)
+    x = pd.DataFrame({"u": rng.normal(size=200), "v": rng.normal(size=200)})
+    model = XGBRegressor(n_estimators=20, max_depth=2, n_jobs=1).fit(
+        x, 3 * x.u + rng.normal(0, 0.1, 200)
+    )
+    c = explain.contribs(model, x)
+    assert list(c.columns) == ["u", "v"] and c.u.abs().mean() > 5 * c.v.abs().mean()
+
+
+def test_stl_pure_seasonal_series_amplitude_and_24_month_cancel():
+    pytest.importorskip("statsmodels")
+    from housing_workbench.select import explain
+
+    months = pd.period_range("2014-01", "2023-12", freq="M")
+    t = np.arange(len(months))
+    season = 2.0 * np.sin(2 * np.pi * (months.month - 1) / 12)  # 100·log units, swing 4 %
+    series = pd.Series(np.exp((450 + 0.5 * t + season) / 100), index=months.astype(str))
+    s = explain.seasonal_summary(explain.decompose(series))
+    assert abs(s["seasonal_amplitude_pp"] - 4.0) < 0.1
+    assert s["peak_month"] == 4 and s["trough_month"] == 10
+    by_h = {c["horizon_months"]: c for c in s["changes"]}
+    assert by_h[24]["mean_abs_seasonal_change_pp"] < 0.05  # same calendar month: cancels
+    assert by_h[3]["mean_abs_seasonal_change_pp"] > 1.0
+    assert s["seasonal_strength"] > 0.9
+    with pytest.raises(ValueError):
+        explain.decompose(series.drop(series.index[5]))

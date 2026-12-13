@@ -17,6 +17,7 @@ from housing_workbench.select.common import ROOT
 from housing_workbench.select.from_2011 import NARROW, agreement, reproduces_stage06, rq1
 
 SOPMI_INDEX = ROOT / "data/processed/sopmi-v1/district_month_index.csv"
+KLUE_INDEX = ROOT / "data/processed/news-sentiment-v1/district_month_index.csv"  # 보충 15 추가 (06k)
 
 
 def sopmi_monthly(path=SOPMI_INDEX) -> pd.Series:
@@ -34,12 +35,13 @@ def tercile(tone: pd.Series, months) -> tuple[pd.Series, dict]:
                  "top_months": int((window >= hi).sum()), "bottom_months": int((window <= lo).sum())}  # fmt: skip
 
 
-def run_06s(panel: pd.DataFrame, panel_long: pd.DataFrame, as_of: str) -> tuple[dict, dict]:
+def run_06s(panel: pd.DataFrame, panel_long: pd.DataFrame, as_of: str, index_path=SOPMI_INDEX,
+            name: str = "sopmi") -> tuple[dict, dict]:
     from housing_workbench.integrated.c_events import monthly_tone
 
     dictionary = monthly_tone(panel)
     dictionary.index = dictionary.index.astype(str)
-    sopmi = sopmi_monthly()
+    sopmi = sopmi_monthly(index_path)
     months = pd.period_range(*NARROW, freq="M").astype(str)
     results, rows = {}, []
 
@@ -57,11 +59,11 @@ def run_06s(panel: pd.DataFrame, panel_long: pd.DataFrame, as_of: str) -> tuple[
 
     check = rq1(panel_long, dictionary, as_of, start=NARROW[0])
     record("stage06_dictionary_2014_check", check, reproduces_stage06=reproduces_stage06(check))
-    record("sopmi_2014", rq1(panel_long, sopmi, as_of, start=NARROW[0]),
+    record(f"{name}_2014", rq1(panel_long, sopmi, as_of, start=NARROW[0]),
            agreement_with_stage06_dictionary_index=agreement(sopmi, dictionary, months))  # fmt: skip
-    for name, tone in (("dictionary", dictionary), ("sopmi", sopmi)):
+    for label, tone in (("dictionary", dictionary), (name, sopmi)):
         t, cuts = tercile(tone, months)
-        record(f"{name}_tercile_2014", rq1(panel_long, t, as_of, start=NARROW[0]), cuts=cuts)
+        record(f"{label}_tercile_2014", rq1(panel_long, t, as_of, start=NARROW[0]), cuts=cuts)
     result = {
         "definitions": {
             "outcome": "매수월 t의 서울 월 평균 24개월 뒤 ㎡당 중위가 변동률(06단계와 같음), 2011-01 패널, 매수월 2014-01~2024-10",
@@ -72,4 +74,5 @@ def run_06s(panel: pd.DataFrame, panel_long: pd.DataFrame, as_of: str) -> tuple[
         },
         "results": results,
     }
-    return result, {"rq1_sopmi.csv": pd.DataFrame(rows)}
+    result["definitions"]["index_file"] = str(index_path.relative_to(ROOT))
+    return result, {f"rq1_{name}.csv": pd.DataFrame(rows)}

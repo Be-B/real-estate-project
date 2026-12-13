@@ -94,6 +94,24 @@
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 같은 차이, 24개월 블록 구간 | 0.5486 [-4.702, 6.664] | — |  | `results/source/integrated-term-project/select-m-v1/14_gu24/result.json` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 Cohen's d | 0.08059 | — |  | `results/source/integrated-term-project/select-m-v1/14_gu24/result.json` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 낙관 달 수 / 비관 달 수 | 13 | 17 |  | `results/source/integrated-term-project/select-m-v1/14_gu24/result.json` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 규칙 지수 2011-01~2024-10(주): 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | 3.898 | 2 | computed_exploratory_proxy | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 규칙 지수 2011-01~2024-10(주): 낙관 달 수 / 비관 달 수 | 97 | 50 | 156 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 규칙 지수 2011-01~2024-10(주): Welch p(독립 가정) / Cohen's d | 0.2467 | — | 0.2183 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x ax 지수 2011-01~2024-10: 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | 6.422 [-17.23, 13.22] | 6 | computed_exploratory_proxy | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x ax 지수 2011-01~2024-10: 낙관 달 수 / 비관 달 수 | 131 | 32 | 166 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x ax 지수 2011-01~2024-10: Welch p(독립 가정) / Cohen's d | 0.1263 | — | 0.3635 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 규칙 지수 2014-01~2024-10: 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | -6.412 | 2 | computed_exploratory_proxy | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 규칙 지수 2014-01~2024-10: 낙관 달 수 / 비관 달 수 | 92 | 27 | 125 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 규칙 지수 2014-01~2024-10: Welch p(독립 가정) / Cohen's d | 0.1642 | — | -0.3628 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x ax 지수 2014-01~2024-10: 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | 3.31 [-23.78, 14.11] | 5 | computed_exploratory_proxy | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x ax 지수 2014-01~2024-10: 낙관 달 수 / 비관 달 수 | 108 | 20 | 130 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x ax 지수 2014-01~2024-10: Welch p(독립 가정) / Cohen's d | 0.5792 | — | 0.1864 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 06단계 사전 지수 2014-01~2024-10(재현 확인): 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간 | -6.074 [-20.96, 4.95] | 5 | computed_exploratory_proxy | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 06단계 사전 지수 2014-01~2024-10(재현 확인): 낙관 달 수 / 비관 달 수 | 102 | 28 | 130 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 06단계 사전 지수 2014-01~2024-10(재현 확인): Welch p(독립 가정) / Cohen's d | 0.1866 | — | -0.3468 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x (가) 규칙 지수, 방향 기사 5건 미만 달 제외: 계산 상태(남는 달 / 대상 달) | 82 | 166 | insufficient_news_coverage | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x 규칙 지수와 06단계 사전 지수의 월 분류 일치율(2014~2024) | 0.856 | 125 | 0.8992 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/result.json` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 06x ax 지수와 06단계 사전 지수의 월 분류 일치율(2014~2024) | 0.8692 | 130 | 0.8828 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/result.json` |
 
 - 표에서 읽음: 짝 − 구 중위가(C − A) 구간이 0을 벗어난 시차 k = 1, 2, 3, 4, 5, 6, 7.
 
@@ -472,6 +490,55 @@
 | 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 경고 규칙: 매수분 하위 10% 순이득(%p) | -10.3 | — | -34.33 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
 | 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 경고 규칙: 전체 구·월 하위 10% 순이득(%p) | -5.113 | — | -17.04 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
 | 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 경고 규칙: − 항상 매수, 자기자본 수익률(%p) | 0.2826 | — | insufficient_blocks | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, C1: 통념(임계 고정) − 항상 매수(%p) | -9.549 [-20.51, -3.009] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, C1: 통념(임계 갱신) − 항상 매수(%p) | -9.315 [-21.54, -1.651] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, C1: 경고 규칙 − 항상 매수(%p) | -4.687 [-13.01, 0.4769] | 6 | 0 포함 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, C1: 항상 대기 − 항상 매수(%p) | -15.49 [-29.13, -6.013] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, S1: 통념(임계 고정) − 항상 매수(%p) | -7.962 [-18.99, -1.1] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, S1: 통념(임계 갱신) − 항상 매수(%p) | -8.157 [-19.92, -0.4562] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, S1: 경고 규칙 − 항상 매수(%p) | -3.956 [-11.95, 1.493] | 6 | 0 포함 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, S1: 항상 대기 − 항상 매수(%p) | -13.61 [-27.32, -3.829] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, S2: 통념(임계 고정) − 항상 매수(%p) | -10.08 [-21.07, -3.548] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, S2: 통념(임계 갱신) − 항상 매수(%p) | -9.654 [-21.99, -1.998] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, S2: 경고 규칙 − 항상 매수(%p) | -4.9 [-13.28, 0.2597] | 6 | 0 포함 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, S2: 항상 대기 − 항상 매수(%p) | -16.19 [-29.83, -6.713] | 6 | 0을 벗어남 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, C1, 항상 매수: 평균 순이득(%p) | 15.49 | 3,826 | 1 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, C1, 통념(임계 고정): 평균 순이득(%p) | 5.94 | 3,826 | 0.2446 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, C1, 통념(임계 갱신): 평균 순이득(%p) | 7.169 | 3,676 | 0.5161 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011-07~2024-10, C1, 경고 규칙: 평균 순이득(%p) | 10.8 | 3,826 | 0.6963 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/rules_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 표본: 행 수 / 매수월 수 | 3,826 | 160 | 2011-07 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/result.json` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 갱신 규칙에서 뺀 달 수(창 12개월 미만) | 6 | 150 | 2012-01 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/result.json` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 항상 매수: 평균 자기자본 수익률(%) | 51.63 | 3,826 |  | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 항상 매수: 매수 중 손해 확률 | 0.2444 | — | 0.2444 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 항상 매수: 매수분 하위 10% 순이득(%p) | -10.83 | — | -36.09 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 통념(임계 고정): 평균 자기자본 수익률(%) | 19.8 | 3,826 |  | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 통념(임계 고정): 매수 중 손해 확률 | 0.02457 | — | 0.006012 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 통념(임계 고정): 매수분 하위 10% 순이득(%p) | 7.957 | — | 26.52 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 통념(임계 고정): − 항상 매수, 자기자본 수익률(%p) | -31.83 [-68.38, -10.03] | — | computed | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 통념(임계 갱신): 평균 자기자본 수익률(%) | 23.9 | 3,676 |  | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 통념(임계 갱신): 매수 중 손해 확률 | 0.1597 | — | 0.08243 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 통념(임계 갱신): 매수분 하위 10% 순이득(%p) | -3.815 | — | -12.72 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 통념(임계 갱신): − 항상 매수, 자기자본 수익률(%p) | -31.05 [-71.81, -5.502] | — | computed | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 경고 규칙: 평균 자기자본 수익률(%) | 36.01 | 3,826 |  | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 경고 규칙: 매수 중 손해 확률 | 0.2005 | — | 0.1396 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 경고 규칙: 매수분 하위 10% 순이득(%p) | -6.777 | — | -22.59 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 경고 규칙: − 항상 매수, 자기자본 수익률(%p) | -15.62 [-43.35, 1.59] | — | computed | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 항상 대기: 평균 자기자본 수익률(%) | 0 | 3,826 |  | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 자기자본 30%, C1, 항상 대기: − 항상 매수, 자기자본 수익률(%p) | -51.63 [-97.11, -20.04] | — | computed | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/equity_from_2011.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2011년 매수: 손해 비율(공통 비용 C1) | 0.9267 | 150 | 0.9467 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2012년 매수: 손해 비율(공통 비용 C1) | 0.5709 | 296 | 0.6385 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2013년 매수: 손해 비율(공통 비용 C1) | 0.12 | 300 | 0.1633 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2014년 매수: 손해 비율(공통 비용 C1) | 0.03667 | 300 | 0.04333 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2015년 매수: 손해 비율(공통 비용 C1) | 0.006667 | 300 | 0.01 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2016년 매수: 손해 비율(공통 비용 C1) | 0.0202 | 297 | 0.02694 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2017년 매수: 손해 비율(공통 비용 C1) | 0.0101 | 297 | 0.0101 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2018년 매수: 손해 비율(공통 비용 C1) | 0.02703 | 296 | 0.03041 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2019년 매수: 손해 비율(공통 비용 C1) | 0.01031 | 291 | 0.02749 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2020년 매수: 손해 비율(공통 비용 C1) | 0.1789 | 246 | 0.2276 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2021년 매수: 손해 비율(공통 비용 C1) | 0.7595 | 291 | 0.8076 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2022년 매수: 손해 비율(공통 비용 C1) | 0.6578 | 225 | 0.7156 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2023년 매수: 손해 비율(공통 비용 C1) | 0.3253 | 289 | 0.3737 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2024년 매수: 손해 비율(공통 비용 C1) | 0.2056 | 248 | 0.2702 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
 
 ## RQ 밖
 

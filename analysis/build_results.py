@@ -33,6 +33,7 @@ OUT = REPO / "results"
 PR = "results/source/integrated-term-project/proposal-run-v1"  # proposal-run steps (aggregate copies)
 SEL = "results/source/integrated-term-project/select-v1"  # supplement 9 corrections (aggregate copies)
 SEL2 = "results/source/integrated-term-project/select-v2"  # plan supplement 10 (aggregate copies)
+SEL3 = "results/source/integrated-term-project/select-v3"  # plan supplement 11 (aggregate copies)
 SELM = "results/source/integrated-term-project/select-m-v1"  # 14_gu24.py run (aggregate copies)
 NSI = "results/source/integrated-term-project/nsi-validation-v1"  # part 2 validation (aggregate copies)
 NB02 = "results/notebook02_executed"
@@ -689,6 +690,71 @@ def supplement10(b: Builder) -> None:
               text=f"csv:year={year}|price_now_missing", note="value_text는 그중 기준월 가격이 없는 수")  # fmt: skip
 
 
+def supplement11(b: Builder) -> None:
+    """Plan supplement 11 (post hoc, exploratory): 06x RQ1 24-month comparison from 2011 with the
+    direction/event-study analysis's monthly indices; 12f rule comparison from 2011-07."""
+    q, r = "RQ1", "고친 계산(보충 11)"
+    src = f"{SEL3}/06x_rq1_from_2011/rq1_from_2011.csv"
+    runs = (("rule_2011", "규칙 지수 2011-01~2024-10(주)"), ("ax_2011", "ax 지수 2011-01~2024-10"),
+            ("rule_2014", "규칙 지수 2014-01~2024-10"), ("ax_2014", "ax 지수 2014-01~2024-10"),
+            ("stage06_dictionary_2014_check", "06단계 사전 지수 2014-01~2024-10(재현 확인)"))  # fmt: skip
+    for key, label in runs:
+        sel = f"analysis={key}"
+        b.add(q, r, A, f"06x {label}: 낙관 − 비관 24개월 변동률(%p), 24개월 블록 구간", src, f"csv:{sel}|difference_pp",
+              f"csv:{sel}|ci_lo", f"csv:{sel}|ci_hi", f"csv:{sel}|nonoverlap_blocks", text=f"csv:{sel}|status",
+              note="n은 겹치지 않는 24개월 구간 수(5개 미만이면 블록 구간 없음); 지수는 방향·사건연구 분석의 월별 지수")  # fmt: skip
+        b.add(q, r, A, f"06x {label}: 낙관 달 수 / 비관 달 수", src, f"csv:{sel}|optimistic_months", n=f"csv:{sel}|pessimistic_months",
+              text=f"csv:{sel}|available_months", note="estimate = 낙관, n = 비관, value_text = 지수가 있는 달")  # fmt: skip
+        b.add(q, r, A, f"06x {label}: Welch p(독립 가정) / Cohen's d", src, f"csv:{sel}|welch_p", text=f"csv:{sel}|cohens_d",
+              note="value_text는 Cohen's d; 기준은 p < .05 그리고 |d| ≥ 0.2")  # fmt: skip
+    sel = "analysis=rule_2011_min5_directional"
+    b.add(q, r, A, "06x (가) 규칙 지수, 방향 기사 5건 미만 달 제외: 계산 상태(남는 달 / 대상 달)", src, f"csv:{sel}|available_months",
+          n=f"csv:{sel}|eligible_months", text=f"csv:{sel}|status", note="06단계의 80% 기준에 못 미쳐 계산하지 않음")  # fmt: skip
+    s = f"{SEL3}/06x_rq1_from_2011/result.json"
+    for key, label in (("rule_2014", "규칙 지수"), ("ax_2014", "ax 지수")):
+        p = f"results/{key}/agreement_with_stage06_dictionary_index"
+        b.add(q, r, A, f"06x {label}와 06단계 사전 지수의 월 분류 일치율(2014~2024)", s, f"json:{p}/share_same_class",
+              n=f"json:{p}/months_both_available", text=f"json:{p}/share_same_direction",
+              note="value_text는 둘 다 방향이 있는 달의 방향 일치율")  # fmt: skip
+    q, r = "KPI", "고친 계산(보충 11)"
+    src = f"{SEL3}/12f_rules_from_2011/rules_from_2011.csv"
+    for cost in ("C1", "S1", "S2"):
+        for rule, name in (("R2_fixed_threshold", "통념(임계 고정)"), ("R2_updating_threshold", "통념(임계 갱신)"),
+                           ("R4_warning", "경고 규칙"), ("R1_always_wait", "항상 대기")):  # fmt: skip
+            sel = f"cost={cost};rule={rule}"
+            b.add(q, r, A, f"12f 2011-07~2024-10, {cost}: {name} − 항상 매수(%p)", src, f"csv:{sel}|diff_vs_always_buy_pp",
+                  f"csv:{sel}|ci_lo", f"csv:{sel}|ci_hi", f"csv:{sel}|nonoverlap_blocks", text=f"csv:{sel}|reading",
+                  note="n은 겹치지 않는 24개월 블록 수; 갱신 규칙은 2012-01부터 평가")  # fmt: skip
+    for rule, name in (("R0_always_buy", "항상 매수"), ("R2_fixed_threshold", "통념(임계 고정)"), ("R2_updating_threshold", "통념(임계 갱신)"),
+                       ("R4_warning", "경고 규칙")):  # fmt: skip
+        sel = f"cost=C1;rule={rule}"
+        b.add(q, r, A, f"12f 2011-07~2024-10, C1, {name}: 평균 순이득(%p)", src, f"csv:{sel}|mean_net_gain_pp", n=f"csv:{sel}|rows",
+              text=f"csv:{sel}|buy_share", note="value_text는 매수 비율")  # fmt: skip
+    s = f"{SEL3}/12f_rules_from_2011/result.json"
+    b.add(q, r, A, "12f 표본: 행 수 / 매수월 수", s, "json:rows", n="json:months/2", text="json:months/0", note="value_text는 첫 매수월")
+    b.add(q, r, A, "12f 갱신 규칙에서 뺀 달 수(창 12개월 미만)", s, "json:updating_threshold/months_left_out_count",
+          n="json:updating_threshold/rows_left_out", text="json:updating_threshold/first_month_evaluated")  # fmt: skip
+    src = f"{SEL3}/12f_rules_from_2011/equity_from_2011.csv"
+    for rule, name in (("R0_always_buy", "항상 매수"), ("R2_fixed_threshold", "통념(임계 고정)"), ("R2_updating_threshold", "통념(임계 갱신)"),
+                       ("R4_warning", "경고 규칙"), ("R1_always_wait", "항상 대기")):  # fmt: skip
+        sel = f"rule={rule}"
+        label = f"12f 자기자본 30%, C1, {name}"
+        b.add(q, r, A, f"{label}: 평균 자기자본 수익률(%)", src, f"csv:{sel}|mean_equity_return_pct", n=f"csv:{sel}|rows")
+        if rule != "R1_always_wait":
+            b.add(q, r, A, f"{label}: 매수 중 손해 확률", src, f"csv:{sel}|loss_probability_among_buys", text=f"csv:{sel}|loss_probability_all",
+                  note="value_text는 전체 구·월 중 손해 확률")  # fmt: skip
+            b.add(q, r, A, f"{label}: 매수분 하위 10% 순이득(%p)", src, f"csv:{sel}|p10_net_gain_pp_among_buys",
+                  text=f"csv:{sel}|p10_equity_return_pct_among_buys", note="value_text는 자기자본 대비 %")  # fmt: skip
+        if rule != "R0_always_buy":
+            b.add(q, r, A, f"{label}: − 항상 매수, 자기자본 수익률(%p)", src, f"csv:{sel}|diff_vs_always_buy_equity_pct",
+                  f"csv:{sel}|ci_lo", f"csv:{sel}|ci_hi", text=f"csv:{sel}|status")  # fmt: skip
+    src = f"{SEL3}/12f_rules_from_2011/loss_by_year.csv"
+    for year in range(2011, 2025):
+        sel = f"purchase_year={year}"
+        b.add(q, r, A, f"12f {year}년 매수: 손해 비율(공통 비용 C1)", src, f"csv:{sel}|loss_share_C1", n=f"csv:{sel}|rows",
+              text=f"csv:{sel}|loss_share_S1", note="value_text는 S1(매수 쪽 취득세 포함) 기준")  # fmt: skip
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -699,7 +765,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

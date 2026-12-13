@@ -4,6 +4,8 @@ RQ1·RQ2·RQ3·매수 판단 밖에서 세 분석이 더 해 본 것입니다(�
 
 ## 묶음 1. 정책은 시장을 뒤따른다
 
+![대책 발표 앞뒤의 거래량과 가격](../../results/figures/policy_announcements_volume_and_price.png)
+
 - **매수 손해 패턴 분석, 부동산 대책 이벤트 12건**(노트북 `projects/apt-price-direction/03_정책이벤트분석.ipynb`, 결과 `projects/apt-price-direction/outputs/policy_event/pooled_test.csv`): 규제 강화 대책(8건) 직전 달 거래량 +58.4%(p < .001), 다음 달 −31.9%(p .038). 완화 대책(4건) 다음 달 거래량 +76.6%(p .029). 강화 뒤 3개월 가격 누적 초과 변동(CAR+3)은 −3.4%p(p .107)입니다. 읽기: 대책 발표 전후로 거래량은 움직였지만 가격 추세는 거의 바뀌지 않았습니다. 단서: 인과 효과가 아니라 발표 전후의 패턴입니다. 대책 12건은 사람이 골랐고, 사건 창이 겹치며, 여러 비교를 보정하지 않았습니다.
 - **방향·사건연구 분석, 금리·정책 사건연구(기준월 2007년 이후)**(코드 `projects/mskim-ongoing/poc/src/80_policy_rate_events_2007.py`, `82_matched_event_study_2007.py`, 결과 `poc/out/policy_rate2007/event_pretrend.csv`, `matched_event_study.csv`):
   - 정책 강화 달 직전 12개월 변동률 +13.06%(27건) 대 완화 달 +5.45%(24건), 차이 −7.61%p [−13.98, −1.33]. 2007~2019년만 보면 −5.01%p [−10.02, 1.74]로 0을 포함합니다. 강화 대책은 많이 오른 뒤에 나왔습니다.

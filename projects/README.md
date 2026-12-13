@@ -1,6 +1,6 @@
 # projects: 팀의 작업 폴더
 
-이 폴더에는 팀이 같은 주제를 세 갈래의 접근으로 본 작업 폴더가 그대로 들어 있습니다. 각 폴더는 팀의 작업 브랜치를 `git subtree`로 가져온 것이라 원래 커밋 이력이 함께 보존됩니다. **출처 보존용**이며, 이 저장소에서는 이 폴더 안의 파일을 고치지 않습니다. 통합본이 인용하는 코드와 결과는 모두 이 폴더 안에 있습니다.
+이 폴더에는 팀이 같은 주제를 세 갈래의 접근으로 본 작업 폴더가 그대로 들어 있습니다. 각 폴더는 팀의 작업 브랜치를 `git subtree`로 가져온 것이라 원래 커밋 이력이 함께 보존됩니다. **출처 보존용**이며, 이 저장소에서는 이 폴더 안의 파일을 고치지 않습니다(예외: 아래 "이 판에서 지운 파일"). 통합본이 인용하는 코드와 결과는 모두 이 폴더 안에 있습니다.
 
 | 폴더 | 분석 이름 | 주로 한 일 | 통합본에서의 쓰임 | 이 저장소에 들어온 시점 |
 |---|---|---|---|---|
@@ -20,17 +20,19 @@
 
 | 파일 | 무엇인가 |
 |---|---|
-| `integrated-term-project/docs/final-report.md` | 기획안 재현 분석이 2026-12-06에 쓴 "최종 보고서"(통합 전 판). 통합 전의 내용입니다. |
-| `integrated-term-project/docs/presentation-guide.md`, `docs/qa-prep.md` | 통합 전 판의 발표 가이드(15분)와 질의응답 준비 |
 | `mskim-ongoing/deliverables/발표자료_요약.md` | 방향·사건연구 분석의 발표 자료 요약 |
-| `apt-price-direction/4조_서울아파트_가격방향_예측_연구논문.pdf` | 46쪽 연구 문서. 내용(1·3·6·12개월 뒤 가격 방향 예측, 뉴스·유튜브·연구기관 전망의 검증)은 방향·사건연구 분석의 주제와 같은데 매수 손해 패턴 분석 폴더에 들어 있습니다. 누가 어떤 경위로 썼는지는 저장소에서 확인하지 못했습니다. 특정인 관련 서술이 있어 팀이 처리 여부를 정하고 있습니다. |
-| `apt-price-direction/4조_부동산뉴스기반매매가격예측_기획안.docx` | 팀 기획안 파일. 개인 정보가 들어 있어 팀이 처리 여부를 정하고 있습니다. 기획안 내용은 `integrated-term-project/docs/proposal.txt`에도 있습니다. |
-| `apt-price-direction/O_BOK 이슈노트_제2026-21호_F_하이라이트.pdf` | 한국은행 이슈노트(외부 저작물) |
+
+### 이 판에서 지운 파일 (2026-12-13, 소유자 결정)
+
+main으로 갈 이 판에서는 분석 결과에 쓰지 않은 파일과 실명·외부 저작물이 든 문서를 지웠습니다. 원본은 각 원격 브랜치와 git 이력에 있습니다.
+
+- `integrated-term-project/`: 처음 목표였던 웹 워크벤치(`web/`, `app.py`, `.streamlit/`, `DESIGN.md`, `docs/workbench-guide.md`, `tools/labeling/`, 그 화면 테스트 `tests/test_app.py`), 에이전트 계획 메모(`.omx/plans/workbench-plan.md`), 통합 전 판의 보고서·발표 가이드·질의응답 준비(`docs/final-report.md`, `docs/presentation-guide.md`, `docs/qa-prep.md`). 이 폴더의 다른 문서가 이 파일들을 가리키는 곳은 원문 그대로 두었습니다.
+- `apt-price-direction/`: 팀 기획안 docx(조원 실명 포함, 제출물로 따로 냄. 기획안 본문은 `integrated-term-project/docs/proposal.txt`에도 있습니다), 46쪽 연구논문 PDF, 한국은행 이슈노트 PDF(외부 저작물).
+- 참고문헌: 한국은행 (2026), 「언어모형을 활용한 新뉴스심리지수」, BOK 이슈노트 제2026-21호.
 
 ## 채점 범위 밖
 
-- 에이전트 규칙 파일(`AGENTS.md`, `CLAUDE.md`, `integrated-term-project/CLAUDE.md`, `integrated-term-project/.omx/`)은 작업 도구 설정입니다.
-- `integrated-term-project/app.py`, `web/`, `DESIGN.md`는 처음 목표였던 웹 워크벤치이고 이 프로젝트의 분석 결과에 쓰이지 않았습니다.
+- 에이전트 규칙 파일(`AGENTS.md`, `CLAUDE.md`, `integrated-term-project/CLAUDE.md`)은 작업 도구 설정입니다.
 
 ## 어느 숫자가 기준인가
 

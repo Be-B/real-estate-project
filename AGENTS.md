@@ -6,7 +6,7 @@
 
 - 데이터과학특론 4조의 기말 텀프로젝트 레포입니다. 주제는 **뉴스·여론 심리로 서울 아파트값 예측**입니다.
 - 조원마다 같은 주제로 **독립적으로** 작업했습니다. 각자 자기 원격 브랜치에 올리고, `main`에서 하나로 모읍니다.
-- `main`은 코드를 섞는 곳이 아닙니다. 각 조원의 프로젝트를 **나란히 보관하는 곳**입니다.
+- `main`은 코드를 섞는 곳이 아닙니다. 각 조원의 프로젝트를 `projects/` 아래에 **나란히 보관**하고, 루트의 `analysis/`·`results/`·`report/`에 세 프로젝트의 결과를 질문별로 모은 **통합본**을 둡니다. 통합본은 각 프로젝트의 결과 파일(집계)을 읽기만 하고 프로젝트 코드를 import하지 않습니다.
 
 ## 2. main의 구조
 
@@ -14,9 +14,13 @@
 main
 ├── AGENTS.md          ← 이 문서 (공통 규칙, 에이전트용)
 ├── CLAUDE.md          ← Claude Code가 자동으로 읽음. AGENTS.md를 불러옴
-├── README.md          ← 사람용 안내, 프로젝트 목록
+├── README.md          ← 사람용 안내: 질문, 자료, 질문별 답, 재현 방법, 역할
 ├── .gitignore         ← 공통 최소 규칙(비밀값, 가상환경)
+├── analysis/          ← 질문별 설명(rq1, rq2, rq3, decision, extra)과 결과 표를 만드는 스크립트·테스트
+├── results/           ← 결과 표(selected.*)와 그 출처 집계 사본, 노트북 실행본, 교차 점검
+├── report/            ← 최종 발표·보고서
 └── projects/
+    ├── README.md      ← 프로젝트 목록
     ├── <브랜치명 1>/   ← 조원 1의 브랜치 전체 (이력 포함)
     ├── <브랜치명 2>/
     └── ...
@@ -37,7 +41,7 @@ git fetch origin
 git switch main && git pull --ff-only
 git switch -c merge/<브랜치명>
 git subtree add --prefix=projects/<브랜치명> origin/<브랜치명>    # --squash 쓰지 않음 (이력 보존)
-# README.md의 프로젝트 목록 표에 한 줄 추가 후 커밋
+# projects/README.md의 프로젝트 목록 표에 한 줄 추가 후 커밋
 git push -u origin merge/<브랜치명>
 gh pr create --base main --head merge/<브랜치명> --title "Add projects/<브랜치명>"
 ```
@@ -79,7 +83,7 @@ git log --format='%an <%ae>' origin/<브랜치명> | sort -u
 - **원문과 식별자:** 기사 원문·제목·기사 ID, 유튜브 댓글·자막 원문, 개인 식별 정보. 공개 가능한 집계 수치만 커밋합니다.
 - **유료 자료의 원 값:** KB 데이터허브 등 유료·약관 제한 자료의 원 값
 - **큰 파일:** 원본 데이터 파일(`*.xlsx` 원자료, `*.parquet`, 대용량 CSV), 학습한 모델 가중치(`*.pt`, `*.safetensors` 등), 가상환경
-- **실명과 개인 정보:** 조원 실명·직업·연락처. 문서에는 "팀원A/B/C"처럼 역할로 씁니다.
+- **실명과 개인 정보:** 조원 실명·직업·연락처. 문서에는 사람 대신 분석 이름(기획안 재현 분석, 매수 손해 패턴 분석, 방향·사건연구 분석)으로 쓰고, 이름은 루트 `README.md`의 역할 표 빈칸에만 사람이 채웁니다.
 
 개인 이메일을 감추려면 커밋 전에 그 레포에서 `git config user.email "<GitHub ID 숫자>+<아이디>@users.noreply.github.com"`을 설정합니다.
 
@@ -104,7 +108,7 @@ git log --format='%an <%ae>' origin/<브랜치명> | sort -u
 
 ## 7. 지금 들어와 있는 프로젝트
 
-프로젝트를 합칠 때마다 `README.md`의 표와 이 절을 함께 갱신합니다.
+프로젝트를 합칠 때마다 `projects/README.md`의 표와 이 절을 함께 갱신합니다.
 
 ### `projects/integrated-term-project/` (원격 브랜치 `integrated-term-project`)
 - **내용:** 1부, 2부, 연결 분석으로 되어 있습니다.

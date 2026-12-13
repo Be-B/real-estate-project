@@ -2,15 +2,23 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from housing_workbench.select_m import adapters, gu24
 
-# Team repo: the direction/event-study analysis is projects/mskim-ongoing next to this project.
-M_DIR = adapters.DEFAULT_M_DIR
-NO_M_DIR = "projects/mskim-ongoing 이 이웃 폴더로 없습니다(팀 저장소 밖 체크아웃)"
+# Team repo: the direction/event-study analysis is projects/mskim-ongoing next to this project,
+# else the folder named in SELECT_M_DIR (same variable as tests/test_select.py).
+M_DIR = adapters.DEFAULT_M_DIR or (
+    Path(os.environ["SELECT_M_DIR"]) if os.environ.get("SELECT_M_DIR") else None
+)
+NO_M_DIR = (
+    "projects/mskim-ongoing 이 이웃 폴더로 없고 SELECT_M_DIR도 없습니다(팀 저장소 밖 체크아웃)"
+)
 
 
 def _sale(gu="11680", ym="2015-03", day=5, amount="80,000", area="84.97", build="2005", **extra):

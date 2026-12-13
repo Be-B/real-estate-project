@@ -34,6 +34,7 @@ PR = "results/source/integrated-term-project/proposal-run-v1"  # proposal-run st
 SEL = "results/source/integrated-term-project/select-v1"  # supplement 9 corrections (aggregate copies)
 SEL2 = "results/source/integrated-term-project/select-v2"  # plan supplement 10 (aggregate copies)
 SEL3 = "results/source/integrated-term-project/select-v3"  # plan supplement 11 (aggregate copies)
+HUMAN = "results/source/integrated-term-project/human-labels"  # study v2 §12.5 kit, two human labellers
 SELM = "results/source/integrated-term-project/select-m-v1"  # 14_gu24.py run (aggregate copies)
 NSI = "results/source/integrated-term-project/nsi-validation-v1"  # part 2 validation (aggregate copies)
 NB02 = "results/notebook02_executed"
@@ -457,6 +458,9 @@ def rq2_more(b: Builder) -> None:
             sel = f"설계=A 지수·월말 기준;가격기준={index};h={float(h)};입력=추세+뉴스+유튜브;모델=합의 앙상블"
             b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 적중률(%)", src, f"csv:{sel}|적중률_pct",
                   n=f"csv:{sel}|평가_달", note=note)  # fmt: skip
+            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 평가한 예측 달(첫 달 / 끝 달)", src,
+                  text=f"csv:{sel}|평가_첫달", n=f"csv:{sel}|평가_달", note="value_text는 첫 예측 달; 끝 달은 다음 행")  # fmt: skip
+            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 평가한 마지막 예측 달", src, text=f"csv:{sel}|평가_끝달")
             b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: − 항상 상승(%p)", src, f"csv:{sel}|항상상승_차이_pp",
                   f"csv:{sel}|항상상승_lo", f"csv:{sel}|항상상승_hi", text=f"csv:{sel}|항상상승_판정", note=note)  # fmt: skip
             b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: − 직전 추세 부호(%p)", src, f"csv:{sel}|직전추세_차이_pp",
@@ -755,6 +759,32 @@ def supplement11(b: Builder) -> None:
               text=f"csv:{sel}|loss_share_S1", note="value_text는 S1(매수 쪽 취득세 포함) 기준")  # fmt: skip
 
 
+def human_labels(b: Builder) -> None:
+    """Study v2 §12.5 kit: two team members labelled 200 titles (human basis, separate from AI basis)."""
+    q, r = "측정 검증", "사람 기준"
+    s = f"{HUMAN}/more_label_scores.json"
+    note = "조원 2명·200건(기획안의 300건보다 적음); 연구 v2 제목 분류기만 채점"
+    b.add(q, r, A, "사람 간 Cohen κ", s, "json:inter_annotator/cohen_kappa", n="json:n", note=note)
+    b.add(q, r, A, "사람 간 일치율", s, "json:inter_annotator/percent_agreement", n="json:n", text="json:inter_annotator/disagreements",
+          note="value_text는 불일치 건수")  # fmt: skip
+    for k, label in (("1", "1번 라벨러"), ("2", "2번 라벨러")):
+        for cls in ("중립", "상승", "하락"):
+            b.add(q, r, A, f"{label} 라벨 분포: {cls}", s, f"json:label_counts_{k}/{cls}")
+    for key, label in (("vs_label_1", "1번 라벨러 기준"), ("vs_label_2", "2번 라벨러 기준"), ("vs_adjudicated", "두 사람이 일치한 항목 기준")):
+        b.add(q, r, A, f"분류기, {label}: 정확도", s, f"json:{key}/accuracy", n=f"json:{key}/n",
+              text=f"json:{key}/accuracy_population_weighted", note="value_text는 모집단 가중 정확도")  # fmt: skip
+        b.add(q, r, A, f"분류기, {label}: macro-F1", s, f"json:{key}/macro_f1")
+        b.add(q, r, A, f"분류기, {label}: Cohen κ(기획안 기준 0.6)", s, f"json:{key}/cohen_kappa")
+        for cls in ("낙관", "중립", "비관"):
+            b.add(q, r, A, f"분류기, {label}: '{cls}'라고 예측한 것의 정확도", s, f"json:{key}/by_predicted_class/{cls}/accuracy",
+                  n=f"json:{key}/by_predicted_class/{cls}/n")  # fmt: skip
+    b.add(q, r, A, "조정 라벨이 있는가(불일치 항목)", s, text="json:adjudication/complete", n="json:adjudication/covered",
+          note="조정 라벨 없음; n은 두 사람이 일치한 항목 수")  # fmt: skip
+    s1 = f"{HUMAN}/more_label_scores_labeller1_only_20261203.json"
+    b.add(q, r, A, "1번 라벨러만으로 낸 2026-12-03 채점: 분류기 정확도(보존본)", s1, "json:vs_label_1/accuracy", n="json:n",
+          text="json:inter_annotator_status")  # fmt: skip
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -765,7 +795,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]
@@ -811,7 +841,7 @@ def markdown(table: pd.DataFrame, result: dict) -> str:
         f"- 성격: {result['nature']}",
     ]
     lines += [f"- {n}" for n in result["notes"]]
-    order = ["자료", "RQ1", "RQ2", "RQ3", "KPI", "RQ 밖"]
+    order = ["자료", "측정 검증", "RQ1", "RQ2", "RQ3", "KPI", "RQ 밖"]
     for q in order:
         part = table[table.question == q]
         lines += ["", f"## {q}", "", "| 역할 | 분석 | 값 | 추정 [구간] | n | 판정·상태 | 출처 |", "|---|---|---|---|---|---|---|"]

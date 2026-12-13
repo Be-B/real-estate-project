@@ -423,10 +423,109 @@ def supplement10(b: Builder) -> None:
         b.add("자료", "보완", A, f"02b {name}", "select", s02b, f"json:totals/{key}")
 
 
+def supplement11(b: Builder) -> None:
+    """Rows for 보충 11 (06x and 12f), read from this command's own outputs."""
+    s06 = "06x_rq1_from_2011/result.json"
+    note = "가격: 기획안 재현 분석의 2011년 패널, 뉴스 지수: 방향·사건연구 분석의 월별 지수(사후)"
+    labels = {"rule_2011": "규칙 지수, 2011-01~2024-10", "ax_2011": "ax 지수, 2011-01~2024-10",
+              "rule_2011_min5_directional": "규칙 지수, 방향 기사 5건 미만 달 제외(가)",
+              "rule_2014": "규칙 지수, 2014-01~2024-10(나)", "ax_2014": "ax 지수, 2014-01~2024-10(나)"}  # fmt: skip
+    for name, label in labels.items():
+        v = f"results/{name}"
+        b.add("RQ1", "강건성", A, f"06x {label}: 낙관 − 비관(%p), 24개월 블록 구간", "select", s06,
+              f"json:{v}/difference_pp", f"json:{v}/block_ci_95/0", f"json:{v}/block_ci_95/1",
+              f"json:{v}/available_months", note=note)  # fmt: skip
+        b.add(
+            "RQ1",
+            "강건성",
+            A,
+            f"06x {label}: 낙관 달 수",
+            "select",
+            s06,
+            f"json:{v}/positive_months",
+        )
+        b.add(
+            "RQ1",
+            "강건성",
+            A,
+            f"06x {label}: 비관 달 수",
+            "select",
+            s06,
+            f"json:{v}/negative_months",
+        )
+        b.add("RQ1", "강건성", A, f"06x {label}: Welch p", "select", s06, f"json:{v}/welch_p_naive")
+        b.add("RQ1", "강건성", A, f"06x {label}: Cohen's d", "select", s06, f"json:{v}/cohens_d")
+        b.add(
+            "RQ1",
+            "강건성",
+            A,
+            f"06x {label}: 겹치지 않는 24개월 블록 수",
+            "select",
+            s06,
+            f"json:{v}/effective_nonoverlap_blocks",
+        )
+    for name in ("rule_2014", "ax_2014"):
+        v = f"results/{name}/agreement_with_stage06_dictionary_index"
+        b.add("RQ1", "강건성", A, f"06x {labels[name]}: 06단계 사전 지수와 분류가 같은 달 비율", "select", s06,
+              f"json:{v}/share_same_class", n=f"json:{v}/months_both_available")  # fmt: skip
+    s12f = "12f_rules_from_2011/result.json"
+    for cost in ("C1", "S1", "S2"):
+        for rule, name in (("R2_fixed_threshold", "통념(임계 고정)"), ("R2_updating_threshold", "통념(임계 갱신)"),
+                           ("R4_warning", "경고 신호")):  # fmt: skip
+            v = f"results/{cost}/{rule}"
+            b.add("KPI", "강건성", A, f"12f 2011-07~2024-10, {cost}: {name} − 항상 매수(%p)", "select", s12f,
+                  f"json:{v}/diff_vs_always_buy_pp", f"json:{v}/ci_95/0", f"json:{v}/ci_95/1",
+                  f"json:{v}/nonoverlap_blocks", text=f"json:{v}/reading", note="n은 겹치지 않는 24개월 블록 수")  # fmt: skip
+            b.add(
+                "KPI",
+                "강건성",
+                A,
+                f"12f 2011-07~2024-10, {cost}: {name} 매수 비율",
+                "select",
+                s12f,
+                f"json:{v}/buy_share",
+            )
+    for rule, name in (("R0_always_buy", "항상 매수"), ("R2_fixed_threshold", "통념(임계 고정)"),
+                       ("R2_updating_threshold", "통념(임계 갱신)"), ("R4_warning", "경고 신호")):  # fmt: skip
+        v = f"equity_C1_e0.3/{rule}"
+        b.add(
+            "KPI",
+            "강건성",
+            A,
+            f"12f 자기자본 30%, {name}: 손해 확률(매수한 것 중)",
+            "select",
+            s12f,
+            f"json:{v}/loss_probability_among_buys",
+        )
+        b.add(
+            "KPI",
+            "강건성",
+            A,
+            f"12f 자기자본 30%, {name}: 손해 확률(전체)",
+            "select",
+            s12f,
+            f"json:{v}/loss_probability_all",
+        )
+        b.add(
+            "KPI",
+            "강건성",
+            A,
+            f"12f 자기자본 30%, {name}: 순이득 하위 10%(가격 대비 %p, 전체)",
+            "select",
+            s12f,
+            f"json:{v}/p10_net_gain_pp_all",
+        )
+    path = b.roots["select"] / s12f
+    years = _load(path)["loss_by_year"] if path.exists() else []
+    for i, r in enumerate(years):
+        b.add("KPI", "강건성", A, f"12f {r['purchase_year']}년 매수: 전세보다 손해인 구·월 비율(C1)", "select", s12f,
+              f"json:loss_by_year/{i}/loss_share_C1", n=f"json:loss_by_year/{i}/rows")  # fmt: skip
+
+
 def build(roots: dict[str, Path]) -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder(roots)
-    for part in (rq1, rq2, rq3, kpi, supplement10):
+    for part in (rq1, rq2, rq3, kpi, supplement10, supplement11):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (roots["m"] / p).exists()]

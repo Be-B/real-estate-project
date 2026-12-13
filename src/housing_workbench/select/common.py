@@ -7,7 +7,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from housing_workbench.integrated.__main__ import write_json
 from housing_workbench.proposal_run import config as frozen
 
 ROOT = frozen.ROOT
@@ -37,6 +36,9 @@ def refuse_existing(out: Path, slug: str) -> None:
 
 
 def write_step(out: Path, slug: str, result: dict, files: dict[str, pd.DataFrame]) -> None:
+    # Imported here: integrated.compare imports sibling_project from this module (no import cycle).
+    from housing_workbench.integrated.__main__ import write_json
+
     refuse_existing(out, slug)
     directory = out / slug
     directory.mkdir(parents=True, exist_ok=True)

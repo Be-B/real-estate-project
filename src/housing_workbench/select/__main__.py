@@ -19,6 +19,7 @@ from housing_workbench.select import (
     clusters,
     diagnosis,
     dropped,
+    from_2011,
     rules_lagged,
     selected,
     updating,
@@ -33,8 +34,11 @@ STEPS = (
     "12e_equity_view",
     "10f_model_error_diagnosis",
     "02b_dropped_rows",
+    "06x_rq1_from_2011",
+    "12f_rules_from_2011",
     "selected",
 )
+FROM_2011 = {"06x_rq1_from_2011", "12f_rules_from_2011"}
 RULE_STEPS = {
     "12c_rules_lagged",
     "12d_rule_updating_threshold",
@@ -60,7 +64,7 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
     log = {}
     ctx = None
     rule_steps = RULE_STEPS & set(steps)
-    if rule_steps or {"cluster_match", "10f_model_error_diagnosis"} & set(steps):
+    if rule_steps or {"cluster_match", "10f_model_error_diagnosis", *FROM_2011} & set(steps):
         began = time.perf_counter()
         ctx = frozen_context(bool(rule_steps))
         log["load_frozen_data"] = round(time.perf_counter() - began, 1)
@@ -78,7 +82,7 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
         result, files = rules_lagged.run(ctx["panel"], scopes, threshold)
         write_step(out, "12c_rules_lagged", result, files)
         log["12c_rules_lagged"] = round(time.perf_counter() - began, 1)
-    if rule_steps - {"12c_rules_lagged"}:
+    if (rule_steps - {"12c_rules_lagged"}) or (FROM_2011 & set(steps)):
         from housing_workbench.history import build_history_panel
         from housing_workbench.integrated import trades
 
@@ -87,6 +91,7 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
             trades.HISTORY_DIR, trades.RATES_PATH, start="201101", end="202610"
         )
         log["load_2011_panel"] = round(time.perf_counter() - began, 1)
+    if rule_steps - {"12c_rules_lagged"}:
         began = time.perf_counter()
         r12d, f12d, frames = updating.run_12d(scopes, ctx["panel"], panel_long, threshold)
         if "12d_rule_updating_threshold" in steps:
@@ -100,6 +105,17 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
             lagged_all, _ = rules_lagged.lag_frame(allf, ctx["panel"], 1)
             write_step(out, "02b_dropped_rows", *dropped.run(ctx["panel"], allf, lagged_all, rates))
             log["02b_dropped_rows"] = round(time.perf_counter() - began, 1)
+    if "06x_rq1_from_2011" in steps:
+        began = time.perf_counter()
+        r06x, f06x = from_2011.run_06x(ctx["panel"], panel_long, m_dir, ctx["as_of_month"])
+        write_step(out, "06x_rq1_from_2011", r06x, f06x)
+        log["06x_rq1_from_2011"] = round(time.perf_counter() - began, 1)
+    if "12f_rules_from_2011" in steps:
+        began = time.perf_counter()
+        r12f, f12f = from_2011.run_12f(panel_long)
+        r12f["panel_check"] = from_2011.panel_check(ctx["panel"], panel_long)
+        write_step(out, "12f_rules_from_2011", r12f, f12f)
+        log["12f_rules_from_2011"] = round(time.perf_counter() - began, 1)
     if "10f_model_error_diagnosis" in steps:
         began = time.perf_counter()
         write_step(out, "10f_model_error_diagnosis", *diagnosis.run(ctx["panel"]))

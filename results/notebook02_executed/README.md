@@ -30,6 +30,7 @@
 | `02_분석_재실행.ipynb` | 실행본(출력 포함). 저장 출력에 파일 경로가 없는지 확인했습니다. |
 | `rerun_summary.md`, `rerun_summary.json` | 재실행 요약과 값. 사람 구분 표기를 분석 이름으로 바꾼 것 말고는 처음 만든 그대로입니다. |
 | `b_rerun_analysis.py` | 요약의 (2)·(3)을 계산한 코드 |
-| `원본_README_4215fbf.md` | 실행할 때 그 폴더에 있던 README(커밋 `4215fbf` 무렵)를 고치지 않고 둔 사본입니다. 지금 README는 `projects/apt-price-direction/README.md`입니다. 이 사본의 "고가권(강남4구)"은 코드가 만든 군집(강남·서초·송파·용산)과 다르고, H2·H3의 행 단위 구간은 월 단위로 모으면 0을 포함합니다([`analysis/rq1/`](../../analysis/rq1/README.md), [`analysis/rq3/`](../../analysis/rq3/README.md)). |
+
+재실행 요약이 비교한 README 숫자(가설 표와 모델 성능)는 지금 README(`projects/apt-price-direction/README.md`)에 같은 값으로 들어 있습니다. 실행할 때 그 폴더에 있던 README는 git 이력의 커밋 `bb32625`에 있습니다(`git show bb32625:README.md`). README의 "고가권(강남4구)"은 코드가 만든 군집(강남·서초·송파·용산)과 다르고, H2·H3의 행 단위 구간은 월 단위로 모으면 0을 포함합니다([`analysis/rq1/`](../../analysis/rq1/README.md), [`analysis/rq3/`](../../analysis/rq3/README.md)).
 
 입력 자료 사본(`data/`)은 매수 손해 패턴 분석 폴더에 이미 있으므로 여기에 두지 않았습니다.

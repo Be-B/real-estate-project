@@ -20,6 +20,7 @@ from housing_workbench.select import (
     council,
     diagnosis,
     dropped,
+    explain,
     from_2011,
     labels,
     nonllm,
@@ -49,8 +50,11 @@ STEPS = (
     "13x_measures_vs_humans",
     "13y_weighted_kappa",
     "13z_nonllm_news",
+    "09s_shap",
+    "03t_stl_seasonality",
     "selected",
 )
+EXPLAIN = {"09s_shap", "03t_stl_seasonality"}  # 보충 14
 COUNCIL = {
     "12g_equity_share",
     "12h_rate_path",
@@ -137,9 +141,11 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
     log = {}
     ctx = None
     rule_steps = (RULE_STEPS | COUNCIL) & set(steps)
-    if rule_steps or {"cluster_match", "10f_model_error_diagnosis", *FROM_2011} & set(steps):
+    if rule_steps or {"cluster_match", "10f_model_error_diagnosis", *FROM_2011, *EXPLAIN} & set(
+        steps
+    ):
         began = time.perf_counter()
-        ctx = frozen_context(bool(rule_steps))
+        ctx = frozen_context(bool(rule_steps) or "09s_shap" in steps)
         log["load_frozen_data"] = round(time.perf_counter() - began, 1)
     if rule_steps:
         from housing_workbench.proposal_run.prediction import holdout
@@ -219,6 +225,16 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
         result, files = clusters.run(ctx)
         write_step(out, "cluster_match", result, files)
         log["cluster_match"] = round(time.perf_counter() - began, 1)
+    if "09s_shap" in steps:
+        began = time.perf_counter()
+        write_step(out, "09s_shap", *explain.run_09s(ctx, b_dir, out / "09s_shap"))
+        log["09s_shap"] = round(time.perf_counter() - began, 1)
+    if "03t_stl_seasonality" in steps:
+        began = time.perf_counter()
+        write_step(
+            out, "03t_stl_seasonality", *explain.run_03t(ctx["panel"], out / "03t_stl_seasonality")
+        )
+        log["03t_stl_seasonality"] = round(time.perf_counter() - began, 1)
     if "selected" in steps:
         began = time.perf_counter()
         result, table, text = selected.build({"repo": ROOT, "b": b_dir, "m": m_dir, "select": out})

@@ -35,7 +35,7 @@ SEL = "results/source/integrated-term-project/select-v1"  # supplement 9 correct
 SEL2 = "results/source/integrated-term-project/select-v2"  # plan supplement 10 (aggregate copies)
 SEL3 = "results/source/integrated-term-project/select-v3"  # plan supplement 11 (aggregate copies)
 SEL4 = "results/source/integrated-term-project/select-v4"  # plan supplement 12 (aggregate copies)
-SEL5 = "results/source/integrated-term-project/select-v5"  # plan supplement 13 (aggregate copies)
+SEL5 = "results/source/integrated-term-project/select-v5"  # plan supplements 13 and 14 (aggregate copies)
 LLMK = "results/source/integrated-term-project/llm-kappa"  # supplement 13 addendum: human vs LLM labels
 HUMAN = "results/source/integrated-term-project/human-labels"  # study v2 §12.5 kit, two human labellers
 SELM = "results/source/integrated-term-project/select-m-v1"  # 14_gu24.py run (aggregate copies)
@@ -1030,6 +1030,66 @@ def llm_gate(b: Builder) -> None:
           note="기획안 4.2절 판정은 이 표본의 사람 대 LLM κ 점추정")  # fmt: skip
 
 
+def supplement14(b: Builder) -> None:
+    """Plan supplement 14 (post hoc, exploratory): SHAP of the frozen 24-month XGBoost B1 refit (09s) and
+    STL seasonal decomposition of the KB Seoul index, the 25-gu median price and Seoul trades (03t)."""
+    q, r = "RQ2", "참고(보충 14 모델 설명)"
+    nature = "사후·탐색적(보충 14); SHAP은 모델이 무엇에 기대는지의 설명이지 예측력·인과의 증거가 아님"
+    s = f"{SEL5}/09s_shap/result.json"
+    b.add(q, r, A, "09s XGBoost B1(+뉴스) 24개월 다시 학습한 시험 MAE(%p)", s, "json:model/refit_mae_pp", n="json:model/n_test",
+          text="json:model/stored_mae_pp", note=f"value_text는 09단계 저장값; {nature}")  # fmt: skip
+    b.add(q, r, A, "09s 평균 |SHAP| 상위 10개가 09단계 저장값과 같은 순서인지", s, "json:stage09_check/max_abs_difference",
+          text="json:stage09_check/same_order", note=f"estimate는 최대 절대 차이(허용 1e-6); {nature}")  # fmt: skip
+    src = f"{SEL5}/09s_shap/shap_ranking_b1_test.csv"
+    for rank in range(1, 6):
+        b.add(q, r, A, f"09s B1 시험 748행 평균 |SHAP| {rank}위 변수(%p)", src, f"csv:rank={rank}|mean_abs_shap_pp",
+              text=f"csv:rank={rank}|label", note=f"value_text는 변수 이름; {nature}")  # fmt: skip
+    for feat, flabel in (("news_tone", "뉴스 논조"), ("news_count", "뉴스 기사 수")):
+        p = f"json:news_ranks/{feat}"
+        b.add(q, r, A, f"09s B1 {flabel}: 평균 |SHAP|(%p)", s, f"{p}/mean_abs_shap_pp", text=f"{p}/rank",
+              note=f"value_text는 22개 변수 중 순위; {nature}")  # fmt: skip
+        b.add(q, r, A, f"09s B1 {flabel}: 전체 평균 |SHAP| 대비 비중", s, f"{p}/share_of_total", note=nature)
+    src = f"{SEL5}/09s_shap/shap_news_by_year.csv"
+    for scope, years, slabel in (("test", range(2022, 2025), "시험"), ("train", range(2014, 2020), "학습")):
+        for year in years:
+            sel = f"origin_year={year};feature=news_tone;scope={scope}"
+            b.add(q, r, A, f"09s B1 뉴스 논조 평균 SHAP, {slabel} 원점 {year}년(%p)", src, f"csv:{sel}|mean_shap_pp", n=f"csv:{sel}|rows",
+                  text=f"csv:{sel}|direction", note=f"value_text는 예측을 올리는지 내리는지; {nature}")  # fmt: skip
+    src = f"{SEL5}/09s_shap/shap_ranking_b2_test.csv"
+    for feat, flabel in (("news_tone", "뉴스 논조"), ("topic_2_share", "토픽 2 비중"), ("topic_1_share", "토픽 1 비중"), ("news_count", "뉴스 기사 수")):
+        b.add(q, r, A, f"09s 보조 B2(+뉴스·토픽) {flabel}: 평균 |SHAP|(%p)", src, f"csv:feature={feat}|mean_abs_shap_pp",
+              text=f"csv:feature={feat}|rank", note=f"value_text는 24개 변수 중 순위; {nature}")  # fmt: skip
+    p = "json:notebook02_secondary"
+    b.add(q, r, B, "09s 보조 노트북 02 XGBoost 다시 학습한 시험 MAE(%p)", s, f"{p}/refit_mae_pp", n=f"{p}/n_test", text=f"{p}/rerun_mae_pp",
+          note=f"기획안 재현 분석 코드가 노트북 코드 그대로 다시 학습; value_text는 재실행값; 뉴스 변수 없음; {nature}")  # fmt: skip
+    src = f"{SEL5}/09s_shap/shap_ranking_notebook02_test.csv"
+    b.add(q, r, B, "09s 보조 노트북 02 XGBoost 계약월: 평균 |SHAP|(%p)", src, "csv:feature=계약월|mean_abs_shap_pp",
+          text="csv:feature=계약월|rank", note=f"value_text는 9개 변수 중 순위; 계절 분해와 함께 읽음; {nature}")  # fmt: skip
+
+    r = "참고(보충 14 계절 분해)"
+    nature = "사후·탐색적(보충 14); STL(주기 12, robust), 100×log, 2014-01~2026-10"
+    src = f"{SEL5}/03t_stl_seasonality/stl_summary.csv"
+    chg = f"{SEL5}/03t_stl_seasonality/stl_changes_by_horizon.csv"
+    for series in ("KB 서울 매매지수", "25개 구 ㎡당 중위가의 중앙값", "서울 거래 수"):
+        sel = f"series={series}"
+        b.add(q, r, A, f"03t {series}: 계절 진폭(달별 평균 계절 성분의 최고 − 최저, %)", src, f"csv:{sel}|seasonal_amplitude_pp",
+              n=f"csv:{sel}|months", text=f"csv:{sel}|seasonal_strength", note=f"value_text는 계절 강도(Hyndman); {nature}")  # fmt: skip
+        b.add(q, r, A, f"03t {series}: 계절 성분이 가장 높은 달", src, f"csv:{sel}|peak_month", text=f"csv:{sel}|trough_month",
+              note=f"value_text는 가장 낮은 달; {nature}")  # fmt: skip
+        b.add(q, r, A, f"03t {series}: 계절 진폭 / 24개월 변화의 중앙 절대값", src, f"csv:{sel}|amplitude_over_median_abs_24m_change", note=nature)
+        b.add(q, r, A, f"03t {series}: 1개월 변화율의 달 효과 Kruskal–Wallis H", src, f"csv:{sel}|kw_h", text=f"csv:{sel}|kw_p",
+              note=f"value_text는 p(자기상관 무시·보정 없음, 서술 목적); {nature}")  # fmt: skip
+        for h in (1, 3, 24):
+            hs = f"{sel};horizon_months={h}"
+            b.add(q, r, A, f"03t {series}: h={h}개월 계절 성분 변화 / 실제 변화(평균 절대값 비율)", chg, f"csv:{hs}|seasonal_to_actual_mean_abs",
+                  n=f"csv:{hs}|pairs", text=f"csv:{hs}|variance_share", note=f"value_text는 분산 비율 var(Δs)/var(Δy); {nature}")  # fmt: skip
+    s = f"{SEL5}/03t_stl_seasonality/result.json"
+    for h in ("1", "3"):
+        p = f"json:kb_seasonal_vs_study_v2_mae/{h}"
+        b.add(q, r, A, f"03t KB 서울 h={h}개월 계절 성분 변화의 평균 절대값(%p) / 연구 v2 R1 F+ 시험 MAE", s, f"{p}/ratio",
+              text=f"{p}/f_plus_test_mae_pp", note=f"value_text는 F+ 시험 MAE(%p); {nature}")  # fmt: skip
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -1040,7 +1100,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12, supplement13, llm_gate):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12, supplement13, llm_gate, supplement14):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

@@ -373,6 +373,55 @@
 | 고친 계산(보충 13) | 기획안 재현 분석 | 13z 16단어 사전: 점수가 매겨진 제목 비율 | 0.06425 | 4.157e+05 | 0.9636 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/result.json` |
 | 고친 계산(보충 13) | 기획안 재현 분석 | 13z SO-PMI: 점수가 매겨진 제목 비율 | 0.8468 | 4.157e+05 | 0.9636 | `results/source/integrated-term-project/select-v5/13z_nonllm_news/result.json` |
 | 고친 계산(보충 13) | 기획안 재현 분석 | 13z 분류기 지수 경로로 저장값 재현 확인 | — | — | True | `results/source/integrated-term-project/select-v5/13z_nonllm_news/result.json` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s XGBoost B1(+뉴스) 24개월 다시 학습한 시험 MAE(%p) | 44.49 | 748 | 44.49 | `results/source/integrated-term-project/select-v5/09s_shap/result.json` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s 평균 |SHAP| 상위 10개가 09단계 저장값과 같은 순서인지 | 0 | — | True | `results/source/integrated-term-project/select-v5/09s_shap/result.json` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 시험 748행 평균 |SHAP| 1위 변수(%p) | 10.35 | — | 직전 12개월 변동률 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b1_test.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 시험 748행 평균 |SHAP| 2위 변수(%p) | 9.239 | — | 기준금리 12개월 변화 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b1_test.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 시험 748행 평균 |SHAP| 3위 변수(%p) | 5.499 | — | ㎡당 가격 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b1_test.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 시험 748행 평균 |SHAP| 4위 변수(%p) | 2.693 | — | 직전 6개월 변동률 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b1_test.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 시험 748행 평균 |SHAP| 5위 변수(%p) | 2.274 | — | 건축 연수 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b1_test.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조: 평균 |SHAP|(%p) | 1.995 | — | 6 | `results/source/integrated-term-project/select-v5/09s_shap/result.json` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조: 전체 평균 |SHAP| 대비 비중 | 0.05047 | — |  | `results/source/integrated-term-project/select-v5/09s_shap/result.json` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 기사 수: 평균 |SHAP|(%p) | 0 | — | 22 | `results/source/integrated-term-project/select-v5/09s_shap/result.json` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 기사 수: 전체 평균 |SHAP| 대비 비중 | 0 | — |  | `results/source/integrated-term-project/select-v5/09s_shap/result.json` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 시험 원점 2022년(%p) | 2.026 | 246 | 올림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 시험 원점 2023년(%p) | 0.4845 | 293 | 올림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 시험 원점 2024년(%p) | -0.335 | 209 | 내림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 학습 원점 2014년(%p) | -1.042 | 300 | 내림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 학습 원점 2015년(%p) | -0.9198 | 300 | 내림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 학습 원점 2016년(%p) | -0.2745 | 297 | 내림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 학습 원점 2017년(%p) | -1.015 | 297 | 내림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 학습 원점 2018년(%p) | 1.14 | 297 | 올림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s B1 뉴스 논조 평균 SHAP, 학습 원점 2019년(%p) | 3.013 | 270 | 올림 | `results/source/integrated-term-project/select-v5/09s_shap/shap_news_by_year.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s 보조 B2(+뉴스·토픽) 뉴스 논조: 평균 |SHAP|(%p) | 2.025 | — | 6 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b2_test.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s 보조 B2(+뉴스·토픽) 토픽 2 비중: 평균 |SHAP|(%p) | 0.2102 | — | 14 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b2_test.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s 보조 B2(+뉴스·토픽) 토픽 1 비중: 평균 |SHAP|(%p) | 0.1353 | — | 16 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b2_test.csv` |
+| 참고(보충 14 모델 설명) | 기획안 재현 분석 | 09s 보조 B2(+뉴스·토픽) 뉴스 기사 수: 평균 |SHAP|(%p) | 0.01189 | — | 19 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_b2_test.csv` |
+| 참고(보충 14 모델 설명) | 매수 손해 패턴 분석 | 09s 보조 노트북 02 XGBoost 다시 학습한 시험 MAE(%p) | 43.98 | 875 | 43.98 | `results/source/integrated-term-project/select-v5/09s_shap/result.json` |
+| 참고(보충 14 모델 설명) | 매수 손해 패턴 분석 | 09s 보조 노트북 02 XGBoost 계약월: 평균 |SHAP|(%p) | 1.43 | — | 9 | `results/source/integrated-term-project/select-v5/09s_shap/shap_ranking_notebook02_test.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 매매지수: 계절 진폭(달별 평균 계절 성분의 최고 − 최저, %) | 0.7096 | 154 | 0 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 매매지수: 계절 성분이 가장 높은 달 | 12 | — | 8 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 매매지수: 계절 진폭 / 24개월 변화의 중앙 절대값 | 0.05447 | — |  | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 매매지수: 1개월 변화율의 달 효과 Kruskal–Wallis H | 14.16 | — | 0.2242 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 매매지수: h=1개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.3981 | 153 | 0.2786 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 매매지수: h=3개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.2131 | 151 | 0.0696 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 매매지수: h=24개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.02443 | 130 | 0.001612 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 25개 구 ㎡당 중위가의 중앙값: 계절 진폭(달별 평균 계절 성분의 최고 − 최저, %) | 11.76 | 154 | 0.1055 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 25개 구 ㎡당 중위가의 중앙값: 계절 성분이 가장 높은 달 | 8 | — | 3 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 25개 구 ㎡당 중위가의 중앙값: 계절 진폭 / 24개월 변화의 중앙 절대값 | 0.6616 | — |  | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 25개 구 ㎡당 중위가의 중앙값: 1개월 변화율의 달 효과 Kruskal–Wallis H | 18.43 | — | 0.07215 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 25개 구 ㎡당 중위가의 중앙값: h=1개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.8761 | 153 | 0.7328 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 25개 구 ㎡당 중위가의 중앙값: h=3개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.6917 | 151 | 0.5255 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 25개 구 ㎡당 중위가의 중앙값: h=24개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.1148 | 130 | 0.03849 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 서울 거래 수: 계절 진폭(달별 평균 계절 성분의 최고 − 최저, %) | 64.16 | 154 | 0.2799 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 서울 거래 수: 계절 성분이 가장 높은 달 | 7 | — | 1 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 서울 거래 수: 계절 진폭 / 24개월 변화의 중앙 절대값 | 0.948 | — |  | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 서울 거래 수: 1개월 변화율의 달 효과 Kruskal–Wallis H | 19.51 | — | 0.05246 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_summary.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 서울 거래 수: h=1개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.7328 | 153 | 0.5002 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 서울 거래 수: h=3개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.6066 | 151 | 0.3643 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t 서울 거래 수: h=24개월 계절 성분 변화 / 실제 변화(평균 절대값 비율) | 0.2088 | 130 | 0.04264 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/stl_changes_by_horizon.csv` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 h=1개월 계절 성분 변화의 평균 절대값(%p) / 연구 v2 R1 F+ 시험 MAE | 0.9836 | — | 0.2585 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/result.json` |
+| 참고(보충 14 계절 분해) | 기획안 재현 분석 | 03t KB 서울 h=3개월 계절 성분 변화의 평균 절대값(%p) / 연구 v2 R1 F+ 시험 MAE | 0.3381 | — | 1.201 | `results/source/integrated-term-project/select-v5/03t_stl_seasonality/result.json` |
 
 ## RQ3
 

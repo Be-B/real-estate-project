@@ -397,3 +397,33 @@ def test_12f_sample_from_2011_and_updating_window_minimum():
     assert set(result["equity_C1_e0.3"]) >= {"R0_always_buy", "R2_updating_threshold", "R4_warning"}
     frozen_like = panel[panel.month.ge("2014-01")].reset_index(drop=True)
     assert from_2011.panel_check(frozen_like, panel)["identical"]
+
+
+def test_selected_reports_status_when_a_06x_run_was_not_computed(tmp_path):
+    from housing_workbench.select.common import write_step
+
+    ok = {"status": "computed_exploratory_proxy", "difference_pp": 1.0, "block_ci_95": [-1.0, 3.0],
+          "available_months": 150, "positive_months": 100, "negative_months": 40, "welch_p_naive": 0.5,
+          "cohens_d": 0.1, "effective_nonoverlap_blocks": 6}  # fmt: skip
+    results = {k: dict(ok) for k in ("rule_2011", "ax_2011", "rule_2014", "ax_2014")}
+    for k in ("rule_2014", "ax_2014"):
+        results[k]["agreement_with_stage06_dictionary_index"] = {
+            "share_same_class": 0.6,
+            "months_both_available": 120,
+        }
+    results["rule_2011_min5_directional"] = {
+        "status": "insufficient_news_coverage",
+        "available_months": 82,
+    }
+    write_step(tmp_path, "06x_rq1_from_2011", {"results": results}, {})
+    selected._cache.clear()
+    b = selected.Builder({"select": tmp_path})
+    selected.supplement11(b)
+    rows = pd.DataFrame(b.rows)
+    row = rows[rows.quantity.str.contains("5건 미만")]
+    assert (
+        len(row) == 1
+        and row.value_text.iloc[0] == "insufficient_news_coverage"
+        and row.n.iloc[0] == 82
+    )
+    assert rows.quantity.str.contains("규칙 지수, 2011-01~2024-10: 낙관 − 비관").sum() == 1

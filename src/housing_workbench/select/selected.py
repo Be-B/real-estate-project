@@ -430,8 +430,17 @@ def supplement11(b: Builder) -> None:
     labels = {"rule_2011": "규칙 지수, 2011-01~2024-10", "ax_2011": "ax 지수, 2011-01~2024-10",
               "rule_2011_min5_directional": "규칙 지수, 방향 기사 5건 미만 달 제외(가)",
               "rule_2014": "규칙 지수, 2014-01~2024-10(나)", "ax_2014": "ax 지수, 2014-01~2024-10(나)"}  # fmt: skip
+    path = b.roots["select"] / s06
+    status = (
+        {k: r.get("status") for k, r in _load(path)["results"].items()} if path.exists() else {}
+    )
     for name, label in labels.items():
         v = f"results/{name}"
+        if status.get(name, "computed_exploratory_proxy") != "computed_exploratory_proxy":
+            b.add("RQ1", "강건성", A, f"06x {label}: 계산 여부(06단계 규칙)", "select", s06,
+                  n=f"json:{v}/available_months", text=f"json:{v}/status",
+                  note="06단계 함수가 뉴스 확인 월 80% 미만이면 검정하지 않음. n은 지수가 있는 달 수")  # fmt: skip
+            continue
         b.add("RQ1", "강건성", A, f"06x {label}: 낙관 − 비관(%p), 24개월 블록 구간", "select", s06,
               f"json:{v}/difference_pp", f"json:{v}/block_ci_95/0", f"json:{v}/block_ci_95/1",
               f"json:{v}/available_months", note=note)  # fmt: skip

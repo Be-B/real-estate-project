@@ -14,10 +14,33 @@ import tempfile
 import time
 from pathlib import Path
 
-from housing_workbench.select import b_own, clusters, rules_lagged, selected
+from housing_workbench.select import (
+    b_own,
+    clusters,
+    diagnosis,
+    dropped,
+    rules_lagged,
+    selected,
+    updating,
+)
 from housing_workbench.select.common import PUBLISHED, ROOT, refuse_existing, write_step
 
-STEPS = ("12c_rules_lagged", "b_own_data", "cluster_match", "selected")
+STEPS = (
+    "12c_rules_lagged",
+    "b_own_data",
+    "cluster_match",
+    "12d_rule_updating_threshold",
+    "12e_equity_view",
+    "10f_model_error_diagnosis",
+    "02b_dropped_rows",
+    "selected",
+)
+RULE_STEPS = {
+    "12c_rules_lagged",
+    "12d_rule_updating_threshold",
+    "12e_equity_view",
+    "02b_dropped_rows",
+}
 
 
 def frozen_context(with_features: bool) -> dict:
@@ -36,21 +59,51 @@ def frozen_context(with_features: bool) -> dict:
 def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Path | None) -> dict:
     log = {}
     ctx = None
-    if "12c_rules_lagged" in steps or "cluster_match" in steps:
+    rule_steps = RULE_STEPS & set(steps)
+    if rule_steps or {"cluster_match", "10f_model_error_diagnosis"} & set(steps):
         began = time.perf_counter()
-        ctx = frozen_context("12c_rules_lagged" in steps)
+        ctx = frozen_context(bool(rule_steps))
         log["load_frozen_data"] = round(time.perf_counter() - began, 1)
-    if "12c_rules_lagged" in steps:
+    if rule_steps:
         from housing_workbench.proposal_run.prediction import holdout
         from housing_workbench.proposal_run.rule_comparison import build_frames
 
         began = time.perf_counter()
-        fit = holdout(ctx)
+        fit = holdout(ctx)  # the frozen 12b procedure (stage-10 fit) for R3 and the threshold
         allf, hold, threshold = build_frames(ctx["panel"], fit)
         scopes = {"holdout_2022-01_2024-10": (hold, True), "all_2014-01_2024-10": (allf, False)}
+        log["build_12b_frames"] = round(time.perf_counter() - began, 1)
+    if "12c_rules_lagged" in steps:
+        began = time.perf_counter()
         result, files = rules_lagged.run(ctx["panel"], scopes, threshold)
         write_step(out, "12c_rules_lagged", result, files)
         log["12c_rules_lagged"] = round(time.perf_counter() - began, 1)
+    if rule_steps - {"12c_rules_lagged"}:
+        from housing_workbench.history import build_history_panel
+        from housing_workbench.integrated import trades
+
+        began = time.perf_counter()
+        panel_long, _, _ = build_history_panel(
+            trades.HISTORY_DIR, trades.RATES_PATH, start="201101", end="202610"
+        )
+        log["load_2011_panel"] = round(time.perf_counter() - began, 1)
+        began = time.perf_counter()
+        r12d, f12d, frames = updating.run_12d(scopes, ctx["panel"], panel_long, threshold)
+        if "12d_rule_updating_threshold" in steps:
+            write_step(out, "12d_rule_updating_threshold", r12d, f12d)
+        if "12e_equity_view" in steps:
+            write_step(out, "12e_equity_view", *updating.run_12e(frames, threshold))
+        log["12d_12e"] = round(time.perf_counter() - began, 1)
+        if "02b_dropped_rows" in steps:
+            began = time.perf_counter()
+            rates = panel_long.groupby("month").base_rate.first()
+            lagged_all, _ = rules_lagged.lag_frame(allf, ctx["panel"], 1)
+            write_step(out, "02b_dropped_rows", *dropped.run(ctx["panel"], allf, lagged_all, rates))
+            log["02b_dropped_rows"] = round(time.perf_counter() - began, 1)
+    if "10f_model_error_diagnosis" in steps:
+        began = time.perf_counter()
+        write_step(out, "10f_model_error_diagnosis", *diagnosis.run(ctx["panel"]))
+        log["10f_model_error_diagnosis"] = round(time.perf_counter() - began, 1)
     if "b_own_data" in steps:
         began = time.perf_counter()
         result, files = b_own.run(b_dir, numbers_json)

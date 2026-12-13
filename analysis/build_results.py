@@ -456,14 +456,14 @@ def rq2_more(b: Builder) -> None:
     for index in ("부동산원 지수", "KB 지수"):
         for h in (1, 2, 3):
             sel = f"설계=A 지수·월말 기준;가격기준={index};h={float(h)};입력=추세+뉴스+유튜브;모델=합의 앙상블"
-            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 적중률(%)", src, f"csv:{sel}|적중률_pct",
+            b.add("RQ 밖", "그 밖의 시도(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 적중률(%)", src, f"csv:{sel}|적중률_pct",
                   n=f"csv:{sel}|평가_달", note=note)  # fmt: skip
-            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 평가한 예측 달(첫 달 / 끝 달)", src,
+            b.add("RQ 밖", "그 밖의 시도(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 평가한 예측 달(첫 달 / 끝 달)", src,
                   text=f"csv:{sel}|평가_첫달", n=f"csv:{sel}|평가_달", note="value_text는 첫 예측 달; 끝 달은 다음 행")  # fmt: skip
-            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 평가한 마지막 예측 달", src, text=f"csv:{sel}|평가_끝달")
-            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: − 항상 상승(%p)", src, f"csv:{sel}|항상상승_차이_pp",
+            b.add("RQ 밖", "그 밖의 시도(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 평가한 마지막 예측 달", src, text=f"csv:{sel}|평가_끝달")
+            b.add("RQ 밖", "그 밖의 시도(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: − 항상 상승(%p)", src, f"csv:{sel}|항상상승_차이_pp",
                   f"csv:{sel}|항상상승_lo", f"csv:{sel}|항상상승_hi", text=f"csv:{sel}|항상상승_판정", note=note)  # fmt: skip
-            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: − 직전 추세 부호(%p)", src, f"csv:{sel}|직전추세_차이_pp",
+            b.add("RQ 밖", "그 밖의 시도(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: − 직전 추세 부호(%p)", src, f"csv:{sel}|직전추세_차이_pp",
                   f"csv:{sel}|직전추세_lo", f"csv:{sel}|직전추세_hi", text=f"csv:{sel}|직전추세_판정", note=note)  # fmt: skip
     src = f"{MSK}/poc/out/youtube_news_ensemble/input_ablation.csv"
     for compare, label in (("추세+뉴스+유튜브  대  추세+뉴스", "유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스)"),
@@ -475,7 +475,7 @@ def rq2_more(b: Builder) -> None:
             for index in indices:
                 for h in (1, 2, 3):
                     sel = f"설계={design};가격기준={index};h={float(h)};모델=합의 앙상블;비교={compare}"
-                    b.add("RQ2", "보완(앙상블)", C, f"{label} Brier 차이, {index} {h}개월", src, f"csv:{sel}|Brier_차이",
+                    b.add("RQ 밖", "그 밖의 시도(앙상블)", C, f"{label} Brier 차이, {index} {h}개월", src, f"csv:{sel}|Brier_차이",
                           f"csv:{sel}|Brier_lo", f"csv:{sel}|Brier_hi", f"csv:{sel}|평가_달", text=f"csv:{sel}|Brier_판정",
                           note=extra + "음수가 개선; " + note)  # fmt: skip
 
@@ -613,7 +613,7 @@ def documented(b: Builder) -> None:
     for index in ("부동산원 지수", "KB 지수"):
         for h in (1, 2, 3):
             sel = f"설계=A 지수·월말 기준;가격기준={index};h={float(h)};입력=추세+뉴스+유튜브;모델=합의 앙상블"
-            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %)", src,
+            b.add("RQ 밖", "그 밖의 시도(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %)", src,
                   f"csv:{sel}|항상상승_pct", text=f"csv:{sel}|직전추세부호_pct", note="estimate = 항상 상승, value_text = 직전 추세 부호")  # fmt: skip
 
 
@@ -817,6 +817,51 @@ def youtuber_channels(b: Builder) -> None:
     b.add(q, r, A, "앞 기간 1등 채널의 뒤 기간 판정", s3, n="json:eligible_channels", text="json:verdict", note="n은 대상 채널 수")
 
 
+def council(b: Builder) -> None:
+    """Rows the review council asked for (record ## 21): the full §8 timing-control bundle, Q1, Clark-West,
+    the minimum detectable effect, the deep-learning measure D, the weekly comparison, the YouTuber split."""
+    s = f"{ITP}/public_artifacts/current/study_v2.json"
+    study = _load(REPO / s)
+    q = "RQ2"
+    p = "primary/Q1"
+    b.add(q, "대표", A, "Q1 h=1 설문 증분(S − F): 차이(%p)", s, f"json:{p}/diff_b_minus_a_pp", f"json:{p}/ci_95/0", f"json:{p}/ci_95/1",
+          f"json:{p}/months", text=f"json:{p}/holm_p", note="사전등록 확증 검정; value_text는 홀름 p")  # fmt: skip
+    for key in ("Q1", "Q2"):
+        p = f"primary/{key}/clark_west"
+        b.add(q, "대표", A, f"{key} h=1 Clark–West 검정 통계량", s, f"json:{p}/statistic", text=f"json:{p}/p_value", note="value_text는 p")
+    b.add(q, "대표", A, "탐지 가능한 최소 MAE 차이(검정력 0.8, h=1, %p)", s, "json:power/mde_mae_difference_pp", n="json:power/months",
+          text="json:power/mde_relative_to_f_mae", note="value_text는 F 모형 MAE 대비 비율")  # fmt: skip
+    rob = study["robustness"]["comparisons"]
+    labels = {"R1": "공표 시세 통제(R1)", "R2": "조사 기준일 이전 기사만(R2)", "R3": "가격 보도 기사 제외(R3)"}
+    for i, c in enumerate(rob):
+        if c["check"] == "R1" and c["a"] == "F+":
+            continue  # already in the ported rows
+        name = labels[c["check"]] + (" + 공표 시세 통제" if c["check"] == "R2" and c["a"] == "F+" else "")
+        p = f"robustness/comparisons/{i}"
+        b.add(q, "나중에 한 해석(§8)", A, f"§8 {name} h={c['horizon']} ({c['b']} − {c['a']}): 차이(%p)", s, f"json:{p}/diff_b_minus_a_pp",
+              f"json:{p}/ci_95/0", f"json:{p}/ci_95/1", f"json:{p}/months", text=f"json:{p}/bh_q", note="value_text는 BH q; 사후 통제")  # fmt: skip
+    v2 = study["bridge"]["v2"]
+    for test in ("Q2 ridge h=1 (주)", "Q2 ridge h=3", "§8 R1 N+ − F+ h=1", "§8 R1 N+ − F+ h=3", "§8 R2 N_r2 − F h=1", "§8 R2 N_r2 − F h=3",
+                 "§8 R2 N+_r2 − F+ h=1", "§8 R2 N+_r2 − F+ h=3", "§8 R3 N_r3 − F h=1", "§8 R3 N_r3 − F h=3", "weekly Q2"):  # fmt: skip
+        i = find_index(v2, test=test)
+        p = f"bridge/v2/{i}/D"
+        b.add(q, "탐색(딥러닝 측정 D)", A, f"딥러닝 뉴스 측정 D: {test}(%p)", s, f"json:{p}/diff", f"json:{p}/ci_95/0", f"json:{p}/ci_95/1",
+              text=f"json:{p}/bh_q", note="value_text는 BH q(Q2 주 검정은 홀름 p가 별도)")  # fmt: skip
+    w = study["weekly"]["comparisons"]
+    i = find_index(w, question="Q2")
+    p = f"weekly/comparisons/{i}"
+    b.add(q, "탐색(주간)", A, "주간 4주 앞 예측, 뉴스 추가(N − F): 차이(%p)", s, f"json:{p}/diff_b_minus_a_pp", f"json:{p}/ci_95/0",
+          f"json:{p}/ci_95/1", f"json:{p}/weeks", text=f"json:{p}/bh_q", note="n은 주 수, value_text는 BH q")  # fmt: skip
+    s3 = f"{PR.rsplit('/', 1)[0]}/youtube_channels/best_channel_split.json"
+    for key, label in (("selected_by_rule", "규칙으로 고른 앞 기간 1등"), ("first_half_top_raw_hit_rate", "앞 기간 단순 적중률 1등")):
+        p = f"{key}/second_half"
+        b.add("RQ 밖", "그 밖의 시도", A, f"유튜버 앞·뒤 기간: {label}의 뒤 기간 '항상 상승' 기준 적중률", s3, f"json:{p}/vs_always_up/baseline_hit_rate",
+              n=f"json:{p}/n", text=f"json:{p}/hit_rate", note="value_text는 그 채널의 뒤 기간 적중률")  # fmt: skip
+    b.add("RQ 밖", "그 밖의 시도", A, "유튜버 앞·뒤 기간 성적의 순위상관", s3, "json:rank_correlation_first_vs_second_diff/rho",
+          "json:rank_correlation_first_vs_second_diff/ci95/0", "json:rank_correlation_first_vs_second_diff/ci95/1", n="json:eligible_channels",
+          text="json:boundary_month", note="value_text는 앞·뒤 기간 경계 월")  # fmt: skip
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -827,7 +872,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

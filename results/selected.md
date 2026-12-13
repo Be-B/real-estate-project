@@ -210,54 +210,6 @@
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형, 6개월: DM 검정 p(홀름 보정 p) | 0.1664 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 12개월 | 1.225 | 33 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형, 12개월: DM 검정 p(홀름 보정 p) | 0.2455 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 적중률(%) | 88.2 | 51 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 평가한 예측 달(첫 달 / 끝 달) | — | 51 | 2022-02 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 항상 상승(%p) | 19.6 [0, 41.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 직전 추세 부호(%p) | 9.8 [-3.9, 25.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 적중률(%) | 80 | 50 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 평가한 예측 달(첫 달 / 끝 달) | — | 50 | 2022-03 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 항상 상승(%p) | 14 [-6, 36] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 직전 추세 부호(%p) | 0 [-18, 18] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 적중률(%) | 77.6 | 49 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 평가한 예측 달(첫 달 / 끝 달) | — | 49 | 2022-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 항상 상승(%p) | 8.2 [-10.2, 28.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 직전 추세 부호(%p) | -4.1 [-22.4, 12.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 적중률(%) | 73.3 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 평가한 예측 달(첫 달 / 끝 달) | — | 45 | 2022-08 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 항상 상승(%p) | 11.1 [-8.9, 33.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 직전 추세 부호(%p) | -4.4 [-22.2, 13.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 적중률(%) | 75.6 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 평가한 예측 달(첫 달 / 끝 달) | — | 45 | 2022-08 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 항상 상승(%p) | 11.1 [-8.9, 31.1] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 직전 추세 부호(%p) | 0 [-13.3, 15.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 적중률(%) | 77.3 | 44 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 평가한 예측 달(첫 달 / 끝 달) | — | 44 | 2022-09 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 항상 상승(%p) | 11.4 [-6.8, 29.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 직전 추세 부호(%p) | 0 [-15.9, 15.9] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 1개월 | -0.0131 [-0.0287, 0.0008] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 2개월 | -0.0199 [-0.0505, 0.0132] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 3개월 | -0.0279 [-0.0741, 0.0145] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 1개월 | 0.0174 [-0.0374, 0.0635] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 2개월 | -0.0183 [-0.0453, 0.0063] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 3개월 | -0.0099 [-0.0398, 0.0154] | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 1개월 | 0.0115 [-0.0175, 0.0394] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 2개월 | 0.016 [-0.0302, 0.0622] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 3개월 | 0.0089 [-0.0426, 0.0618] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 1개월 | -0.0616 [-0.1061, -0.0183] | 51 | 나음 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 2개월 | -0.0691 [-0.1373, -0.0038] | 50 | 나음 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 3개월 | -0.0713 [-0.1536, 0.0092] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 1개월 | -0.0269 [-0.0848, 0.0238] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 2개월 | -0.035 [-0.0922, 0.0209] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 3개월 | -0.0128 [-0.0624, 0.0392] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 1개월 | 0.0064 [-0.0585, 0.0725] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 2개월 | 0.0061 [-0.043, 0.0609] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 3개월 | 0.01 [-0.0336, 0.0569] | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
 | 참고(2부 모형) | 기획안 재현 분석 | 2부 모형 설문 위에 뉴스(SN − S), 1개월, lasso: RMSE 개선율(%) | 2.82 [0.7649, 4.734] | 82 | 0.04348 | `results/source/integrated-term-project/nsi-validation-v1/rq6.json` |
 | 참고(2부 모형) | 기획안 재현 분석 | 2부 모형 설문 위에 뉴스(SN − S), 1개월, en: RMSE 개선율(%) | 2.377 [-0.4304, 4.957] | 82 | 0.07567 | `results/source/integrated-term-project/nsi-validation-v1/rq6.json` |
 | 참고(2부 모형) | 기획안 재현 분석 | 2부 모형 설문 위에 뉴스(SN − S), 1개월, dipls: RMSE 개선율(%) | 2.905 [-0.1104, 5.521] | 82 | 0.07567 | `results/source/integrated-term-project/nsi-validation-v1/rq6.json` |
@@ -275,12 +227,6 @@
 | 참고(2부 모형) | 기획안 재현 분석 | 연결 분석: 1부 모형에서 Q2b h=3 설문 위에 뉴스, 원래 뉴스 측정(%p) | -0.03116 [-0.0639, 0.002618] | — | 0.1745 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
 | 참고(2부 모형) | 기획안 재현 분석 | 연결 분석: 1부 모형에서 Q2b h=3 설문 위에 뉴스, 2부 NSI(%p) | -0.03392 [-0.06908, 0.002405] | — | 0.1367 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
 | 대표 | 기획안 재현 분석 | §8 통제 뒤 뉴스 3개월, 넓힌 α 격자로 다시 계산(%p) | -0.04643 [-0.09914, 0.000532] | — |  | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 68.6 | — | 78.4 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 66 | — | 80 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 69.4 | — | 81.6 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 62.2 | — | 77.8 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 64.4 | — | 75.6 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 65.9 | — | 77.3 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2022년 원점: 평균 예측(%) | 56.29 | 246 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
 | 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2022년 원점: 평균 실제(%) | -0.01716 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
 | 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2022년 원점: 평균 오차(예측 − 실제, %p) | 56.31 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
@@ -302,6 +248,30 @@
 | 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 시험 원점 2022-01~2024-10: 음수 비율 | 0.2652 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
 | 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 2022년 원점: 중앙값(%) | -4.674 [-11.98, 9.625] | 246 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
 | 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 2022년 원점: 음수 비율 | 0.5691 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
+| 대표 | 기획안 재현 분석 | Q1 h=1 설문 증분(S − F): 차이(%p) | -0.02561 [-0.0501, -0.003789] | 82 | 0.03176 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 대표 | 기획안 재현 분석 | Q1 h=1 Clark–West 검정 통계량 | 3.393 | — | 0.000346 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 대표 | 기획안 재현 분석 | Q2 h=1 Clark–West 검정 통계량 | 4.929 | — | 4.12e-07 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 대표 | 기획안 재현 분석 | 탐지 가능한 최소 MAE 차이(검정력 0.8, h=1, %p) | 0.02478 | 82 | 0.06401 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 나중에 한 해석(§8) | 기획안 재현 분석 | §8 공표 시세 통제(R1) h=1 (F+ − F): 차이(%p) | -0.1287 [-0.1616, -0.09736] | 82 | 1.52e-10 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 나중에 한 해석(§8) | 기획안 재현 분석 | §8 공표 시세 통제(R1) h=3 (F+ − F): 차이(%p) | -0.1351 [-0.1982, -0.07448] | 80 | 0.000619 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 나중에 한 해석(§8) | 기획안 재현 분석 | §8 조사 기준일 이전 기사만(R2) h=1 (N_r2 − F): 차이(%p) | -0.01189 [-0.02758, 0.004607] | 82 | 0.1868 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 나중에 한 해석(§8) | 기획안 재현 분석 | §8 조사 기준일 이전 기사만(R2) h=3 (N_r2 − F): 차이(%p) | -0.04534 [-0.08349, -0.0106] | 80 | 0.03562 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 나중에 한 해석(§8) | 기획안 재현 분석 | §8 조사 기준일 이전 기사만(R2) + 공표 시세 통제 h=1 (N+_r2 − F+): 차이(%p) | -0.003583 [-0.01168, 0.004791] | 82 | 0.3863 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 나중에 한 해석(§8) | 기획안 재현 분석 | §8 조사 기준일 이전 기사만(R2) + 공표 시세 통제 h=3 (N+_r2 − F+): 차이(%p) | -0.04004 [-0.07014, -0.0137] | 80 | 0.01458 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 나중에 한 해석(§8) | 기획안 재현 분석 | §8 가격 보도 기사 제외(R3) h=1 (N_r3 − F): 차이(%p) | -0.02177 [-0.0388, -0.005414] | 82 | 0.02033 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 나중에 한 해석(§8) | 기획안 재현 분석 | §8 가격 보도 기사 제외(R3) h=3 (N_r3 − F): 차이(%p) | -0.09758 [-0.1604, -0.04431] | 80 | 0.005484 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: Q2 ridge h=1 (주)(%p) | -0.02835 [-0.04783, -0.009247] | — |  | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: Q2 ridge h=3(%p) | -0.1383 [-0.2151, -0.06844] | — | 0.004031 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R1 N+ − F+ h=1(%p) | -0.01013 [-0.02171, 0.001629] | — | 0.09626 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R1 N+ − F+ h=3(%p) | -0.11 [-0.1731, -0.0548] | — | 0.001514 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R2 N_r2 − F h=1(%p) | -0.02258 [-0.04111, -0.003278] | — | 0.0266 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R2 N_r2 − F h=3(%p) | -0.08206 [-0.1346, -0.03371] | — | 0.006647 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R2 N+_r2 − F+ h=1(%p) | -0.007686 [-0.01716, 0.002346] | — | 0.1216 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R2 N+_r2 − F+ h=3(%p) | -0.06639 [-0.1032, -0.0294] | — | 0.001849 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R3 N_r3 − F h=1(%p) | -0.02714 [-0.04702, -0.008254] | — | 0.01148 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R3 N_r3 − F h=3(%p) | -0.1342 [-0.2109, -0.06462] | — | 0.001849 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: weekly Q2(%p) | -0.01142 [-0.0198, -0.004186] | — | 0.03222 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 탐색(주간) | 기획안 재현 분석 | 주간 4주 앞 예측, 뉴스 추가(N − F): 차이(%p) | -0.009504 [-0.01714, -0.003124] | 342 | 0.0448 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
 
 ## RQ3
 
@@ -593,6 +563,54 @@
 | 고친 계산 | 매수 손해 패턴 분석 | 노트북 02의 6개월 방향 분류 균형정확도, logistic, 라벨 결함을 고침 | 0.5401 | 725 |  | `results/notebook02_executed/rerun_summary.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | 노트북 02의 6개월 방향 분류 균형정확도, random_forest, 원래 라벨 | 0.5278 | 875 |  | `results/notebook02_executed/rerun_summary.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | 노트북 02의 6개월 방향 분류 균형정확도, random_forest, 라벨 결함을 고침 | 0.5298 | 725 |  | `results/notebook02_executed/rerun_summary.json` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 적중률(%) | 88.2 | 51 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 평가한 예측 달(첫 달 / 끝 달) | — | 51 | 2022-02 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 항상 상승(%p) | 19.6 [0, 41.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 직전 추세 부호(%p) | 9.8 [-3.9, 25.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 적중률(%) | 80 | 50 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 평가한 예측 달(첫 달 / 끝 달) | — | 50 | 2022-03 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 항상 상승(%p) | 14 [-6, 36] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 직전 추세 부호(%p) | 0 [-18, 18] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 적중률(%) | 77.6 | 49 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 평가한 예측 달(첫 달 / 끝 달) | — | 49 | 2022-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 항상 상승(%p) | 8.2 [-10.2, 28.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 직전 추세 부호(%p) | -4.1 [-22.4, 12.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 적중률(%) | 73.3 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 평가한 예측 달(첫 달 / 끝 달) | — | 45 | 2022-08 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 항상 상승(%p) | 11.1 [-8.9, 33.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 직전 추세 부호(%p) | -4.4 [-22.2, 13.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 적중률(%) | 75.6 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 평가한 예측 달(첫 달 / 끝 달) | — | 45 | 2022-08 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 항상 상승(%p) | 11.1 [-8.9, 31.1] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 직전 추세 부호(%p) | 0 [-13.3, 15.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 적중률(%) | 77.3 | 44 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 평가한 예측 달(첫 달 / 끝 달) | — | 44 | 2022-09 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 항상 상승(%p) | 11.4 [-6.8, 29.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 직전 추세 부호(%p) | 0 [-15.9, 15.9] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 1개월 | -0.0131 [-0.0287, 0.0008] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 2개월 | -0.0199 [-0.0505, 0.0132] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 3개월 | -0.0279 [-0.0741, 0.0145] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 1개월 | 0.0174 [-0.0374, 0.0635] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 2개월 | -0.0183 [-0.0453, 0.0063] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 3개월 | -0.0099 [-0.0398, 0.0154] | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 1개월 | 0.0115 [-0.0175, 0.0394] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 2개월 | 0.016 [-0.0302, 0.0622] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 3개월 | 0.0089 [-0.0426, 0.0618] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 1개월 | -0.0616 [-0.1061, -0.0183] | 51 | 나음 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 2개월 | -0.0691 [-0.1373, -0.0038] | 50 | 나음 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 3개월 | -0.0713 [-0.1536, 0.0092] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 1개월 | -0.0269 [-0.0848, 0.0238] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 2개월 | -0.035 [-0.0922, 0.0209] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 3개월 | -0.0128 [-0.0624, 0.0392] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 1개월 | 0.0064 [-0.0585, 0.0725] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 2개월 | 0.0061 [-0.043, 0.0609] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 3개월 | 0.01 [-0.0336, 0.0569] | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
 | 그 밖의 시도 | 매수 손해 패턴 분석 | 정책 이벤트 강화 거래량Δ-1 (발표 직전달): 평균(%, CAR은 %p) | 58.38 | 8 | 0 | `projects/apt-price-direction/outputs/policy_event/pooled_test.csv` |
 | 그 밖의 시도 | 매수 손해 패턴 분석 | 정책 이벤트 강화 거래량Δ1 (log): 평균(%, CAR은 %p) | -31.91 | 8 | 0.038 | `projects/apt-price-direction/outputs/policy_event/pooled_test.csv` |
 | 그 밖의 시도 | 매수 손해 패턴 분석 | 정책 이벤트 완화 거래량Δ1 (log): 평균(%, CAR은 %p) | 76.61 | 4 | 0.029 | `projects/apt-price-direction/outputs/policy_event/pooled_test.csv` |
@@ -636,6 +654,12 @@
 | 그 밖의 시도 | 기획안 재현 분석 | NSI 충격 뒤 KB 서울 아파트 가격 누적 반응 k=6 | 0.1663 [-0.07694, 0.4096] | 145 | 0.1802 | `results/source/integrated-term-project/nsi-validation-v1/rq5.json` |
 | 그 밖의 시도 | 기획안 재현 분석 | §8 이미 공표된 KB 주간 시세를 더한 h=1: MAE 변화(F+ − F, %p) | -0.1287 [-0.1616, -0.09736] | 82 | 0.2585 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | 노트북 02 재실행: 선형회귀 시험 MAE(%p) | — | — | 60.49 | `results/notebook02_executed/rerun_summary.json` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 68.6 | — | 78.4 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 66 | — | 80 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 69.4 | — | 81.6 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 62.2 | — | 77.8 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 64.4 | — | 75.6 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 그 밖의 시도(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 65.9 | — | 77.3 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측: 채점된 예측 수 / 수집 채널 수 | 3,988 | 75 | 2015H1..2025H2 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
 | 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측 적중률 − 직전 추세 지속 기준 적중률(12개월) | -0.0507 [-0.252, 0.1568] | 3,988 | 0.6256 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
 | 그 밖의 시도 | 기획안 재현 분석 | 유튜버 예측 적중률 − 항상 상승 기준 적중률(12개월) | -0.1236 [-0.383, 0.1741] | 3,988 | 0.6986 | `results/source/integrated-term-project/youtube_channels/public_summary.json` |
@@ -650,3 +674,6 @@
 | 그 밖의 시도 | 기획안 재현 분석 | 채널별 비교: 항상 상승보다 홀름 기준 나은 채널 수 / 나쁜 채널 수 | 1 | 7 |  | `results/source/integrated-term-project/youtube_channels/channel_vs_always_up.json` |
 | 그 밖의 시도 | 기획안 재현 분석 | 채널별 비교: 한 방향 고정보다 홀름 기준 나은 채널 수 / 나쁜 채널 수 | 3 | 2 |  | `results/source/integrated-term-project/youtube_channels/channel_vs_always_up.json` |
 | 그 밖의 시도 | 기획안 재현 분석 | 앞 기간 1등 채널의 뒤 기간 판정 | — | 31 | 앞 기간 1등의 성적은 뒤 기간에 유지되지 않았다 | `results/source/integrated-term-project/youtube_channels/best_channel_split.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 앞·뒤 기간: 규칙으로 고른 앞 기간 1등의 뒤 기간 '항상 상승' 기준 적중률 | 1 | 21 | 0.619 | `results/source/integrated-term-project/youtube_channels/best_channel_split.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 앞·뒤 기간: 앞 기간 단순 적중률 1등의 뒤 기간 '항상 상승' 기준 적중률 | 0.9901 | 101 | 0.0396 | `results/source/integrated-term-project/youtube_channels/best_channel_split.json` |
+| 그 밖의 시도 | 기획안 재현 분석 | 유튜버 앞·뒤 기간 성적의 순위상관 | -0.4493 [-0.7296, -0.0686] | 31 | 2023-04 | `results/source/integrated-term-project/youtube_channels/best_channel_split.json` |

@@ -41,6 +41,39 @@
 | 자료(보충 10 02b) | 기획안 재현 분석 | 목표가 없는 구·월, 2020년 기준월 | 54 | 300 | 0 | `results/source/integrated-term-project/select-v2/02b_dropped_rows/dropped_by_year.csv` |
 | 자료(보충 10 02b) | 기획안 재현 분석 | 목표가 없는 구·월, 2022년 기준월 | 54 | 300 | 54 | `results/source/integrated-term-project/select-v2/02b_dropped_rows/dropped_by_year.csv` |
 
+## 측정 검증
+
+| 역할 | 분석 | 값 | 추정 [구간] | n | 판정·상태 | 출처 |
+|---|---|---|---|---|---|---|
+| 사람 기준 | 기획안 재현 분석 | 사람 간 Cohen κ | 0.7203 | 200 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 사람 간 일치율 | 0.84 | 200 | 32 | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 1번 라벨러 라벨 분포: 중립 | 113 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 1번 라벨러 라벨 분포: 상승 | 46 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 1번 라벨러 라벨 분포: 하락 | 41 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 2번 라벨러 라벨 분포: 중립 | 121 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 2번 라벨러 라벨 분포: 상승 | 42 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 2번 라벨러 라벨 분포: 하락 | 37 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 1번 라벨러 기준: 정확도 | 0.605 | 200 | 0.7242 | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 1번 라벨러 기준: macro-F1 | 0.5946 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 1번 라벨러 기준: Cohen κ(기획안 기준 0.6) | 0.4069 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 1번 라벨러 기준: '낙관'라고 예측한 것의 정확도 | 0.4627 | 67 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 1번 라벨러 기준: '중립'라고 예측한 것의 정확도 | 0.8806 | 67 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 1번 라벨러 기준: '비관'라고 예측한 것의 정확도 | 0.4697 | 66 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 2번 라벨러 기준: 정확도 | 0.64 | 200 | 0.7796 | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 2번 라벨러 기준: macro-F1 | 0.6291 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 2번 라벨러 기준: Cohen κ(기획안 기준 0.6) | 0.4594 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 2번 라벨러 기준: '낙관'라고 예측한 것의 정확도 | 0.5075 | 67 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 2번 라벨러 기준: '중립'라고 예측한 것의 정확도 | 0.9552 | 67 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 2번 라벨러 기준: '비관'라고 예측한 것의 정확도 | 0.4545 | 66 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 두 사람이 일치한 항목 기준: 정확도 | 0.6667 | 168 | 0.7921 | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 두 사람이 일치한 항목 기준: macro-F1 | 0.6516 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 두 사람이 일치한 항목 기준: Cohen κ(기획안 기준 0.6) | 0.4927 | — |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 두 사람이 일치한 항목 기준: '낙관'라고 예측한 것의 정확도 | 0.5094 | 53 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 두 사람이 일치한 항목 기준: '중립'라고 예측한 것의 정확도 | 0.9667 | 60 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 분류기, 두 사람이 일치한 항목 기준: '비관'라고 예측한 것의 정확도 | 0.4909 | 55 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 조정 라벨이 있는가(불일치 항목) | — | 168 | False | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
+| 사람 기준 | 기획안 재현 분석 | 1번 라벨러만으로 낸 2026-12-03 채점: 분류기 정확도(보존본) | 0.605 | 200 | 라벨_2 없음: 사람 간 κ를 계산할 수 없음 | `results/source/integrated-term-project/human-labels/more_label_scores_labeller1_only_20261203.json` |
+
 ## RQ1
 
 | 역할 | 분석 | 값 | 추정 [구간] | n | 판정·상태 | 출처 |
@@ -178,21 +211,33 @@
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 12개월 | 1.225 | 33 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형, 12개월: DM 검정 p(홀름 보정 p) | 0.2455 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 적중률(%) | 88.2 | 51 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 평가한 예측 달(첫 달 / 끝 달) | — | 51 | 2022-02 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 항상 상승(%p) | 19.6 [0, 41.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 직전 추세 부호(%p) | 9.8 [-3.9, 25.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 적중률(%) | 80 | 50 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 평가한 예측 달(첫 달 / 끝 달) | — | 50 | 2022-03 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 항상 상승(%p) | 14 [-6, 36] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 직전 추세 부호(%p) | 0 [-18, 18] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 적중률(%) | 77.6 | 49 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 평가한 예측 달(첫 달 / 끝 달) | — | 49 | 2022-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 항상 상승(%p) | 8.2 [-10.2, 28.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 직전 추세 부호(%p) | -4.1 [-22.4, 12.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 적중률(%) | 73.3 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 평가한 예측 달(첫 달 / 끝 달) | — | 45 | 2022-08 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 항상 상승(%p) | 11.1 [-8.9, 33.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 직전 추세 부호(%p) | -4.4 [-22.2, 13.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 적중률(%) | 75.6 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 평가한 예측 달(첫 달 / 끝 달) | — | 45 | 2022-08 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 항상 상승(%p) | 11.1 [-8.9, 31.1] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 직전 추세 부호(%p) | 0 [-13.3, 15.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 적중률(%) | 77.3 | 44 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 평가한 예측 달(첫 달 / 끝 달) | — | 44 | 2022-09 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 평가한 마지막 예측 달 | — | — | 2026-04 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 항상 상승(%p) | 11.4 [-6.8, 29.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 직전 추세 부호(%p) | 0 [-15.9, 15.9] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 1개월 | -0.0131 [-0.0287, 0.0008] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |

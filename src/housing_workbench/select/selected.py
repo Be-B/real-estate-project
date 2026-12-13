@@ -328,10 +328,105 @@ def kpi(b: Builder) -> None:
         )
 
 
+def supplement10(b: Builder) -> None:
+    """Rows for 보충 10 (12d, 12e, 10f, 02b), read from this command's own outputs."""
+    scope = "all_2014-01_2024-10"
+    s12d = "12d_rule_updating_threshold/result.json"
+    for cost in ("C1", "S1", "S2"):
+        for rule, name in (
+            ("R2_updating_threshold", "통념(임계 갱신)"),
+            ("R2_fixed_threshold", "통념(임계 고정)"),
+        ):
+            v = f"results/{scope}/costs/{cost}/{rule}"
+            b.add("KPI", "보완", A, f"12d L=1, {cost}: {name} − 항상 매수(%p)", "select", s12d,
+                  f"json:{v}/diff_vs_always_buy_pp", f"json:{v}/ci_95/0", f"json:{v}/ci_95/1", f"json:{v}/rows",
+                  text=f"json:{v}/reading")  # fmt: skip
+    for rule, name in (
+        ("R2_updating_threshold", "통념(임계 갱신)"),
+        ("R2_fixed_threshold", "통념(임계 고정)"),
+    ):
+        v = f"results/{scope}/costs/C1/{rule}"
+        b.add(
+            "KPI",
+            "보완",
+            A,
+            f"12d L=1: {name} 매수 비율, 2022-01~2024-10",
+            "select",
+            s12d,
+            f"json:{v}/buy_share_2022_2024",
+        )
+    s12e = "12e_equity_view/result.json"
+    for rule, name in (("R0_always_buy", "항상 매수"), ("R2_fixed_threshold", "통념(임계 고정)"),
+                       ("R2_updating_threshold", "통념(임계 갱신)"), ("R4_warning", "경고 신호"), ("R1_always_wait", "항상 대기")):  # fmt: skip
+        v = f"results/{scope}/0.3/{rule}"
+        b.add("KPI", "보완", A, f"12e 자기자본 30%, {name}: 평균 자기자본 수익률(%)", "select", s12e,
+              f"json:{v}/mean_equity_return_pct", n=f"json:{v}/rows")  # fmt: skip
+        b.add(
+            "KPI",
+            "보완",
+            A,
+            f"12e 자기자본 30%, {name}: 손해 확률(매수한 것 중)",
+            "select",
+            s12e,
+            f"json:{v}/loss_probability_among_buys",
+        )
+        b.add(
+            "KPI",
+            "보완",
+            A,
+            f"12e 자기자본 30%, {name}: 손해 확률(전체 구·월)",
+            "select",
+            s12e,
+            f"json:{v}/loss_probability_all",
+        )
+        b.add(
+            "KPI",
+            "보완",
+            A,
+            f"12e 자기자본 30%, {name}: 순이득 하위 10%(가격 대비 %p, 전체)",
+            "select",
+            s12e,
+            f"json:{v}/p10_net_gain_pp_all",
+        )
+        b.add(
+            "KPI",
+            "보완",
+            A,
+            f"12e 자기자본 30%, {name}: 순이득 하위 10%(자기자본 대비 %, 전체)",
+            "select",
+            s12e,
+            f"json:{v}/p10_equity_return_pct_all",
+        )
+        if rule != "R0_always_buy":
+            b.add("KPI", "보완", A, f"12e 자기자본 30%, {name} − 항상 매수(자기자본 대비 %)", "select", s12e,
+                  f"json:{v}/diff_vs_always_buy_equity_pct", f"json:{v}/ci_95/0", f"json:{v}/ci_95/1")  # fmt: skip
+    s10f = "10f_model_error_diagnosis/result.json"
+    diag = _load(b.roots["select"] / s10f) if (b.roots["select"] / s10f).exists() else None
+    if diag:
+        for i, r in enumerate(diag["fixed_split_by_origin_year"]):
+            v = f"fixed_split_by_origin_year/{i}"
+            b.add("RQ2", "강건성", A, f"10f 고정 분할 XGBoost +뉴스, {r['origin_year']}년 원점: 평균 오차(예측 − 실제, %p)",
+                  "select", s10f, f"json:{v}/mean_error_pp", n=f"json:{v}/rows")  # fmt: skip
+        for i, r in enumerate(diag["fixed_split_overall"]):
+            v = f"fixed_split_overall/{i}"
+            b.add("RQ2", "강건성", A, f"10f 고정 분할 전체 MAE(%p), {r['model']} {r['feature_group']}", "select", s10f,
+                  f"json:{v}/mae_pp", n=f"json:{v}/rows")  # fmt: skip
+        for i, r in enumerate(diag["target_distribution"]):
+            v = f"target_distribution/{i}"
+            b.add("RQ2", "강건성", A, f"10f 24개월 목표 중앙값(%), {r['origins']}", "select", s10f, f"json:{v}/median_pp",
+                  f"json:{v}/q25_pp", f"json:{v}/q75_pp", f"json:{v}/rows", note="구간 칸은 사분위(25%, 75%)")  # fmt: skip
+    else:
+        b.add("RQ2", "강건성", A, "10f", "select", s10f)
+    s02b = "02b_dropped_rows/result.json"
+    for key, name in (("district_months", "구·월 전체(원점 2014-01~2024-10)"), ("no_target", "목표가 없는 구·월"),
+                      ("dropped_12b_other", "목표는 있으나 12b에서 빠진 구·월"), ("dropped_12c_lag", "12c L=1에서 더 빠진 구·월")):  # fmt: skip
+        b.add("자료", "보완", A, f"02b {name}", "select", s02b, f"json:totals/{key}")
+
+
 def build(roots: dict[str, Path]) -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder(roots)
-    for part in (rq1, rq2, rq3, kpi):
+    for part in (rq1, rq2, rq3, kpi, supplement10):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (roots["m"] / p).exists()]

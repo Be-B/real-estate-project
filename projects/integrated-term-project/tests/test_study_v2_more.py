@@ -423,3 +423,15 @@ def test_label_score_combines_files_and_writes_to_out(tmp_path):
     assert {k: v["n"] for k, v in strata.items()} == {"낙관": 5, "중립": 4, "비관": 3}
     assert result["inter_annotator"]["disagreements"] == 4
     assert result["adjudication"]["covered"] == 8
+
+
+def test_simple_random_sample_excludes_and_is_deterministic():
+    titles = _scored_titles(200)
+    exclude = titles.title_id.iloc[:50]
+    a = more.simple_random_sample(titles, exclude, 30, seed=47)
+    assert a.equals(more.simple_random_sample(titles, exclude, 30, seed=47))
+    assert not set(a.title_id) & set(exclude) and a.title_id.is_unique
+    assert a.id.tolist() == [f"R{i:03d}" for i in range(1, 31)]
+    assert not a.equals(more.simple_random_sample(titles, exclude, 30, seed=48))
+    with pytest.raises(ValueError):
+        more.simple_random_sample(titles, exclude, 151, seed=47)

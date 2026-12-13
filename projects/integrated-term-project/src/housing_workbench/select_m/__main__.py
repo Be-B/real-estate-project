@@ -1,4 +1,7 @@
-"""실행: uv run --extra analysis python -m housing_workbench.select_m
+"""실행: uv run --extra analysis python -m housing_workbench.select_m [--m-dir <projects/mskim-ongoing>]
+
+--m-dir 는 방향·사건연구 분석 폴더입니다. 팀 저장소의 projects/integrated-term-project/ 안에서 실행하면
+이웃 폴더 projects/mskim-ongoing 을 기본값으로 씁니다.
 
 1) 입력 만들기: data/processed/select-m-v1/poc/ (git 제외, 거래 단위 자료가 있어 비공개)
 2) 14_gu24.py 바이트 그대로 복사 후 구 뉴스가 필요 없는 부분 실행
@@ -7,9 +10,11 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import time
+from pathlib import Path
 
 import pandas as pd
 
@@ -23,47 +28,47 @@ NATURE = "사후·탐색적(보충 9 추가 2). 그 분석의 스크립트와 �
 
 OTHER_SCRIPTS = [
     {
-        "script": "poc/src/16_matched_prices.py",
+        "script": "projects/mskim-ongoing/poc/src/16_matched_prices.py",
         "writes": "out/gu24/matched_*.csv, matched_comparison.png",
         "run": False,
         "missing": "out/gu24/panel.parquet 의 TONE·TOPICS 열(구 뉴스 out/seoul_news/district_monthly.csv, 기사 원문 필요). "
         "정형·논조·논조+토픽 비교가 한 함수 안에 있어 뉴스 없는 부분만 떼려면 코드를 고쳐야 합니다.",
     },
     {
-        "script": "poc/src/17_annual_backtest.py",
+        "script": "projects/mskim-ongoing/poc/src/17_annual_backtest.py",
         "writes": "out/gu24/annual_*.csv",
         "run": False,
         "missing": "구 뉴스 TONE 열(같은 이유). 모든 모델이 정형·논조 짝으로 돌아갑니다.",
     },
     {
-        "script": "poc/src/18_news_horizons.py",
+        "script": "projects/mskim-ongoing/poc/src/18_news_horizons.py",
         "writes": "out/horizons/*",
         "run": False,
         "missing": "구 뉴스 TONE 열(get_predictions·matched_observations의 '뉴스' 모델). "
         "16_matched_prices.paired_targets 도 같은 실행 안에서 부릅니다.",
     },
     {
-        "script": "poc/src/25_review_price_definition.py, 30_news_story_figure.py",
+        "script": "projects/mskim-ongoing/poc/src/25_review_price_definition.py, 30_news_story_figure.py",
         "writes": "out/horizons/*",
         "run": False,
         "missing": "18번 출력(out/horizons/predictions.csv, matched_predictions.csv, simultaneous.csv, scores.csv)",
     },
     {
-        "script": "poc/src/33_direction_classification.py",
+        "script": "projects/mskim-ongoing/poc/src/33_direction_classification.py",
         "writes": "out/direction/*",
         "run": False,
         "missing": "data/datasets/news_price/district_month.parquet(19번이 기사 원문·12번 기사 라벨로 만듦), "
         "data/proc/policy_monthly.csv(정책 보도자료 원문, 09번), data/datasets/youtube_news_price/videos.parquet(유튜브 원문)",
     },
     {
-        "script": "poc/src/34_direction_figures.py, 35_direction_diagrams.py, 36_direction_paper_checks.py, "
+        "script": "projects/mskim-ongoing/poc/src/34_direction_figures.py, 35_direction_diagrams.py, 36_direction_paper_checks.py, "
         "37_compare_price_labels.py, 42_explain_direction_models.py",
         "writes": "out/direction/*",
         "run": False,
         "missing": "33번 출력(out/direction/panel.parquet, predictions.parquet, models/*.joblib) 또는 18번 출력",
     },
     {
-        "script": "poc/src/06_analysis.py",
+        "script": "projects/mskim-ongoing/poc/src/06_analysis.py",
         "writes": "out/results.txt",
         "run": False,
         "missing": "data/proc 의 법정동 패널 텍스트 특성(05·09·11번, 기사 원문·정책 원문·LLM 라벨)",
@@ -86,7 +91,7 @@ CAVEATS = [
 ]
 
 
-def _build_inputs(work) -> dict:
+def _build_inputs(work: Path, m_dir: Path) -> dict:
     proc = work / "data/proc"
     news = work / "out/seoul_news"
     proc.mkdir(parents=True, exist_ok=True)
@@ -106,7 +111,7 @@ def _build_inputs(work) -> dict:
     jeonse.to_csv(proc / "jeonse_gu_month.csv", index=False)
     rate = adapters.base_rate_monthly(json.loads(adapters.RATES_PATH.read_text(encoding="utf-8")))
     rate.to_csv(proc / "base_rate_monthly.csv", index=False)
-    city = adapters.city_news_monthly(pd.read_csv(adapters.RULE_MONTHLY))
+    city = adapters.city_news_monthly(pd.read_csv(adapters.rule_monthly_path(m_dir)))
     city.to_csv(news / "monthly.csv", index=False)
     adapters.district_placeholder(city.ym.tolist()).to_csv(
         news / "district_monthly.csv", index=False
@@ -148,14 +153,14 @@ def _build_inputs(work) -> dict:
             "그 달들은 뉴스 결합(2014-01~)에서 빠집니다.",
         },
         "out/seoul_news/monthly.csv": {
-            "source": "(a) 그 분석의 커밋된 결과 poc/out/lag2007/rule_monthly.csv (sha256 "
-            + adapters.sha256(adapters.RULE_MONTHLY)
+            "source": "(a) 그 분석의 커밋된 결과 projects/mskim-ongoing/poc/out/lag2007/rule_monthly.csv (sha256 "
+            + adapters.sha256(adapters.rule_monthly_path(m_dir))
             + ")",
             "rule": "2014-01~2026-11만(12_seoul_news.py:77-78). tone_index 그대로, tone_coverage = (상승+하락+보합)/n (12_seoul_news.py:145-146)",
             "rows": len(city),
             "months": [city.ym.min(), city.ym.max()],
             "substitution": "원래 파일은 12_seoul_news.py 출력. 72_news_corpus_2007.py가 2014년 이후 tone_index가 원래 monthly.csv와 "
-            "최대 절대차 0으로 같음을 확인했고(out/lag2007/corpus_checks.csv), 2014년 이후 기사 45,548건의 후보·방향 라벨도 같다고 확인했으므로 "
+            "최대 절대차 0으로 같음을 확인했고(projects/mskim-ongoing/poc/out/lag2007/corpus_checks.csv), 2014년 이후 기사 45,548건의 후보·방향 라벨도 같다고 확인했으므로 "
             "n·상승·하락·보합과 tone_coverage도 같은 값입니다(tone_coverage 자체를 대조한 기록은 없음).",
         },
         "out/seoul_news/district_monthly.csv": {
@@ -187,15 +192,28 @@ def _headline(directory) -> dict:
     }
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        prog="python -m housing_workbench.select_m", description=__doc__
+    )
+    parser.add_argument("--m-dir", type=Path, default=adapters.DEFAULT_M_DIR,
+                        help="방향·사건연구 분석 폴더(팀 저장소 projects/mskim-ongoing, 읽기만 함)")  # fmt: skip
+    args = parser.parse_args(argv)
+    if args.m_dir is None:
+        parser.error(
+            "방향·사건연구 분석 폴더를 찾지 못했습니다. --m-dir <팀 저장소>/projects/mskim-ongoing 을 주세요."
+        )
+    m_dir = args.m_dir
+    if not adapters.script_path(m_dir).exists():
+        parser.error(f"{adapters.script_path(m_dir)} 가 없습니다. --m-dir 를 확인하세요.")
     target = OUT / "14_gu24"
     if (target / "result.json").exists():
         raise SystemExit(f"이미 결과가 있습니다: {target}. 덮어쓰지 않습니다.")
     started = time.time()
     if WORK.exists():
         shutil.rmtree(WORK)
-    inputs = _build_inputs(WORK)
-    script = adapters.ANALYSIS_DIR / "src/14_gu24.py"
+    inputs = _build_inputs(WORK, m_dir)
+    script = adapters.script_path(m_dir)
     copy = adapters.copy_script(script, WORK)
     module = gu24.load_module(copy)
     run = gu24.run_partial(module)
@@ -210,7 +228,7 @@ def main() -> None:
         "script": "projects/mskim-ongoing/poc/src/14_gu24.py",
         "script_sha256": adapters.sha256(script),
         "script_copy_sha256": adapters.sha256(copy),
-        "script_source": "원격 브랜치 mskim-ongoing(34a5bdf)의 같은 파일과 해시가 같습니다.",
+        "script_source": "팀 저장소 projects/mskim-ongoing/poc/src/14_gu24.py (위 해시는 그 파일의 해시)",
         "how_run": "복사본을 importlib로 모듈 '14_gu24'로 불러옴(ROOT=복사본 위치, 경로 상수 패치 없음). main()은 부르지 않고, "
         "housing_workbench/select_m/gu24.py:run_partial 이 main()(14_gu24.py:282-372)의 문장을 같은 순서로 따라가며 "
         "특성 묶음을 '정형'(BASE) 하나로 줄여 실행. 모듈 함수 panel·crossvalidate·clustering·design·metrics·inference·decisions는 그대로 호출.",

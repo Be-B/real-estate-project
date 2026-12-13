@@ -1,6 +1,6 @@
 """입력 어댑터: 이 저장소의 원자료(공공 자료)와 그 분석의 커밋된 결과를 `14_gu24.py`가 읽는 형식으로 바꿉니다.
 
-형식만 바꿉니다. 규칙은 그 분석의 전처리 스크립트를 따릅니다(괄호 안은 그 폴더의 파일:줄).
+형식만 바꿉니다. 규칙은 그 분석의 전처리 스크립트를 따릅니다(괄호 안은 `projects/mskim-ongoing/poc/src/`의 파일:줄).
 - 매매 `data/proc/trades_clean.parquet` (04_build_panel.py:14-39): 해제·직거래 제외, 지번·면적·층·계약일·금액
   중복 제거(해제 아닌 행만), 금액·면적 결측 제외, 계약월 2026-09까지, ppm2 = 거래금액(만원)/전용면적(㎡),
   age = 계약연도 − 건축연도, 면적 제한 없음.
@@ -8,7 +8,7 @@
   ㎡당 보증금 중위값과 건수, 2013Q1~2026Q3 계약.
 - 금리 `data/proc/base_rate_monthly.csv` (02_collect_rate.py:10-16): 월말 기준금리(연%).
 - 서울 뉴스 월 지수 `out/seoul_news/monthly.csv` (12_seoul_news.py:138-148,195-199): 그 분석이 커밋한
-  `out/lag2007/rule_monthly.csv`에서 2014-01 이후만. 같은 규칙의 지수이고, 2014년 이후 값이 원래 monthly.csv와
+  `projects/mskim-ongoing/poc/out/lag2007/rule_monthly.csv`에서 2014-01 이후만. 같은 규칙의 지수이고, 2014년 이후 값이 원래 monthly.csv와
   같다는 점은 그 분석의 `out/lag2007/corpus_checks.csv`(rule_tone_index_2014plus_vs_seoul_news_monthly)가 확인했습니다.
 - 구 뉴스 `out/seoul_news/district_monthly.csv`: 만들 수 없습니다(기사 원문 필요). `14_gu24.panel()`의 결합을 위해
   값이 모두 비어 있는 자리 표시 파일만 둡니다. 이 값을 쓰는 결과는 내지 않습니다.
@@ -28,12 +28,13 @@ from housing_workbench.districts import DISTRICTS
 from housing_workbench.history import _validate_snapshot
 from housing_workbench.panel import read_snapshots
 from housing_workbench.proposal_run import config as frozen
+from housing_workbench.select.common import sibling_project
 
 ROOT = frozen.ROOT
-ANALYSIS_DIR = ROOT / ".worktrees/final-submission/projects/mskim-ongoing/poc"
+# 방향·사건연구 분석 폴더(projects/mskim-ongoing). 팀 저장소 안이면 이웃 폴더를 찾고, 아니면 None(--m-dir 필요).
+DEFAULT_M_DIR = sibling_project("mskim-ongoing")
 HISTORY_DIR = ROOT / "data/raw/seoul-history-201101-202610"
 RATES_PATH = ROOT / "data/raw/ecos-base-rate/201101-202610-20261127T233458318896Z.json"
-RULE_MONTHLY = ANALYSIS_DIR / "out/lag2007/rule_monthly.csv"
 
 LAST_FULL = "2026-09"  # 04_build_panel.py:6
 JEONSE_START, JEONSE_END = "2013-01", "2026-09"  # 13_collect_jeonse.py:18 (2013Q1~2026Q3)
@@ -51,6 +52,14 @@ PLACEHOLDER_COLUMNS = [
     "topic_2_feature",
     "topic_3_feature",
 ]
+
+
+def script_path(m_dir: Path) -> Path:
+    return m_dir / "poc/src/14_gu24.py"
+
+
+def rule_monthly_path(m_dir: Path) -> Path:
+    return m_dir / "poc/out/lag2007/rule_monthly.csv"
 
 
 def _num(series: pd.Series) -> pd.Series:

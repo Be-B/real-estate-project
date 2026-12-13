@@ -20,6 +20,17 @@ ANALYSES = {
 NATURE = "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다."
 
 
+def sibling_project(name: str, start: Path | None = None) -> Path | None:
+    """Team-repo layout: this package sits in ``projects/integrated-term-project/``, the other analyses
+    in ``projects/<name>``. Walk up from this file to the first directory holding ``projects/<name>``;
+    ``None`` when there is none (pass the folder explicitly then)."""
+    for parent in Path(start or __file__).resolve().parents:
+        candidate = parent / "projects" / name
+        if candidate.is_dir():
+            return candidate
+    return None
+
+
 def refuse_existing(out: Path, slug: str) -> None:
     if (out / slug / "result.json").exists():
         raise SystemExit(f"이미 결과가 있습니다: {out / slug}. 덮어쓰지 않습니다.")

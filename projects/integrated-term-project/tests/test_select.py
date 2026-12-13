@@ -10,7 +10,7 @@ import pytest
 
 from housing_workbench.districts import DISTRICTS
 from housing_workbench.select import b_own, clusters, rules_lagged, selected
-from housing_workbench.select.common import ROOT
+from housing_workbench.select.common import ROOT, sibling_project
 
 GUS = sorted(DISTRICTS)
 
@@ -191,8 +191,9 @@ def _same(a, b) -> bool:
     return str(a) == str(b)
 
 
-B_DIR = ROOT / ".worktrees/final-submission/projects/apt-price-direction"
-M_DIR = ROOT / ".worktrees/final-submission/projects/mskim-ongoing"
+# Team repo: projects/apt-price-direction and projects/mskim-ongoing next to this project (else skipped).
+B_DIR = sibling_project("apt-price-direction")
+M_DIR = sibling_project("mskim-ongoing")
 OUT = ROOT / "artifacts/select-v1"
 
 
@@ -200,8 +201,8 @@ def _roots():
     return {"repo": ROOT, "b": B_DIR, "m": M_DIR, "select": OUT}
 
 
-@pytest.mark.skipif(not (ROOT / "artifacts/proposal-run-v1").exists() or not M_DIR.exists(),
-                    reason="source result files are not in this checkout")  # fmt: skip
+@pytest.mark.skipif(not (ROOT / "artifacts/proposal-run-v1").exists() or B_DIR is None or M_DIR is None,
+                    reason="source result files or sibling projects/ folders are not in this checkout")  # fmt: skip
 def test_every_selected_value_equals_its_source():
     result, table, text = selected.build(_roots())
     assert len(table) > 100 and text.startswith("# 질문별 선정 결과")

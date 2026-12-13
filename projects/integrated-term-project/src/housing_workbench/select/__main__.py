@@ -18,10 +18,6 @@ from housing_workbench.select import b_own, clusters, rules_lagged, selected
 from housing_workbench.select.common import PUBLISHED, ROOT, refuse_existing, write_step
 
 STEPS = ("12c_rules_lagged", "b_own_data", "cluster_match", "selected")
-B_NUMBERS = Path(
-    "/private/tmp/claude-501/-Users-mklee-----2026-2-----------term-project/"
-    "681d8c7b-ba8b-4438-a4e2-f29d0381bf8d/scratchpad/final/b_rerun/_numbers.json"
-)
 
 
 def frozen_context(with_features: bool) -> dict:
@@ -88,8 +84,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--m-dir", type=Path, required=True, help="방향·사건연구 분석 폴더(읽기만 함)"
     )
-    parser.add_argument("--b-numbers", type=Path, default=B_NUMBERS,
-                        help="02 노트북 실행본의 _numbers.json(있으면 H2 행 단위 값 대조에만 씀)")  # fmt: skip
+    parser.add_argument("--b-numbers", type=Path, default=None,
+                        help="02 노트북 실행본의 _numbers.json(선택. 주면 H2 행 단위 값 대조에만 쓰고, 없으면 대조를 건너뜀)")  # fmt: skip
     args = parser.parse_args(argv)
     if args.out.resolve() == PUBLISHED.resolve():
         parser.error("발표된 proposal-run-v1 폴더에는 쓰지 않습니다.")

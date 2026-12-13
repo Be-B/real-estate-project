@@ -1,0 +1,4 @@
+rate_regime,district_months,no_target,price_now_missing,price_later_missing,in_12b,dropped_12b_other,in_12c_L1,dropped_12c_lag
+동결기,1400,22,1,21,1378,0,1353,25
+인상기,875,67,67,1,808,0,774,34
+인하기,975,46,0,46,929,0,928,1

@@ -32,6 +32,7 @@ OUT = REPO / "results"
 # where the source files are, from the repository root
 PR = "results/source/integrated-term-project/proposal-run-v1"  # proposal-run steps (aggregate copies)
 SEL = "results/source/integrated-term-project/select-v1"  # supplement 9 corrections (aggregate copies)
+SEL2 = "results/source/integrated-term-project/select-v2"  # plan supplement 10 (aggregate copies)
 SELM = "results/source/integrated-term-project/select-m-v1"  # 14_gu24.py run (aggregate copies)
 NSI = "results/source/integrated-term-project/nsi-validation-v1"  # part 2 validation (aggregate copies)
 NB02 = "results/notebook02_executed"
@@ -611,6 +612,83 @@ def documented(b: Builder) -> None:
                   f"csv:{sel}|항상상승_pct", text=f"csv:{sel}|직전추세부호_pct", note="estimate = 항상 상승, value_text = 직전 추세 부호")  # fmt: skip
 
 
+def supplement10(b: Builder) -> None:
+    """Plan supplement 10 (post hoc, exploratory): 12d updating threshold, 12e equity view (e = 0.3),
+    10f 24-month model-error diagnosis, 02b dropped rows."""
+    r = "고친 계산(보충 10)"
+    src = f"{SEL2}/12d_rule_updating_threshold/rules_updating.csv"
+    for scope in ("all_2014-01_2024-10", "holdout_2022-01_2024-10"):
+        for cost in ("C1", "S1", "S2"):
+            for rule, name in (("R2_updating_threshold", "통념(임계 갱신)"), ("R2_fixed_threshold", "통념(임계 고정)")):
+                sel = f"scope={scope};cost={cost};rule={rule}"
+                b.add("KPI", r, A, f"12d {scope}, {cost}: {name} − 항상 매수(%p)", src, f"csv:{sel}|diff_vs_always_buy_pp",
+                      f"csv:{sel}|ci_lo", f"csv:{sel}|ci_hi", f"csv:{sel}|nonoverlap_blocks", text=f"csv:{sel}|reading",
+                      note="n은 겹치지 않는 24개월 블록 수")  # fmt: skip
+    for scope in ("all_2014-01_2024-10", "holdout_2022-01_2024-10"):
+        for rule, name in (("R0_always_buy", "항상 매수"), ("R2_updating_threshold", "통념(임계 갱신)"), ("R2_fixed_threshold", "통념(임계 고정)")):
+            sel = f"scope={scope};cost=C1;rule={rule}"
+            b.add("KPI", r, A, f"12d {scope}, C1, {name}: 평균 순이득(%p)", src, f"csv:{sel}|mean_net_gain_pp", n=f"csv:{sel}|rows")
+            b.add("KPI", r, A, f"12d {scope}, C1, {name}: 매수 비율(전체 / 2022~2024년)", src, f"csv:{sel}|buy_share",
+                  text=f"csv:{sel}|buy_share_2022_2024", note="value_text는 2022~2024년 매수월의 매수 비율")  # fmt: skip
+            b.add("KPI", r, A, f"12d {scope}, C1, {name}: 매수 중 손해 비율", src, f"csv:{sel}|loss_share_among_buys")
+    s = f"{SEL2}/12d_rule_updating_threshold/result.json"
+    b.add("KPI", r, A, "12d 고정 임계(학습 기간 전세가율 중앙값)", s, "json:fixed_threshold")
+    b.add("KPI", r, A, "12d 갱신 임계의 2022~2024년 평균", s, "json:updating_threshold_summary/mean_2022_2024")
+    b.add("KPI", r, A, "12d 갱신 임계의 창 길이(개월)", s, "json:updating_threshold_summary/min_window_months",
+          text="json:jeonse_ratio_check/identical", note="value_text: 2014-01 이후 전세가율이 동결 패널과 같은지")  # fmt: skip
+    src = f"{SEL2}/12e_equity_view/equity_view.csv"
+    rules = (("R0_always_buy", "항상 매수"), ("R1_always_wait", "항상 대기"), ("R2_fixed_threshold", "통념(임계 고정)"),
+             ("R2_updating_threshold", "통념(임계 갱신)"), ("R4_warning", "경고 규칙"))  # fmt: skip
+    for scope in ("all_2014-01_2024-10", "holdout_2022-01_2024-10"):
+        for rule, name in rules:
+            sel = f"scope={scope};equity_share=0.3;rule={rule}"
+            label = f"12e 자기자본 30%, {scope}, {name}"
+            b.add("KPI", r, A, f"{label}: 평균 자기자본 수익률(%)", src, f"csv:{sel}|mean_equity_return_pct", n=f"csv:{sel}|rows",
+                  text=f"csv:{sel}|buy_share", note="value_text는 매수 비율")  # fmt: skip
+            if rule != "R1_always_wait":
+                b.add("KPI", r, A, f"{label}: 매수 중 손해 확률", src, f"csv:{sel}|loss_probability_among_buys",
+                      text=f"csv:{sel}|loss_probability_all", note="value_text는 전체 구·월 중 손해 확률")  # fmt: skip
+                b.add("KPI", r, A, f"{label}: 매수분 하위 10% 순이득(%p)", src, f"csv:{sel}|p10_net_gain_pp_among_buys",
+                      text=f"csv:{sel}|p10_equity_return_pct_among_buys", note="value_text는 같은 값을 자기자본 대비 %로")  # fmt: skip
+                b.add("KPI", r, A, f"{label}: 전체 구·월 하위 10% 순이득(%p)", src, f"csv:{sel}|p10_net_gain_pp_all",
+                      text=f"csv:{sel}|p10_equity_return_pct_all", note="value_text는 같은 값을 자기자본 대비 %로")  # fmt: skip
+            if rule != "R0_always_buy":
+                b.add("KPI", r, A, f"{label}: − 항상 매수, 자기자본 수익률(%p)", src, f"csv:{sel}|diff_vs_always_buy_equity_pct",
+                      f"csv:{sel}|ci_lo", f"csv:{sel}|ci_hi", text=f"csv:{sel}|status")  # fmt: skip
+    q, r2 = "RQ2", "참고(24개월 오차 진단)"
+    src = f"{SEL2}/10f_model_error_diagnosis/fixed_split_by_year.csv"
+    for year in (2022, 2023, 2024):
+        sel = f"model=XGBoost;feature_group=B1;origin_year={year}"
+        b.add(q, r2, A, f"10f 고정 분할 XGBoost +뉴스, {year}년 원점: 평균 예측(%)", src, f"csv:{sel}|mean_prediction_pp", n=f"csv:{sel}|rows")
+        b.add(q, r2, A, f"10f 고정 분할 XGBoost +뉴스, {year}년 원점: 평균 실제(%)", src, f"csv:{sel}|mean_actual_pp")
+        b.add(q, r2, A, f"10f 고정 분할 XGBoost +뉴스, {year}년 원점: 평균 오차(예측 − 실제, %p)", src, f"csv:{sel}|mean_error_pp")
+    src = f"{SEL2}/10f_model_error_diagnosis/expanding_by_year_10e.csv"
+    for model, group in (("과거 평균", "baseline"), ("XGBoost", "B1")):
+        for year in (2022, 2023, 2024):
+            sel = f"origin_year={year};model={model};feature_group={group}"
+            b.add(q, r2, A, f"10f 매월 재학습(10e) {model} {group}, {year}년 원점: 평균 오차(%p)", src, f"csv:{sel}|mean_error_pp",
+                  n=f"csv:{sel}|rows")  # fmt: skip
+    src = f"{SEL2}/10f_model_error_diagnosis/target_distribution.csv"
+    for origins, label in (("train_origins", "학습 원점 2014-01~2019-11"), ("test_origins", "시험 원점 2022-01~2024-10"), ("test_2022", "2022년 원점")):
+        sel = f"origins={origins}"
+        b.add(q, r2, A, f"10f 24개월 실제 변동률 분포, {label}: 중앙값(%)", src, f"csv:{sel}|median_pp", f"csv:{sel}|q25_pp", f"csv:{sel}|q75_pp",
+              f"csv:{sel}|rows", note="lo·hi는 1·3사분위")  # fmt: skip
+        b.add(q, r2, A, f"10f 24개월 실제 변동률 분포, {label}: 음수 비율", src, f"csv:{sel}|share_negative")
+    q, r3 = "자료", "자료(보충 10 02b)"
+    s = f"{SEL2}/02b_dropped_rows/result.json"
+    for key, label in (("district_months", "25개 구 × 2014-01~2024-10 구·월"), ("no_target", "24개월 목표가 없는 구·월"),
+                       ("price_now_missing", "그중 기준월 가격 없음"), ("price_later_missing", "그중 24개월 뒤 가격 없음"),
+                       ("in_12b", "규칙 비교(12b) 표본"), ("in_12c_L1", "신호를 한 달 앞당긴 규칙 비교(12c L=1) 표본")):  # fmt: skip
+        b.add(q, r3, A, label, s, f"json:totals/{key}")
+    src = f"{SEL2}/02b_dropped_rows/dropped_by_rate_regime.csv"
+    for regime in ("동결기", "인상기", "인하기"):
+        b.add(q, r3, A, f"목표가 없는 구·월, 금리 {regime}", src, f"csv:rate_regime={regime}|no_target", n=f"csv:rate_regime={regime}|district_months")
+    src = f"{SEL2}/02b_dropped_rows/dropped_by_year.csv"
+    for year in (2020, 2022):
+        b.add(q, r3, A, f"목표가 없는 구·월, {year}년 기준월", src, f"csv:year={year}|no_target", n=f"csv:year={year}|district_months",
+              text=f"csv:year={year}|price_now_missing", note="value_text는 그중 기준월 가격이 없는 수")  # fmt: skip
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -621,7 +699,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

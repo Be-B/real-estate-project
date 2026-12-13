@@ -1,3 +1,5 @@
+> **이 폴더는 교차 점검입니다.** 기획안 재현 분석의 원자료 하나 위에서 세 분석의 방법을 다시 구현해 본 결과(2026-12-12, `artifacts/integrated-v2/`의 집계 사본)이며, 이 저장소의 대표 숫자의 출처가 아닙니다. 질문별 대표·보완 숫자는 각 분석이 자기 자료로 낸 결과에서 골랐고 [`results/selected.csv`](../selected.csv)에 있습니다. `compare.md`의 "final/b_rerun/…" 경로는 지금 [`results/notebook02_executed/`](../notebook02_executed/README.md)입니다.
+
 # 통합 실행 결과 (integrated-v2)
 
 기획안 재현 분석의 원자료 위에서 기획안 재현 실행(00~12단계와 추가 분석)을 그대로 다시 돌리고, 매수 손해 패턴 분석과 방향·사건연구 분석의 핵심 방법을 같은 자료로 다시 구현해 나란히 봅니다. 방법은 계산 전에 `docs/proposal-run-plan.md`의 보충 8에 고정했습니다. 모두 사후·탐색적 분석이며 확증 결과가 아닙니다.

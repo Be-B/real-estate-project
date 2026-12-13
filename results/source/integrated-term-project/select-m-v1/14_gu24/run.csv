@@ -1,0 +1,2 @@
+selected,train_start,train_end,n_train,test_start,test_end,n_test,stable,covered80,q10,q90
+선형회귀,2014-01,2019-10,1750,2022-01,2024-09,823,False,0.3292831105710814,-14.743326621775262,36.80945031114288

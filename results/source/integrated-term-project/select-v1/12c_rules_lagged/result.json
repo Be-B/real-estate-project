@@ -1,0 +1,1369 @@
+{
+ "step": "12c_rules_lagged",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "signals": "R2: 전세가율[t−L] ≥ 12b 임계(학습 기간 중앙값). R4: (a) 전세가율[t−L] < 그 앞 36개월 평균(6개월 이상), (b) 기준금리[t] > 기준금리[t−6], (c) 가격[t−L]/가격[t−L−6] − 1 > 10%; 2개 이상이면 대기",
+  "lags": "L = 1 주 분석, L = 2 민감도, L = 0은 12b 재현 확인",
+  "same_as_12b": "결과 변수, 비용(C1 주, S1·S2), 표본 범위, 월 평균 24개월 이동 블록 부트스트랩 2000회, seed 42",
+  "reading": "항상 매수와의 차이 구간이 0을 포함하는지",
+  "dropped_rows": "t−L의 전세가율이 없는 행(패널 첫 L개월 등)은 뺌. t−L 이전 가격이 없으면 경고 (a)·(c)는 꺼짐(12b와 같은 규칙)",
+  "warning_min_count": 2,
+  "rules": [
+   "R0",
+   "R1",
+   "R2",
+   "R3",
+   "R4"
+  ]
+ },
+ "conventional_threshold": 0.738198958798698,
+ "reproduction_check_L0": {
+  "values_compared": 247,
+  "mismatches": [],
+  "max_abs_difference": 0,
+  "tolerance": 0.0005,
+  "passed": true
+ },
+ "rows_by_lag": [
+  {
+   "lag": 0,
+   "scope": "holdout_2022-01_2024-10",
+   "rows_12b": 748,
+   "rows_used": 748,
+   "rows_dropped_by_lag": 0,
+   "first_month": "2022-01",
+   "last_month": "2024-10"
+  },
+  {
+   "lag": 0,
+   "scope": "all_2014-01_2024-10",
+   "rows_12b": 3115,
+   "rows_used": 3115,
+   "rows_dropped_by_lag": 0,
+   "first_month": "2014-01",
+   "last_month": "2024-10"
+  },
+  {
+   "lag": 1,
+   "scope": "holdout_2022-01_2024-10",
+   "rows_12b": 748,
+   "rows_used": 719,
+   "rows_dropped_by_lag": 29,
+   "first_month": "2022-01",
+   "last_month": "2024-10"
+  },
+  {
+   "lag": 1,
+   "scope": "all_2014-01_2024-10",
+   "rows_12b": 3115,
+   "rows_used": 3055,
+   "rows_dropped_by_lag": 60,
+   "first_month": "2014-02",
+   "last_month": "2024-10"
+  },
+  {
+   "lag": 2,
+   "scope": "holdout_2022-01_2024-10",
+   "rows_12b": 748,
+   "rows_used": 716,
+   "rows_dropped_by_lag": 32,
+   "first_month": "2022-01",
+   "last_month": "2024-10"
+  },
+  {
+   "lag": 2,
+   "scope": "all_2014-01_2024-10",
+   "rows_12b": 3115,
+   "rows_used": 3028,
+   "rows_dropped_by_lag": 87,
+   "first_month": "2014-03",
+   "last_month": "2024-10"
+  }
+ ],
+ "results": {
+  "0": {
+   "holdout_2022-01_2024-10": {
+    "rows": 748,
+    "months": 34,
+    "costs": {
+     "C1": {
+      "actual_buy_share": 0.6029411764705882,
+      "rules": {
+       "R0": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 3.943429094185508,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.39705882352941174,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -3.943429094185508,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 0.3415802986650747,
+        "buy_share": 0.012032085561497326,
+        "loss_share_among_buys": 0.1111111111111111,
+        "vs_always_buy": {
+         "mean_difference_pp": -3.601848795520433,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 3.943429094185508,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.39705882352941174,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 5.906470215534828,
+        "buy_share": 0.5655080213903744,
+        "loss_share_among_buys": 0.2198581560283688,
+        "vs_always_buy": {
+         "mean_difference_pp": 1.9630411213493189,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     },
+     "S1": {
+      "actual_buy_share": 0.5467914438502673,
+      "rules": {
+       "R0": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 1.1507820353619787,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.4532085561497326,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -1.1507820353619787,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 0.31805088690036887,
+        "buy_share": 0.012032085561497326,
+        "loss_share_among_buys": 0.1111111111111111,
+        "vs_always_buy": {
+         "mean_difference_pp": -0.8327311484616099,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 1.1507820353619787,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.4532085561497326,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 4.406470215534828,
+        "buy_share": 0.5655080213903744,
+        "loss_share_among_buys": 0.28368794326241137,
+        "vs_always_buy": {
+         "mean_difference_pp": 3.2556881801728483,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     },
+     "S2": {
+      "actual_buy_share": 0.6229946524064172,
+      "rules": {
+       "R0": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 4.643429094185508,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.3770053475935829,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.643429094185508,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 0.3500027585581229,
+        "buy_share": 0.012032085561497326,
+        "loss_share_among_buys": 0.1111111111111111,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.293426335627386,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 4.643429094185508,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.3770053475935829,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 748,
+        "months": 34,
+        "mean_net_gain_pp": 6.30232583050809,
+        "buy_share": 0.5655080213903744,
+        "loss_share_among_buys": 0.20094562647754138,
+        "vs_always_buy": {
+         "mean_difference_pp": 1.658896736322581,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     }
+    }
+   },
+   "all_2014-01_2024-10": {
+    "rows": 3115,
+    "months": 130,
+    "costs": {
+     "C1": {
+      "actual_buy_share": 0.8044943820224719,
+      "rules": {
+       "R0": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 18.93170841579446,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.19550561797752808,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -18.93170841579446,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -33.083917586071145,
+          -6.457263416771677
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 7.565490972464322,
+        "buy_share": 0.29052969502407705,
+        "loss_share_among_buys": 0.009944751381215469,
+        "vs_always_buy": {
+         "mean_difference_pp": -11.366217443330136,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -23.115093124798335,
+          -1.8845642389642379
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 13.800871298941427,
+        "buy_share": 0.6311396468699839,
+        "loss_share_among_buys": 0.0935910478128179,
+        "vs_always_buy": {
+         "mean_difference_pp": -5.1308371168530345,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -14.554125730208053,
+          1.9335101409108475
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     },
+     "S1": {
+      "actual_buy_share": 0.7778491171749599,
+      "rules": {
+       "R0": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 16.885319972776802,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.22215088282504014,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -16.885319972776802,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -31.308943872722324,
+          -3.952674480745353
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 7.221189206814242,
+        "buy_share": 0.29052969502407705,
+        "loss_share_among_buys": 0.009944751381215469,
+        "vs_always_buy": {
+         "mean_difference_pp": -9.664130765962561,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -21.405407939996795,
+          0.11459230553052675
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 12.661320737143672,
+        "buy_share": 0.6311396468699839,
+        "loss_share_among_buys": 0.11953204476093592,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.223999235633131,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -13.424639431997642,
+          3.150171413639153
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     },
+     "S2": {
+      "actual_buy_share": 0.8131621187800963,
+      "rules": {
+       "R0": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 19.63170841579446,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.1868378812199037,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -19.63170841579446,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -33.78391758607114,
+          -7.157263416771675
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 7.768861758981178,
+        "buy_share": 0.29052969502407705,
+        "loss_share_among_buys": 0.008839779005524863,
+        "vs_always_buy": {
+         "mean_difference_pp": -11.862846656813282,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -23.605589958369286,
+          -2.5308537675083977
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3115,
+        "months": 130,
+        "mean_net_gain_pp": 14.242669051750415,
+        "buy_share": 0.6311396468699839,
+        "loss_share_among_buys": 0.08646998982706001,
+        "vs_always_buy": {
+         "mean_difference_pp": -5.389039364044045,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -14.910067725707778,
+          1.6477601279515037
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "1": {
+   "holdout_2022-01_2024-10": {
+    "rows": 719,
+    "months": 34,
+    "costs": {
+     "C1": {
+      "actual_buy_share": 0.6091794158553546,
+      "rules": {
+       "R0": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 4.133634578319407,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.3908205841446453,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.133634578319407,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 0.06158410856058652,
+        "buy_share": 0.011126564673157162,
+        "loss_share_among_buys": 0.375,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.072050469758821,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 4.133634578319407,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.3908205841446453,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 4.218410203328042,
+        "buy_share": 0.5493741307371349,
+        "loss_share_among_buys": 0.2911392405063291,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.08477562500863577,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     },
+     "S1": {
+      "actual_buy_share": 0.5535465924895688,
+      "rules": {
+       "R0": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 1.3430921582915907,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.44645340751043117,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -1.3430921582915907,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 0.03251595835196341,
+        "buy_share": 0.011126564673157162,
+        "loss_share_among_buys": 0.5,
+        "vs_always_buy": {
+         "mean_difference_pp": -1.310576199939627,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 1.3430921582915907,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.44645340751043117,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 2.7359345426882653,
+        "buy_share": 0.5493741307371349,
+        "loss_share_among_buys": 0.3367088607594937,
+        "vs_always_buy": {
+         "mean_difference_pp": 1.3928423843966746,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     },
+     "S2": {
+      "actual_buy_share": 0.6300417246175244,
+      "rules": {
+       "R0": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 4.833634578319407,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.36995827538247567,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.833634578319407,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 0.06937270383179653,
+        "buy_share": 0.011126564673157162,
+        "loss_share_among_buys": 0.375,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.764261874487611,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 4.833634578319407,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.36995827538247567,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 719,
+        "months": 34,
+        "mean_net_gain_pp": 4.602972094844037,
+        "buy_share": 0.5493741307371349,
+        "loss_share_among_buys": 0.27341772151898736,
+        "vs_always_buy": {
+         "mean_difference_pp": -0.2306624834753699,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     }
+    }
+   },
+   "all_2014-01_2024-10": {
+    "rows": 3055,
+    "months": 129,
+    "costs": {
+     "C1": {
+      "actual_buy_share": 0.8075286415711947,
+      "rules": {
+       "R0": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 19.214776410054345,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.19247135842880525,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -19.214776410054345,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -33.23793820309088,
+          -6.3677491596420515
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 7.357028437726813,
+        "buy_share": 0.29427168576104745,
+        "loss_share_among_buys": 0.01557285873192436,
+        "vs_always_buy": {
+         "mean_difference_pp": -11.85774797232753,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -23.19613545749709,
+          -2.2893163555067653
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 13.227939988578521,
+        "buy_share": 0.6291325695581015,
+        "loss_share_among_buys": 0.11030176899063475,
+        "vs_always_buy": {
+         "mean_difference_pp": -5.986836421475821,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -15.271869305479886,
+          0.43705859377142925
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     },
+     "S1": {
+      "actual_buy_share": 0.7813420621931261,
+      "rules": {
+       "R0": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 17.17104482249297,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.21865793780687398,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -17.17104482249297,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -31.424754074299823,
+          -3.8164895158887284
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 6.999483429543506,
+        "buy_share": 0.29427168576104745,
+        "loss_share_among_buys": 0.020022246941045607,
+        "vs_always_buy": {
+         "mean_difference_pp": -10.171561392949462,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -21.528187963526868,
+          -0.37006693701547716
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 12.086532459936949,
+        "buy_share": 0.6291325695581015,
+        "loss_share_among_buys": 0.12851196670135276,
+        "vs_always_buy": {
+         "mean_difference_pp": -5.0845123625560165,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -14.289034629925487,
+          1.839145317585851
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     },
+     "S2": {
+      "actual_buy_share": 0.8160392798690671,
+      "rules": {
+       "R0": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 19.91477641005434,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.1839607201309329,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -19.91477641005434,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -33.93793820309088,
+          -7.067749159642051
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 7.563018617759545,
+        "buy_share": 0.29427168576104745,
+        "loss_share_among_buys": 0.01557285873192436,
+        "vs_always_buy": {
+         "mean_difference_pp": -12.3517577922948,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -23.698792663104516,
+          -2.8464415989067495
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3055,
+        "months": 129,
+        "mean_net_gain_pp": 13.668332787269193,
+        "buy_share": 0.6291325695581015,
+        "loss_share_among_buys": 0.10457856399583768,
+        "vs_always_buy": {
+         "mean_difference_pp": -6.24644362278515,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -15.63306857807754,
+          0.15243982396649758
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "2": {
+   "holdout_2022-01_2024-10": {
+    "rows": 716,
+    "months": 34,
+    "costs": {
+     "C1": {
+      "actual_buy_share": 0.6061452513966481,
+      "rules": {
+       "R0": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 4.13933419684583,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.39385474860335196,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.13933419684583,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": -0.008301873949392531,
+        "buy_share": 0.0111731843575419,
+        "loss_share_among_buys": 0.5,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.147636070795222,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 4.13933419684583,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.39385474860335196,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 3.8879523809748586,
+        "buy_share": 0.5712290502793296,
+        "loss_share_among_buys": 0.32273838630806845,
+        "vs_always_buy": {
+         "mean_difference_pp": -0.251381815870971,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     },
+     "S1": {
+      "actual_buy_share": 0.5488826815642458,
+      "rules": {
+       "R0": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 1.3509263756167789,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.4511173184357542,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -1.3509263756167789,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": -0.03595550523430873,
+        "buy_share": 0.0111731843575419,
+        "loss_share_among_buys": 0.5,
+        "vs_always_buy": {
+         "mean_difference_pp": -1.3868818808510877,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 1.3509263756167789,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.4511173184357542,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 2.3362764033212273,
+        "buy_share": 0.5712290502793296,
+        "loss_share_among_buys": 0.3740831295843521,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.985350027704448,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     },
+     "S2": {
+      "actual_buy_share": 0.6270949720670391,
+      "rules": {
+       "R0": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 4.839334196845829,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.3729050279329609,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.839334196845829,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R2": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": -0.0004806448991132013,
+        "buy_share": 0.0111731843575419,
+        "loss_share_among_buys": 0.375,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.839814841744943,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R3": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 4.839334196845829,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.3729050279329609,
+        "vs_always_buy": {
+         "mean_difference_pp": 0.0,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       },
+       "R4": {
+        "rows": 716,
+        "months": 34,
+        "mean_net_gain_pp": 4.2878127161703885,
+        "buy_share": 0.5712290502793296,
+        "loss_share_among_buys": 0.2982885085574572,
+        "vs_always_buy": {
+         "mean_difference_pp": -0.5515214806754404,
+         "effective_nonoverlap_blocks": 1,
+         "ci_95": null,
+         "status": "insufficient_blocks"
+        }
+       }
+      }
+     }
+    }
+   },
+   "all_2014-01_2024-10": {
+    "rows": 3028,
+    "months": 128,
+    "costs": {
+     "C1": {
+      "actual_buy_share": 0.8064729194187582,
+      "rules": {
+       "R0": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 19.336282751753238,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.19352708058124174,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -19.336282751753238,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -33.523810700086734,
+          -6.3213861999538015
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 7.5516399954668225,
+        "buy_share": 0.29821664464993397,
+        "loss_share_among_buys": 0.024363233665559248,
+        "vs_always_buy": {
+         "mean_difference_pp": -11.784642756286415,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -22.832687189762378,
+          -2.2543120724785934
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 13.554984543610272,
+        "buy_share": 0.6370541611624835,
+        "loss_share_among_buys": 0.11353032659409021,
+        "vs_always_buy": {
+         "mean_difference_pp": -5.781298208142966,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -14.644394036560424,
+          0.2723887276220551
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     },
+     "S1": {
+      "actual_buy_share": 0.7797225891677675,
+      "rules": {
+       "R0": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 17.286315776852312,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.22027741083223248,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -17.286315776852312,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -31.610871142936094,
+          -3.842387959421017
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 7.185094420830099,
+        "buy_share": 0.29821664464993397,
+        "loss_share_among_buys": 0.026578073089700997,
+        "vs_always_buy": {
+         "mean_difference_pp": -10.101221356022213,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -21.138680198268755,
+          -0.4279180688783907
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 12.393227608339465,
+        "buy_share": 0.6370541611624835,
+        "loss_share_among_buys": 0.1332296526697771,
+        "vs_always_buy": {
+         "mean_difference_pp": -4.893088168512846,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -13.671432748941672,
+          1.6161454095792342
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     },
+     "S2": {
+      "actual_buy_share": 0.8150594451783355,
+      "rules": {
+       "R0": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 20.036282751753237,
+        "buy_share": 1.0,
+        "loss_share_among_buys": 0.18494055482166447,
+        "vs_always_buy": null
+       },
+       "R1": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 0.0,
+        "buy_share": 0.0,
+        "loss_share_among_buys": null,
+        "vs_always_buy": {
+         "mean_difference_pp": -20.036282751753237,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -34.22381070008674,
+          -7.021386199953802
+         ],
+         "status": "computed"
+        }
+       },
+       "R2": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 7.760391646721776,
+        "buy_share": 0.29821664464993397,
+        "loss_share_among_buys": 0.021040974529346623,
+        "vs_always_buy": {
+         "mean_difference_pp": -12.275891105031459,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -23.32911592031555,
+          -2.7545111371420683
+         ],
+         "status": "computed"
+        }
+       },
+       "R3": {
+        "status": "not_available_outside_holdout"
+       },
+       "R4": {
+        "rows": 3028,
+        "months": 128,
+        "mean_net_gain_pp": 14.00092245642401,
+        "buy_share": 0.6370541611624835,
+        "loss_share_among_buys": 0.10627268014515293,
+        "vs_always_buy": {
+         "mean_difference_pp": -6.035360295329227,
+         "effective_nonoverlap_blocks": 5,
+         "ci_95": [
+          -14.954323780127115,
+          -0.04640967743707049
+         ],
+         "status": "computed"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "by_warning_count_C1_L1": {
+  "holdout_2022-01_2024-10": [
+   {
+    "warnings": 0,
+    "rows": 198,
+    "loss_share_C1": 0.22727272727272727,
+    "mean_net_gain_if_bought_pp": 9.821406338512864
+   },
+   {
+    "warnings": 1,
+    "rows": 197,
+    "loss_share_C1": 0.3553299492385787,
+    "mean_net_gain_if_bought_pp": 5.52486538663612
+   },
+   {
+    "warnings": 2,
+    "rows": 263,
+    "loss_share_C1": 0.5019011406844106,
+    "mean_net_gain_if_bought_pp": -0.1175261917704938
+   },
+   {
+    "warnings": 3,
+    "rows": 61,
+    "loss_share_C1": 0.5573770491803278,
+    "mean_net_gain_if_bought_pp": -0.49252927779621536
+   }
+  ],
+  "all_2014-01_2024-10": [
+   {
+    "warnings": 0,
+    "rows": 1059,
+    "loss_share_C1": 0.06421152030217187,
+    "mean_net_gain_if_bought_pp": 18.374481739051873
+   },
+   {
+    "warnings": 1,
+    "rows": 863,
+    "loss_share_C1": 0.16685979142526072,
+    "mean_net_gain_if_bought_pp": 24.279004059619297
+   },
+   {
+    "warnings": 2,
+    "rows": 936,
+    "loss_share_C1": 0.31303418803418803,
+    "mean_net_gain_if_bought_pp": 17.271552505454416
+   },
+   {
+    "warnings": 3,
+    "rows": 197,
+    "loss_share_C1": 0.4213197969543147,
+    "mean_net_gain_if_bought_pp": 10.779756967021829
+   }
+  ]
+ },
+ "reading_changes_vs_12b": [
+  {
+   "lag": 1,
+   "scope": "all_2014-01_2024-10",
+   "cost": "S1",
+   "rule": "R2",
+   "reading_12b": "0 포함",
+   "reading_lagged": "0을 벗어남"
+  },
+  {
+   "lag": 2,
+   "scope": "all_2014-01_2024-10",
+   "cost": "S1",
+   "rule": "R2",
+   "reading_12b": "0 포함",
+   "reading_lagged": "0을 벗어남"
+  },
+  {
+   "lag": 2,
+   "scope": "all_2014-01_2024-10",
+   "cost": "S2",
+   "rule": "R4",
+   "reading_12b": "0 포함",
+   "reading_lagged": "0을 벗어남"
+  }
+ ],
+ "note": "L = 1 값이 인용하는 값이고, 12b 값(L = 0)은 '신호를 같은 달 가격으로 만든 원 계산'입니다. 투자 권유가 아닙니다."
+}

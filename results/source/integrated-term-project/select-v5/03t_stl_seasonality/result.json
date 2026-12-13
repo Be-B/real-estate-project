@@ -1,0 +1,324 @@
+{
+ "step": "03t_stl_seasonality",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "method": "statsmodels STL(period=12, robust=True), 100×log 값",
+ "window": "2014-01~2026-10",
+ "series_definitions": {
+  "KB 서울 매매지수": "KB 월간 아파트 매매가격지수 서울(연구 v2가 구 단위 1·3개월 변동률을 예측하는 지수의 서울 값). 원 지수 값은 저장하지 않음",
+  "25개 구 ㎡당 중위가의 중앙값": "동결 패널(기획안 재현 분석)의 월별 25개 구 ㎡당 중위가의 중앙값",
+  "서울 거래 수": "동결 패널의 월별 25개 구 거래 수 합계(최근 월은 신고 기한 때문에 덜 집계됐을 수 있음)"
+ },
+ "summaries": {
+  "KB 서울 매매지수": {
+   "months": 154,
+   "start": "2014-01",
+   "end": "2026-10",
+   "trend_strength": 0.996243742862205,
+   "seasonal_strength": 0.0,
+   "seasonal_amplitude_pp": 0.7095701711452805,
+   "peak_month": 12,
+   "trough_month": 8,
+   "seasonal_by_calendar_month_pp": [
+    {
+     "calendar_month": 1,
+     "seasonal_pp": 0.10735745789301167
+    },
+    {
+     "calendar_month": 2,
+     "seasonal_pp": 0.029094892535289133
+    },
+    {
+     "calendar_month": 3,
+     "seasonal_pp": 0.324487269131943
+    },
+    {
+     "calendar_month": 4,
+     "seasonal_pp": 0.14413207857582366
+    },
+    {
+     "calendar_month": 5,
+     "seasonal_pp": -0.19553342130776044
+    },
+    {
+     "calendar_month": 6,
+     "seasonal_pp": -0.15627339503385734
+    },
+    {
+     "calendar_month": 7,
+     "seasonal_pp": -0.052718926819520014
+    },
+    {
+     "calendar_month": 8,
+     "seasonal_pp": -0.381656828828628
+    },
+    {
+     "calendar_month": 9,
+     "seasonal_pp": -0.12315123706343055
+    },
+    {
+     "calendar_month": 10,
+     "seasonal_pp": -0.11011985982566488
+    },
+    {
+     "calendar_month": 11,
+     "seasonal_pp": 0.07630067001059106
+    },
+    {
+     "calendar_month": 12,
+     "seasonal_pp": 0.32791334231665253
+    }
+   ],
+   "amplitude_over_median_abs_24m_change": 0.05446986416331532,
+   "changes": [
+    {
+     "horizon_months": 1,
+     "pairs": 153,
+     "mean_abs_change_pp": 0.6385329486630018,
+     "median_abs_change_pp": 0.4985169460495058,
+     "mean_abs_seasonal_change_pp": 0.25422190380584014,
+     "max_abs_seasonal_change_pp": 1.7497480464404949,
+     "seasonal_to_actual_mean_abs": 0.3981343552249654,
+     "variance_share": 0.2786221846235747
+    },
+    {
+     "horizon_months": 3,
+     "pairs": 151,
+     "mean_abs_change_pp": 1.90498515057797,
+     "median_abs_change_pp": 1.5692543733944149,
+     "mean_abs_seasonal_change_pp": 0.40604742911797115,
+     "max_abs_seasonal_change_pp": 1.608589715434963,
+     "seasonal_to_actual_mean_abs": 0.21314991825252647,
+     "variance_share": 0.06960093285698357
+    },
+    {
+     "horizon_months": 24,
+     "pairs": 130,
+     "mean_abs_change_pp": 13.310241745487048,
+     "median_abs_change_pp": 13.026839373378976,
+     "mean_abs_seasonal_change_pp": 0.32522246121715787,
+     "max_abs_seasonal_change_pp": 1.2399874002543885,
+     "seasonal_to_actual_mean_abs": 0.024434001082469247,
+     "variance_share": 0.0016119822568879628
+    }
+   ],
+   "calendar_month_test_1m_change": {
+    "test": "Kruskal–Wallis(달 1~12), 자기상관 무시·보정 없음, 참고용",
+    "h_statistic": 14.161159102335603,
+    "p_value": 0.22420383694806786,
+    "n": 153
+   }
+  },
+  "25개 구 ㎡당 중위가의 중앙값": {
+   "months": 154,
+   "start": "2014-01",
+   "end": "2026-10",
+   "trend_strength": 0.9687895349422665,
+   "seasonal_strength": 0.10550788969060154,
+   "seasonal_amplitude_pp": 11.755026462159265,
+   "peak_month": 8,
+   "trough_month": 3,
+   "seasonal_by_calendar_month_pp": [
+    {
+     "calendar_month": 1,
+     "seasonal_pp": 0.8092006076027958
+    },
+    {
+     "calendar_month": 2,
+     "seasonal_pp": -4.301640229657278
+    },
+    {
+     "calendar_month": 3,
+     "seasonal_pp": -7.212009306382215
+    },
+    {
+     "calendar_month": 4,
+     "seasonal_pp": -0.3678062013041972
+    },
+    {
+     "calendar_month": 5,
+     "seasonal_pp": -1.2161485253463598
+    },
+    {
+     "calendar_month": 6,
+     "seasonal_pp": 3.9316935591287003
+    },
+    {
+     "calendar_month": 7,
+     "seasonal_pp": 2.876246159827016
+    },
+    {
+     "calendar_month": 8,
+     "seasonal_pp": 4.54301715577705
+    },
+    {
+     "calendar_month": 9,
+     "seasonal_pp": 3.4626830168621265
+    },
+    {
+     "calendar_month": 10,
+     "seasonal_pp": 4.429850589077473
+    },
+    {
+     "calendar_month": 11,
+     "seasonal_pp": -4.4875591671790875
+    },
+    {
+     "calendar_month": 12,
+     "seasonal_pp": -1.4519045695912294
+    }
+   ],
+   "amplitude_over_median_abs_24m_change": 0.6616161183965498,
+   "changes": [
+    {
+     "horizon_months": 1,
+     "pairs": 153,
+     "mean_abs_change_pp": 4.9022324928606125,
+     "median_abs_change_pp": 3.223981683452962,
+     "mean_abs_seasonal_change_pp": 4.295016245722543,
+     "max_abs_seasonal_change_pp": 22.329855789246952,
+     "seasonal_to_actual_mean_abs": 0.8761347512541702,
+     "variance_share": 0.7328444826234574
+    },
+    {
+     "horizon_months": 3,
+     "pairs": 151,
+     "mean_abs_change_pp": 7.601059093441037,
+     "median_abs_change_pp": 5.888364812873874,
+     "mean_abs_seasonal_change_pp": 5.257552111625681,
+     "max_abs_seasonal_change_pp": 18.8325768554745,
+     "seasonal_to_actual_mean_abs": 0.6916867829856012,
+     "variance_share": 0.5255489487548864
+    },
+    {
+     "horizon_months": 24,
+     "pairs": 130,
+     "mean_abs_change_pp": 20.278364418944786,
+     "median_abs_change_pp": 17.76714039350793,
+     "mean_abs_seasonal_change_pp": 2.327168604811017,
+     "max_abs_seasonal_change_pp": 9.426465012933782,
+     "seasonal_to_actual_mean_abs": 0.11476115907241964,
+     "variance_share": 0.038487481419088324
+    }
+   ],
+   "calendar_month_test_1m_change": {
+    "test": "Kruskal–Wallis(달 1~12), 자기상관 무시·보정 없음, 참고용",
+    "h_statistic": 18.42856816386228,
+    "p_value": 0.07215437099701368,
+    "n": 153
+   }
+  },
+  "서울 거래 수": {
+   "months": 154,
+   "start": "2014-01",
+   "end": "2026-10",
+   "trend_strength": 0.7461058894671135,
+   "seasonal_strength": 0.27994195689733614,
+   "seasonal_amplitude_pp": 64.16115459010815,
+   "peak_month": 7,
+   "trough_month": 1,
+   "seasonal_by_calendar_month_pp": [
+    {
+     "calendar_month": 1,
+     "seasonal_pp": -31.358683710982877
+    },
+    {
+     "calendar_month": 2,
+     "seasonal_pp": 2.7519715602551447
+    },
+    {
+     "calendar_month": 3,
+     "seasonal_pp": 4.884480888627549
+    },
+    {
+     "calendar_month": 4,
+     "seasonal_pp": -0.029605151158162465
+    },
+    {
+     "calendar_month": 5,
+     "seasonal_pp": 11.92999157384307
+    },
+    {
+     "calendar_month": 6,
+     "seasonal_pp": 25.56497688848138
+    },
+    {
+     "calendar_month": 7,
+     "seasonal_pp": 32.80247087912528
+    },
+    {
+     "calendar_month": 8,
+     "seasonal_pp": 7.004387129672773
+    },
+    {
+     "calendar_month": 9,
+     "seasonal_pp": 4.674502042337297
+    },
+    {
+     "calendar_month": 10,
+     "seasonal_pp": -5.223834420389566
+    },
+    {
+     "calendar_month": 11,
+     "seasonal_pp": -21.87037988431625
+    },
+    {
+     "calendar_month": 12,
+     "seasonal_pp": -27.732428934619847
+    }
+   ],
+   "amplitude_over_median_abs_24m_change": 0.9480183002646699,
+   "changes": [
+    {
+     "horizon_months": 1,
+     "pairs": 153,
+     "mean_abs_change_pp": 29.45460966257151,
+     "median_abs_change_pp": 23.36148511815054,
+     "mean_abs_seasonal_change_pp": 21.58449369557803,
+     "max_abs_seasonal_change_pp": 79.71368398730655,
+     "seasonal_to_actual_mean_abs": 0.7328052872826158,
+     "variance_share": 0.5001618986047527
+    },
+    {
+     "horizon_months": 3,
+     "pairs": 151,
+     "mean_abs_change_pp": 56.6305415209881,
+     "median_abs_change_pp": 53.94909383200161,
+     "mean_abs_seasonal_change_pp": 34.3530314425064,
+     "max_abs_seasonal_change_pp": 90.47066705985212,
+     "seasonal_to_actual_mean_abs": 0.60661668632949,
+     "variance_share": 0.3642599924326951
+    },
+    {
+     "horizon_months": 24,
+     "pairs": 130,
+     "mean_abs_change_pp": 91.25253088129584,
+     "median_abs_change_pp": 67.67923633140362,
+     "mean_abs_seasonal_change_pp": 19.053242172580976,
+     "max_abs_seasonal_change_pp": 78.33014600822841,
+     "seasonal_to_actual_mean_abs": 0.2087968628219861,
+     "variance_share": 0.04263767049058021
+    }
+   ],
+   "calendar_month_test_1m_change": {
+    "test": "Kruskal–Wallis(달 1~12), 자기상관 무시·보정 없음, 참고용",
+    "h_statistic": 19.514525552985607,
+    "p_value": 0.052460131042579655,
+    "n": 153
+   }
+  }
+ },
+ "kb_seasonal_vs_study_v2_mae": {
+  "1": {
+   "f_plus_test_mae_pp": 0.258472,
+   "kb_seoul_mean_abs_seasonal_change_pp": 0.25422190380584014,
+   "ratio": 0.9835568409956984
+  },
+  "3": {
+   "f_plus_test_mae_pp": 1.200999,
+   "kb_seoul_mean_abs_seasonal_change_pp": 0.40604742911797115,
+   "ratio": 0.3380913965107141
+  }
+ },
+ "figure": "stl_seasonal_profile.png",
+ "reading": "24개월 변화는 같은 달끼리 비교하므로 계절 성분이 거의 상쇄됩니다(h=24의 mean|Δs| 참고). 1·3개월은 계절 성분 변화를 실제 변화·모형 MAE와 견줘 읽습니다. 사후·탐색적 서술입니다."
+}

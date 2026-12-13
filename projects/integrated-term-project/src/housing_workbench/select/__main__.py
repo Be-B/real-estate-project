@@ -22,6 +22,7 @@ from housing_workbench.select import (
     dropped,
     from_2011,
     labels,
+    nonllm,
     rules_lagged,
     selected,
     updating,
@@ -47,6 +48,7 @@ STEPS = (
     "10g_skill_scores",
     "13x_measures_vs_humans",
     "13y_weighted_kappa",
+    "13z_nonllm_news",
     "selected",
 )
 COUNCIL = {
@@ -199,6 +201,10 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
         if "13y_weighted_kappa" in steps:
             write_step(out, "13y_weighted_kappa", *labels.run_13y(kit))
         log["13x_13y"] = round(time.perf_counter() - began, 1)
+    if "13z_nonllm_news" in steps:
+        began = time.perf_counter()
+        write_step(out, "13z_nonllm_news", *nonllm.run())
+        log["13z_nonllm_news"] = round(time.perf_counter() - began, 1)
     if "10f_model_error_diagnosis" in steps:
         began = time.perf_counter()
         write_step(out, "10f_model_error_diagnosis", *diagnosis.run(ctx["panel"]))

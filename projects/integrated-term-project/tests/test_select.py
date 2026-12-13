@@ -556,3 +556,33 @@ def test_weighted_kappa_interval_contains_estimate():
     kit = _kit(False)
     r = labels.kappa_with_interval(kit, "predicted_h", "label_1")
     assert r["ci_95"][0] <= r["kappa_population_weighted"] <= r["ci_95"][1] and r["n"] == 90
+
+
+# --------------------------------------------------------------------------- supplement 13
+
+
+def test_nonllm_news_frame_takes_the_index_own_seoul_mean():
+    from housing_workbench.select import nonllm
+
+    index = pd.DataFrame({
+        "gu_code": ["11110", "11140", "11170", "11110", "11140", "11170"],
+        "month": ["2020-01"] * 3 + ["2020-02"] * 3,
+        "news_tone": [0.2, 0.5, 0.5, 0.1, -0.3, 0.4],
+        "news_count": [12, 3, 2, 11, 1, 0],
+        "used_seoul_fallback": ["False", "True", "True", "False", "True", "True"],
+    })  # fmt: skip
+    with pytest.raises(ValueError):
+        nonllm.seoul_from_fallback(index)  # the 2020-02 fallback rows disagree (-0.3 vs 0.4)
+    ok = index.assign(news_tone=[0.2, 0.5, 0.5, 0.1, -0.3, -0.3])
+    seoul = nonllm.seoul_from_fallback(ok)
+    assert seoul.to_dict() == {"2020-01": 0.5, "2020-02": -0.3}
+    news = nonllm.to_news(ok, seoul)
+    assert list(news.columns) == nonllm.NEWS_COLUMNS
+    assert news.used_seoul_fallback.tolist() == [False, True, True, False, True, True]
+    assert news.seoul_tone.tolist() == [0.5, 0.5, 0.5, -0.3, -0.3, -0.3]
+
+
+def test_nonllm_comparisons_are_the_three_planned_ones():
+    from housing_workbench.select import nonllm
+
+    assert nonllm.COMPARISONS == [("Q2", "N", "F", 1), ("R1", "N+", "F+", 1), ("R1", "N+", "F+", 3)]

@@ -711,10 +711,60 @@ def v2_carried(b: Builder) -> None:
              f"extensions/weekly_timing/variants/{variant}/{i}", q_key="bh_q" if "bh_q" in rows[i] else None)  # fmt: skip
 
 
+def supplement13(b: Builder) -> None:
+    """Rows for 보충 13: v2 news comparisons with non-LLM indices, next to the classifier index."""
+    s = "13z_nonllm_news/result.json"
+    path = b.roots["select"] / s
+    if not path.exists():
+        b.add("RQ2", "대표(기획안 규칙)", A, "13z", "select", s)
+        return
+    data = _load(path)
+    labels = {"dictionary": "16단어 사전 지수", "sopmi": "SO-PMI 지수"}
+    for name, label in labels.items():
+        v = f"coverage/{name}"
+        b.add("RQ2", "대표(기획안 규칙)", A, f"13z {label}: 점수가 매겨진 기사 비율", "select", s, f"json:{v}/titles_scored_share",
+              n=f"json:{v}/articles")  # fmt: skip
+        b.add("RQ2", "대표(기획안 규칙)", A, f"13z {label}: 서울 대체 구·월 비율", "select", s,
+              f"json:{v}/district_months_seoul_fallback_share")  # fmt: skip
+        b.add("RQ2", "대표(기획안 규칙)", A, f"13z {label}: 점수 매긴 제목이 없는 달 수", "select", s,
+              f"json:{v}/months_without_scored_title", n=f"json:{v}/months")  # fmt: skip
+    for i, r in enumerate(data["results"]):
+        v = f"results/{i}"
+        b.add("RQ2", "대표(기획안 규칙)", A, f"13z {labels[r['index']]}: {r['check']} {r['b']} − {r['a']} h={r['horizon']} (판정 칸 = BH q, 6개)",
+              "select", s, f"json:{v}/diff_b_minus_a", f"json:{v}/ci_95/0", f"json:{v}/ci_95/1", f"json:{v}/months",
+              text=f"json:{v}/bh_q")  # fmt: skip
+    for i, r in enumerate(data["classifier_reference"]):
+        v = f"classifier_reference/{i}"
+        b.add("RQ2", "참고(기획안 규칙상 쓰지 않았어야 할 측정)", A,
+              f"13z 분류기 지수(LLM 라벨 학습): {r['check']} {r['b']} − {r['a']} h={r['horizon']} (판정 칸 = 원래 v2의 홀름 또는 BH)",
+              "select", s, f"json:{v}/diff_b_minus_a", f"json:{v}/ci_95/0", f"json:{v}/ci_95/1", f"json:{v}/months",
+              text=f"json:{v}/stored_bh_or_holm")  # fmt: skip
+    for i, _ in enumerate(data["status"]):
+        b.add(
+            "RQ2",
+            "대표(기획안 규칙)",
+            A,
+            "13z 계산 불가",
+            "select",
+            s,
+            text=f"json:status/{i}/status",
+        )
+
+
 def build(roots: dict[str, Path]) -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder(roots)
-    for part in (rq1, rq2, rq3, kpi, supplement10, supplement11, supplement12, v2_carried):
+    for part in (
+        rq1,
+        rq2,
+        rq3,
+        kpi,
+        supplement10,
+        supplement11,
+        supplement12,
+        v2_carried,
+        supplement13,
+    ):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (roots["m"] / p).exists()]

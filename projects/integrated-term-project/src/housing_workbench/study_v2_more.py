@@ -90,6 +90,9 @@ EXT_DIR = KIT / "ext100"
 EXT_PER_CLASS = {"낙관": 34, "중립": 33, "비관": 33}
 EXT_SEED = 43
 EXT_FIRST_ID = 201
+# §12.5 추가 4: 같은 모집단에서 이미 라벨한 300건을 뺀 단순 무작위 300건(seed 47), id R001~
+RANDOM_DIR = KIT / "random300"
+RANDOM_N, RANDOM_SEED = 300, 47
 XLSX_COLUMNS = ["id", "날짜", "제목", "라벨_1", "라벨_2", "메모"]
 XLSX_RENAME = {
     "id": "id", "날짜": "month", "제목": "title", "라벨_1": "label_1", "라벨_2": "label_2",
@@ -651,6 +654,19 @@ def extend_sample(frame: pd.DataFrame, exclude_ids, per_class, seed: int, first_
     return sample
 
 
+def simple_random_sample(frame: pd.DataFrame, exclude_ids, n: int, seed: int, prefix: str = "R"):
+    """§12.5 추가 4: 예측과 무관한 단순 무작위 n건(``exclude_ids`` 제외). 같은 난수열로 행 순서도 섞음."""
+    rng = np.random.default_rng(seed)
+    pool = frame.loc[~frame.title_id.isin(set(exclude_ids))].sort_values("title_id")
+    pool = pool.reset_index(drop=True)
+    if len(pool) < n:
+        raise ValueError(f"제목이 {len(pool)}개라 {n}개를 뽑을 수 없습니다.")
+    sample = pool.iloc[np.sort(rng.choice(len(pool), size=n, replace=False))]
+    sample = sample.iloc[rng.permutation(n)].reset_index(drop=True)
+    sample.insert(0, "id", [f"{prefix}{i:03d}" for i in range(1, n + 1)])
+    return sample
+
+
 def write_workbook(sample: pd.DataFrame, path: Path) -> None:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -1066,26 +1082,77 @@ def _stage_label_kit(args) -> None:
     print(f"kit: {len(sample)} titles, population {population}")
 
 
-def _stage_label_kit_ext(args) -> None:
+def _kit_population(files_list: Path) -> pd.DataFrame:
+    """키트 모집단(보류 기간 고유 제목)과 분류기 예측. 기존 추출(seed 42)이 키와 똑같이 나와야 합니다."""
     import joblib
 
     from housing_workbench.direction_classifier import earliest_titles
     from housing_workbench.news_sentiment import load_articles
 
-    if EXT_DIR.exists() and any(EXT_DIR.iterdir()):
-        raise ValueError(f"{EXT_DIR}가 이미 있습니다. 덮어쓰지 않습니다.")
     old_key = pd.read_csv(KEY, dtype={"title_id": str}, encoding="utf-8-sig")
-    files = [Path(p) for p in args.files_list.read_text().split()]
+    files = [Path(p) for p in files_list.read_text().split()]
     titles = earliest_titles(load_articles(files))
     holdout = titles.loc[titles.month.between(*HOLDOUT)].reset_index(drop=True)
     scored = classify_titles(holdout, joblib.load(CLASSIFIER))
-    # 같은 모집단·같은 예측인지: 기존 추출(seed 42)이 키와 똑같이 다시 나와야 합니다.
     again = stratified_sample(scored, PER_CLASS, KIT_SEED)
     same = again[["id", "title_id", "stratum", "stratum_population"]].reset_index(drop=True)
     if not same.equals(old_key[["id", "title_id", "stratum", "stratum_population"]]):
         raise ValueError(
             "기존 키트 추출이 재현되지 않습니다. 같은 기사 묶음(--files-list)인지 확인하세요."
         )
+    return scored
+
+
+def _stage_label_kit_random(args) -> None:
+    if RANDOM_DIR.exists() and any(RANDOM_DIR.iterdir()):
+        raise ValueError(f"{RANDOM_DIR}가 이미 있습니다. 덮어쓰지 않습니다.")
+    labelled = pd.concat(
+        [
+            pd.read_csv(p, dtype=str, encoding="utf-8-sig")
+            for p in (KEY, EXT_DIR / "key_private.csv")
+        ]
+    ).title_id
+    scored = _kit_population(args.files_list)
+    sample = simple_random_sample(scored, labelled, RANDOM_N, RANDOM_SEED)
+    RANDOM_DIR.mkdir(parents=True, exist_ok=True)
+    write_workbook(sample, RANDOM_DIR / "뉴스제목-라벨링-무작위300.xlsx")
+    sample[["id", "month", "title"]].assign(
+        annotator_1="", annotator_2="", adjudicated="", memo=""
+    ).to_csv(RANDOM_DIR / "sheet.csv", index=False, encoding="utf-8-sig")
+    key_columns = ["id", "title_id", "month", "predicted", "p_낙관", "p_중립", "p_비관", "polarity"]
+    sample[key_columns].to_csv(RANDOM_DIR / "key_private.csv", index=False, encoding="utf-8-sig")
+    # 같은 LLM·지시문으로 라벨을 받을 제목 id 목록(llm_tone submit --only-ids)
+    (RANDOM_DIR / "llm_title_ids.txt").write_text("\n".join(sample.title_id) + "\n")
+    files_out = [
+        "뉴스제목-라벨링-무작위300.xlsx",
+        "sheet.csv",
+        "key_private.csv",
+        "llm_title_ids.txt",
+    ]
+    summary = {
+        "created_at": v2._now(),
+        "protocol": f"{PROTOCOL}.5 추가 4",
+        "holdout_months": list(HOLDOUT),
+        "holdout_unique_titles": int(len(scored)),
+        "excluded_already_labelled": int(labelled.nunique()),
+        "sample": RANDOM_N,
+        "design": "단순 무작위(예측과 무관), 행 순서도 같은 seed로 섞음",
+        "seed": RANDOM_SEED,
+        "existing_kit_reproduced": True,
+        "classifier_sha256": _sha(CLASSIFIER),
+        "files": {name: _sha(RANDOM_DIR / name) for name in files_out},
+        "llm_used": False,
+        "labels_filled": False,
+    }
+    v2._write_json(RANDOM_DIR / "kit_summary.json", summary)
+    print(f"random: {len(sample)} titles, predicted {sample.predicted.value_counts().to_dict()}")
+
+
+def _stage_label_kit_ext(args) -> None:
+    if EXT_DIR.exists() and any(EXT_DIR.iterdir()):
+        raise ValueError(f"{EXT_DIR}가 이미 있습니다. 덮어쓰지 않습니다.")
+    old_key = pd.read_csv(KEY, dtype={"title_id": str}, encoding="utf-8-sig")
+    scored = _kit_population(args.files_list)
     sample = extend_sample(scored, old_key.title_id, EXT_PER_CLASS, EXT_SEED, EXT_FIRST_ID)
     EXT_DIR.mkdir(parents=True, exist_ok=True)
     write_workbook(sample, EXT_DIR / "뉴스제목-라벨링-추가100.xlsx")
@@ -1304,6 +1371,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--copy-to", type=Path)
     p = sub.add_parser("label-kit-ext")
     p.add_argument("--files-list", type=Path, required=True)
+    p = sub.add_parser("label-kit-random")
+    p.add_argument("--files-list", type=Path, required=True)
     p = sub.add_parser("label-score")
     p.add_argument("--sheet", type=Path, nargs="+", default=[WORKBOOK])
     p.add_argument("--sheet2", type=Path, nargs="+")
@@ -1321,6 +1390,7 @@ def main(argv: list[str] | None = None) -> int:
     stages = {
         "label-kit": _stage_label_kit,
         "label-kit-ext": _stage_label_kit_ext,
+        "label-kit-random": _stage_label_kit_random,
         "label-score": _stage_label_score,
         "items": _stage_items,
         "direction": _stage_direction,

@@ -1,13 +1,12 @@
 import pandas as pd
 import pytest
-from streamlit.testing.v1 import AppTest
 from test_validation import historical_panel
 
 from housing_workbench.artifacts import load_bundle
 from housing_workbench.cli import main
 
 
-def test_research_cli_loads_charts_and_rejects_report_tampering(tmp_path, monkeypatch):
+def test_research_cli_loads_charts_and_rejects_report_tampering(tmp_path):
     pytest.importorskip("sklearn")
     pytest.importorskip("statsmodels")
     pytest.importorskip("xgboost")
@@ -71,15 +70,6 @@ def test_research_cli_loads_charts_and_rejects_report_tampering(tmp_path, monkey
     )
     assert result.research["diagnostics"]["rq1_news"]["status"] == "needs_news"
     assert result.research["clustering"]["status"] == "insufficient_data"
-    from test_app import APP
-
-    monkeypatch.setenv("HOUSING_ARTIFACT_DIR", str(analyzed))
-    app = AppTest.from_file(str(APP), default_timeout=30)
-    app.query_params["view"] = "분석 결과"
-    app.run()
-    assert not app.exception
-    assert len(app.get("plotly_chart")) >= 3
-    assert any(b.label == "연구 결과 JSON 내려받기" for b in app.get("download_button"))
     path = analyzed / "research.json"
     path.write_bytes(path.read_bytes() + b"\n")
     with pytest.raises(ValueError, match="checksum"):

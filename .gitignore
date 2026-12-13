@@ -9,3 +9,6 @@ __pycache__/
 .DS_Store
 .ipynb_checkpoints/
 node_modules/
+.pytest_cache/
+# Local coding-agent state; never committed
+.omc/

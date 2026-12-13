@@ -1,0 +1,228 @@
+{
+ "stage": {
+  "slug": "02_quality",
+  "act": "승",
+  "title": "품질·전처리",
+  "proposal": "§3.3"
+ },
+ "missing": {
+  "definition": "60–85㎡ 매매가 5건 미만이거나 미수집인 구·월은 가격 결측",
+  "price_missing_rows": 68,
+  "price_missing_share": 0.017662337662337664,
+  "carry_forward": {
+   "price_per_m2": {
+    "missing_before": 68,
+    "filled": 68,
+    "still_missing_leading": 0,
+    "max_gap_months": 10
+   },
+   "jeonse_per_m2": {
+    "missing_before": 0,
+    "filled": 0,
+    "still_missing_leading": 0,
+    "max_gap_months": 0
+   },
+   "bldg_age": {
+    "missing_before": 5,
+    "filled": 5,
+    "still_missing_leading": 0,
+    "max_gap_months": 2
+   }
+  },
+  "carry_forward_rule": "특성만 같은 구의 직전 관측 월 값으로 채움(다음 달 값은 쓰지 않음). 목표 변수는 채우지 않음",
+  "flag": "cf_flag = 그 행의 가격·전세·건축 연수(t) 또는 가격(t−6, t−12) 중 하나라도 채운 값이면 1",
+  "rows_with_cf_flag": 174
+ },
+ "mnar": {
+  "model": "logit P(가격 결측) = const + 직전 6개월 변동률 + 금리 인상기 + 금리 인하기 (동결기 기준)",
+  "prior_return_definition": "직전 관측 월 값으로 채운 가격의 t−7 → t−1 변동률(%)",
+  "rate_regime_definition": "기준금리 t − (t−6) 부호(> 0 인상기, < 0 인하기, 0 동결기)",
+  "rows": 3675,
+  "missing_rows": 68,
+  "missing_share": 0.01850340136054422,
+  "separation_merged_into_reference": [
+   "rr_cut"
+  ],
+  "status": "computed",
+  "covariance": "구 단위 군집 강건 표준오차",
+  "coefficients": [
+   {
+    "term": "const",
+    "estimate": -7.80554493174083,
+    "odds_ratio": 0.00040746931377402975,
+    "se": 0.9318891524791136,
+    "p_value": 5.473626225844778e-17
+   },
+   {
+    "term": "prior_ret_6m",
+    "estimate": -0.021379762633992657,
+    "odds_ratio": 0.9788471643985936,
+    "se": 0.02464701121631736,
+    "p_value": 0.38570187937231293
+   },
+   {
+    "term": "rr_hike",
+    "estimate": 5.228561052071722,
+    "odds_ratio": 186.52421169369651,
+    "se": 0.6872645581553816,
+    "p_value": 2.7883299635501788e-14
+   }
+  ],
+  "pseudo_r2": 0.26322268370428303,
+  "converged": true,
+  "market_phase": {
+   "definition": "구별 직전 6개월 변동률 < 0이면 하락기, 아니면 상승기",
+   "rates": {
+    "하락기": {
+     "rows": 1093,
+     "missing_rows": 33,
+     "missing_share": 0.03019213174748399
+    },
+    "상승기": {
+     "rows": 2582,
+     "missing_rows": 35,
+     "missing_share": 0.013555383423702556
+    }
+   },
+   "fisher_odds_ratio": 2.265525606469003,
+   "fisher_p_value": 0.0011371329825728338
+  },
+  "rate_regime": {
+   "인상기": {
+    "rows": 975,
+    "missing_share": 0.06871794871794872
+   },
+   "동결기": {
+    "rows": 1450,
+    "missing_share": 0.000689655172413793
+   },
+   "인하기": {
+    "rows": 1275,
+    "missing_share": 0.0
+   }
+  },
+  "missing_rows_by_year": {
+   "2018": 3,
+   "2019": 3,
+   "2021": 4,
+   "2022": 54,
+   "2023": 3,
+   "2024": 1
+  },
+  "note": "결측 여부를 관측 변수로 설명하는 진단입니다. MNAR은 관측 자료로 증명할 수 없습니다."
+ },
+ "outliers": {
+  "domain_rules": {
+   "sale_canceled_dropped": 17764,
+   "sale_direct_dropped": 13439,
+   "rent_monthly_rent_dropped": 303322
+  },
+  "group_iqr": {
+   "rule": "구 × 면적대 × 계약월 그룹에서 면적당 가격이 Q1 − 1.5·IQR 미만 또는 Q3 + 1.5·IQR 초과",
+   "minimum_group_trades": 4,
+   "treatment": "제외하지 않음. 패널은 60–85㎡ 그룹의 중위값을 써서 이상치 영향을 줄임(기획안 §3.3)",
+   "trades": 922104,
+   "outside_iqr": 24049,
+   "outside_share_of_eligible": 0.02616089018169793,
+   "bands": [
+    {
+     "band": "60㎡ 미만",
+     "trades": 360451,
+     "in_eligible_groups": 360413,
+     "outside_iqr": 11566,
+     "outside_share": 0.032090962312680174
+    },
+    {
+     "band": "60–85㎡",
+     "trades": 395795,
+     "in_eligible_groups": 395699,
+     "outside_iqr": 7894,
+     "outside_share": 0.019949507074822025
+    },
+    {
+     "band": "85–135㎡",
+     "trades": 129137,
+     "in_eligible_groups": 128616,
+     "outside_iqr": 3293,
+     "outside_share": 0.025603346395471793
+    },
+    {
+     "band": "135㎡ 이상",
+     "trades": 36721,
+     "in_eligible_groups": 34545,
+     "outside_iqr": 1296,
+     "outside_share": 0.037516283108988274
+    }
+   ]
+  }
+ },
+ "duplicates": {
+  "sale_exact_duplicate_rows": 5938,
+  "sale_raw_rows": 953307,
+  "news_cross_file_duplicates": 0,
+  "correction_history": "스냅숏이라 정정 신고 이력이 없어 '최신 건만 남기기'는 할 수 없음"
+ },
+ "quality_scores": [
+  {
+   "criterion": "완전성",
+   "score": 0.987012987012987,
+   "definition": "구×월 격자에서 가격·전세가율·기준금리·뉴스 논조가 비결측인 비율의 평균",
+   "components": {
+    "price_per_m2": 0.9823376623376623,
+    "jeonse_ratio": 0.9823376623376623,
+    "base_rate": 1.0,
+    "news_tone": 0.9833766233766233,
+    "보조_youtube_months_available_share_2020_on": 0.9878048780487805
+   }
+  },
+  {
+   "criterion": "유일성",
+   "score": 0.9979237188719549,
+   "definition": "1 − 중복 비율의 평균(패널 구·월 키, 매매 원자료의 완전 중복 행, 뉴스 파일 간 중복 기사)",
+   "components": {
+    "panel_key_unique_share": 1.0,
+    "sale_rows_not_exact_duplicate": 0.9937711566158646,
+    "news_rows_not_cross_file_duplicate": 1.0
+   }
+  },
+  {
+   "criterion": "유효성",
+   "score": 0.9991627005111935,
+   "definition": "값이 있는 칸 중 도메인 범위를 지키는 비율의 평균",
+   "components": {
+    "price_per_m2 > 0": 1.0,
+    "0 < jeonse_ratio ≤ 1": 0.9949762030671603,
+    "0 ≤ base_rate ≤ 10": 1.0,
+    "−1 ≤ news_tone ≤ 1": 1.0,
+    "trade_cnt 0 이상 정수": 1.0,
+    "0 ≤ bldg_age ≤ 80": 1.0
+   }
+  },
+  {
+   "criterion": "일관성",
+   "score": 1.0,
+   "definition": "서로 연결된 열이 같은 값을 주는 행 비율의 평균(파생 열 재계산·포함 관계)",
+   "components": {
+    "jeonse_ratio = jeonse_per_m2 / price_per_m2": 1.0,
+    "target_ret_24m = 가격으로 다시 계산한 정답": 1.0,
+    "ret_6m = 가격으로 다시 계산한 값": 1.0,
+    "구 기사 수 ≤ 서울 기사 수": 1.0,
+    "missing_price = 가격 결측": 1.0,
+    "같은 달 기준금리가 모든 구에서 같음": 1.0
+   }
+  },
+  {
+   "criterion": "적시성",
+   "score": 0.8585029546946816,
+   "definition": "평균(최신성 = 자료 기준 월 − 패널 마지막 월이 1개월 이하면 1, 아니면 1/개월; 마지막 달 신고 완전성 = 마지막 달 서울 거래 수 ÷ 직전 12개월 중앙값, 상한 1)",
+   "components": {
+    "freshness": 1.0,
+    "last_month_report_completeness": 0.7170059093893631,
+    "as_of_month": "2026-11",
+    "panel_last_month": "2026-10",
+    "lag_months": 1,
+    "last_month_ratio_uncapped": 0.7170059093893631
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "step": "06p_rq1_mde",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "se": "06단계와 같은 24개월 이동 블록 부트스트랩(2000회, seed 42) 추정치의 표준편차. 같은 반복으로 얻은 2.5·97.5% 분위가 발표된 구간과 같은지 확인",
+  "mde": "탐지 가능한 최소 차이 ≈ (1.96 + 0.84) × SE (양측 5%, 검정력 80%)",
+  "mean_change": "서울 월 평균 24개월 뒤 변동률의 기간 평균"
+ },
+ "results": {
+  "06_dictionary_2014": {
+   "observed_difference_pp": -6.0737473427966115,
+   "bootstrap_se_pp": 6.847587189905136,
+   "mde_pp": 19.17324413173438,
+   "mean_24m_change_pp": 21.762419454043737,
+   "mde_over_mean_change": 0.8810253920628178,
+   "block_ci_95_reproduced": [
+    -20.963513957226045,
+    4.949566224530531
+   ],
+   "matches_published_interval": true,
+   "draws": 2000
+  },
+  "06x_ax_2011": {
+   "observed_difference_pp": 6.422014038856339,
+   "bootstrap_se_pp": 7.28372052460743,
+   "mde_pp": 20.3944174689008,
+   "mean_24m_change_pp": 17.678944497927247,
+   "mde_over_mean_change": 1.1535992700973707,
+   "block_ci_95_reproduced": [
+    -17.226895818475054,
+    13.224919753146903
+   ],
+   "matches_published_interval": true,
+   "draws": 2000
+  }
+ }
+}

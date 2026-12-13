@@ -347,3 +347,91 @@ def test_check_table_skips_appended_months():
     assert more.check_table(rebuilt, stored, ["2026-11"]) == 1
     with pytest.raises(ValueError):
         more.check_table(rebuilt, stored)
+
+
+def test_extend_sample_excludes_existing_and_continues_ids():
+    titles = _scored_titles(150)
+    first = more.stratified_sample(titles, {"낙관": 5, "중립": 5, "비관": 5}, seed=42)
+    per = {"낙관": 4, "중립": 3, "비관": 3}
+    ext = more.extend_sample(titles, first.title_id, per, seed=43, first_id=16)
+    again = more.extend_sample(titles, first.title_id, per, seed=43, first_id=16)
+    assert ext.equals(again)
+    assert not set(ext.title_id) & set(first.title_id)
+    assert ext.stratum.value_counts().to_dict() == per and (ext.stratum == ext.predicted).all()
+    assert ext.id.tolist() == [f"L{i:03d}" for i in range(16, 26)]
+    # population sizes are the full population, the same as the first kit's key
+    full = titles.predicted.value_counts()
+    assert (ext.stratum_population == ext.stratum.map(full)).all()
+    assert (first.stratum_population == first.stratum.map(full)).all()
+    # same draw rule as stratified_sample on the remaining titles (only ids/population rewritten)
+    rest = titles.loc[~titles.title_id.isin(first.title_id)]
+    plain = more.stratified_sample(rest, per, seed=43)
+    assert plain.title_id.tolist() == ext.title_id.tolist()
+
+
+def test_read_keys_concatenates_and_refuses_inconsistent(tmp_path):
+    a = pd.DataFrame({"id": ["L001", "L002"], "title_id": ["a", "b"], "stratum": ["낙관", "비관"],
+                      "stratum_population": [50, 30], "predicted": ["낙관", "비관"]})  # fmt: skip
+    b = pd.DataFrame({"id": ["L201"], "title_id": ["c"], "stratum": ["낙관"],
+                      "stratum_population": [50], "predicted": ["낙관"]})  # fmt: skip
+    pa, pb = tmp_path / "a.csv", tmp_path / "b.csv"
+    a.to_csv(pa, index=False)
+    b.to_csv(pb, index=False)
+    assert more.read_keys([pa, pb]).id.tolist() == ["L001", "L002", "L201"]
+    b.assign(stratum_population=51).to_csv(pb, index=False)
+    with pytest.raises(ValueError, match="모집단"):
+        more.read_keys([pa, pb])
+    b.assign(id="L001").to_csv(pb, index=False)
+    with pytest.raises(ValueError, match="겹칩니다"):
+        more.read_keys([pa, pb])
+
+
+def test_label_score_combines_files_and_writes_to_out(tmp_path):
+    pytest.importorskip("openpyxl")
+    from openpyxl import load_workbook
+
+    titles = _scored_titles(150)
+    first = more.stratified_sample(titles, {"낙관": 3, "중립": 3, "비관": 2}, seed=42)
+    ext = more.extend_sample(titles, first.title_id, {"낙관": 2, "중립": 1, "비관": 1}, 43, 9)
+    paths = {}
+    for name, sample in (("first", first), ("ext", ext)):
+        key = tmp_path / f"{name}_key.csv"
+        sample[["id", "title_id", "month", "stratum", "stratum_population", "predicted"]].to_csv(
+            key, index=False
+        )
+        second = "상승" if name == "first" else "하락"  # agree on the first file only
+        for column, label in (("D", "상승"), ("E", second)):
+            path = tmp_path / f"{name}_{column}.xlsx"
+            more.write_workbook(sample, path)
+            book = load_workbook(path)
+            for row in range(2, len(sample) + 2):
+                book["라벨링"][f"{column}{row}"] = label
+            book.save(path)
+            paths[name, column] = path
+        paths[name] = key
+    out = tmp_path / "combined.json"
+    code = more.main(["label-score", "--labeler", "human",
+                      "--sheet", str(paths["first", "D"]), str(paths["ext", "D"]),
+                      "--sheet2", str(paths["first", "E"]), str(paths["ext", "E"]),
+                      "--key", str(paths["first"]), str(paths["ext"]), "--out", str(out)])  # fmt: skip
+    assert code == 0
+    import json
+
+    result = json.loads(out.read_text(encoding="utf-8"))
+    assert result["n"] == 12 and result["annotators"] == 2
+    strata = result["vs_label_1"]["by_predicted_class"]
+    assert {k: v["n"] for k, v in strata.items()} == {"낙관": 5, "중립": 4, "비관": 3}
+    assert result["inter_annotator"]["disagreements"] == 4
+    assert result["adjudication"]["covered"] == 8
+
+
+def test_simple_random_sample_excludes_and_is_deterministic():
+    titles = _scored_titles(200)
+    exclude = titles.title_id.iloc[:50]
+    a = more.simple_random_sample(titles, exclude, 30, seed=47)
+    assert a.equals(more.simple_random_sample(titles, exclude, 30, seed=47))
+    assert not set(a.title_id) & set(exclude) and a.title_id.is_unique
+    assert a.id.tolist() == [f"R{i:03d}" for i in range(1, 31)]
+    assert not a.equals(more.simple_random_sample(titles, exclude, 30, seed=48))
+    with pytest.raises(ValueError):
+        more.simple_random_sample(titles, exclude, 151, seed=47)

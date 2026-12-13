@@ -1,0 +1,48 @@
+{
+ "label": "방향·사건연구 분석의 코드, 입력 일부는 이 저장소의 원자료로 대신함 (사후·탐색적)",
+ "nature": "사후·탐색적(보충 9 추가 2). 그 분석의 스크립트와 폴더는 고치지 않았습니다.",
+ "scripts": [
+  {
+   "script": "poc/src/16_matched_prices.py",
+   "writes": "out/gu24/matched_*.csv, matched_comparison.png",
+   "run": false,
+   "missing": "out/gu24/panel.parquet 의 TONE·TOPICS 열(구 뉴스 out/seoul_news/district_monthly.csv, 기사 원문 필요). 정형·논조·논조+토픽 비교가 한 함수 안에 있어 뉴스 없는 부분만 떼려면 코드를 고쳐야 합니다."
+  },
+  {
+   "script": "poc/src/17_annual_backtest.py",
+   "writes": "out/gu24/annual_*.csv",
+   "run": false,
+   "missing": "구 뉴스 TONE 열(같은 이유). 모든 모델이 정형·논조 짝으로 돌아갑니다."
+  },
+  {
+   "script": "poc/src/18_news_horizons.py",
+   "writes": "out/horizons/*",
+   "run": false,
+   "missing": "구 뉴스 TONE 열(get_predictions·matched_observations의 '뉴스' 모델). 16_matched_prices.paired_targets 도 같은 실행 안에서 부릅니다."
+  },
+  {
+   "script": "poc/src/25_review_price_definition.py, 30_news_story_figure.py",
+   "writes": "out/horizons/*",
+   "run": false,
+   "missing": "18번 출력(out/horizons/predictions.csv, matched_predictions.csv, simultaneous.csv, scores.csv)"
+  },
+  {
+   "script": "poc/src/33_direction_classification.py",
+   "writes": "out/direction/*",
+   "run": false,
+   "missing": "data/datasets/news_price/district_month.parquet(19번이 기사 원문·12번 기사 라벨로 만듦), data/proc/policy_monthly.csv(정책 보도자료 원문, 09번), data/datasets/youtube_news_price/videos.parquet(유튜브 원문)"
+  },
+  {
+   "script": "poc/src/34_direction_figures.py, 35_direction_diagrams.py, 36_direction_paper_checks.py, 37_compare_price_labels.py, 42_explain_direction_models.py",
+   "writes": "out/direction/*",
+   "run": false,
+   "missing": "33번 출력(out/direction/panel.parquet, predictions.parquet, models/*.joblib) 또는 18번 출력"
+  },
+  {
+   "script": "poc/src/06_analysis.py",
+   "writes": "out/results.txt",
+   "run": false,
+   "missing": "data/proc 의 법정동 패널 텍스트 특성(05·09·11번, 기사 원문·정책 원문·LLM 라벨)"
+  }
+ ]
+}

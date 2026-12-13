@@ -1,0 +1,161 @@
+{
+ "tolerance": 0.0005,
+ "published": "results/source/integrated-term-project/proposal-run-v1 (원래 실행 폴더 proposal-run-v1의 집계 사본)",
+ "ignored_keys": [
+  "finished_at",
+  "runtime",
+  "runtime_seconds",
+  "seconds",
+  "started_at"
+ ],
+ "files": [
+  {
+   "file": "00_problem/result.json",
+   "status": "match",
+   "values": 55,
+   "mismatches": 0
+  },
+  {
+   "file": "01_data/result.json",
+   "status": "match",
+   "values": 71,
+   "mismatches": 0
+  },
+  {
+   "file": "02_quality/result.json",
+   "status": "match",
+   "values": 144,
+   "mismatches": 0
+  },
+  {
+   "file": "03_eda/result.json",
+   "status": "match",
+   "values": 288,
+   "mismatches": 0
+  },
+  {
+   "file": "04_features/result.json",
+   "status": "match",
+   "values": 211,
+   "mismatches": 0
+  },
+  {
+   "file": "05_text/result.json",
+   "status": "match",
+   "values": 116,
+   "mismatches": 0
+  },
+  {
+   "file": "06_rq1/result.json",
+   "status": "match",
+   "values": 37,
+   "mismatches": 0
+  },
+  {
+   "file": "07_clusters/result.json",
+   "status": "match",
+   "values": 114,
+   "mismatches": 0
+  },
+  {
+   "file": "08_linear/result.json",
+   "status": "match",
+   "values": 330,
+   "mismatches": 0
+  },
+  {
+   "file": "09_trees/result.json",
+   "status": "match",
+   "values": 377,
+   "mismatches": 0
+  },
+  {
+   "file": "10_rq2/result.json",
+   "status": "match",
+   "values": 1119,
+   "mismatches": 0
+  },
+  {
+   "file": "11_rq3_segments/result.json",
+   "status": "match",
+   "values": 1128,
+   "mismatches": 0
+  },
+  {
+   "file": "12_decision/result.json",
+   "status": "match",
+   "values": 929,
+   "mismatches": 0
+  },
+  {
+   "file": "10b_youtube_forecast/result.json",
+   "status": "mismatch",
+   "values": 1229,
+   "mismatches": 1
+  },
+  {
+   "file": "10e_expanding/result.json",
+   "status": "match",
+   "values": 470,
+   "mismatches": 0
+  },
+  {
+   "file": "12b_rule_comparison/result.json",
+   "status": "match",
+   "values": 389,
+   "mismatches": 0
+  },
+  {
+   "file": "v1_comparison.json",
+   "status": "match",
+   "values": 121,
+   "mismatches": 0
+  },
+  {
+   "file": "run.json",
+   "status": "match",
+   "values": 6,
+   "mismatches": 0
+  }
+ ],
+ "all_match": false,
+ "rule_comparison_expected": {
+  "mae_pp": {
+   "expected": 44.489,
+   "rerun": 44.4887268545509,
+   "match": true
+  },
+  "rows": {
+   "expected": 748,
+   "rerun": 748,
+   "match": true
+  },
+  "model_buys": {
+   "expected": 748,
+   "rerun": 748,
+   "match": true
+  },
+  "conventional_buys": {
+   "expected": 9,
+   "rerun": 9,
+   "match": true
+  },
+  "actual_buy": {
+   "expected": 0.623,
+   "rerun": 0.6229946524064172,
+   "match": true
+  },
+  "10e_internal_check_passed": true
+ },
+ "mismatch_count": 1,
+ "mismatches": [
+  {
+   "file": "10b_youtube_forecast/result.json",
+   "path": "/note",
+   "published": true,
+   "rerun": false,
+   "kind": "missing_key"
+  }
+ ],
+ "note": "어긋난 값은 고치지 않고 그대로 보고합니다. 10e의 내장 재현 검사는 발표된 10_rq2 결과(proposal-run-v1)와 비교합니다(읽기만 함)."
+}

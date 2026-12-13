@@ -1,0 +1,261 @@
+{
+ "step": "06x_rq1_from_2011",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "outcome": "매수월 t의 서울 월 평균 24개월 뒤 ㎡당 중위가 변동률(06단계와 같음), 2011-01 패널",
+  "sentiment": "방향·사건연구 분석이 남긴 월별 지수(poc/out/lag2007/monthly_index.csv): tone_rule(주), tone_ax(둘째). 부호 규칙(> 0 낙관, < 0 비관, 0·결측 제외), 매수월 t의 값",
+  "test": "06단계의 함수(news_inference.news_direction_test)를 그대로 호출: 월 평균 차이, Welch, Cohen's d, Mann–Whitney, 24개월 블록 부트스트랩(가장 긴 연속 구간 기준 블록 5개 이상일 때), 겹치지 않는 24개월 구간 수",
+  "sensitivity_ga": "규칙 지수에서 방향 기사 수(rule_n_directional) 5건 미만인 달을 결측으로 뺌",
+  "sensitivity_na": "매수월 2014-01~2024-10으로 좁힘. 06단계 사전 지수와의 분류 일치율을 함께 적음",
+  "dictionary_index": "06단계 사전 지수의 월 부호는 06단계가 저장하지 않아, 동결 패널(01단계)의 구별 논조를 06단계와 같이 월 평균해 다시 만듦. stage06_dictionary_2014_check는 그 지수로 같은 함수를 2014-01부터 돌린 값(06단계 결과와 같아야 함)",
+  "reading": "구간이 0을 포함하면 '기간을 넓혀도 판단 불가'. 0을 벗어나면 방향과 함께 적되 다른 분석의 지수이고 사후 분석임을 붙임. 06단계 결과를 대체하지 않음"
+ },
+ "panel_check": {
+  "price_per_m2": {
+   "same_missing_pattern": true,
+   "max_abs_difference": 0.0,
+   "identical": true
+  },
+  "jeonse_ratio": {
+   "same_missing_pattern": true,
+   "max_abs_difference": 0.0,
+   "identical": true
+  },
+  "identical": true
+ },
+ "results": {
+  "rule_2011": {
+   "unit": "one Seoul-average observation per calendar month",
+   "horizon_months": 24,
+   "available_months": 156,
+   "eligible_calendar_months": 166,
+   "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
+   "measurement": "declared news direction measure (lexicon or classifier per bundle manifest news block); unvalidated proxy",
+   "causal": false,
+   "status": "computed_exploratory_proxy",
+   "positive_months": 97,
+   "negative_months": 50,
+   "positive_mean_pct": 19.840816812373735,
+   "negative_mean_pct": 15.943089077370937,
+   "difference_pp": 3.897727735002798,
+   "cohens_d": 0.21834928858857525,
+   "welch_p_naive": 0.24666703822000574,
+   "welch_ci_95_naive": [
+    -2.7476746849041334,
+    10.54313015490973
+   ],
+   "levene_p_naive": 0.4845596694188562,
+   "mann_whitney_p_naive": 0.031340797556818054,
+   "shapiro_positive_p_naive": 0.26561860294721806,
+   "shapiro_negative_p_naive": 1.4995137190492752e-05,
+   "block_months": 24,
+   "effective_nonoverlap_blocks": 2,
+   "valid_bootstrap_draws": 0,
+   "block_ci_95": null,
+   "note": "방향 지수에 대한 탐색 연관성입니다. 미보정 p값·CI는 시계열 독립성을 만족하지 않으며, 월 블록 CI도 적은 블록과 논조 측정 오차에 민감합니다. 인과 효과나 검증된 감성 분류 성능이 아닙니다.",
+   "decision": {
+    "criterion": "Welch p < 0.05 이고 |d| ≥ 0.2 (06단계와 같음)",
+    "reject_h0": false,
+    "block_ci_reading": "구간 없음"
+   },
+   "index": "tone_rule",
+   "months": [
+    "2011-01",
+    "2024-10"
+   ]
+  },
+  "ax_2011": {
+   "unit": "one Seoul-average observation per calendar month",
+   "horizon_months": 24,
+   "available_months": 166,
+   "eligible_calendar_months": 166,
+   "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
+   "measurement": "declared news direction measure (lexicon or classifier per bundle manifest news block); unvalidated proxy",
+   "causal": false,
+   "status": "computed_exploratory_proxy",
+   "positive_months": 131,
+   "negative_months": 32,
+   "positive_mean_pct": 19.12173182724422,
+   "negative_mean_pct": 12.69971778838788,
+   "difference_pp": 6.422014038856339,
+   "cohens_d": 0.3635452964522135,
+   "welch_p_naive": 0.12629858687976428,
+   "welch_ci_95_naive": [
+    -1.8901467132299263,
+    14.734174790942605
+   ],
+   "levene_p_naive": 0.7772233974823372,
+   "mann_whitney_p_naive": 0.005223359330893477,
+   "shapiro_positive_p_naive": 0.025290984745456477,
+   "shapiro_negative_p_naive": 1.9029062514191615e-05,
+   "block_months": 24,
+   "effective_nonoverlap_blocks": 6,
+   "valid_bootstrap_draws": 2000,
+   "block_ci_95": [
+    -17.226895818475054,
+    13.224919753146903
+   ],
+   "note": "방향 지수에 대한 탐색 연관성입니다. 미보정 p값·CI는 시계열 독립성을 만족하지 않으며, 월 블록 CI도 적은 블록과 논조 측정 오차에 민감합니다. 인과 효과나 검증된 감성 분류 성능이 아닙니다.",
+   "decision": {
+    "criterion": "Welch p < 0.05 이고 |d| ≥ 0.2 (06단계와 같음)",
+    "reject_h0": false,
+    "block_ci_reading": "0 포함"
+   },
+   "index": "tone_ax",
+   "months": [
+    "2011-01",
+    "2024-10"
+   ]
+  },
+  "rule_2011_min5_directional": {
+   "unit": "one Seoul-average observation per calendar month",
+   "horizon_months": 24,
+   "available_months": 82,
+   "eligible_calendar_months": 166,
+   "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
+   "measurement": "declared news direction measure (lexicon or classifier per bundle manifest news block); unvalidated proxy",
+   "causal": false,
+   "status": "insufficient_news_coverage",
+   "note": "성숙 목표 기간 중 뉴스 확인 월이 80% 미만이므로 RQ1 탐색 검정을 수행하지 않았습니다.",
+   "decision": {
+    "criterion": "Welch p < 0.05 이고 |d| ≥ 0.2 (06단계와 같음)",
+    "reject_h0": false,
+    "block_ci_reading": "구간 없음"
+   },
+   "index": "tone_rule",
+   "dropped_index_months": 120
+  },
+  "rule_2014": {
+   "unit": "one Seoul-average observation per calendar month",
+   "horizon_months": 24,
+   "available_months": 125,
+   "eligible_calendar_months": 130,
+   "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
+   "measurement": "declared news direction measure (lexicon or classifier per bundle manifest news block); unvalidated proxy",
+   "causal": false,
+   "status": "computed_exploratory_proxy",
+   "positive_months": 92,
+   "negative_months": 27,
+   "positive_mean_pct": 20.60749670358416,
+   "negative_mean_pct": 27.019071276144043,
+   "difference_pp": -6.411574572559882,
+   "cohens_d": -0.3628203872462418,
+   "welch_p_naive": 0.16417184109452457,
+   "welch_ci_95_naive": [
+    -15.571304010529783,
+    2.7481548654100187
+   ],
+   "levene_p_naive": 0.054872190961646236,
+   "mann_whitney_p_naive": 0.3760960267399728,
+   "shapiro_positive_p_naive": 0.33168755921335447,
+   "shapiro_negative_p_naive": 0.017032592653953852,
+   "block_months": 24,
+   "effective_nonoverlap_blocks": 2,
+   "valid_bootstrap_draws": 0,
+   "block_ci_95": null,
+   "note": "방향 지수에 대한 탐색 연관성입니다. 미보정 p값·CI는 시계열 독립성을 만족하지 않으며, 월 블록 CI도 적은 블록과 논조 측정 오차에 민감합니다. 인과 효과나 검증된 감성 분류 성능이 아닙니다.",
+   "decision": {
+    "criterion": "Welch p < 0.05 이고 |d| ≥ 0.2 (06단계와 같음)",
+    "reject_h0": false,
+    "block_ci_reading": "구간 없음"
+   },
+   "index": "tone_rule",
+   "agreement_with_stage06_dictionary_index": {
+    "months": 130,
+    "months_both_available": 125,
+    "share_same_class": 0.856,
+    "months_both_directional": 119,
+    "share_same_direction": 0.8991596638655462
+   }
+  },
+  "ax_2014": {
+   "unit": "one Seoul-average observation per calendar month",
+   "horizon_months": 24,
+   "available_months": 130,
+   "eligible_calendar_months": 130,
+   "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
+   "measurement": "declared news direction measure (lexicon or classifier per bundle manifest news block); unvalidated proxy",
+   "causal": false,
+   "status": "computed_exploratory_proxy",
+   "positive_months": 108,
+   "negative_months": 20,
+   "positive_mean_pct": 22.400778252492678,
+   "negative_mean_pct": 19.090631845237375,
+   "difference_pp": 3.310146407255303,
+   "cohens_d": 0.18636318517362244,
+   "welch_p_naive": 0.5792284599522217,
+   "welch_ci_95_naive": [
+    -8.888974685123996,
+    15.509267499634602
+   ],
+   "levene_p_naive": 0.051245853779854314,
+   "mann_whitney_p_naive": 0.10019590062496002,
+   "shapiro_positive_p_naive": 0.33296588881806805,
+   "shapiro_negative_p_naive": 0.005488975520803945,
+   "block_months": 24,
+   "effective_nonoverlap_blocks": 5,
+   "valid_bootstrap_draws": 1999,
+   "block_ci_95": [
+    -23.782827616945063,
+    14.105903655112598
+   ],
+   "note": "방향 지수에 대한 탐색 연관성입니다. 미보정 p값·CI는 시계열 독립성을 만족하지 않으며, 월 블록 CI도 적은 블록과 논조 측정 오차에 민감합니다. 인과 효과나 검증된 감성 분류 성능이 아닙니다.",
+   "decision": {
+    "criterion": "Welch p < 0.05 이고 |d| ≥ 0.2 (06단계와 같음)",
+    "reject_h0": false,
+    "block_ci_reading": "0 포함"
+   },
+   "index": "tone_ax",
+   "agreement_with_stage06_dictionary_index": {
+    "months": 130,
+    "months_both_available": 130,
+    "share_same_class": 0.8692307692307693,
+    "months_both_directional": 128,
+    "share_same_direction": 0.8828125
+   }
+  },
+  "stage06_dictionary_2014_check": {
+   "unit": "one Seoul-average observation per calendar month",
+   "horizon_months": 24,
+   "available_months": 130,
+   "eligible_calendar_months": 130,
+   "threshold_rule": "positive > 0; negative < 0; zero excluded; fixed before outcome testing",
+   "measurement": "declared news direction measure (lexicon or classifier per bundle manifest news block); unvalidated proxy",
+   "causal": false,
+   "status": "computed_exploratory_proxy",
+   "positive_months": 102,
+   "negative_months": 28,
+   "positive_mean_pct": 20.45422771867216,
+   "negative_mean_pct": 26.527975061468773,
+   "difference_pp": -6.0737473427966115,
+   "cohens_d": -0.3467964660574589,
+   "welch_p_naive": 0.1865931688643703,
+   "welch_ci_95_naive": [
+    -15.227024897466398,
+    3.079530211873175
+   ],
+   "levene_p_naive": 0.01231932222087488,
+   "mann_whitney_p_naive": 0.3486095294925158,
+   "shapiro_positive_p_naive": 0.26998892474168035,
+   "shapiro_negative_p_naive": 0.13523503203789028,
+   "block_months": 24,
+   "effective_nonoverlap_blocks": 5,
+   "valid_bootstrap_draws": 2000,
+   "block_ci_95": [
+    -20.963513957226045,
+    4.949566224530531
+   ],
+   "note": "방향 지수에 대한 탐색 연관성입니다. 미보정 p값·CI는 시계열 독립성을 만족하지 않으며, 월 블록 CI도 적은 블록과 논조 측정 오차에 민감합니다. 인과 효과나 검증된 감성 분류 성능이 아닙니다.",
+   "decision": {
+    "criterion": "Welch p < 0.05 이고 |d| ≥ 0.2 (06단계와 같음)",
+    "reject_h0": false,
+    "block_ci_reading": "0 포함"
+   },
+   "index": "06단계 사전 지수(동결 패널에서 다시 만든 월 평균)",
+   "reproduces_stage06": {
+    "max_abs_difference": 0.0,
+    "passed": true
+   }
+  }
+ }
+}

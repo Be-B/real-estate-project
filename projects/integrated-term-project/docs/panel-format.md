@@ -29,7 +29,6 @@
 
 ```bash
 uv run housing import-panel --csv path/to/panel.csv --source "출처와 수집 조건" --run-id my-snapshot --output artifacts/my-snapshot
-HOUSING_ARTIFACT_DIR=artifacts/my-snapshot uv run streamlit run app.py
 ```
 
 예시·합성 입력이면 `--demo`를 추가합니다. 출력 폴더가 이미 있으면 거부합니다. 명령은 원본 CSV checksum, 생성 시각, 출처, 행 수, 단위, 예시 여부와 최종 패널 checksum을 `manifest.json`에 기록합니다. 가져온 패널만으로 예측·성능 숫자를 생성하지 않습니다.

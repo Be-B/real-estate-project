@@ -1,0 +1,551 @@
+{
+ "step": "12e_equity_view",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "cost_signals": "비용 C1, 신호 L = 1(12c와 같은 행), 통념 고정·갱신은 12d와 같음",
+  "equity_return": "자기자본 수익률(%) = 순이득(가격 대비 %p) ÷ e, e = 0.3(주)·0.2·0.5",
+  "loss_probability": "순이득 < 0인 비율: 매수한 구·월 중, 그리고 전체 구·월 중(대기는 0이라 손해 아님)",
+  "p10": "순이득의 하위 10% 값(전체 구·월, 대기 = 0)과 매수한 구·월만의 값; 가격 대비 %p와 자기자본 대비 %",
+  "interval": "항상 매수와의 평균 차이에만 12c와 같은 24개월 블록 부트스트랩(자기자본 대비 %로 나눈 차이)"
+ },
+ "not_modelled": [
+  "대출 한도(LTV·DSR): 자기자본 비율은 가정값이며, 실제로 그 비율로 빌릴 수 있는지는 보지 않았습니다.",
+  "보증금 반환 위험: 전세로 기다리는 쪽의 보증금 손실 가능성은 넣지 않았습니다(대기 = 순이득 0).",
+  "특정 단지와 구 중위가의 차이: 순이득은 구 중위가 변동률 기준이라 한 단지의 결과는 더 넓게 퍼질 수 있습니다.",
+  "비용 C1의 손익분기는 자기자본 30% 가정으로 계산돼 있어, e = 0.2·0.5는 같은 순이득을 e로 나눈 값입니다(대출 이자 차이를 e에 맞춰 다시 계산하지 않음, 보충 10의 정의)."
+ ],
+ "results": {
+  "holdout_2022-01_2024-10": {
+   "0.3": {
+    "R0_always_buy": {
+     "rows": 719,
+     "buy_share": 1.0,
+     "mean_net_gain_pp": 4.133634578319407,
+     "mean_equity_return_pct": 13.778781927731359,
+     "mean_equity_return_among_buys_pct": 13.778781927731359,
+     "loss_probability_among_buys": 0.3908205841446453,
+     "loss_probability_all": 0.3908205841446453,
+     "p10_net_gain_pp_all": -16.203747966250862,
+     "p10_equity_return_pct_all": -54.01249322083621,
+     "p10_net_gain_pp_among_buys": -16.203747966250862,
+     "p10_equity_return_pct_among_buys": -54.01249322083621,
+     "diff_vs_always_buy_equity_pct": null,
+     "ci_95": null,
+     "status": null
+    },
+    "R1_always_wait": {
+     "rows": 719,
+     "buy_share": 0.0,
+     "mean_net_gain_pp": 0.0,
+     "mean_equity_return_pct": 0.0,
+     "mean_equity_return_among_buys_pct": null,
+     "loss_probability_among_buys": null,
+     "loss_probability_all": 0.0,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": null,
+     "p10_equity_return_pct_among_buys": null,
+     "diff_vs_always_buy_equity_pct": -13.778781927731359,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R2_fixed_threshold": {
+     "rows": 719,
+     "buy_share": 0.011126564673157162,
+     "mean_net_gain_pp": 0.06158410856058652,
+     "mean_equity_return_pct": 0.20528036186862175,
+     "mean_equity_return_among_buys_pct": 18.44957252294238,
+     "loss_probability_among_buys": 0.375,
+     "loss_probability_all": 0.004172461752433936,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -11.095473330577795,
+     "p10_equity_return_pct_among_buys": -36.98491110192598,
+     "diff_vs_always_buy_equity_pct": -13.573501565862736,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R2_updating_threshold": {
+     "rows": 719,
+     "buy_share": 0.4951321279554937,
+     "mean_net_gain_pp": 2.686359472978055,
+     "mean_equity_return_pct": 8.954531576593517,
+     "mean_equity_return_among_buys_pct": 18.085135403288593,
+     "loss_probability_among_buys": 0.3202247191011236,
+     "loss_probability_all": 0.15855354659248957,
+     "p10_net_gain_pp_all": -5.093879783329188,
+     "p10_equity_return_pct_all": -16.97959927776396,
+     "p10_net_gain_pp_among_buys": -12.969924229076199,
+     "p10_equity_return_pct_among_buys": -43.23308076358733,
+     "diff_vs_always_buy_equity_pct": -4.82425035113784,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R4_warning": {
+     "rows": 719,
+     "buy_share": 0.5493741307371349,
+     "mean_net_gain_pp": 4.218410203328042,
+     "mean_equity_return_pct": 14.061367344426808,
+     "mean_equity_return_among_buys_pct": 25.59524840669082,
+     "loss_probability_among_buys": 0.2911392405063291,
+     "loss_probability_all": 0.1599443671766342,
+     "p10_net_gain_pp_all": -5.113258306622467,
+     "p10_equity_return_pct_all": -17.044194355408223,
+     "p10_net_gain_pp_among_buys": -10.297750102167202,
+     "p10_equity_return_pct_among_buys": -34.32583367389067,
+     "diff_vs_always_buy_equity_pct": 0.2825854166954521,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    }
+   },
+   "0.2": {
+    "R0_always_buy": {
+     "rows": 719,
+     "buy_share": 1.0,
+     "mean_net_gain_pp": 4.133634578319407,
+     "mean_equity_return_pct": 20.668172891597035,
+     "mean_equity_return_among_buys_pct": 20.668172891597035,
+     "loss_probability_among_buys": 0.3908205841446453,
+     "loss_probability_all": 0.3908205841446453,
+     "p10_net_gain_pp_all": -16.203747966250862,
+     "p10_equity_return_pct_all": -81.01873983125431,
+     "p10_net_gain_pp_among_buys": -16.203747966250862,
+     "p10_equity_return_pct_among_buys": -81.01873983125431,
+     "diff_vs_always_buy_equity_pct": null,
+     "ci_95": null,
+     "status": null
+    },
+    "R1_always_wait": {
+     "rows": 719,
+     "buy_share": 0.0,
+     "mean_net_gain_pp": 0.0,
+     "mean_equity_return_pct": 0.0,
+     "mean_equity_return_among_buys_pct": null,
+     "loss_probability_among_buys": null,
+     "loss_probability_all": 0.0,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": null,
+     "p10_equity_return_pct_among_buys": null,
+     "diff_vs_always_buy_equity_pct": -20.66817289159703,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R2_fixed_threshold": {
+     "rows": 719,
+     "buy_share": 0.011126564673157162,
+     "mean_net_gain_pp": 0.06158410856058652,
+     "mean_equity_return_pct": 0.3079205428029326,
+     "mean_equity_return_among_buys_pct": 27.674358784413567,
+     "loss_probability_among_buys": 0.375,
+     "loss_probability_all": 0.004172461752433936,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -11.095473330577795,
+     "p10_equity_return_pct_among_buys": -55.47736665288897,
+     "diff_vs_always_buy_equity_pct": -20.360252348794102,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R2_updating_threshold": {
+     "rows": 719,
+     "buy_share": 0.4951321279554937,
+     "mean_net_gain_pp": 2.686359472978055,
+     "mean_equity_return_pct": 13.431797364890274,
+     "mean_equity_return_among_buys_pct": 27.127703104932888,
+     "loss_probability_among_buys": 0.3202247191011236,
+     "loss_probability_all": 0.15855354659248957,
+     "p10_net_gain_pp_all": -5.093879783329188,
+     "p10_equity_return_pct_all": -25.469398916645936,
+     "p10_net_gain_pp_among_buys": -12.969924229076199,
+     "p10_equity_return_pct_among_buys": -64.849621145381,
+     "diff_vs_always_buy_equity_pct": -7.236375526706759,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R4_warning": {
+     "rows": 719,
+     "buy_share": 0.5493741307371349,
+     "mean_net_gain_pp": 4.218410203328042,
+     "mean_equity_return_pct": 21.09205101664021,
+     "mean_equity_return_among_buys_pct": 38.39287261003623,
+     "loss_probability_among_buys": 0.2911392405063291,
+     "loss_probability_all": 0.1599443671766342,
+     "p10_net_gain_pp_all": -5.113258306622467,
+     "p10_equity_return_pct_all": -25.566291533112334,
+     "p10_net_gain_pp_among_buys": -10.297750102167202,
+     "p10_equity_return_pct_among_buys": -51.488750510836006,
+     "diff_vs_always_buy_equity_pct": 0.4238781250431782,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    }
+   },
+   "0.5": {
+    "R0_always_buy": {
+     "rows": 719,
+     "buy_share": 1.0,
+     "mean_net_gain_pp": 4.133634578319407,
+     "mean_equity_return_pct": 8.267269156638815,
+     "mean_equity_return_among_buys_pct": 8.267269156638815,
+     "loss_probability_among_buys": 0.3908205841446453,
+     "loss_probability_all": 0.3908205841446453,
+     "p10_net_gain_pp_all": -16.203747966250862,
+     "p10_equity_return_pct_all": -32.407495932501725,
+     "p10_net_gain_pp_among_buys": -16.203747966250862,
+     "p10_equity_return_pct_among_buys": -32.407495932501725,
+     "diff_vs_always_buy_equity_pct": null,
+     "ci_95": null,
+     "status": null
+    },
+    "R1_always_wait": {
+     "rows": 719,
+     "buy_share": 0.0,
+     "mean_net_gain_pp": 0.0,
+     "mean_equity_return_pct": 0.0,
+     "mean_equity_return_among_buys_pct": null,
+     "loss_probability_among_buys": null,
+     "loss_probability_all": 0.0,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": null,
+     "p10_equity_return_pct_among_buys": null,
+     "diff_vs_always_buy_equity_pct": -8.267269156638815,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R2_fixed_threshold": {
+     "rows": 719,
+     "buy_share": 0.011126564673157162,
+     "mean_net_gain_pp": 0.06158410856058652,
+     "mean_equity_return_pct": 0.12316821712117304,
+     "mean_equity_return_among_buys_pct": 11.069743513765427,
+     "loss_probability_among_buys": 0.375,
+     "loss_probability_all": 0.004172461752433936,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -11.095473330577795,
+     "p10_equity_return_pct_among_buys": -22.19094666115559,
+     "diff_vs_always_buy_equity_pct": -8.144100939517642,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R2_updating_threshold": {
+     "rows": 719,
+     "buy_share": 0.4951321279554937,
+     "mean_net_gain_pp": 2.686359472978055,
+     "mean_equity_return_pct": 5.37271894595611,
+     "mean_equity_return_among_buys_pct": 10.851081241973155,
+     "loss_probability_among_buys": 0.3202247191011236,
+     "loss_probability_all": 0.15855354659248957,
+     "p10_net_gain_pp_all": -5.093879783329188,
+     "p10_equity_return_pct_all": -10.187759566658375,
+     "p10_net_gain_pp_among_buys": -12.969924229076199,
+     "p10_equity_return_pct_among_buys": -25.939848458152397,
+     "diff_vs_always_buy_equity_pct": -2.894550210682704,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    },
+    "R4_warning": {
+     "rows": 719,
+     "buy_share": 0.5493741307371349,
+     "mean_net_gain_pp": 4.218410203328042,
+     "mean_equity_return_pct": 8.436820406656084,
+     "mean_equity_return_among_buys_pct": 15.357149044014493,
+     "loss_probability_among_buys": 0.2911392405063291,
+     "loss_probability_all": 0.1599443671766342,
+     "p10_net_gain_pp_all": -5.113258306622467,
+     "p10_equity_return_pct_all": -10.226516613244934,
+     "p10_net_gain_pp_among_buys": -10.297750102167202,
+     "p10_equity_return_pct_among_buys": -20.595500204334403,
+     "diff_vs_always_buy_equity_pct": 0.16955125001727153,
+     "ci_95": null,
+     "status": "insufficient_blocks"
+    }
+   }
+  },
+  "all_2014-01_2024-10": {
+   "0.3": {
+    "R0_always_buy": {
+     "rows": 3055,
+     "buy_share": 1.0,
+     "mean_net_gain_pp": 19.214776410054345,
+     "mean_equity_return_pct": 64.04925470018115,
+     "mean_equity_return_among_buys_pct": 64.04925470018115,
+     "loss_probability_among_buys": 0.19247135842880525,
+     "loss_probability_all": 0.19247135842880525,
+     "p10_net_gain_pp_all": -10.164854487997069,
+     "p10_equity_return_pct_all": -33.88284829332356,
+     "p10_net_gain_pp_among_buys": -10.164854487997069,
+     "p10_equity_return_pct_among_buys": -33.88284829332356,
+     "diff_vs_always_buy_equity_pct": null,
+     "ci_95": null,
+     "status": null
+    },
+    "R1_always_wait": {
+     "rows": 3055,
+     "buy_share": 0.0,
+     "mean_net_gain_pp": 0.0,
+     "mean_equity_return_pct": 0.0,
+     "mean_equity_return_among_buys_pct": null,
+     "loss_probability_among_buys": null,
+     "loss_probability_all": 0.0,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": null,
+     "p10_equity_return_pct_among_buys": null,
+     "diff_vs_always_buy_equity_pct": -64.04925470018114,
+     "ci_95": [
+      -110.79312734363627,
+      -21.225830532140172
+     ],
+     "status": "computed"
+    },
+    "R2_fixed_threshold": {
+     "rows": 3055,
+     "buy_share": 0.29427168576104745,
+     "mean_net_gain_pp": 7.357028437726813,
+     "mean_equity_return_pct": 24.523428125756045,
+     "mean_equity_return_among_buys_pct": 83.33600992679055,
+     "loss_probability_among_buys": 0.01557285873192436,
+     "loss_probability_all": 0.004582651391162029,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": 8.764490587028494,
+     "p10_equity_return_pct_among_buys": 29.214968623428312,
+     "diff_vs_always_buy_equity_pct": -39.52582657442511,
+     "ci_95": [
+      -77.3204515249903,
+      -7.631054518355883
+     ],
+     "status": "computed"
+    },
+    "R2_updating_threshold": {
+     "rows": 3055,
+     "buy_share": 0.4572831423895254,
+     "mean_net_gain_pp": 7.964013281474451,
+     "mean_equity_return_pct": 26.54671093824817,
+     "mean_equity_return_among_buys_pct": 58.05311518707814,
+     "loss_probability_among_buys": 0.11381531853972798,
+     "loss_probability_all": 0.05204582651391162,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -1.34873788899343,
+     "p10_equity_return_pct_among_buys": -4.495792963311434,
+     "diff_vs_always_buy_equity_pct": -37.50254376193297,
+     "ci_95": [
+      -81.55765225005631,
+      -6.036542170663451
+     ],
+     "status": "computed"
+    },
+    "R4_warning": {
+     "rows": 3055,
+     "buy_share": 0.6291325695581015,
+     "mean_net_gain_pp": 13.227939988578521,
+     "mean_equity_return_pct": 44.09313329526174,
+     "mean_equity_return_among_buys_pct": 70.08559948856642,
+     "loss_probability_among_buys": 0.11030176899063475,
+     "loss_probability_all": 0.06939443535188217,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -1.2470557652209744,
+     "p10_equity_return_pct_among_buys": -4.156852550736581,
+     "diff_vs_always_buy_equity_pct": -19.956121404919404,
+     "ci_95": [
+      -50.90623101826629,
+      1.4568619792380968
+     ],
+     "status": "computed"
+    }
+   },
+   "0.2": {
+    "R0_always_buy": {
+     "rows": 3055,
+     "buy_share": 1.0,
+     "mean_net_gain_pp": 19.214776410054345,
+     "mean_equity_return_pct": 96.07388205027172,
+     "mean_equity_return_among_buys_pct": 96.07388205027172,
+     "loss_probability_among_buys": 0.19247135842880525,
+     "loss_probability_all": 0.19247135842880525,
+     "p10_net_gain_pp_all": -10.164854487997069,
+     "p10_equity_return_pct_all": -50.82427243998534,
+     "p10_net_gain_pp_among_buys": -10.164854487997069,
+     "p10_equity_return_pct_among_buys": -50.82427243998534,
+     "diff_vs_always_buy_equity_pct": null,
+     "ci_95": null,
+     "status": null
+    },
+    "R1_always_wait": {
+     "rows": 3055,
+     "buy_share": 0.0,
+     "mean_net_gain_pp": 0.0,
+     "mean_equity_return_pct": 0.0,
+     "mean_equity_return_among_buys_pct": null,
+     "loss_probability_among_buys": null,
+     "loss_probability_all": 0.0,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": null,
+     "p10_equity_return_pct_among_buys": null,
+     "diff_vs_always_buy_equity_pct": -96.0738820502717,
+     "ci_95": [
+      -166.18969101545437,
+      -31.838745798210258
+     ],
+     "status": "computed"
+    },
+    "R2_fixed_threshold": {
+     "rows": 3055,
+     "buy_share": 0.29427168576104745,
+     "mean_net_gain_pp": 7.357028437726813,
+     "mean_equity_return_pct": 36.78514218863406,
+     "mean_equity_return_among_buys_pct": 125.00401489018581,
+     "loss_probability_among_buys": 0.01557285873192436,
+     "loss_probability_all": 0.004582651391162029,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": 8.764490587028494,
+     "p10_equity_return_pct_among_buys": 43.822452935142465,
+     "diff_vs_always_buy_equity_pct": -59.28873986163765,
+     "ci_95": [
+      -115.98067728748546,
+      -11.446581777533824
+     ],
+     "status": "computed"
+    },
+    "R2_updating_threshold": {
+     "rows": 3055,
+     "buy_share": 0.4572831423895254,
+     "mean_net_gain_pp": 7.964013281474451,
+     "mean_equity_return_pct": 39.82006640737225,
+     "mean_equity_return_among_buys_pct": 87.0796727806172,
+     "loss_probability_among_buys": 0.11381531853972798,
+     "loss_probability_all": 0.05204582651391162,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -1.34873788899343,
+     "p10_equity_return_pct_among_buys": -6.74368944496715,
+     "diff_vs_always_buy_equity_pct": -56.253815642899454,
+     "ci_95": [
+      -122.33647837508444,
+      -9.054813255995176
+     ],
+     "status": "computed"
+    },
+    "R4_warning": {
+     "rows": 3055,
+     "buy_share": 0.6291325695581015,
+     "mean_net_gain_pp": 13.227939988578521,
+     "mean_equity_return_pct": 66.1396999428926,
+     "mean_equity_return_among_buys_pct": 105.1283992328496,
+     "loss_probability_among_buys": 0.11030176899063475,
+     "loss_probability_all": 0.06939443535188217,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -1.2470557652209744,
+     "p10_equity_return_pct_among_buys": -6.235278826104872,
+     "diff_vs_always_buy_equity_pct": -29.9341821073791,
+     "ci_95": [
+      -76.35934652739942,
+      2.185292968857145
+     ],
+     "status": "computed"
+    }
+   },
+   "0.5": {
+    "R0_always_buy": {
+     "rows": 3055,
+     "buy_share": 1.0,
+     "mean_net_gain_pp": 19.214776410054345,
+     "mean_equity_return_pct": 38.42955282010869,
+     "mean_equity_return_among_buys_pct": 38.42955282010869,
+     "loss_probability_among_buys": 0.19247135842880525,
+     "loss_probability_all": 0.19247135842880525,
+     "p10_net_gain_pp_all": -10.164854487997069,
+     "p10_equity_return_pct_all": -20.329708975994137,
+     "p10_net_gain_pp_among_buys": -10.164854487997069,
+     "p10_equity_return_pct_among_buys": -20.329708975994137,
+     "diff_vs_always_buy_equity_pct": null,
+     "ci_95": null,
+     "status": null
+    },
+    "R1_always_wait": {
+     "rows": 3055,
+     "buy_share": 0.0,
+     "mean_net_gain_pp": 0.0,
+     "mean_equity_return_pct": 0.0,
+     "mean_equity_return_among_buys_pct": null,
+     "loss_probability_among_buys": null,
+     "loss_probability_all": 0.0,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": null,
+     "p10_equity_return_pct_among_buys": null,
+     "diff_vs_always_buy_equity_pct": -38.42955282010869,
+     "ci_95": [
+      -66.47587640618175,
+      -12.735498319284103
+     ],
+     "status": "computed"
+    },
+    "R2_fixed_threshold": {
+     "rows": 3055,
+     "buy_share": 0.29427168576104745,
+     "mean_net_gain_pp": 7.357028437726813,
+     "mean_equity_return_pct": 14.714056875453625,
+     "mean_equity_return_among_buys_pct": 50.00160595607433,
+     "loss_probability_among_buys": 0.01557285873192436,
+     "loss_probability_all": 0.004582651391162029,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": 8.764490587028494,
+     "p10_equity_return_pct_among_buys": 17.528981174056987,
+     "diff_vs_always_buy_equity_pct": -23.71549594465506,
+     "ci_95": [
+      -46.39227091499418,
+      -4.5786327110135305
+     ],
+     "status": "computed"
+    },
+    "R2_updating_threshold": {
+     "rows": 3055,
+     "buy_share": 0.4572831423895254,
+     "mean_net_gain_pp": 7.964013281474451,
+     "mean_equity_return_pct": 15.928026562948903,
+     "mean_equity_return_among_buys_pct": 34.831869112246885,
+     "loss_probability_among_buys": 0.11381531853972798,
+     "loss_probability_all": 0.05204582651391162,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -1.34873788899343,
+     "p10_equity_return_pct_among_buys": -2.69747577798686,
+     "diff_vs_always_buy_equity_pct": -22.501526257159785,
+     "ci_95": [
+      -48.93459135003379,
+      -3.6219253023980698
+     ],
+     "status": "computed"
+    },
+    "R4_warning": {
+     "rows": 3055,
+     "buy_share": 0.6291325695581015,
+     "mean_net_gain_pp": 13.227939988578521,
+     "mean_equity_return_pct": 26.455879977157043,
+     "mean_equity_return_among_buys_pct": 42.051359693139844,
+     "loss_probability_among_buys": 0.11030176899063475,
+     "loss_probability_all": 0.06939443535188217,
+     "p10_net_gain_pp_all": 0.0,
+     "p10_equity_return_pct_all": 0.0,
+     "p10_net_gain_pp_among_buys": -1.2470557652209744,
+     "p10_equity_return_pct_among_buys": -2.4941115304419488,
+     "diff_vs_always_buy_equity_pct": -11.973672842951641,
+     "ci_95": [
+      -30.54373861095977,
+      0.8741171875428585
+     ],
+     "status": "computed"
+    }
+   }
+  }
+ }
+}

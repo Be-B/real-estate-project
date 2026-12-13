@@ -15,7 +15,7 @@
 | 열 | 뜻 |
 |---|---|
 | `question` | 자료, 측정 검증, RQ1, RQ2, RQ3, KPI(매수 판단), RQ 밖 |
-| `role` | 자료, 사람 기준, 대표(= 주 분석), 대표(민감도), 대표(기획안에서 미리 정한 KPI), 공동 대표, 보완(= 둘째 분석과 확인 근거), 보완(가격 측정), 나중에 한 해석(§8)(= 결과를 본 뒤 더한 시점 통제), 탐색(딥러닝 측정 D), 탐색(주간), 강건성, 기획안 원안, 참고, 참고(보조 6개월), 참고(뉴스 한 변수 모형), 참고(2부 모형), 고친 계산, 고친 계산(보충 10), 고친 계산(보충 11), 고친 계산(보충 12)(= 심사 위원회 지적에 답한 계산; 질문 `측정 검증`에도 있음), 고친 계산(보충 13)(= LLM 라벨을 쓰지 않은 뉴스 지수로 다시 한 RQ2 비교), 사람 기준(300건), 참고(24개월 오차 진단), 자료(보충 10 02b), 빼낸 결과(2020년 창), 폐기한 값, 그 밖의 시도, 그 밖의 시도(앙상블)(= 유튜브 + 뉴스 앙상블, RQ 밖으로 옮김) |
+| `role` | 자료, 사람 기준, 대표(= 주 분석), 대표(민감도), 대표(기획안에서 미리 정한 KPI), 공동 대표, 보완(= 둘째 분석과 확인 근거), 보완(가격 측정), 나중에 한 해석(§8)(= 결과를 본 뒤 더한 시점 통제), 탐색(딥러닝 측정 D), 탐색(주간), 강건성, 기획안 원안, 참고, 참고(보조 6개월), 참고(뉴스 한 변수 모형), 참고(2부 모형), 고친 계산, 고친 계산(보충 10), 고친 계산(보충 11), 고친 계산(보충 12)(= 심사 위원회 지적에 답한 계산; 질문 `측정 검증`에도 있음), 고친 계산(보충 13)(= LLM 라벨을 쓰지 않은 뉴스 지수로 다시 한 RQ2 비교), 사람 기준(300건), 사람 대 LLM 라벨(기획안 규칙), 참고(24개월 오차 진단), 자료(보충 10 02b), 빼낸 결과(2020년 창), 폐기한 값, 그 밖의 시도, 그 밖의 시도(앙상블)(= 유튜브 + 뉴스 앙상블, RQ 밖으로 옮김) |
 | `analysis` | 기획안 재현 분석, 매수 손해 패턴 분석, 방향·사건연구 분석 |
 | `quantity` | 무엇을 잰 값인지 |
 | `estimate`, `lo`, `hi`, `n` | 추정값, 95% 구간, 표본 수(행의 `note`가 다른 뜻을 적은 경우 그 뜻) |
@@ -40,5 +40,6 @@
 - 저장소 밖을 가리키던 문자열을 저장소 안 경로로: `source/integrated-term-project/proposal-run-v1/01_data/result.json`의 `v1_panel_check.source`(→ 설명 문구), `source/integrated-term-project/select-m-v1/14_gu24/result.json`의 `script_source`(→ `projects/mskim-ongoing/poc/src/14_gu24.py`와 해시가 같음; 해시는 `script_sha256`과 일치함을 확인), `crosscheck_integrated/reproduction_check/result.json`의 `published`, `source/integrated-term-project/select-v2/10f_model_error_diagnosis/result.json`의 `sources`(원래 실행 폴더 경로 → 이 저장소의 사본 경로).
 - `source/integrated-term-project/human-labels/*.json`: 라벨 시트의 로컬 파일 이름이 들어 있던 `sheets` 키를 `labeller1`·`labeller2`로 바꾸고 해시만 남겼으며, JSON을 다시 저장했습니다(값은 그대로). 1번 라벨러만으로 낸 2026-12-03 채점본은 파일 이름을 `more_label_scores_labeller1_only_20261203.json`으로 바꿨습니다.
 - `source/integrated-term-project/human-labels/more_label_scores_300.json`, `more_label_scores_ext100.json`(보충 13 무렵의 300건 채점): 같은 방식으로 `sheets` 키를 `labeller1_first200`·`labeller2_first200`·`labeller1_ext100`·`labeller2_ext100`로, 비공개 키 파일 경로가 들어 있던 `keys` 키를 `key_first200`·`key_ext100`로 바꾸고 해시만 남겼습니다.
+- `source/integrated-term-project/llm-kappa/result.json`: `scope_300_provenance`의 라벨 시트 파일 이름을 `labeller1_ext100`·`labeller2_ext100`로 바꿨습니다.
 - `source/integrated-term-project/select-v5/13z_nonllm_news/result.json`: `coverage.dictionary.source`의 저장소 밖 출력 폴더 경로를 설명 문구로 바꿨습니다.
 - `source/integrated-term-project/select-v1/selected_owner.csv`: 원래 출력의 `root`·`source` 두 열을 저장소 루트 기준 경로 하나(`source`)로 바꿨습니다. 값과 읽은 위치(`key_*`)는 그대로입니다.

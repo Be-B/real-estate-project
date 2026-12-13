@@ -36,6 +36,7 @@ SEL2 = "results/source/integrated-term-project/select-v2"  # plan supplement 10 
 SEL3 = "results/source/integrated-term-project/select-v3"  # plan supplement 11 (aggregate copies)
 SEL4 = "results/source/integrated-term-project/select-v4"  # plan supplement 12 (aggregate copies)
 SEL5 = "results/source/integrated-term-project/select-v5"  # plan supplement 13 (aggregate copies)
+LLMK = "results/source/integrated-term-project/llm-kappa"  # supplement 13 addendum: human vs LLM labels
 HUMAN = "results/source/integrated-term-project/human-labels"  # study v2 §12.5 kit, two human labellers
 SELM = "results/source/integrated-term-project/select-m-v1"  # 14_gu24.py run (aggregate copies)
 NSI = "results/source/integrated-term-project/nsi-validation-v1"  # part 2 validation (aggregate copies)
@@ -1000,6 +1001,27 @@ def supplement13(b: Builder) -> None:
             b.add(q, r, A, f"{nlabel}, 분류기, {label}: Cohen κ(가중 안 함)", s, f"json:{key}/cohen_kappa", n=f"json:{key}/n")
 
 
+def llm_gate(b: Builder) -> None:
+    """Supplement 13 addendum: the proposal's rule (section 4.2) - human vs LLM-label kappa >= 0.6 allows LLM labels.
+    Same model and prompt as the v2 training labels, titles only; stratified kit (provisional verdict)."""
+    q, r = "측정 검증", "사람 대 LLM 라벨(기획안 규칙)"
+    s = f"{LLMK}/result.json"
+    for scope, slabel in (("scope_300", "300건"), ("scope_200", "처음 200건")):
+        for key, label in (("llm_vs_labeller_1", "LLM 라벨 대 1번 라벨러"), ("llm_vs_labeller_2", "LLM 라벨 대 2번 라벨러"),
+                           ("llm_vs_agreed_items", "LLM 라벨 대 두 사람 일치 항목"), ("classifier_vs_labeller_1", "분류기 대 1번 라벨러"),
+                           ("classifier_vs_labeller_2", "분류기 대 2번 라벨러"), ("classifier_vs_agreed_items", "분류기 대 두 사람 일치 항목"),
+                           ("human_vs_human", "1번 대 2번 라벨러(사람 간)")):  # fmt: skip
+            p = f"json:{scope}/{key}"
+            b.add(q, r, A, f"{slabel}, {label}: 층 가중 κ", s, f"{p}/kappa_population_weighted", f"{p}/ci_95/0", f"{p}/ci_95/1", n=f"{p}/n",
+                  text=f"{p}/kappa_unweighted", note="층(분류기 예측)을 모집단 비율로 가중; 구간은 층별 부트스트랩 2000회; value_text는 가중 안 한 κ")  # fmt: skip
+        b.add(q, r, A, f"{slabel}: 기획안 규칙 판정(세 비교 모두 같을 때)", s, text=f"json:{scope}/gate_verdict", n=f"json:{scope}/n",
+              note="층화 표본이라 임시 판정; 확정은 단순 무작위 300건")  # fmt: skip
+    b.add(q, r, A, "LLM 배치: 보낸 제목 수 / 추정 비용(USD)", s, "json:llm/titles_sent", text="json:llm/cost_usd_estimate", note="제목만(본문 없음); 청구서 금액 아님")
+    b.add(q, r, A, "재현성: 원래 학습 라벨과 새 LLM 라벨의 일치율", s, "json:retest_original_training_labels/agreement",
+          n="json:retest_original_training_labels/n", text="json:retest_original_training_labels/cohen_kappa", note="value_text는 κ")  # fmt: skip
+    b.add(q, r, A, "단순 무작위 300건(확정 판정용) 상태", s, text="json:random_300/status")
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -1010,7 +1032,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12, supplement13):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented, supplement10, supplement11, human_labels, youtuber_channels, council, supplement12, supplement13, llm_gate):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]

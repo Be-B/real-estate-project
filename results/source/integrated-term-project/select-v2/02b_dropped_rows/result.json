@@ -1,0 +1,180 @@
+{
+ "step": "02b_dropped_rows",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "universe": "동결 패널의 25개 구 × 원점 2014-01~2024-10",
+  "no_target": "원점 가격 또는 24개월 뒤 가격이 없어(거래 5건 미만 등) 목표가 없는 구·월",
+  "dropped_12b_other": "목표는 있으나 전세가·전세가율·기준금리가 없어 12b 전체 표본에서 빠진 구·월",
+  "dropped_12c_lag": "12b 표본에 있으나 t−1 전세가율이 없어 12c L=1에서 빠진 구·월",
+  "rate_regime": "proposal_s5.rate_regimes: 기준금리(t) − 기준금리(t−6) 부호(인상기·동결기·인하기). 2014년 초의 t−6은 2011년부터의 금리 자료로 채움",
+  "imputation": "채우지 않음"
+ },
+ "totals": {
+  "district_months": 3250,
+  "no_target": 135,
+  "price_now_missing": 68,
+  "price_later_missing": 68,
+  "in_12b": 3115,
+  "dropped_12b_other": 0,
+  "in_12c_L1": 3055,
+  "dropped_12c_lag": 60
+ },
+ "by_year": [
+  {
+   "year": "2014",
+   "district_months": 300,
+   "no_target": 0,
+   "price_now_missing": 0,
+   "price_later_missing": 0,
+   "in_12b": 300,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 275,
+   "dropped_12c_lag": 25
+  },
+  {
+   "year": "2015",
+   "district_months": 300,
+   "no_target": 0,
+   "price_now_missing": 0,
+   "price_later_missing": 0,
+   "in_12b": 300,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 300,
+   "dropped_12c_lag": 0
+  },
+  {
+   "year": "2016",
+   "district_months": 300,
+   "no_target": 3,
+   "price_now_missing": 0,
+   "price_later_missing": 3,
+   "in_12b": 297,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 297,
+   "dropped_12c_lag": 0
+  },
+  {
+   "year": "2017",
+   "district_months": 300,
+   "no_target": 3,
+   "price_now_missing": 0,
+   "price_later_missing": 3,
+   "in_12b": 297,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 297,
+   "dropped_12c_lag": 0
+  },
+  {
+   "year": "2018",
+   "district_months": 300,
+   "no_target": 3,
+   "price_now_missing": 3,
+   "price_later_missing": 0,
+   "in_12b": 297,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 296,
+   "dropped_12c_lag": 1
+  },
+  {
+   "year": "2019",
+   "district_months": 300,
+   "no_target": 7,
+   "price_now_missing": 3,
+   "price_later_missing": 4,
+   "in_12b": 293,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 291,
+   "dropped_12c_lag": 2
+  },
+  {
+   "year": "2020",
+   "district_months": 300,
+   "no_target": 54,
+   "price_now_missing": 0,
+   "price_later_missing": 54,
+   "in_12b": 246,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 246,
+   "dropped_12c_lag": 0
+  },
+  {
+   "year": "2021",
+   "district_months": 300,
+   "no_target": 7,
+   "price_now_missing": 4,
+   "price_later_missing": 3,
+   "in_12b": 293,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 291,
+   "dropped_12c_lag": 2
+  },
+  {
+   "year": "2022",
+   "district_months": 300,
+   "no_target": 54,
+   "price_now_missing": 54,
+   "price_later_missing": 1,
+   "in_12b": 246,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 225,
+   "dropped_12c_lag": 21
+  },
+  {
+   "year": "2023",
+   "district_months": 300,
+   "no_target": 3,
+   "price_now_missing": 3,
+   "price_later_missing": 0,
+   "in_12b": 297,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 289,
+   "dropped_12c_lag": 8
+  },
+  {
+   "year": "2024",
+   "district_months": 250,
+   "no_target": 1,
+   "price_now_missing": 1,
+   "price_later_missing": 0,
+   "in_12b": 249,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 248,
+   "dropped_12c_lag": 1
+  }
+ ],
+ "by_rate_regime": [
+  {
+   "rate_regime": "동결기",
+   "district_months": 1400,
+   "no_target": 22,
+   "price_now_missing": 1,
+   "price_later_missing": 21,
+   "in_12b": 1378,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 1353,
+   "dropped_12c_lag": 25
+  },
+  {
+   "rate_regime": "인상기",
+   "district_months": 875,
+   "no_target": 67,
+   "price_now_missing": 67,
+   "price_later_missing": 1,
+   "in_12b": 808,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 774,
+   "dropped_12c_lag": 34
+  },
+  {
+   "rate_regime": "인하기",
+   "district_months": 975,
+   "no_target": 46,
+   "price_now_missing": 0,
+   "price_later_missing": 46,
+   "in_12b": 929,
+   "dropped_12b_other": 0,
+   "in_12c_L1": 928,
+   "dropped_12c_lag": 1
+  }
+ ]
+}

@@ -29,6 +29,17 @@
 | 자료 | 기획안 재현 분석 | 가격 결측률, 금리 동결기 | 0.0006897 | 1,450 |  | `results/source/integrated-term-project/proposal-run-v1/02_quality/result.json` |
 | 자료 | 기획안 재현 분석 | 가격 결측률, 금리 인하기 | 0 | 1,275 |  | `results/source/integrated-term-project/proposal-run-v1/02_quality/result.json` |
 | 자료 | 기획안 재현 분석 | 가격 결측 로지스틱: 금리 인상기 오즈비 | 186.5 | — | rr_hike | `results/source/integrated-term-project/proposal-run-v1/02_quality/result.json` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 25개 구 × 2014-01~2024-10 구·월 | 3,250 | — |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/result.json` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 24개월 목표가 없는 구·월 | 135 | — |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/result.json` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 그중 기준월 가격 없음 | 68 | — |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/result.json` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 그중 24개월 뒤 가격 없음 | 68 | — |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/result.json` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 규칙 비교(12b) 표본 | 3,115 | — |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/result.json` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 신호를 한 달 앞당긴 규칙 비교(12c L=1) 표본 | 3,055 | — |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/result.json` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 목표가 없는 구·월, 금리 동결기 | 22 | 1,400 |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/dropped_by_rate_regime.csv` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 목표가 없는 구·월, 금리 인상기 | 67 | 875 |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/dropped_by_rate_regime.csv` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 목표가 없는 구·월, 금리 인하기 | 46 | 975 |  | `results/source/integrated-term-project/select-v2/02b_dropped_rows/dropped_by_rate_regime.csv` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 목표가 없는 구·월, 2020년 기준월 | 54 | 300 | 0 | `results/source/integrated-term-project/select-v2/02b_dropped_rows/dropped_by_year.csv` |
+| 자료(보충 10 02b) | 기획안 재현 분석 | 목표가 없는 구·월, 2022년 기준월 | 54 | 300 | 54 | `results/source/integrated-term-project/select-v2/02b_dropped_rows/dropped_by_year.csv` |
 
 ## RQ1
 
@@ -207,6 +218,27 @@
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 62.2 | — | 77.8 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 64.4 | — | 75.6 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
 | 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %) | 65.9 | — | 77.3 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2022년 원점: 평균 예측(%) | 56.29 | 246 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2022년 원점: 평균 실제(%) | -0.01716 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2022년 원점: 평균 오차(예측 − 실제, %p) | 56.31 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2023년 원점: 평균 예측(%) | 54.97 | 293 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2023년 원점: 평균 실제(%) | 10.95 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2023년 원점: 평균 오차(예측 − 실제, %p) | 44.02 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2024년 원점: 평균 예측(%) | 47.22 | 209 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2024년 원점: 평균 실제(%) | 16.54 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 고정 분할 XGBoost +뉴스, 2024년 원점: 평균 오차(예측 − 실제, %p) | 30.68 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/fixed_split_by_year.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 매월 재학습(10e) 과거 평균 baseline, 2022년 원점: 평균 오차(%p) | 31.3 | 246 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/expanding_by_year_10e.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 매월 재학습(10e) 과거 평균 baseline, 2023년 원점: 평균 오차(%p) | 18.13 | 293 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/expanding_by_year_10e.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 매월 재학습(10e) 과거 평균 baseline, 2024년 원점: 평균 오차(%p) | 8.888 | 209 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/expanding_by_year_10e.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 매월 재학습(10e) XGBoost B1, 2022년 원점: 평균 오차(%p) | 58.33 | 246 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/expanding_by_year_10e.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 매월 재학습(10e) XGBoost B1, 2023년 원점: 평균 오차(%p) | 41.78 | 293 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/expanding_by_year_10e.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 매월 재학습(10e) XGBoost B1, 2024년 원점: 평균 오차(%p) | 19.64 | 209 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/expanding_by_year_10e.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 학습 원점 2014-01~2019-11: 중앙값(%) | 26.77 [16.35, 41.03] | 1,761 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 학습 원점 2014-01~2019-11: 음수 비율 | 0.01079 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 시험 원점 2022-01~2024-10: 중앙값(%) | 9.391 [-0.7774, 19.62] | 792 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 시험 원점 2022-01~2024-10: 음수 비율 | 0.2652 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 2022년 원점: 중앙값(%) | -4.674 [-11.98, 9.625] | 246 |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
+| 참고(24개월 오차 진단) | 기획안 재현 분석 | 10f 24개월 실제 변동률 분포, 2022년 원점: 음수 비율 | 0.5691 | — |  | `results/source/integrated-term-project/select-v2/10f_model_error_diagnosis/target_distribution.csv` |
 
 ## RQ3
 
@@ -365,6 +397,81 @@
 | 고친 계산 | 매수 손해 패턴 분석 | 그 분석의 자료로 본 규칙의 통념 임계(전세가율) | 0.69 | — |  | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 통념 규칙 임계(학습 기간 전세가율 중앙값, %) | 71.98 | — |  | `results/source/integrated-term-project/select-m-v1/14_gu24/decision.csv` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 시험 기간 전세가율 평균(%) | 53.77 | 821 |  | `results/source/integrated-term-project/select-m-v1/14_gu24/test_quality.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1: 통념(임계 갱신) − 항상 매수(%p) | -11.25 [-24.47, -1.811] | 5 | 0을 벗어남 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1: 통념(임계 고정) − 항상 매수(%p) | -11.86 [-23.2, -2.289] | 5 | 0을 벗어남 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, S1: 통념(임계 갱신) − 항상 매수(%p) | -9.926 [-22.79, -0.2728] | 5 | 0을 벗어남 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, S1: 통념(임계 고정) − 항상 매수(%p) | -10.17 [-21.53, -0.3701] | 5 | 0을 벗어남 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, S2: 통념(임계 갱신) − 항상 매수(%p) | -11.63 [-24.99, -2.217] | 5 | 0을 벗어남 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, S2: 통념(임계 고정) − 항상 매수(%p) | -12.35 [-23.7, -2.846] | 5 | 0을 벗어남 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1: 통념(임계 갱신) − 항상 매수(%p) | -1.447 | 1 | 구간 없음 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1: 통념(임계 고정) − 항상 매수(%p) | -4.072 | 1 | 구간 없음 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, S1: 통념(임계 갱신) − 항상 매수(%p) | 0.1132 | 1 | 구간 없음 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, S1: 통념(임계 고정) − 항상 매수(%p) | -1.311 | 1 | 구간 없음 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, S2: 통념(임계 갱신) − 항상 매수(%p) | -1.801 | 1 | 구간 없음 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, S2: 통념(임계 고정) − 항상 매수(%p) | -4.764 | 1 | 구간 없음 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 항상 매수: 평균 순이득(%p) | 19.21 | 3,055 |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 항상 매수: 매수 비율(전체 / 2022~2024년) | 1 | — | 1 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 항상 매수: 매수 중 손해 비율 | 0.1925 | — |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 통념(임계 갱신): 평균 순이득(%p) | 7.964 | 3,055 |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 통념(임계 갱신): 매수 비율(전체 / 2022~2024년) | 0.4573 | — | 0.5013 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 통념(임계 갱신): 매수 중 손해 비율 | 0.1138 | — |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 통념(임계 고정): 평균 순이득(%p) | 7.357 | 3,055 |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 통념(임계 고정): 매수 비율(전체 / 2022~2024년) | 0.2943 | — | 0.01312 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d all_2014-01_2024-10, C1, 통념(임계 고정): 매수 중 손해 비율 | 0.01557 | — |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 항상 매수: 평균 순이득(%p) | 4.134 | 719 |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 항상 매수: 매수 비율(전체 / 2022~2024년) | 1 | — | 1 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 항상 매수: 매수 중 손해 비율 | 0.3908 | — |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 통념(임계 갱신): 평균 순이득(%p) | 2.686 | 719 |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 통념(임계 갱신): 매수 비율(전체 / 2022~2024년) | 0.4951 | — | 0.4951 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 통념(임계 갱신): 매수 중 손해 비율 | 0.3202 | — |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 통념(임계 고정): 평균 순이득(%p) | 0.06158 | 719 |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 통념(임계 고정): 매수 비율(전체 / 2022~2024년) | 0.01113 | — | 0.01113 | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d holdout_2022-01_2024-10, C1, 통념(임계 고정): 매수 중 손해 비율 | 0.375 | — |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/rules_updating.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d 고정 임계(학습 기간 전세가율 중앙값) | 0.7382 | — |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/result.json` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d 갱신 임계의 2022~2024년 평균 | 0.5393 | — |  | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/result.json` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12d 갱신 임계의 창 길이(개월) | 36 | — | True | `results/source/integrated-term-project/select-v2/12d_rule_updating_threshold/result.json` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 항상 매수: 평균 자기자본 수익률(%) | 64.05 | 3,055 | 1 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 항상 매수: 매수 중 손해 확률 | 0.1925 | — | 0.1925 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 항상 매수: 매수분 하위 10% 순이득(%p) | -10.16 | — | -33.88 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 항상 매수: 전체 구·월 하위 10% 순이득(%p) | -10.16 | — | -33.88 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 항상 대기: 평균 자기자본 수익률(%) | 0 | 3,055 | 0 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 항상 대기: − 항상 매수, 자기자본 수익률(%p) | -64.05 [-110.8, -21.23] | — | computed | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 고정): 평균 자기자본 수익률(%) | 24.52 | 3,055 | 0.2943 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 고정): 매수 중 손해 확률 | 0.01557 | — | 0.004583 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 고정): 매수분 하위 10% 순이득(%p) | 8.764 | — | 29.21 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 고정): 전체 구·월 하위 10% 순이득(%p) | 0 | — | 0 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 고정): − 항상 매수, 자기자본 수익률(%p) | -39.53 [-77.32, -7.631] | — | computed | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 갱신): 평균 자기자본 수익률(%) | 26.55 | 3,055 | 0.4573 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 갱신): 매수 중 손해 확률 | 0.1138 | — | 0.05205 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 갱신): 매수분 하위 10% 순이득(%p) | -1.349 | — | -4.496 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 갱신): 전체 구·월 하위 10% 순이득(%p) | 0 | — | 0 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 통념(임계 갱신): − 항상 매수, 자기자본 수익률(%p) | -37.5 [-81.56, -6.037] | — | computed | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 경고 규칙: 평균 자기자본 수익률(%) | 44.09 | 3,055 | 0.6291 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 경고 규칙: 매수 중 손해 확률 | 0.1103 | — | 0.06939 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 경고 규칙: 매수분 하위 10% 순이득(%p) | -1.247 | — | -4.157 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 경고 규칙: 전체 구·월 하위 10% 순이득(%p) | 0 | — | 0 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, all_2014-01_2024-10, 경고 규칙: − 항상 매수, 자기자본 수익률(%p) | -19.96 [-50.91, 1.457] | — | computed | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 항상 매수: 평균 자기자본 수익률(%) | 13.78 | 719 | 1 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 항상 매수: 매수 중 손해 확률 | 0.3908 | — | 0.3908 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 항상 매수: 매수분 하위 10% 순이득(%p) | -16.2 | — | -54.01 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 항상 매수: 전체 구·월 하위 10% 순이득(%p) | -16.2 | — | -54.01 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 항상 대기: 평균 자기자본 수익률(%) | 0 | 719 | 0 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 항상 대기: − 항상 매수, 자기자본 수익률(%p) | -13.78 | — | insufficient_blocks | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 고정): 평균 자기자본 수익률(%) | 0.2053 | 719 | 0.01113 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 고정): 매수 중 손해 확률 | 0.375 | — | 0.004172 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 고정): 매수분 하위 10% 순이득(%p) | -11.1 | — | -36.98 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 고정): 전체 구·월 하위 10% 순이득(%p) | 0 | — | 0 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 고정): − 항상 매수, 자기자본 수익률(%p) | -13.57 | — | insufficient_blocks | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 갱신): 평균 자기자본 수익률(%) | 8.955 | 719 | 0.4951 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 갱신): 매수 중 손해 확률 | 0.3202 | — | 0.1586 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 갱신): 매수분 하위 10% 순이득(%p) | -12.97 | — | -43.23 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 갱신): 전체 구·월 하위 10% 순이득(%p) | -5.094 | — | -16.98 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 통념(임계 갱신): − 항상 매수, 자기자본 수익률(%p) | -4.824 | — | insufficient_blocks | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 경고 규칙: 평균 자기자본 수익률(%) | 14.06 | 719 | 0.5494 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 경고 규칙: 매수 중 손해 확률 | 0.2911 | — | 0.1599 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 경고 규칙: 매수분 하위 10% 순이득(%p) | -10.3 | — | -34.33 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 경고 규칙: 전체 구·월 하위 10% 순이득(%p) | -5.113 | — | -17.04 | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
+| 고친 계산(보충 10) | 기획안 재현 분석 | 12e 자기자본 30%, holdout_2022-01_2024-10, 경고 규칙: − 항상 매수, 자기자본 수익률(%p) | 0.2826 | — | insufficient_blocks | `results/source/integrated-term-project/select-v2/12e_equity_view/equity_view.csv` |
 
 ## RQ 밖
 

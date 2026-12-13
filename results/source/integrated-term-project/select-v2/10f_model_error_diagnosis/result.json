@@ -1,0 +1,292 @@
+{
+ "step": "10f_model_error_diagnosis",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "what_was_stored": "10단계는 시험 예측값을 저장하지 않았습니다(10_rq2/result.json에 요약만). 새로 학습하지 않으므로, 고정 분할의 연도별 표는 12단계가 저장한 XGBoost +뉴스 값만 있고, 다른 모델은 전체 MAE만 있습니다. 10e(시험 월마다 다시 학습)가 저장한 연도별 표를 따로 붙였습니다. 이것은 고정 분할이 아닙니다.",
+ "fixed_split_by_origin_year": [
+  {
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "origin_year": "2022",
+   "rows": 246,
+   "mean_prediction_pp": 56.294642665521884,
+   "mean_actual_pp": -0.017162923773046547,
+   "mean_error_pp": 56.311805589294934
+  },
+  {
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "origin_year": "2023",
+   "rows": 293,
+   "mean_prediction_pp": 54.97048998367257,
+   "mean_actual_pp": 10.948238543910403,
+   "mean_error_pp": 44.02225143976217
+  },
+  {
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "origin_year": "2024",
+   "rows": 209,
+   "mean_prediction_pp": 47.22493874399286,
+   "mean_actual_pp": 16.542399134181686,
+   "mean_error_pp": 30.682539609811172
+  }
+ ],
+ "fixed_split_overall": [
+  {
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "rows": 748,
+   "mae_pp": 23.192611277309936,
+   "rmse_pp": 27.003344663187477,
+   "r2": -1.7303824750942018
+  },
+  {
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "rows": 748,
+   "mae_pp": 47.56618180262547,
+   "rmse_pp": 52.001176835432624,
+   "r2": -9.125458847217368
+  },
+  {
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "rows": 748,
+   "mae_pp": 44.4887268545509,
+   "rmse_pp": 48.65379603903669,
+   "r2": -7.863838383065783
+  },
+  {
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "rows": 748,
+   "mae_pp": 73.46789933084982,
+   "rmse_pp": 77.76232229811644,
+   "r2": -21.64262699518395
+  },
+  {
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "rows": 748,
+   "mae_pp": 74.02685249571942,
+   "rmse_pp": 78.51064304039726,
+   "r2": -22.08051193113117
+  }
+ ],
+ "expanding_refit_by_origin_year_10e": [
+  {
+   "origin_year": "2022",
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "rows": 246,
+   "mae_pp": 33.139401041906304,
+   "mean_prediction_pp": 31.281056759845725,
+   "mean_actual_pp": -0.017162923773046776,
+   "mean_error_pp": 31.298219683618772
+  },
+  {
+   "origin_year": "2022",
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "rows": 246,
+   "mae_pp": 70.47884959612077,
+   "mean_prediction_pp": 70.46168667234774,
+   "mean_actual_pp": -0.017162923773046776,
+   "mean_error_pp": 70.47884959612078
+  },
+  {
+   "origin_year": "2022",
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "rows": 246,
+   "mae_pp": 58.14860762607655,
+   "mean_prediction_pp": 58.131444702303504,
+   "mean_actual_pp": -0.017162923773046776,
+   "mean_error_pp": 58.148607626076554
+  },
+  {
+   "origin_year": "2022",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "rows": 246,
+   "mae_pp": 71.44362204586325,
+   "mean_prediction_pp": 71.42645912209018,
+   "mean_actual_pp": -0.017162923773046776,
+   "mean_error_pp": 71.44362204586322
+  },
+  {
+   "origin_year": "2022",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "rows": 246,
+   "mae_pp": 58.32742230861062,
+   "mean_prediction_pp": 58.31025938483758,
+   "mean_actual_pp": -0.017162923773046776,
+   "mean_error_pp": 58.32742230861063
+  },
+  {
+   "origin_year": "2023",
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "rows": 293,
+   "mae_pp": 19.205169686900447,
+   "mean_prediction_pp": 29.082287618506417,
+   "mean_actual_pp": 10.948238543910403,
+   "mean_error_pp": 18.134049074596014
+  },
+  {
+   "origin_year": "2023",
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "rows": 293,
+   "mae_pp": 70.51749070225894,
+   "mean_prediction_pp": 81.46572924616935,
+   "mean_actual_pp": 10.948238543910403,
+   "mean_error_pp": 70.51749070225894
+  },
+  {
+   "origin_year": "2023",
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "rows": 293,
+   "mae_pp": 44.119238382585785,
+   "mean_prediction_pp": 54.81191390366278,
+   "mean_actual_pp": 10.948238543910403,
+   "mean_error_pp": 43.86367535975238
+  },
+  {
+   "origin_year": "2023",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "rows": 293,
+   "mae_pp": 61.817660785433034,
+   "mean_prediction_pp": 72.76589932934344,
+   "mean_actual_pp": 10.948238543910403,
+   "mean_error_pp": 61.817660785433034
+  },
+  {
+   "origin_year": "2023",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "rows": 293,
+   "mae_pp": 41.94095423015271,
+   "mean_prediction_pp": 52.72783340610335,
+   "mean_actual_pp": 10.948238543910403,
+   "mean_error_pp": 41.77959486219295
+  },
+  {
+   "origin_year": "2024",
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "rows": 209,
+   "mae_pp": 13.408447366801933,
+   "mean_prediction_pp": 25.4306001597037,
+   "mean_actual_pp": 16.542399134181686,
+   "mean_error_pp": 8.888201025522015
+  },
+  {
+   "origin_year": "2024",
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "rows": 209,
+   "mae_pp": 47.5497972860811,
+   "mean_prediction_pp": 64.09219642026278,
+   "mean_actual_pp": 16.542399134181686,
+   "mean_error_pp": 47.549797286081095
+  },
+  {
+   "origin_year": "2024",
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "rows": 209,
+   "mae_pp": 24.275086714572097,
+   "mean_prediction_pp": 40.18344015824167,
+   "mean_actual_pp": 16.542399134181686,
+   "mean_error_pp": 23.641041024059987
+  },
+  {
+   "origin_year": "2024",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "rows": 209,
+   "mae_pp": 36.13343380829321,
+   "mean_prediction_pp": 52.575590675925575,
+   "mean_actual_pp": 16.542399134181686,
+   "mean_error_pp": 36.03319154174389
+  },
+  {
+   "origin_year": "2024",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "rows": 209,
+   "mae_pp": 21.10131754670036,
+   "mean_prediction_pp": 36.18188183615653,
+   "mean_actual_pp": 16.542399134181686,
+   "mean_error_pp": 19.639482701974842
+  }
+ ],
+ "target_distribution": [
+  {
+   "origins": "train_origins",
+   "first": "2014-01",
+   "last": "2019-11",
+   "rows": 1761,
+   "mean_pp": 30.401995591007275,
+   "q25_pp": 16.348433971586786,
+   "median_pp": 26.765015806111702,
+   "q75_pp": 41.02820564112824,
+   "share_negative": 0.010789324247586598
+  },
+  {
+   "origins": "test_origins",
+   "first": "2022-01",
+   "last": "2024-10",
+   "rows": 792,
+   "mean_pp": 9.356800179506498,
+   "q25_pp": -0.777383419258651,
+   "median_pp": 9.391343203922954,
+   "q75_pp": 19.623434524002107,
+   "share_negative": 0.26515151515151514
+  },
+  {
+   "origins": "test_2022",
+   "first": "2022-01",
+   "last": "2022-12",
+   "rows": 246,
+   "mean_pp": -0.017162923773046547,
+   "q25_pp": -11.975681683820527,
+   "median_pp": -4.6738827463452095,
+   "q75_pp": 9.62535907755156,
+   "share_negative": 0.5691056910569106
+  },
+  {
+   "origins": "test_2023",
+   "first": "2023-01",
+   "last": "2023-12",
+   "rows": 297,
+   "mean_pp": 11.007687575787793,
+   "q25_pp": 2.748222479955631,
+   "median_pp": 10.535496714853343,
+   "q75_pp": 19.562831681582217,
+   "share_negative": 0.16161616161616163
+  },
+  {
+   "origins": "test_2024",
+   "first": "2024-01",
+   "last": "2024-10",
+   "rows": 249,
+   "mean_pp": 16.648693218507397,
+   "q25_pp": 6.815321692622289,
+   "median_pp": 14.628072932038162,
+   "q75_pp": 25.76627607209019,
+   "share_negative": 0.08835341365461848
+  }
+ ],
+ "sources": [
+  "results/source/integrated-term-project/proposal-run-v1/12_decision/result.json (expected_vs_actual)",
+  "results/source/integrated-term-project/proposal-run-v1/10_rq2/result.json (holdout.metrics)",
+  "results/source/integrated-term-project/proposal-run-v1/10e_expanding/result.json (by_origin_year)",
+  "동결 패널의 24개월 목표(price_labels)"
+ ],
+ "mean_error": "평균 오차 = 평균 예측 − 평균 실제(%p). 양수면 과대 예측"
+}

@@ -1,0 +1,290 @@
+{
+ "step": "12d_rule_updating_threshold",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "updating_rule": "전세가율[t−1] ≥ threshold_t, threshold_t = t−36~t−1의 25개 구 전세가율 중앙값",
+  "fixed_rule": "전세가율[t−1] ≥ 0.738198958798698 (12b의 학습 기간 중앙값, 12c L=1과 같음)",
+  "sample_costs_bootstrap": "12c L=1과 같은 행, 비용 C1(주)·S1·S2, 월 평균 24개월 이동 블록 부트스트랩 2000회, seed 42",
+  "window_data": "36개월 창은 2011-01부터의 패널(동결된 build_history_panel로 같은 원자료에서 만든 것)로 채워 2014년 매수월도 창이 꽉 찹니다. 2014-01 이후 전세가율은 동결 패널과 같습니다(jeonse_ratio_check).",
+  "window_choice": "창 36개월은 보충 10에 미리 정한 값이고 다른 창은 돌리지 않았습니다."
+ },
+ "fixed_threshold": 0.738198958798698,
+ "updating_threshold_summary": {
+  "first": 0.6140910143428224,
+  "last": 0.5371818331328546,
+  "min": 0.5241683172067451,
+  "max": 0.7811896569001097,
+  "mean_2022_2024": 0.5392541332706147,
+  "min_window_months": 36
+ },
+ "jeonse_ratio_check": {
+  "months": [
+   "2014-01",
+   "2026-10"
+  ],
+  "same_missing_pattern": true,
+  "max_abs_difference": 0.0,
+  "identical": true
+ },
+ "results": {
+  "holdout_2022-01_2024-10": {
+   "rows": 719,
+   "rows_dropped_by_lag": 29,
+   "costs": {
+    "C1": {
+     "R0_always_buy": {
+      "rows": 719,
+      "mean_net_gain_pp": 4.133634578319407,
+      "buy_share": 1.0,
+      "buy_share_2022_2024": 1.0,
+      "loss_share_among_buys": 0.3908205841446453,
+      "diff_vs_always_buy_pp": null,
+      "ci_95": null,
+      "nonoverlap_blocks": null,
+      "status": null,
+      "reading": null
+     },
+     "R2_fixed_threshold": {
+      "rows": 719,
+      "mean_net_gain_pp": 0.06158410856058652,
+      "buy_share": 0.011126564673157162,
+      "buy_share_2022_2024": 0.011126564673157162,
+      "loss_share_among_buys": 0.375,
+      "diff_vs_always_buy_pp": -4.072050469758821,
+      "ci_95": null,
+      "nonoverlap_blocks": 1,
+      "status": "insufficient_blocks",
+      "reading": "구간 없음"
+     },
+     "R2_updating_threshold": {
+      "rows": 719,
+      "mean_net_gain_pp": 2.686359472978055,
+      "buy_share": 0.4951321279554937,
+      "buy_share_2022_2024": 0.4951321279554937,
+      "loss_share_among_buys": 0.3202247191011236,
+      "diff_vs_always_buy_pp": -1.447275105341352,
+      "ci_95": null,
+      "nonoverlap_blocks": 1,
+      "status": "insufficient_blocks",
+      "reading": "구간 없음"
+     }
+    },
+    "S1": {
+     "R0_always_buy": {
+      "rows": 719,
+      "mean_net_gain_pp": 1.3430921582915907,
+      "buy_share": 1.0,
+      "buy_share_2022_2024": 1.0,
+      "loss_share_among_buys": 0.44645340751043117,
+      "diff_vs_always_buy_pp": null,
+      "ci_95": null,
+      "nonoverlap_blocks": null,
+      "status": null,
+      "reading": null
+     },
+     "R2_fixed_threshold": {
+      "rows": 719,
+      "mean_net_gain_pp": 0.03251595835196341,
+      "buy_share": 0.011126564673157162,
+      "buy_share_2022_2024": 0.011126564673157162,
+      "loss_share_among_buys": 0.5,
+      "diff_vs_always_buy_pp": -1.310576199939627,
+      "ci_95": null,
+      "nonoverlap_blocks": 1,
+      "status": "insufficient_blocks",
+      "reading": "구간 없음"
+     },
+     "R2_updating_threshold": {
+      "rows": 719,
+      "mean_net_gain_pp": 1.4563177483605307,
+      "buy_share": 0.4951321279554937,
+      "buy_share_2022_2024": 0.4951321279554937,
+      "loss_share_among_buys": 0.3848314606741573,
+      "diff_vs_always_buy_pp": 0.11322559006894008,
+      "ci_95": null,
+      "nonoverlap_blocks": 1,
+      "status": "insufficient_blocks",
+      "reading": "구간 없음"
+     }
+    },
+    "S2": {
+     "R0_always_buy": {
+      "rows": 719,
+      "mean_net_gain_pp": 4.833634578319407,
+      "buy_share": 1.0,
+      "buy_share_2022_2024": 1.0,
+      "loss_share_among_buys": 0.36995827538247567,
+      "diff_vs_always_buy_pp": null,
+      "ci_95": null,
+      "nonoverlap_blocks": null,
+      "status": null,
+      "reading": null
+     },
+     "R2_fixed_threshold": {
+      "rows": 719,
+      "mean_net_gain_pp": 0.06937270383179653,
+      "buy_share": 0.011126564673157162,
+      "buy_share_2022_2024": 0.011126564673157162,
+      "loss_share_among_buys": 0.375,
+      "diff_vs_always_buy_pp": -4.764261874487611,
+      "ci_95": null,
+      "nonoverlap_blocks": 1,
+      "status": "insufficient_blocks",
+      "reading": "구간 없음"
+     },
+     "R2_updating_threshold": {
+      "rows": 719,
+      "mean_net_gain_pp": 3.032951962546901,
+      "buy_share": 0.4951321279554937,
+      "buy_share_2022_2024": 0.4951321279554937,
+      "loss_share_among_buys": 0.300561797752809,
+      "diff_vs_always_buy_pp": -1.8006826157725062,
+      "ci_95": null,
+      "nonoverlap_blocks": 1,
+      "status": "insufficient_blocks",
+      "reading": "구간 없음"
+     }
+    }
+   }
+  },
+  "all_2014-01_2024-10": {
+   "rows": 3055,
+   "rows_dropped_by_lag": 60,
+   "costs": {
+    "C1": {
+     "R0_always_buy": {
+      "rows": 3055,
+      "mean_net_gain_pp": 19.214776410054345,
+      "buy_share": 1.0,
+      "buy_share_2022_2024": 1.0,
+      "loss_share_among_buys": 0.19247135842880525,
+      "diff_vs_always_buy_pp": null,
+      "ci_95": null,
+      "nonoverlap_blocks": null,
+      "status": null,
+      "reading": null
+     },
+     "R2_fixed_threshold": {
+      "rows": 3055,
+      "mean_net_gain_pp": 7.357028437726813,
+      "buy_share": 0.29427168576104745,
+      "buy_share_2022_2024": 0.013123359580052493,
+      "loss_share_among_buys": 0.01557285873192436,
+      "diff_vs_always_buy_pp": -11.85774797232753,
+      "ci_95": [
+       -23.19613545749709,
+       -2.2893163555067653
+      ],
+      "nonoverlap_blocks": 5,
+      "status": "computed",
+      "reading": "0을 벗어남"
+     },
+     "R2_updating_threshold": {
+      "rows": 3055,
+      "mean_net_gain_pp": 7.964013281474451,
+      "buy_share": 0.4572831423895254,
+      "buy_share_2022_2024": 0.5013123359580053,
+      "loss_share_among_buys": 0.11381531853972798,
+      "diff_vs_always_buy_pp": -11.250763128579893,
+      "ci_95": [
+       -24.467295675016896,
+       -1.8109626511990349
+      ],
+      "nonoverlap_blocks": 5,
+      "status": "computed",
+      "reading": "0을 벗어남"
+     }
+    },
+    "S1": {
+     "R0_always_buy": {
+      "rows": 3055,
+      "mean_net_gain_pp": 17.17104482249297,
+      "buy_share": 1.0,
+      "buy_share_2022_2024": 1.0,
+      "loss_share_among_buys": 0.21865793780687398,
+      "diff_vs_always_buy_pp": null,
+      "ci_95": null,
+      "nonoverlap_blocks": null,
+      "status": null,
+      "reading": null
+     },
+     "R2_fixed_threshold": {
+      "rows": 3055,
+      "mean_net_gain_pp": 6.999483429543506,
+      "buy_share": 0.29427168576104745,
+      "buy_share_2022_2024": 0.013123359580052493,
+      "loss_share_among_buys": 0.020022246941045607,
+      "diff_vs_always_buy_pp": -10.171561392949462,
+      "ci_95": [
+       -21.528187963526868,
+       -0.37006693701547716
+      ],
+      "nonoverlap_blocks": 5,
+      "status": "computed",
+      "reading": "0을 벗어남"
+     },
+     "R2_updating_threshold": {
+      "rows": 3055,
+      "mean_net_gain_pp": 7.2446024795104575,
+      "buy_share": 0.4572831423895254,
+      "buy_share_2022_2024": 0.5013123359580053,
+      "loss_share_among_buys": 0.13385826771653545,
+      "diff_vs_always_buy_pp": -9.926442342982511,
+      "ci_95": [
+       -22.791900569529158,
+       -0.27283278846609105
+      ],
+      "nonoverlap_blocks": 5,
+      "status": "computed",
+      "reading": "0을 벗어남"
+     }
+    },
+    "S2": {
+     "R0_always_buy": {
+      "rows": 3055,
+      "mean_net_gain_pp": 19.91477641005434,
+      "buy_share": 1.0,
+      "buy_share_2022_2024": 1.0,
+      "loss_share_among_buys": 0.1839607201309329,
+      "diff_vs_always_buy_pp": null,
+      "ci_95": null,
+      "nonoverlap_blocks": null,
+      "status": null,
+      "reading": null
+     },
+     "R2_fixed_threshold": {
+      "rows": 3055,
+      "mean_net_gain_pp": 7.563018617759545,
+      "buy_share": 0.29427168576104745,
+      "buy_share_2022_2024": 0.013123359580052493,
+      "loss_share_among_buys": 0.01557285873192436,
+      "diff_vs_always_buy_pp": -12.3517577922948,
+      "ci_95": [
+       -23.698792663104516,
+       -2.8464415989067495
+      ],
+      "nonoverlap_blocks": 5,
+      "status": "computed",
+      "reading": "0을 벗어남"
+     },
+     "R2_updating_threshold": {
+      "rows": 3055,
+      "mean_net_gain_pp": 8.28411148114712,
+      "buy_share": 0.4572831423895254,
+      "buy_share_2022_2024": 0.5013123359580053,
+      "loss_share_among_buys": 0.1073729420186113,
+      "diff_vs_always_buy_pp": -11.630664928907224,
+      "ci_95": [
+       -24.986030481813316,
+       -2.2172537697862915
+      ],
+      "nonoverlap_blocks": 5,
+      "status": "computed",
+      "reading": "0을 벗어남"
+     }
+    }
+   }
+  }
+ },
+ "reading": "고정 임계와 갱신 임계를 나란히 적고, 항상 매수와의 차이 구간이 0을 포함하는지로 읽습니다."
+}

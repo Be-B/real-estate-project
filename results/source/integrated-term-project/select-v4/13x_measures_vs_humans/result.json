@@ -1,0 +1,79 @@
+{
+ "step": "13x_measures_vs_humans",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "dictionary": {
+  "lexicon_terms": {
+   "positive": 8,
+   "negative": 8
+  },
+  "titles": 200,
+  "scored": 8,
+  "scored_share": 0.04,
+  "scored_class_counts": {
+   "하락": 4,
+   "상승": 4
+  },
+  "vs_labeller_1": {
+   "n": 8,
+   "accuracy": 0.25,
+   "cohen_kappa": 0.0
+  },
+  "vs_labeller_2": {
+   "n": 8,
+   "accuracy": 0.5,
+   "cohen_kappa": 0.2727272727272727
+  },
+  "vs_agreed": {
+   "n": 3,
+   "accuracy": 0.3333333333333333,
+   "cohen_kappa": 0.0
+  },
+  "agreed_items": 168,
+  "agreed_items_scored": 3
+ },
+ "dictionary_definition": "기획안 재현 분석의 동결 함수 news._direction_score와 16단어 방향 사전(assets/housing_direction_lexicon.json)을 제목에 그대로 적용. 점수 > 0 상승, < 0 하락, 0 중립, 단어가 없으면 점수 없음",
+ "simulation": {
+  "agreed": {
+   "truth": "label_1",
+   "months": 82,
+   "titles": 482911,
+   "correlation_q025_median_q975": [
+    0.9533043865909008,
+    0.9820142241657155,
+    0.9923063948911227
+   ],
+   "attenuation_slope_q025_median_q975": [
+    0.3737668151861035,
+    0.5690213241436215,
+    0.7315443696135587
+   ],
+   "mean_correlation": 0.9793464261702433,
+   "mean_attenuation_slope": 0.5630239005568651
+  },
+  "labeller_1": {
+   "truth": "label_1",
+   "months": 82,
+   "titles": 482911,
+   "correlation_q025_median_q975": [
+    0.9244279878331371,
+    0.9728177005945138,
+    0.9872025864928623
+   ],
+   "attenuation_slope_q025_median_q975": [
+    0.25098132112556665,
+    0.40892747215198894,
+    0.5577683927534567
+   ],
+   "mean_correlation": 0.9680827687768218,
+   "mean_attenuation_slope": 0.406777916205484
+  }
+ },
+ "simulation_definition": {
+  "index": "월 지수 = 그 달 제목 중 상승 분류 비율 − 하락 분류 비율(분류 클래스 기준). 연구 v2의 실제 지수는 제목별 P(낙관) − P(비관)의 평균이지만 혼동 행렬이 클래스 단위라 클래스 비율 차로 바꿔 시뮬레이션함",
+  "true_series": "참 클래스 비율의 평균 = 사람 라벨(일치 항목; 민감도는 1번 라벨러)로 본 모집단 가중 참 클래스 비율. 달마다 상승 비율 × (1 + 0.25·z), 하락 비율 × (1 − 0.25·z), z = 측정된 월 지수(연구 v2 seoul_tone, 보류 기간)의 표준화 값(모양만 빌림, 단순 생성 가정)",
+  "misclassification": "반복마다 예측 클래스별 참 클래스 분포를 키트 건수로 Dirichlet(건수 + 0.5) 추출 → 모집단 비율로 결합 → P(예측 | 참)",
+  "counts": "보류 기간(2020-01~2026-10) 실제 월별 제목 수(direction-v1의 seoul_count)",
+  "outputs": "참 지수와 측정 지수의 상관, 측정 지수를 참 지수에 회귀한 기울기(감쇠율). seed 44, 1000회"
+ },
+ "privacy": "제목 원문은 출력하지 않습니다."
+}

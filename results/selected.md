@@ -73,6 +73,19 @@
 | 사람 기준 | 기획안 재현 분석 | 분류기, 두 사람이 일치한 항목 기준: '비관'라고 예측한 것의 정확도 | 0.4909 | 55 |  | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
 | 사람 기준 | 기획안 재현 분석 | 조정 라벨이 있는가(불일치 항목) | — | 168 | False | `results/source/integrated-term-project/human-labels/more_label_scores.json` |
 | 사람 기준 | 기획안 재현 분석 | 1번 라벨러만으로 낸 2026-12-03 채점: 분류기 정확도(보존본) | 0.605 | 200 | 라벨_2 없음: 사람 간 κ를 계산할 수 없음 | `results/source/integrated-term-project/human-labels/more_label_scores_labeller1_only_20261203.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13x 기획안 재현 분석의 16단어 방향 사전: 점수가 매겨진 제목 비율(사람 라벨 200건 중) | 0.04 | 8 | 200 | `results/source/integrated-term-project/select-v4/13x_measures_vs_humans/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13x 16단어 사전 대 1번 라벨러: 정확도(점수가 매겨진 제목) | 0.25 | 8 | 0 | `results/source/integrated-term-project/select-v4/13x_measures_vs_humans/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13x 16단어 사전 대 2번 라벨러: 정확도(점수가 매겨진 제목) | 0.5 | 8 | 0.2727 | `results/source/integrated-term-project/select-v4/13x_measures_vs_humans/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13x 16단어 사전 대 두 사람이 일치한 항목: 정확도(점수가 매겨진 제목) | 0.3333 | 3 | 0 | `results/source/integrated-term-project/select-v4/13x_measures_vs_humans/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13x 월 지수 신뢰도 모의실험(일치 항목 기준): 참 지수와 측정 지수의 상관(중앙값) | 0.982 [0.9533, 0.9923] | 82 |  | `results/source/integrated-term-project/select-v4/13x_measures_vs_humans/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13x 월 지수 신뢰도 모의실험(일치 항목 기준): 측정 지수의 감쇠 기울기(중앙값) | 0.569 [0.3738, 0.7315] | 82 |  | `results/source/integrated-term-project/select-v4/13x_measures_vs_humans/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13x 월 지수 신뢰도 모의실험(1번 라벨러 기준): 참 지수와 측정 지수의 상관(중앙값) | 0.9728 [0.9244, 0.9872] | 82 |  | `results/source/integrated-term-project/select-v4/13x_measures_vs_humans/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13x 월 지수 신뢰도 모의실험(1번 라벨러 기준): 측정 지수의 감쇠 기울기(중앙값) | 0.4089 [0.251, 0.5578] | 82 |  | `results/source/integrated-term-project/select-v4/13x_measures_vs_humans/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13y 분류기 대 1번 라벨러: 모집단 가중 κ | 0.4502 [0.337, 0.5571] | 200 | 0.4069 | `results/source/integrated-term-project/select-v4/13y_weighted_kappa/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13y 분류기 대 2번 라벨러: 모집단 가중 κ | 0.5408 [0.4403, 0.6326] | 200 | 0.4594 | `results/source/integrated-term-project/select-v4/13y_weighted_kappa/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13y 분류기 대 두 사람 일치 항목: 모집단 가중 κ | 0.5682 [0.4682, 0.6684] | 168 | 0.4927 | `results/source/integrated-term-project/select-v4/13y_weighted_kappa/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13y 1번 대 2번 라벨러(사람 간): 모집단 가중 κ | 0.679 [0.5647, 0.7876] | 200 | 0.7203 | `results/source/integrated-term-project/select-v4/13y_weighted_kappa/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 13y 사람 대 AI 라벨 κ: 계산하지 못함(이유) | — | — | 사용하지 않음: v2 키트 200건에는 AI 라벨이 없고, AI 라벨이 있는 v3 키트는 다른 제목이라(일치 0건) 사람 대 AI κ를 낼 수 없습니다. | `results/source/integrated-term-project/select-v4/13y_weighted_kappa/result.json` |
 
 ## RQ1
 
@@ -145,6 +158,22 @@
 | 고친 계산(보충 11) | 기획안 재현 분석 | 06x (가) 규칙 지수, 방향 기사 5건 미만 달 제외: 계산 상태(남는 달 / 대상 달) | 82 | 166 | insufficient_news_coverage | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/rq1_from_2011.csv` |
 | 고친 계산(보충 11) | 기획안 재현 분석 | 06x 규칙 지수와 06단계 사전 지수의 월 분류 일치율(2014~2024) | 0.856 | 125 | 0.8992 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/result.json` |
 | 고친 계산(보충 11) | 기획안 재현 분석 | 06x ax 지수와 06단계 사전 지수의 월 분류 일치율(2014~2024) | 0.8692 | 130 | 0.8828 | `results/source/integrated-term-project/select-v3/06x_rq1_from_2011/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06p 06단계 사전 지수 2014~2024(주): 탐지 가능한 최소 차이(%p, 양측 5%·검정력 80%) | 19.17 | — | 0.881 | `results/source/integrated-term-project/select-v4/06p_rq1_mde/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06p 06단계 사전 지수 2014~2024(주): 24개월 평균 변동률(%) / 블록 부트스트랩 표준오차(%p) | 21.76 | — | 6.848 | `results/source/integrated-term-project/select-v4/06p_rq1_mde/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06p 06x ax 지수 2011~2024: 탐지 가능한 최소 차이(%p, 양측 5%·검정력 80%) | 20.39 | — | 1.154 | `results/source/integrated-term-project/select-v4/06p_rq1_mde/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06p 06x ax 지수 2011~2024: 24개월 평균 변동률(%) / 블록 부트스트랩 표준오차(%p) | 17.68 | — | 7.284 | `results/source/integrated-term-project/select-v4/06p_rq1_mde/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06단계 낙관 − 비관: Ibragimov–Müller 구간 q=4(%p) | -6.074 [-12.58, 8.263] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06단계 낙관 − 비관: Ibragimov–Müller 구간 q=5(%p) | -6.074 [-8.493, 5.29] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06단계 낙관 − 비관: Ibragimov–Müller 구간 q=6(%p) | -6.074 [-23.1, 3.926] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06단계 낙관 − 비관: 이동 블록 12개월 구간(%p) | -6.074 [-21.67, 6.386] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06단계 낙관 − 비관: 이동 블록 24개월 구간(%p) | -6.074 [-20.96, 4.95] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06단계 낙관 − 비관: 이동 블록 36개월 구간(%p) | -6.074 [-21.18, 3.419] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: Ibragimov–Müller 구간 q=4(%p) | 6.422 [-29.79, 17.6] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: Ibragimov–Müller 구간 q=5(%p) | 6.422 | — | 구간마다 추정치가 없어 계산 불가 | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: Ibragimov–Müller 구간 q=6(%p) | 6.422 | — | 구간마다 추정치가 없어 계산 불가 | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: 이동 블록 12개월 구간(%p) | 6.422 [-8.086, 15.15] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: 이동 블록 24개월 구간(%p) | 6.422 [-17.23, 13.22] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j RQ1 06x ax 지수 2011~: 이동 블록 36개월 구간(%p) | 6.422 [-22.87, 13.34] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
 
 - 표에서 읽음: 짝 − 구 중위가(C − A) 구간이 0을 벗어난 시차 k = 1, 2, 3, 4, 5, 6, 7.
 
@@ -272,6 +301,24 @@
 | 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: §8 R3 N_r3 − F h=3(%p) | -0.1342 [-0.2109, -0.06462] | — | 0.001849 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
 | 탐색(딥러닝 측정 D) | 기획안 재현 분석 | 딥러닝 뉴스 측정 D: weekly Q2(%p) | -0.01142 [-0.0198, -0.004186] | — | 0.03222 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
 | 탐색(주간) | 기획안 재현 분석 | 주간 4주 앞 예측, 뉴스 추가(N − F): 차이(%p) | -0.009504 [-0.01714, -0.003124] | 342 | 0.0448 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, 직전 변동률 지속 baseline: 기술 점수(1 − MAE/과거 평균 MAE) | -0.3064 | — | 30.3 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, 선형회귀 B0: 기술 점수(1 − MAE/과거 평균 MAE) | -2.168 | — | 73.47 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, 선형회귀 B1: 기술 점수(1 − MAE/과거 평균 MAE) | -2.192 | — | 74.03 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, 선형회귀 B2: 기술 점수(1 − MAE/과거 평균 MAE) | -2.146 | — | 72.96 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, 랜덤포레스트 B0: 기술 점수(1 − MAE/과거 평균 MAE) | -1.11 | — | 48.93 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, 랜덤포레스트 B1: 기술 점수(1 − MAE/과거 평균 MAE) | -1.088 | — | 48.42 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, 랜덤포레스트 B2: 기술 점수(1 − MAE/과거 평균 MAE) | -1.111 | — | 48.95 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, XGBoost B0: 기술 점수(1 − MAE/과거 평균 MAE) | -1.051 | — | 47.57 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, XGBoost B1: 기술 점수(1 − MAE/과거 평균 MAE) | -0.9182 | — | 44.49 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 고정 분할, XGBoost B2: 기술 점수(1 − MAE/과거 평균 MAE) | -0.9761 | — | 45.83 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), 직전 변동률 지속 baseline: 기술 점수(1 − MAE/과거 평균 MAE) | -0.3668 | — | 30.3 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), 선형회귀 B0: 기술 점수(1 − MAE/과거 평균 MAE) | -1.891 | — | 64.09 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), 선형회귀 B1: 기술 점수(1 − MAE/과거 평균 MAE) | -1.608 | — | 57.81 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), 랜덤포레스트 B0: 기술 점수(1 − MAE/과거 평균 MAE) | -0.891 | — | 41.92 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), 랜덤포레스트 B1: 기술 점수(1 − MAE/과거 평균 MAE) | -0.6807 | — | 37.26 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), XGBoost B0: 기술 점수(1 − MAE/과거 평균 MAE) | -0.9482 | — | 43.19 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 10g 24개월 매월 재학습(10e), XGBoost B1: 기술 점수(1 − MAE/과거 평균 MAE) | -0.8724 | — | 41.51 | `results/source/integrated-term-project/select-v4/10g_skill_scores/skill_scores.csv` |
+| 대표 | 기획안 재현 분석 | C2 재현 창 2016~2019 h=3 Clark–West 검정 통계량 | 2.234 | — | 0.01273 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
 
 ## RQ3
 
@@ -554,6 +601,139 @@
 | 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2022년 매수: 손해 비율(공통 비용 C1) | 0.6578 | 225 | 0.7156 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
 | 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2023년 매수: 손해 비율(공통 비용 C1) | 0.3253 | 289 | 0.3737 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
 | 고친 계산(보충 11) | 기획안 재현 분석 | 12f 2024년 매수: 손해 비율(공통 비용 C1) | 0.2056 | 248 | 0.2702 | `results/source/integrated-term-project/select-v3/12f_rules_from_2011/loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 고정) − 항상 매수: Ibragimov–Müller 구간 q=4(%p) | -11.86 [-22.52, -1.164] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 고정) − 항상 매수: Ibragimov–Müller 구간 q=5(%p) | -11.86 [-30.62, 7.488] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 고정) − 항상 매수: Ibragimov–Müller 구간 q=6(%p) | -11.86 [-24.2, 0.9767] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 고정) − 항상 매수: 이동 블록 12개월 구간(%p) | -11.86 [-20.68, -3.751] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 고정) − 항상 매수: 이동 블록 24개월 구간(%p) | -11.86 [-23.2, -2.289] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 고정) − 항상 매수: 이동 블록 36개월 구간(%p) | -11.86 [-24.34, -2.898] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 갱신) − 항상 매수: Ibragimov–Müller 구간 q=4(%p) | -11.25 [-27.49, 5.094] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 갱신) − 항상 매수: Ibragimov–Müller 구간 q=5(%p) | -11.25 [-31.22, 9.354] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 갱신) − 항상 매수: Ibragimov–Müller 구간 q=6(%p) | -11.25 [-24.92, 2.95] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 갱신) − 항상 매수: 이동 블록 12개월 구간(%p) | -11.25 [-21.12, -3.438] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 갱신) − 항상 매수: 이동 블록 24개월 구간(%p) | -11.25 [-24.47, -1.811] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 통념(임계 갱신) − 항상 매수: 이동 블록 36개월 구간(%p) | -11.25 [-25.86, -2.547] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 경고 규칙 − 항상 매수: Ibragimov–Müller 구간 q=4(%p) | -5.987 [-18.48, 6.674] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 경고 규칙 − 항상 매수: Ibragimov–Müller 구간 q=5(%p) | -5.987 [-18.3, 6.755] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 경고 규칙 − 항상 매수: Ibragimov–Müller 구간 q=6(%p) | -5.987 [-16.07, 4.697] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 경고 규칙 − 항상 매수: 이동 블록 12개월 구간(%p) | -5.987 [-12.71, -0.6696] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 경고 규칙 − 항상 매수: 이동 블록 24개월 구간(%p) | -5.987 [-15.27, 0.4371] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 경고 규칙 − 항상 매수: 이동 블록 36개월 구간(%p) | -5.987 [-16.22, 0.3662] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 항상 대기 − 항상 매수: Ibragimov–Müller 구간 q=4(%p) | -19.21 [-39.08, 1.334] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 항상 대기 − 항상 매수: Ibragimov–Müller 구간 q=5(%p) | -19.21 [-42.01, 4.816] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 항상 대기 − 항상 매수: Ibragimov–Müller 구간 q=6(%p) | -19.21 [-35.05, -1.984] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 항상 대기 − 항상 매수: 이동 블록 12개월 구간(%p) | -19.21 [-29.6, -9.217] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 항상 대기 − 항상 매수: 이동 블록 24개월 구간(%p) | -19.21 [-33.24, -6.368] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12c 항상 대기 − 항상 매수: 이동 블록 36개월 구간(%p) | -19.21 [-34.92, -6.871] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 고정) − 항상 매수: Ibragimov–Müller 구간 q=4(%p) | -9.549 [-27.2, 7.898] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 고정) − 항상 매수: Ibragimov–Müller 구간 q=5(%p) | -9.549 [-19.15, -0.04402] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 고정) − 항상 매수: Ibragimov–Müller 구간 q=6(%p) | -9.549 [-23.91, 5.316] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 고정) − 항상 매수: 이동 블록 12개월 구간(%p) | -9.549 [-17.51, -3.754] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 고정) − 항상 매수: 이동 블록 24개월 구간(%p) | -9.549 [-20.51, -3.009] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 고정) − 항상 매수: 이동 블록 36개월 구간(%p) | -9.549 [-20.54, -3.75] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 갱신) − 항상 매수: Ibragimov–Müller 구간 q=4(%p) | -9.315 [-28.08, 9.236] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 갱신) − 항상 매수: Ibragimov–Müller 구간 q=5(%p) | -9.315 [-23.27, 4.907] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 갱신) − 항상 매수: Ibragimov–Müller 구간 q=6(%p) | -9.315 [-25.12, 6.922] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 갱신) − 항상 매수: 이동 블록 12개월 구간(%p) | -9.315 [-17.72, -2.987] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 갱신) − 항상 매수: 이동 블록 24개월 구간(%p) | -9.315 [-21.54, -1.651] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 통념(임계 갱신) − 항상 매수: 이동 블록 36개월 구간(%p) | -9.315 [-22.44, -2.046] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 경고 규칙 − 항상 매수: Ibragimov–Müller 구간 q=4(%p) | -4.687 [-16.81, 7.356] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 경고 규칙 − 항상 매수: Ibragimov–Müller 구간 q=5(%p) | -4.687 [-13.82, 4.532] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 경고 규칙 − 항상 매수: Ibragimov–Müller 구간 q=6(%p) | -4.687 [-13.87, 4.881] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 경고 규칙 − 항상 매수: 이동 블록 12개월 구간(%p) | -4.687 [-10.76, -0.3733] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 경고 규칙 − 항상 매수: 이동 블록 24개월 구간(%p) | -4.687 [-13.01, 0.4769] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 경고 규칙 − 항상 매수: 이동 블록 36개월 구간(%p) | -4.687 [-13.5, 0.3596] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 항상 대기 − 항상 매수: Ibragimov–Müller 구간 q=4(%p) | -15.49 [-39.02, 8.083] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 항상 대기 − 항상 매수: Ibragimov–Müller 구간 q=5(%p) | -15.49 [-32.28, 1.571] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 항상 대기 − 항상 매수: Ibragimov–Müller 구간 q=6(%p) | -15.49 [-34.01, 4.026] | — | computed | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 항상 대기 − 항상 매수: 이동 블록 12개월 구간(%p) | -15.49 [-25.39, -7.578] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 항상 대기 − 항상 매수: 이동 블록 24개월 구간(%p) | -15.49 [-29.13, -6.013] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 06q·12j 12f(2011-07~) 항상 대기 − 항상 매수: 이동 블록 36개월 구간(%p) | -15.49 [-31.09, -7.037] | — |  | `results/source/integrated-term-project/select-v4/06q_12j_few_block_intervals/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12c 2014-02~2024-10, 통념(임계 고정): 규칙의 실제 평균 순이득(%p) | 7.357 | — | 5.654 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12c 2014-02~2024-10, 통념(임계 고정): 매수 달 − 대기 달 평균 순이득 차(%p), IM q=5 | 8.199 [-9.113, 17.87] | — | 0.2943 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12c 2014-02~2024-10, 통념(임계 갱신): 규칙의 실제 평균 순이득(%p) | 7.964 | — | 8.787 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12c 2014-02~2024-10, 통념(임계 갱신): 매수 달 − 대기 달 평균 순이득 차(%p), IM q=5 | -3.315 [-9.162, 11.95] | — | 0.4573 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12c 2014-02~2024-10, 경고 규칙: 규칙의 실제 평균 순이득(%p) | 13.23 | — | 12.09 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12c 2014-02~2024-10, 경고 규칙: 매수 달 − 대기 달 평균 순이득 차(%p), IM q=5 | 4.883 [-2.363, 5.21] | — | 0.6291 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12f 2011-07~2024-10, 통념(임계 고정): 규칙의 실제 평균 순이득(%p) | 5.94 | — | 3.789 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12f 2011-07~2024-10, 통념(임계 고정): 매수 달 − 대기 달 평균 순이득 차(%p), IM q=5 | 11.64 [-8.659, 20.29] | — | 0.2446 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12f 2011-07~2024-10, 통념(임계 갱신): 규칙의 실제 평균 순이득(%p) | 7.169 | — | 8.507 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12f 2011-07~2024-10, 통념(임계 갱신): 매수 달 − 대기 달 평균 순이득 차(%p), IM q=5 | -5.356 [-6.514, 5.531] | — | 0.5161 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12f 2011-07~2024-10, 경고 규칙: 규칙의 실제 평균 순이득(%p) | 10.8 | — | 10.78 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12k 12f 2011-07~2024-10, 경고 규칙: 매수 달 − 대기 달 평균 순이득 차(%p), IM q=5 | 0.07993 [-7.947, 17.27] | — | 0.6963 | `results/source/integrated-term-project/select-v4/12k_random_abstention/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2014-02~2024-10, 항상 매수: 평균 후회(%p) | 2.204 | 3,055 | 10.16 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2014-02~2024-10, 통념(임계 갱신): 평균 후회(%p) | 13.45 | 3,055 | 44.62 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2014-02~2024-10, 경고 규칙: 평균 후회(%p) | 8.191 | 3,055 | 33.76 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2014-02~2024-10, 항상 대기: 평균 후회(%p) | 21.42 | 3,055 | 48.76 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2011-07~2024-10, 항상 매수: 평균 후회(%p) | 2.514 | 3,826 | 10.83 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2011-07~2024-10, 경고 규칙: 평균 후회(%p) | 7.201 | 3,826 | 28.23 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2011-07~2024-10, 항상 대기: 평균 후회(%p) | 18 | 3,826 | 44.94 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2012-01~2024-10(갱신 임계 평가 달), 항상 매수: 평균 후회(%p) | 2.232 | 3,676 | 9.674 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12i 2012-01~2024-10(갱신 임계 평가 달), 통념(임계 갱신): 평균 후회(%p) | 11.55 | 3,676 | 41.24 | `results/source/integrated-term-project/select-v4/12i_symmetric_regret/symmetric_regret.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12g 자기자본 비율 0.3, 항상 매수: 평균 자기자본 수익률(%) | 64.05 | — | -33.88 | `results/source/integrated-term-project/select-v4/12g_equity_share/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12g 자기자본 비율 0.4, 항상 매수: 평균 자기자본 수익률(%) | 48.04 | — | -25.41 | `results/source/integrated-term-project/select-v4/12g_equity_share/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12g 자기자본 비율 0.5, 항상 매수: 평균 자기자본 수익률(%) | 38.43 | — | -20.33 | `results/source/integrated-term-project/select-v4/12g_equity_share/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12g 자기자본 비율 0.6, 항상 매수: 평균 자기자본 수익률(%) | 32.02 | — | -16.94 | `results/source/integrated-term-project/select-v4/12g_equity_share/result.json` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가(지금과 같음): 통념(임계 고정) − 항상 매수(%p) | -11.86 [-23.2, -2.289] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가(지금과 같음): 통념(임계 갱신) − 항상 매수(%p) | -11.25 [-24.47, -1.811] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가(지금과 같음): 경고 규칙 − 항상 매수(%p) | -5.987 [-15.27, 0.4371] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가(지금과 같음): 항상 매수 평균 순이득(%p) | 19.21 | 3,055 | 0.1925 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나(실현 기준금리 평균): 통념(임계 고정) − 항상 매수(%p) | -11.78 [-23.3, -1.674] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나(실현 기준금리 평균): 통념(임계 갱신) − 항상 매수(%p) | -11.15 [-24.48, -1.327] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나(실현 기준금리 평균): 경고 규칙 − 항상 매수(%p) | -5.868 [-15.31, 0.8743] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나(실현 기준금리 평균): 항상 매수 평균 순이득(%p) | 19.15 | 3,055 | 0.1954 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1(전세 대출 금리 −1%p): 통념(임계 고정) − 항상 매수(%p) | -11.47 [-22.77, -1.918] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1(전세 대출 금리 −1%p): 통념(임계 갱신) − 항상 매수(%p) | -10.96 [-24.02, -1.555] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1(전세 대출 금리 −1%p): 경고 규칙 − 항상 매수(%p) | -5.783 [-14.99, 0.6295] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1(전세 대출 금리 −1%p): 항상 매수 평균 순이득(%p) | 18.53 | 3,055 | 0.198 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2(전세 대출 금리 −2%p): 통념(임계 고정) − 항상 매수(%p) | -11.07 [-22.37, -1.548] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2(전세 대출 금리 −2%p): 통념(임계 갱신) − 항상 매수(%p) | -10.66 [-23.57, -1.3] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2(전세 대출 금리 −2%p): 경고 규칙 − 항상 매수(%p) | -5.58 [-14.66, 0.8435] | 3,055 |  | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2(전세 대출 금리 −2%p): 항상 매수 평균 순이득(%p) | 17.85 | 3,055 | 0.2016 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2014년 매수: 항상 매수 중 손해 비율 | 0.02909 | 275 | 2.925 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2015년 매수: 항상 매수 중 손해 비율 | 0.006667 | 300 | 2.197 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2016년 매수: 항상 매수 중 손해 비율 | 0.0202 | 297 | 1.953 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2017년 매수: 항상 매수 중 손해 비율 | 0.0101 | 297 | 2.068 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2018년 매수: 항상 매수 중 손해 비율 | 0.02703 | 296 | 2.569 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2019년 매수: 항상 매수 중 손해 비율 | 0.01031 | 291 | 3.094 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2020년 매수: 항상 매수 중 손해 비율 | 0.1789 | 246 | 2.546 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2021년 매수: 항상 매수 중 손해 비율 | 0.7595 | 291 | 2.774 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2022년 매수: 항상 매수 중 손해 비율 | 0.6578 | 225 | 4.054 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2023년 매수: 항상 매수 중 손해 비율 | 0.3253 | 289 | 5.492 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_가, 2024년 매수: 항상 매수 중 손해 비율 | 0.2056 | 248 | 5.226 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2014년 매수: 항상 매수 중 손해 비율 | 0.02909 | 275 | 2.582 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2015년 매수: 항상 매수 중 손해 비율 | 0.006667 | 300 | 2.068 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2016년 매수: 항상 매수 중 손해 비율 | 0.0202 | 297 | 1.95 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2017년 매수: 항상 매수 중 손해 비율 | 0.0101 | 297 | 2.176 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2018년 매수: 항상 매수 중 손해 비율 | 0.02703 | 296 | 2.478 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2019년 매수: 항상 매수 중 손해 비율 | 0.01031 | 291 | 2.535 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2020년 매수: 항상 매수 중 손해 비율 | 0.187 | 246 | 2.706 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2021년 매수: 항상 매수 중 손해 비율 | 0.7801 | 291 | 4.145 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2022년 매수: 항상 매수 중 손해 비율 | 0.6844 | 225 | 5.225 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2023년 매수: 항상 매수 중 손해 비율 | 0.3218 | 289 | 5.264 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_나, 2024년 매수: 항상 매수 중 손해 비율 | 0.1895 | 248 | 4.63 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2014년 매수: 항상 매수 중 손해 비율 | 0.03636 | 275 | 3.743 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2015년 매수: 항상 매수 중 손해 비율 | 0.01 | 300 | 3.123 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2016년 매수: 항상 매수 중 손해 비율 | 0.02357 | 297 | 2.913 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2017년 매수: 항상 매수 중 손해 비율 | 0.0101 | 297 | 2.979 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2018년 매수: 항상 매수 중 손해 비율 | 0.02703 | 296 | 3.354 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2019년 매수: 항상 매수 중 손해 비율 | 0.01031 | 291 | 3.709 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2020년 매수: 항상 매수 중 손해 비율 | 0.187 | 246 | 3.092 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2021년 매수: 항상 매수 중 손해 비율 | 0.7629 | 291 | 3.207 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2022년 매수: 항상 매수 중 손해 비율 | 0.6711 | 225 | 4.489 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2023년 매수: 항상 매수 중 손해 비율 | 0.3391 | 289 | 5.934 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_1, 2024년 매수: 항상 매수 중 손해 비율 | 0.2177 | 248 | 5.716 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2014년 매수: 항상 매수 중 손해 비율 | 0.03636 | 275 | 4.561 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2015년 매수: 항상 매수 중 손해 비율 | 0.01333 | 300 | 4.05 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2016년 매수: 항상 매수 중 손해 비율 | 0.02357 | 297 | 3.874 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2017년 매수: 항상 매수 중 손해 비율 | 0.01347 | 297 | 3.89 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2018년 매수: 항상 매수 중 손해 비율 | 0.02703 | 296 | 4.138 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2019년 매수: 항상 매수 중 손해 비율 | 0.01375 | 291 | 4.325 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2020년 매수: 항상 매수 중 손해 비율 | 0.1951 | 246 | 3.638 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2021년 매수: 항상 매수 중 손해 비율 | 0.7732 | 291 | 3.64 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2022년 매수: 항상 매수 중 손해 비율 | 0.6756 | 225 | 4.924 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2023년 매수: 항상 매수 중 손해 비율 | 0.3391 | 289 | 6.375 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
+| 고친 계산(보충 12) | 기획안 재현 분석 | 12h 비용 C1_다_2, 2024년 매수: 항상 매수 중 손해 비율 | 0.2258 | 248 | 6.207 | `results/source/integrated-term-project/select-v4/12h_rate_path/rate_path_loss_by_year.csv` |
 
 ## RQ 밖
 

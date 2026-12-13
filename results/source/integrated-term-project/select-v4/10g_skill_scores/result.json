@@ -1,0 +1,162 @@
+{
+ "step": "10g_skill_scores",
+ "nature": "사후·탐색적(보충 9). 기존 결과 폴더와 동결 코드는 바꾸지 않습니다.",
+ "definitions": {
+  "skill": "1 − MAE(모형) / MAE(과거 평균), 같은 설계 안에서. 0보다 작으면 과거 평균보다 나쁨",
+  "sources": "10_rq2/result.json(holdout.metrics), 10e_expanding/result.json(mae_fixed_vs_expanding). 저장된 값만 씀"
+ },
+ "rows": [
+  {
+   "design": "fixed_split",
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "mae_pp": 23.192611277309936,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": 0.0
+  },
+  {
+   "design": "fixed_split",
+   "model": "직전 변동률 지속",
+   "feature_group": "baseline",
+   "mae_pp": 30.2989442559064,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -0.30640503967523536
+  },
+  {
+   "design": "fixed_split",
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "mae_pp": 73.46789933084982,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -2.167728655148279
+  },
+  {
+   "design": "fixed_split",
+   "model": "랜덤포레스트",
+   "feature_group": "B0",
+   "mae_pp": 48.934152662750634,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -1.1099026788166997
+  },
+  {
+   "design": "fixed_split",
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "mae_pp": 47.56618180262547,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -1.0509196327177253
+  },
+  {
+   "design": "fixed_split",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "mae_pp": 74.02685249571942,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -2.1918291394872913
+  },
+  {
+   "design": "fixed_split",
+   "model": "랜덤포레스트",
+   "feature_group": "B1",
+   "mae_pp": 48.42078457047741,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -1.0877676942677423
+  },
+  {
+   "design": "fixed_split",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "mae_pp": 44.4887268545509,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -0.918228453131348
+  },
+  {
+   "design": "fixed_split",
+   "model": "선형회귀",
+   "feature_group": "B2",
+   "mae_pp": 72.9575782778424,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -2.145725050340455
+  },
+  {
+   "design": "fixed_split",
+   "model": "랜덤포레스트",
+   "feature_group": "B2",
+   "mae_pp": 48.94947173303705,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -1.1105631939308993
+  },
+  {
+   "design": "fixed_split",
+   "model": "XGBoost",
+   "feature_group": "B2",
+   "mae_pp": 45.83067231369105,
+   "historical_mean_mae_pp": 23.192611277309936,
+   "skill": -0.9760893573259966
+  },
+  {
+   "design": "expanding_10e",
+   "model": "과거 평균",
+   "feature_group": "baseline",
+   "mae_pp": 22.168145553786612,
+   "historical_mean_mae_pp": 22.168145553786612,
+   "skill": 0.0
+  },
+  {
+   "design": "expanding_10e",
+   "model": "직전 변동률 지속",
+   "feature_group": "baseline",
+   "mae_pp": 30.2989442559064,
+   "historical_mean_mae_pp": 22.168145553786612,
+   "skill": -0.3667784787136126
+  },
+  {
+   "design": "expanding_10e",
+   "model": "선형회귀",
+   "feature_group": "B0",
+   "mae_pp": 64.08733878235097,
+   "historical_mean_mae_pp": 22.168145553786612,
+   "skill": -1.8909652648596942
+  },
+  {
+   "design": "expanding_10e",
+   "model": "랜덤포레스트",
+   "feature_group": "B0",
+   "mae_pp": 41.91952457136889,
+   "historical_mean_mae_pp": 22.168145553786612,
+   "skill": -0.8909802116581862
+  },
+  {
+   "design": "expanding_10e",
+   "model": "XGBoost",
+   "feature_group": "B0",
+   "mae_pp": 43.188485889649776,
+   "historical_mean_mae_pp": 22.168145553786612,
+   "skill": -0.9482227678838302
+  },
+  {
+   "design": "expanding_10e",
+   "model": "선형회귀",
+   "feature_group": "B1",
+   "mae_pp": 57.806942913566196,
+   "historical_mean_mae_pp": 22.168145553786612,
+   "skill": -1.607658036767627
+  },
+  {
+   "design": "expanding_10e",
+   "model": "랜덤포레스트",
+   "feature_group": "B1",
+   "mae_pp": 37.25782066505378,
+   "historical_mean_mae_pp": 22.168145553786612,
+   "skill": -0.6806918095451449
+  },
+  {
+   "design": "expanding_10e",
+   "model": "XGBoost",
+   "feature_group": "B1",
+   "mae_pp": 41.50724711846702,
+   "historical_mean_mae_pp": 22.168145553786612,
+   "skill": -0.8723824696007121
+  }
+ ]
+}

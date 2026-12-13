@@ -65,7 +65,7 @@ def _read(path: Path, key: str):
     frame = pd.read_csv(path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
     where, column = spec.rsplit("|", 1)
     rows = frame
-    for cond in where.split(";"):
+    for cond in where.split(";") if where else []:
         col, val = cond.split("=", 1)
         rows = rows[rows[col] == val]
     if kind == "count":
@@ -132,7 +132,7 @@ def test_ported_rows_match_original_selection(table):
         expected = module._relabel(original) or (original["question"], original["role"])
         assert (ported.at[i, "question"], ported.at[i, "role"]) == expected, i
         moved += expected != (original["question"], original["role"])
-    assert moved == 14 + 14  # 12 contrasts + 2 k=4 rows to RQ1; 14 loss-by-year rows to KPI co-headline
+    assert moved == 14 + 14 + 4  # 14 price-measurement rows to RQ1; 14 loss-by-year rows; 4 KPI rows renamed
 
 
 def test_no_missing_sources():

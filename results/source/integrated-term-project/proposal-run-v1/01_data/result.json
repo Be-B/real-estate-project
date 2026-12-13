@@ -1,0 +1,106 @@
+{
+ "stage": {
+  "slug": "01_data",
+  "act": "승",
+  "title": "수집·결합",
+  "proposal": "§3.1"
+ },
+ "sources": [
+  {
+   "name": "국토교통부 아파트 매매 실거래(상세)",
+   "unit": "구 × 계약월 조회 스냅숏"
+  },
+  {
+   "name": "국토교통부 아파트 전월세 실거래",
+   "unit": "구 × 계약월 조회 스냅숏"
+  },
+  {
+   "name": "한국은행 ECOS 기준금리",
+   "unit": "월"
+  },
+  {
+   "name": "빅카인즈 회원 다운로드(제목·날짜·매체)",
+   "unit": "기사"
+  },
+  {
+   "name": "유튜브 댓글 월 논조 집계(원문 삭제, 집계만)",
+   "unit": "월"
+  },
+  {
+   "name": "정책 발표 목록(국토부·정책브리핑)",
+   "unit": "발표"
+  }
+ ],
+ "data_as_of": "2026-11-26T06:51:22.467631+00:00",
+ "as_of_month": "2026-11",
+ "panel": {
+  "rows": 3850,
+  "districts": 25,
+  "months": 154,
+  "first_month": "2014-01",
+  "last_month": "2026-10",
+  "price_observed_rows": 3782,
+  "price_missing_rows": 68,
+  "key": "구 코드 × 월"
+ },
+ "trades": {
+  "sale_input_rows": 953307,
+  "sale_canceled": 17764,
+  "sale_direct": 13439,
+  "sale_outside_60_85m2": 526309,
+  "sale_accepted": 395795,
+  "rent_input_rows": 2673247,
+  "rent_monthly_rent": 303322,
+  "rent_outside_60_85m2": 1669653,
+  "rent_accepted_jeonse": 700272,
+  "snapshot_jobs": 7700,
+  "area_m2": "60 이상 85 미만",
+  "min_trades_for_price": 5
+ },
+ "rates": {
+  "months": 154,
+  "min_pct": 0.5,
+  "max_pct": 3.5
+ },
+ "news": {
+  "verified_files": 54,
+  "query": "서울 AND (아파트 OR 주택) AND (집값 OR 가격 OR 매매 OR 전세)",
+  "export_rows": 433532,
+  "after_provider_exclusions": 419185,
+  "normalized_per_file": 415685,
+  "articles_after_dedup": 415685,
+  "cross_file_duplicates_removed": 0,
+  "articles_in_coverage": 415685,
+  "scored_articles": 26706,
+  "scored_share": 0.06424576301766963,
+  "district_scope_share": 0.036363636363636376,
+  "seoul_fallback_share": 0.9636363636363636,
+  "fallback_rule": "구 이름이 제목에 나온 기사가 월 10건 미만이면 서울 전체 논조 사용",
+  "tone_method": "manual annotation; unvalidated direction fallback allowed"
+ },
+ "youtube": {
+  "measurement": "unvalidated_crosslingual_sentiment_proxy",
+  "months_2020_on": 82,
+  "months_available": 81,
+  "comments_counted": 9660,
+  "first_month": "2020-01",
+  "last_month": "2026-10",
+  "broadcast": "같은 월 값을 25개 구 행에 연결(구별 측정 아님)"
+ },
+ "policy": {
+  "events": 52,
+  "directions": {
+   "tighten": 23,
+   "ease": 13,
+   "supply": 16
+  },
+  "first_announced": "2013-08-28",
+  "last_announced": "2026-10-29"
+ },
+ "v1_panel_check": {
+  "status": "identical",
+  "columns_compared": 29,
+  "mismatched_columns": [],
+  "source": "기획안 재현 분석 v1 패널(구 × 월)의 출력 district_month.csv"
+ }
+}

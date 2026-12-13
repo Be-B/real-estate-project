@@ -53,12 +53,15 @@ def _relabel(row: dict) -> tuple[str, str] | None:
         return "RQ1", "보완(가격 측정)"  # 17-1, 17-3: price-measurement sensitivity belongs to RQ1
     if row["source"] == f"{APT}/outputs/loss_pattern/loss_by_year.csv":
         return "KPI", "공동 대표"  # 17-4: the loss-pattern analysis's 2011-2024 table is a co-headline
+    if row["role"] == "대표(사전 지정 KPI)":
+        return "KPI", "대표(기획안에서 미리 정한 KPI)"  # wording: only the v2 protocol is called pre-registered
     return None
 
 
 RELABEL_RULES = [
     "RQ3 보완의 가격 측정 민감도 행(짝 − 구 중위가, k=4 두 측정) → RQ1 보완(가격 측정)",
     "KPI 보완의 매수 연도별 손해 비율 행 → KPI 공동 대표",
+    "역할 이름 '대표(사전 지정 KPI)' → '대표(기획안에서 미리 정한 KPI)' (용어 통일)",
 ]
 
 _cache: dict = {}
@@ -274,7 +277,7 @@ def kpi(b: Builder) -> None:
     models = _load(REPO / s12)["scopes"]["holdout"]["models"]
     i = find_index(models, model="XGBoost", feature_group="B1")
     m = f"scopes/holdout/models/{i}"
-    r = "대표(사전 지정 KPI)"
+    r = "대표(사전 지정 KPI)"  # renamed by _relabel; kept here so the ported rows match the original output
     b.add(q, r, A, "XGBoost +뉴스 매수 신호 정밀도(시험 2022-01~2024-10)", s12, f"json:{m}/precision", n=f"json:{m}/buy_signals")
     b.add(q, r, A, "XGBoost +뉴스 실현 평균 이득(%p)", s12, f"json:{m}/mean_realized_advantage_pp", n=f"json:{m}/n")
     b.add(q, r, A, "통념 규칙 매수 신호 정밀도", s12, "json:scopes/holdout/conventional/precision",
@@ -371,6 +374,10 @@ def corrected(b: Builder) -> None:
           f"csv:{sel}|estimate", f"csv:{sel}|lo", f"csv:{sel}|hi")  # fmt: skip
     for index in ("rule", "ax"):
         sel = f"window=full;index={index};rule=sign"
+        b.add("RQ1", "보완", C, f"{index} 지수, 2007-01~2025-09 기준월: 12개 시차 중 보정 전 '구분 불가' 수",
+              f"{MSK}/poc/out/lag2007/verdicts.csv", f"count:{sel};verdict=구분 불가|*", n=f"count:{sel}|*")  # fmt: skip
+        b.add("RQ1", "보완", C, f"{index} 지수, 2007-01~2025-09 기준월: 12개 시차 중 보정 전 '추종' 수",
+              f"{MSK}/poc/out/lag2007/verdicts.csv", f"count:{sel};verdict=추종|*", n=f"count:{sel}|*")  # fmt: skip
         b.add("RQ1", "보완", C, f"{index} 지수, 2007-01~2025-09 기준월: 12개 시차 중 Bonferroni(36개 판정) '구분 불가' 수",
               f"{MSK}/poc/out/lag2007/verdicts.csv", f"count:{sel};verdict_bonf36=구분 불가|*", n=f"count:{sel}|*")  # fmt: skip
     sel = "window=past;index=rule;rule=sign"
@@ -413,6 +420,10 @@ def loss_pattern(b: Builder) -> None:
             sel = f"가산금리={spread};규칙={rule}"
             b.add(q, r, B, f"검증 2020.01~2024.09, 가산금리 {spread}%p, {rule}: 매수 권고 중 손해(%)", src,
                   f"csv:{sel}|매수 권고 중 손해(%)")  # fmt: skip
+        for rule in ("체크리스트(나무)", "항상 매수", "통념"):
+            sel = f"가산금리={spread};규칙={rule}"
+            b.add(q, r, B, f"검증 2020.01~2024.09, 가산금리 {spread}%p, {rule}: 전체 평균 순이득(%p)", src,
+                  f"csv:{sel}|전체 평균 순이득(%p)", text=f"csv:{sel}|매수 권고 비율(%)", note="value_text는 매수 권고 비율(%)")  # fmt: skip
 
 
 def rq2_more(b: Builder) -> None:
@@ -528,6 +539,78 @@ def beyond(b: Builder) -> None:
           text=f"json:{p}/mae_b_pp", note="value_text는 F+의 MAE(F의 MAE는 RQ2 대표 Q2 행의 비교 기준)")  # fmt: skip
 
 
+def documented(b: Builder) -> None:
+    """Values the READMEs quote that were not yet rows (review item 29), the part-2 model result
+    (item 12), the data facts for the data section, and the appendix-C cluster period (item 27)."""
+    q, r = "자료", "자료"
+    s = f"{PR}/01_data/result.json"
+    for key, label in (("panel/rows", "구 × 월 패널 행 수(2014-01~2026-10)"), ("trades/sale_accepted", "매매 거래 중 분석에 쓴 건수(60~85㎡, 해제·직거래 제외)"),
+                       ("trades/sale_outside_60_85m2", "면적 조건(60~85㎡) 밖이라 뺀 매매 건수"), ("trades/rent_accepted_jeonse", "분석에 쓴 전세 거래 건수(60~85㎡)"),
+                       ("news/articles_in_coverage", "뉴스 기사 수(빅카인즈, 중복 제거 뒤)"), ("news/scored_share", "방향 사전으로 점수가 매겨진 제목 비율"),
+                       ("news/seoul_fallback_share", "서울 전체 논조로 대체한 구·월 비율(전체 패널)"), ("policy/events", "정책 발표 목록 건수")):  # fmt: skip
+        b.add(q, r, A, label, s, f"json:{key}")
+    b.add(q, r, A, "패널에서 서울 전체 논조를 쓴 구·월 수 / 전체 구·월 수", "results/data/panel_gu_month.csv",
+          "count:used_seoul_fallback=1|*", n="count:|*", note="RQ3 표본(2015-01~2024-10)의 98.0%와 표본이 달라 비율이 다름")  # fmt: skip
+    s = f"{PR}/02_quality/result.json"
+    for regime in ("인상기", "동결기", "인하기"):
+        b.add(q, r, A, f"가격 결측률, 금리 {regime}", s, f"json:mnar/rate_regime/{regime}/missing_share", n=f"json:mnar/rate_regime/{regime}/rows")
+    b.add(q, r, A, "가격 결측 로지스틱: 금리 인상기 오즈비", s, "json:mnar/coefficients/2/odds_ratio", text="json:mnar/coefficients/2/term")
+    # appendix C: cluster-building period and the RQ3 sample (item 27)
+    s = f"{ITP}/public_artifacts/current/plan_tests.json"
+    b.add("RQ3", "대표", A, "부록 C 군집을 만든 기간의 끝(시작은 패널 첫 달 2014-01)", s, text="json:rq3/clustering/training_end")
+    b.add("RQ3", "대표", A, "부록 C RQ3 표본의 첫 기준월", s, text="json:rq3/runs/0/sample/first_month")
+    b.add("RQ3", "대표", A, "부록 C RQ3 표본의 마지막 기준월", s, text="json:rq3/runs/0/sample/last_month")
+    s = f"{PR}/07_clusters/result.json"
+    b.add("RQ3", "강건성", A, "11단계 군집(학습 종료 2019-11) 10개 seed 평균 ARI", s, "json:selected_mean_pairwise_ari")
+    b.add("RQ3", "강건성", A, "11단계 군집 실루엣", s, "json:selected_silhouette")
+    b.add("RQ3", "고친 계산", B, "H3 군집(k=2) 실루엣", f"{SEL}/b_own_data/result.json", "json:readme_values_without_code/H3/clustering/silhouette/2")
+    # part-2 model: news on top of the survey (SN - S) and the main family (FN - F), Holm within each family of six (item 12)
+    s = f"{NSI}/rq6.json"
+    for fam, label in (("SN-S", "설문 위에 뉴스(SN − S)"), ("FN-F", "뉴스 추가(FN − F)")):
+        for h in (1, 3):
+            for model in ("lasso", "en", "dipls"):
+                p = f"comparisons/{fam}|h{h}|{model}"
+                b.add("RQ2", "참고(2부 모형)", A, f"2부 모형 {label}, {h}개월, {model}: RMSE 개선율(%)", s, f"json:{p}/improvement_pct",
+                      f"json:{p}/improvement_ci95/0", f"json:{p}/improvement_ci95/1", f"json:{p}/origins", text=f"json:{p}/dm_squared/p_holm",
+                      note="value_text는 홀름 보정 p(같은 가족 6개 안에서), 탐색적 후속 연구, AI 라벨")  # fmt: skip
+    # bridge: the same news index in the part-1 model (Q2b = survey + news vs survey)
+    s = f"{ITP}/public_artifacts/current/study_v2.json"
+    v2 = _load(REPO / s)["bridge"]["v2"]
+    for test in ("Q2b ridge h=1", "Q2b ridge h=3"):
+        i = find_index(v2, test=test)
+        for measure, label in (("original", "원래 뉴스 측정"), ("NSI", "2부 NSI")):
+            p = f"bridge/v2/{i}/{measure}"
+            b.add("RQ2", "참고(2부 모형)", A, f"연결 분석: 1부 모형에서 {test.replace(' ridge', '')} 설문 위에 뉴스, {label}(%p)", s,
+                  f"json:{p}/diff", f"json:{p}/ci_95/0", f"json:{p}/ci_95/1", text=f"json:{p}/bh_q", note="value_text는 BH q")  # fmt: skip
+    i = find_index(v2, test="§9.4 wide α N+ − F+ h=3")
+    p = f"bridge/v2/{i}/original"
+    b.add("RQ2", "대표", A, "§8 통제 뒤 뉴스 3개월, 넓힌 α 격자로 다시 계산(%p)", s, f"json:{p}/diff", f"json:{p}/ci_95/0", f"json:{p}/ci_95/1",
+          note="보조 재계산(§9.4)")  # fmt: skip
+    # proposal 3: error ratio in realised-decline segments (stage 11)
+    s = f"{PR}/11_rq3_segments/result.json"
+    rows = _load(REPO / s)["segments"]["rows"]
+    for model, group in (("과거 평균", "baseline"), ("직전 변동률 지속", "baseline"), ("선형회귀", "B1"), ("랜덤포레스트", "B1"), ("XGBoost", "B1")):
+        i = find_index(rows, dimension="realized_regime", segment="실현 하락", model=model, feature_group=group)
+        b.add("KPI", "참고", A, f"실현 하락 구간의 MAE ÷ 전체 MAE, {model} {group}", s, f"json:segments/rows/{i}/ratio",
+              n=f"json:segments/rows/{i}/rows", text=f"json:segments/rows/{i}/verdict")  # fmt: skip
+    nb = f"{NB02}/rerun_summary.json"
+    i = find_index(_load(REPO / nb)["a_readme_vs_rerun"], item="선형회귀 MAE")
+    b.add("RQ 밖", "고친 계산", B, "노트북 02 재실행: 선형회귀 시험 MAE(%p)", nb, text=f"json:a_readme_vs_rerun/{i}/rerun")
+    b.add("KPI", "고친 계산", B, "그 분석의 자료로 본 규칙의 통념 임계(전세가율)", f"{SEL}/b_own_data/result.json", "json:conventional_threshold/value")
+    # 14_gu24: the conventional-rule cut and the test-period jeonse ratio
+    b.add("KPI", "고친 계산", C, "14_gu24 통념 규칙 임계(학습 기간 전세가율 중앙값, %)", f"{SELM}/14_gu24/decision.csv",
+          "csv:equity=0.3;strategy=전세가율규칙|ratio_cut")  # fmt: skip
+    b.add("KPI", "고친 계산", C, "14_gu24 시험 기간 전세가율 평균(%)", f"{SELM}/14_gu24/test_quality.csv", "csv:Unnamed: 0=jeonse_ratio|mean",
+          n="csv:Unnamed: 0=jeonse_ratio|count")  # fmt: skip
+    # ensemble baselines for the six main comparisons
+    src = f"{MSK}/poc/out/youtube_news_ensemble/model_scores.csv"
+    for index in ("부동산원 지수", "KB 지수"):
+        for h in (1, 2, 3):
+            sel = f"설계=A 지수·월말 기준;가격기준={index};h={float(h)};입력=추세+뉴스+유튜브;모델=합의 앙상블"
+            b.add("RQ2", "보완(앙상블)", C, f"유튜브+뉴스 앙상블 {index} {h}개월: 기준선 적중률(항상 상승 / 직전 추세 부호, %)", src,
+                  f"csv:{sel}|항상상승_pct", text=f"csv:{sel}|직전추세부호_pct", note="estimate = 항상 상승, value_text = 직전 추세 부호")  # fmt: skip
+
+
 def build() -> tuple[dict, pd.DataFrame, str]:
     _cache.clear()
     b = Builder()
@@ -538,7 +621,7 @@ def build() -> tuple[dict, pd.DataFrame, str]:
         moved = _relabel(row)
         if moved:
             row["question"], row["role"] = moved
-    for part in (corrected, loss_pattern, rq2_more, beyond):
+    for part in (corrected, loss_pattern, rq2_more, beyond, documented):
         part(b)
     table = pd.DataFrame(b.rows, columns=COLUMNS)
     absent = [p for p in ABSENT_C_OUTPUTS if not (REPO / MSK / p).exists()]
@@ -584,7 +667,7 @@ def markdown(table: pd.DataFrame, result: dict) -> str:
         f"- 성격: {result['nature']}",
     ]
     lines += [f"- {n}" for n in result["notes"]]
-    order = ["RQ1", "RQ2", "RQ3", "KPI", "RQ 밖"]
+    order = ["자료", "RQ1", "RQ2", "RQ3", "KPI", "RQ 밖"]
     for q in order:
         part = table[table.question == q]
         lines += ["", f"## {q}", "", "| 역할 | 분석 | 값 | 추정 [구간] | n | 판정·상태 | 출처 |", "|---|---|---|---|---|---|---|"]

@@ -26,7 +26,7 @@
 
 main으로 갈 이 판에서는 분석 결과에 쓰지 않은 파일과 실명·외부 저작물이 든 문서를 지웠습니다. 원본은 각 원격 브랜치와 git 이력에 있습니다.
 
-- `integrated-term-project/`: 처음 목표였던 웹 워크벤치(`web/`, `app.py`, `.streamlit/`, `DESIGN.md`, `docs/workbench-guide.md`, `tools/labeling/`, 그 화면 테스트 `tests/test_app.py`), 에이전트 계획 메모(`.omx/plans/workbench-plan.md`), 통합 전 판의 보고서·발표 가이드·질의응답 준비(`docs/final-report.md`, `docs/presentation-guide.md`, `docs/qa-prep.md`). 이 폴더의 다른 문서가 이 파일들을 가리키는 곳은 원문 그대로 두었습니다.
+- `integrated-term-project/`: 처음 목표였던 웹 워크벤치(`web/`, `app.py`, `.streamlit/`, `DESIGN.md`, `docs/workbench-guide.md`, `tools/labeling/`, 그 화면을 띄우는 테스트 `tests/test_app.py`·`tests/test_map.py`), 에이전트 계획 메모(`.omx/plans/workbench-plan.md`), 통합 전 판의 보고서·발표 가이드·질의응답 준비(`docs/final-report.md`, `docs/presentation-guide.md`, `docs/qa-prep.md`). 이 폴더의 다른 문서가 이 파일들을 가리키는 곳은 원문 그대로 두었습니다.
 - `apt-price-direction/`: 팀 기획안 docx(조원 실명 포함, 제출물로 따로 냄. 기획안 본문은 `integrated-term-project/docs/proposal.txt`에도 있습니다), 46쪽 연구논문 PDF, 한국은행 이슈노트 PDF(외부 저작물).
 - 참고문헌: 한국은행 (2026), 「언어모형을 활용한 新뉴스심리지수」, BOK 이슈노트 제2026-21호.
 

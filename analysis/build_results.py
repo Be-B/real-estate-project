@@ -1014,12 +1014,20 @@ def llm_gate(b: Builder) -> None:
             p = f"json:{scope}/{key}"
             b.add(q, r, A, f"{slabel}, {label}: 층 가중 κ", s, f"{p}/kappa_population_weighted", f"{p}/ci_95/0", f"{p}/ci_95/1", n=f"{p}/n",
                   text=f"{p}/kappa_unweighted", note="층(분류기 예측)을 모집단 비율로 가중; 구간은 층별 부트스트랩 2000회; value_text는 가중 안 한 κ")  # fmt: skip
-        b.add(q, r, A, f"{slabel}: 기획안 규칙 판정(세 비교 모두 같을 때)", s, text=f"json:{scope}/gate_verdict", n=f"json:{scope}/n",
-              note="층화 표본이라 임시 판정; 확정은 단순 무작위 300건")  # fmt: skip
+        b.add(q, r, A, f"층화 {slabel}(보조): 기획안 규칙 판정(세 비교 모두 같을 때)", s, text=f"json:{scope}/gate_verdict", n=f"json:{scope}/n",
+              note="층화 표본의 판정(보조); 기획안 판정은 단순 무작위 300건")  # fmt: skip
     b.add(q, r, A, "LLM 배치: 보낸 제목 수 / 추정 비용(USD)", s, "json:llm/titles_sent", text="json:llm/cost_usd_estimate", note="제목만(본문 없음); 청구서 금액 아님")
     b.add(q, r, A, "재현성: 원래 학습 라벨과 새 LLM 라벨의 일치율", s, "json:retest_original_training_labels/agreement",
           n="json:retest_original_training_labels/n", text="json:retest_original_training_labels/cohen_kappa", note="value_text는 κ")  # fmt: skip
-    b.add(q, r, A, "단순 무작위 300건(확정 판정용) 상태", s, text="json:random_300/status")
+    p = "json:random_300"
+    for key, label in (("human_vs_human", "1번 대 2번 라벨러(사람 간)"), ("classifier_vs_labeller_1", "분류기 대 1번 라벨러"),
+                       ("classifier_vs_labeller_2", "분류기 대 2번 라벨러"), ("classifier_vs_agreed_items", "분류기 대 두 사람 일치 항목"),
+                       ("llm_vs_labeller_1", "LLM 라벨 대 1번 라벨러"), ("llm_vs_labeller_2", "LLM 라벨 대 2번 라벨러"),
+                       ("llm_vs_agreed_items", "LLM 라벨 대 두 사람 일치 항목")):  # fmt: skip
+        b.add(q, r, A, f"단순 무작위 300건(주), {label}: Cohen κ", s, f"{p}/{key}/cohen_kappa", f"{p}/{key}/ci_95/0", f"{p}/{key}/ci_95/1",
+              n=f"{p}/{key}/n", text=f"{p}/{key}/agreement", note="가중 없는 κ(무작위 표본); 구간은 항목 부트스트랩 2000회 seed 48; value_text는 일치율")  # fmt: skip
+    b.add(q, r, A, "단순 무작위 300건(주): 기획안 규칙 판정(확정)", s, text=f"{p}/gate_verdict", n=f"{p}/n",
+          note="기획안 4.2절 판정은 이 표본의 사람 대 LLM κ 점추정")  # fmt: skip
 
 
 def build() -> tuple[dict, pd.DataFrame, str]:

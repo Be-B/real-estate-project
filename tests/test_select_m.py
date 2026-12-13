@@ -57,6 +57,7 @@ def test_trades_clean_format_and_rules():
     ]
     out, counts = adapters.trades_clean(rows)
     assert list(out.columns) == ["gu", "ym", "ppm2", "age"]
+    assert out.ppm2.dtype == "float64" and out.age.dtype == "float64"
     assert len(out) == 3
     assert counts["duplicate"] == 1 and counts["canceled"] == 2 and counts["direct"] == 1
     assert counts["after_last_full"] == 1 and counts["kept"] == 3
@@ -100,6 +101,7 @@ def test_jeonse_format_rules_and_range():
     ]
     out = adapters.jeonse_gu_month(rows)
     assert list(out.columns) == ["gu", "ym", "rent_total", "jeonse_n", "jeonse_ppm"]
+    assert out.jeonse_ppm.dtype == "float64"
     assert len(out) == 1
     row = out.iloc[0]
     assert (row.gu, row.ym, row.rent_total, row.jeonse_n) == ("강남구", "2015-03", 4, 2)

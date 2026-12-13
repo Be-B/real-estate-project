@@ -54,7 +54,9 @@ PLACEHOLDER_COLUMNS = [
 
 
 def _num(series: pd.Series) -> pd.Series:
-    return pd.to_numeric(series.astype("string").str.replace(",", "").str.strip(), errors="coerce")
+    """문자열 숫자 -> float64 (원래 입력 파일과 같은 dtype; 결측은 NaN, pandas NA가 아님)."""
+    text = series.astype("string").str.replace(",", "").str.strip()
+    return pd.to_numeric(text, errors="coerce").astype("float64")
 
 
 def _ym(frame: pd.DataFrame) -> pd.Series:

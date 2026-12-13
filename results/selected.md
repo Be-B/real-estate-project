@@ -2,14 +2,15 @@
 
 `python analysis/build_results.py`가 만든 표입니다. 숫자는 모두 저장소 안 결과 파일에서 그대로 읽었고, 마지막 열이 그 파일입니다. 열의 뜻과 행을 만드는 규칙은 `results/README.md`에 있습니다.
 
-- 성격: 사후·탐색적 정리입니다. 질문별 선정(보충 9)과 그 뒤 고친 계산, RQ 밖 시도를 한 표에 모았습니다.
-- RQ1: 방향·사건연구 분석의 2020년 이후 4개월 결과는 지수와 시차를 결과를 본 뒤 골랐고, 기준월을 2007년으로 넓히면 사라지므로 대표·보완에서 뺐습니다.
+- 성격: 사후·탐색적 정리입니다. 질문별 선정(보충 9)과 최종 배치(2026-12-13), 고친 계산, 질문 밖 시도를 한 표에 모았습니다.
+- RQ1: 방향·사건연구 분석의 2020년 이후 4개월 결과는 지수와 시차를 결과를 본 뒤 골랐고, 기준월을 2007년으로 넓히면 사라지므로 주·둘째 결과에서 뺐습니다(역할 '빼낸 결과').
+- RQ1: 같은 단지·면적 짝 가격에 따른 민감도는 RQ1의 보완(가격 측정)으로 둡니다.
 - RQ2 기획안 원안(24개월)은 겹치지 않는 블록이 1개라 판정 기준을 계산할 수 없다는 사실로만 씁니다.
-- RQ3 강건성: 11단계 출력의 '유형이 달라진 구 16개'는 번호를 그대로 비교한 값이라 쓰지 않고(행 '폐기한 값'), 번호를 맞춘 값(7개, ARI 0.374)을 씁니다.
-- KPI: 12c L=1 값이 인용하는 값이고, 12b 값은 '신호를 같은 달 가격으로 만든 원 계산'입니다.
-- '고친 계산' 행: H2·H3은 월 단위 값이 기준이고 행 단위 값은 README와 맞는지 확인용입니다. 14_gu24 행은 방향·사건연구 분석의 코드를 입력 일부를 바꿔 그대로 돌린 것입니다.
-- '그 밖의 시도' 행: 모두 사후·탐색적입니다. 유튜브+뉴스 앙상블의 유튜브 점수는 영상 자막을 포함해 AI가 매긴 점수이고, NSI의 기사 라벨도 모두 AI 라벨입니다.
-- 방향·사건연구 분석의 결과 파일 중 poc/out/gu24, poc/out/direction, poc/out/horizons, poc/results.txt은 그 폴더에 없고, 입력 자료가 없어 실행할 수 없으므로 실행하지 않았습니다.
+- RQ3 강건성: 11단계 출력의 '유형이 달라진 구 16개'는 번호를 그대로 비교한 값이라 쓰지 않고(역할 '폐기한 값'), 번호를 맞춘 값(7개, ARI 0.374)을 씁니다.
+- KPI: 12c L=1(신호를 한 달 전 값으로) 값이 인용하는 값이고, 12b 값은 '신호를 같은 달 가격으로 만든 원 계산'입니다. 매수 손해 패턴 분석의 2011~2024년 표와 학습 기간 밖 검증이 공동 대표입니다.
+- '고친 계산' 행: H1·H2·H3은 월 단위 값이 기준이고 행 단위 값은 README와 맞는지 확인용입니다. 14_gu24 행은 방향·사건연구 분석의 코드를 입력 일부를 바꿔 그대로 돌린 것입니다.
+- 유튜브+뉴스 앙상블의 유튜브 점수는 영상 자막을 포함해 AI가 매긴 점수이고, NSI와 ax 분류기의 기사 라벨도 AI 라벨입니다.
+- 방향·사건연구 분석의 결과 폴더 중 poc/out/gu24, poc/out/direction, poc/out/horizons, poc/results.txt은 입력 자료가 없어 만들 수 없으므로 실행하지 않았습니다.
 
 ## RQ1
 
@@ -35,13 +36,33 @@
 | 보완 | 방향·사건연구 분석 | 뉴스 ax 지수, Bonferroni(36개) 판정(k = 12) | — | — | 구분 불가 | `projects/mskim-ongoing/poc/out/lag2007/verdicts.csv` |
 | 보완 | 방향·사건연구 분석 | 같은 단지·면적 짝 가격, 뉴스 ax 지수, 12개월 변동률 차이(%p) | 4.289 [-0.5441, 9.041] | — |  | `projects/mskim-ongoing/poc/out/matched2007/intervals_by_price.csv` |
 | 보완 | 방향·사건연구 분석 | 같은 단지·면적 짝 가격, 뉴스 ax 지수, 달별 최소 구 수와 판정 | 6 | — | 구분 불가 | `projects/mskim-ongoing/poc/out/matched2007/event_study_by_price.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=1 | 1.416 [0.6388, 2.201] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=2 | 2.255 [0.864, 3.688] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=3 | 3.577 [1.566, 5.673] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=4 | 4.052 [1.846, 6.441] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=5 | 3.916 [1.398, 6.522] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=6 | 3.694 [1.082, 6.481] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=7 | 3.177 [0.565, 5.949] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=8 | 2.446 [-0.3602, 5.399] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=9 | 2.17 [-0.7023, 5.089] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=10 | 2.316 [-0.661, 5.247] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=11 | 2.104 [-1.256, 5.744] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=12 | 1.715 [-2.069, 5.744] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 구 중위가, ax 지수, k=4 상승 − 하락 우세 차이(%p) | -1.351 [-3.77, 0.8246] | — |  | `projects/mskim-ongoing/poc/out/matched2007/intervals_by_price.csv` |
+| 보완(가격 측정) | 방향·사건연구 분석 | 같은 단지·면적 짝, ax 지수, k=4 상승 − 하락 우세 차이(%p) | 2.701 [1.2, 3.953] | — |  | `projects/mskim-ongoing/poc/out/matched2007/intervals_by_price.csv` |
 | 고친 계산 | 매수 손해 패턴 분석 | H2 금리 인상기 − 동결기, 12개월 뒤 변동률(%p), 행 단위(구·월을 독립으로 셈, README 방식) | -5.093 [-7.05, -3.135] | — | 4.917e-07 | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | H2 금리 인상기 − 동결기, 12개월 뒤 변동률(%p), 월 단위 블록 부트스트랩(기준 값) | -5.093 [-13.76, 6.635] | 8 | 0.1491 | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
 | 빼낸 결과(2020년 창) | 방향·사건연구 분석 | 2020-01~ 기준월, ax 지수 k=4, 구 중위가: 상승 − 하락 우세 차이(%p) | -3.242 [-7.323, -0.8578] | — |  | `projects/mskim-ongoing/poc/out/matched2020/intervals_by_price.csv` |
+| 빼낸 결과(2020년 창) | 방향·사건연구 분석 | 2020-01~ 기준월, ax 지수 k=4: 짝 − 구 중위가(C − A)(%p) | 5.806 [1.728, 8.712] | — |  | `projects/mskim-ongoing/poc/out/matched2020/price_contrasts.csv` |
+| 보완 | 방향·사건연구 분석 | rule 지수, 2007-01~2025-09 기준월: 12개 시차 중 Bonferroni(36개 판정) '구분 불가' 수 | 12 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/verdicts.csv` |
+| 보완 | 방향·사건연구 분석 | ax 지수, 2007-01~2025-09 기준월: 12개 시차 중 Bonferroni(36개 판정) '구분 불가' 수 | 12 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/verdicts.csv` |
+| 보완 | 방향·사건연구 분석 | 규칙 지수, 2007-01~2019-12 창: 12개 시차 중 '구분 불가' 판정 수 | 12 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/verdicts.csv` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 시험 33개월: 낙관 − 비관 24개월 변동률(%p), Welch 구간 | 0.5486 [-4.387, 5.484] | — | 0.8216 | `results/source/integrated-term-project/select-m-v1/14_gu24/result.json` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 같은 차이, 24개월 블록 구간 | 0.5486 [-4.702, 6.664] | — |  | `results/source/integrated-term-project/select-m-v1/14_gu24/result.json` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 Cohen's d | 0.08059 | — |  | `results/source/integrated-term-project/select-m-v1/14_gu24/result.json` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 낙관 달 수 / 비관 달 수 | 13 | 17 |  | `results/source/integrated-term-project/select-m-v1/14_gu24/result.json` |
+
+- 표에서 읽음: 짝 − 구 중위가(C − A) 구간이 0을 벗어난 시차 k = 1, 2, 3, 4, 5, 6, 7.
 
 ## RQ2
 
@@ -90,13 +111,57 @@
 | 참고(보조 6개월) | 기획안 재현 분석 | 6개월 보조(원점 2020-01~, 시험 844행), 랜덤포레스트 +유튜브 댓글 − +뉴스 오차 차이(%p) | -0.05397 [-0.07822, 0.03686] | 5 |  | `results/source/integrated-term-project/proposal-run-v1/10_rq2/result.json` |
 | 참고(보조 6개월) | 기획안 재현 분석 | 6개월 보조(원점 2020-01~, 시험 844행), XGBoost +유튜브 댓글 − +뉴스 오차 차이(%p) | -0.203 [-0.3401, -0.06708] | 5 |  | `results/source/integrated-term-project/proposal-run-v1/10_rq2/result.json` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 ax 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 1개월 | 1.001 | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 ax 지수 한 변수 모형, 1개월: DM 검정 p(홀름 보정 p) | 0.9732 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 ax 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 3개월 | 0.9694 | 42 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 ax 지수 한 변수 모형, 3개월: DM 검정 p(홀름 보정 p) | 0.5355 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 ax 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 6개월 | 1.041 | 39 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 ax 지수 한 변수 모형, 6개월: DM 검정 p(홀름 보정 p) | 0.3699 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 ax 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 12개월 | 0.9826 | 33 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 ax 지수 한 변수 모형, 12개월: DM 검정 p(홀름 보정 p) | 0.646 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 1개월 | 0.9897 | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형, 1개월: DM 검정 p(홀름 보정 p) | 0.6438 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 3개월 | 0.9087 | 42 | 통했다 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형, 3개월: DM 검정 p(홀름 보정 p) | 0.02609 | — | 0.2609 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 6개월 | 0.8734 | 39 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형, 6개월: DM 검정 p(홀름 보정 p) | 0.1664 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
 | 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형 MAE ÷ 과거 평균 MAE, 12개월 | 1.225 | 33 | 구분 불가 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 참고(뉴스 한 변수 모형) | 방향·사건연구 분석 | 뉴스 rule 지수 한 변수 모형, 12개월: DM 검정 p(홀름 보정 p) | 0.2455 | — | 1 | `projects/mskim-ongoing/poc/out/oos2020/news_oos_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 적중률(%) | 88.2 | 51 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 항상 상승(%p) | 19.6 [0, 41.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 직전 추세 부호(%p) | 9.8 [-3.9, 25.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 적중률(%) | 80 | 50 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 항상 상승(%p) | 14 [-6, 36] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 직전 추세 부호(%p) | 0 [-18, 18] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 적중률(%) | 77.6 | 49 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 항상 상승(%p) | 8.2 [-10.2, 28.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 직전 추세 부호(%p) | -4.1 [-22.4, 12.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 적중률(%) | 73.3 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 항상 상승(%p) | 11.1 [-8.9, 33.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 직전 추세 부호(%p) | -4.4 [-22.2, 13.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 적중률(%) | 75.6 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 항상 상승(%p) | 11.1 [-8.9, 31.1] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 직전 추세 부호(%p) | 0 [-13.3, 15.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 적중률(%) | 77.3 | 44 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 항상 상승(%p) | 11.4 [-6.8, 29.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 직전 추세 부호(%p) | 0 [-15.9, 15.9] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 1개월 | -0.0131 [-0.0287, 0.0008] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 2개월 | -0.0199 [-0.0505, 0.0132] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 3개월 | -0.0279 [-0.0741, 0.0145] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 1개월 | 0.0174 [-0.0374, 0.0635] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 2개월 | -0.0183 [-0.0453, 0.0063] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 3개월 | -0.0099 [-0.0398, 0.0154] | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 1개월 | 0.0115 [-0.0175, 0.0394] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 2개월 | 0.016 [-0.0302, 0.0622] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 3개월 | 0.0089 [-0.0426, 0.0618] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 1개월 | -0.0616 [-0.1061, -0.0183] | 51 | 나음 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 2개월 | -0.0691 [-0.1373, -0.0038] | 50 | 나음 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 3개월 | -0.0713 [-0.1536, 0.0092] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 1개월 | -0.0269 [-0.0848, 0.0238] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 2개월 | -0.035 [-0.0922, 0.0209] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, 부동산원 지수 3개월 | -0.0128 [-0.0624, 0.0392] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 1개월 | 0.0064 [-0.0585, 0.0725] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 2개월 | 0.0061 [-0.043, 0.0609] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
+| 보완(앙상블) | 방향·사건연구 분석 | 뉴스를 더한 효과(추세+뉴스+유튜브 − 추세+유튜브) Brier 차이, KB 지수 3개월 | 0.01 [-0.0336, 0.0569] | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
 
 ## RQ3
 
@@ -117,29 +182,16 @@
 | 강건성 | 기획안 재현 분석 | 11단계 결합 Wald χ² | 1.555 | — |  | `results/source/integrated-term-project/proposal-run-v1/11_rq3_segments/result.json` |
 | 강건성 | 기획안 재현 분석 | 두 군집 배정에서 번호를 맞춘 뒤 유형이 달라진 구 수 | 7 | 25 |  | `results/source/integrated-term-project/select-v1/cluster_match/result.json` |
 | 강건성 | 기획안 재현 분석 | 두 군집 배정의 ARI | 0.374 | — |  | `results/source/integrated-term-project/select-v1/cluster_match/result.json` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=1 | 1.416 [0.6388, 2.201] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=2 | 2.255 [0.864, 3.688] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=3 | 3.577 [1.566, 5.673] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=4 | 4.052 [1.846, 6.441] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=5 | 3.916 [1.398, 6.522] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=6 | 3.694 [1.082, 6.481] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=7 | 3.177 [0.565, 5.949] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=8 | 2.446 [-0.3602, 5.399] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=9 | 2.17 [-0.7023, 5.089] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=10 | 2.316 [-0.661, 5.247] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=11 | 2.104 [-1.256, 5.744] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 사건연구 차이의 짝 − 구 중위가(C − A), ax 지수, k=12 | 1.715 [-2.069, 5.744] | — |  | `projects/mskim-ongoing/poc/out/matched2007/price_contrasts.csv` |
-| 보완 | 방향·사건연구 분석 | 구 중위가, ax 지수, k=4 상승 − 하락 우세 차이(%p) | -1.351 [-3.77, 0.8246] | — |  | `projects/mskim-ongoing/poc/out/matched2007/intervals_by_price.csv` |
-| 보완 | 방향·사건연구 분석 | 같은 단지·면적 짝, ax 지수, k=4 상승 − 하락 우세 차이(%p) | 2.701 [1.2, 3.953] | — |  | `projects/mskim-ongoing/poc/out/matched2007/intervals_by_price.csv` |
 | 고친 계산 | 매수 손해 패턴 분석 | H3 고가권(강남·서초·송파·용산) − 나머지 21구, 24개월 뒤 변동률(%p), 행 단위(구·월을 독립으로 셈, README 방식) | 2.494 [0.6971, 4.291] | — | 0.006667 | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | H3 고가권(강남·서초·송파·용산) − 나머지 21구, 24개월 뒤 변동률(%p), 월 단위 블록 부트스트랩(기준 값) | 2.494 [-2.165, 7.701] | 5 | 0.1913 | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | H3 군집 수(실루엣 최대) | 2 | — | 용산구 | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
 | 폐기한 값 | 기획안 재현 분석 | 번호를 그대로 비교해 '유형이 달라진 구'로 셌던 수(쓰지 않음) | 16 | — |  | `results/source/integrated-term-project/select-v1/cluster_match/result.json` |
-| 빼낸 결과(2020년 창) | 방향·사건연구 분석 | 2020-01~ 기준월, ax 지수 k=4: 짝 − 구 중위가(C − A)(%p) | 5.806 [1.728, 8.712] | — |  | `projects/mskim-ongoing/poc/out/matched2020/price_contrasts.csv` |
+| 고친 계산 | 방향·사건연구 분석 | 방향·사건연구 분석의 구 군집 seed ARI 평균, k=3(기준 0.7) | 0.4841 | — |  | `projects/mskim-ongoing/poc/out/ds_supplement/cluster_k_selection.csv` |
+| 고친 계산 | 방향·사건연구 분석 | 방향·사건연구 분석의 구 군집 seed ARI 평균, k=4(기준 0.7) | 0.5333 | — |  | `projects/mskim-ongoing/poc/out/ds_supplement/cluster_k_selection.csv` |
+| 고친 계산 | 방향·사건연구 분석 | 방향·사건연구 분석의 구 군집 seed ARI 평균, k=5(기준 0.7) | 0.5145 | — |  | `projects/mskim-ongoing/poc/out/ds_supplement/cluster_k_selection.csv` |
+| 고친 계산 | 방향·사건연구 분석 | 방향·사건연구 분석의 구 군집 seed ARI 평균, k=6(기준 0.7) | 0.5311 | — |  | `projects/mskim-ongoing/poc/out/ds_supplement/cluster_k_selection.csv` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 군집 × 논조 결합 p(6개월) | 0.002629 | 33 |  | `results/source/integrated-term-project/select-m-v1/14_gu24/result.json` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 군집 seed ARI(k=3, 기준 0.7) | 0.6031 | — |  | `results/source/integrated-term-project/select-m-v1/14_gu24/cluster_k.csv` |
-
-- 표에서 읽음: 짝 − 구 중위가(C − A) 구간이 0을 벗어난 시차 k = 1, 2, 3, 4, 5, 6, 7.
 
 ## KPI
 
@@ -185,28 +237,40 @@
 | 대표(사전 지정 KPI) | 기획안 재현 분석 | XGBoost +뉴스 실현 평균 이득(%p) | 4.643 | 748 |  | `results/source/integrated-term-project/proposal-run-v1/12_decision/result.json` |
 | 대표(사전 지정 KPI) | 기획안 재현 분석 | 통념 규칙 매수 신호 정밀도 | 0.8889 | 9 |  | `results/source/integrated-term-project/proposal-run-v1/12_decision/result.json` |
 | 대표(사전 지정 KPI) | 기획안 재현 분석 | 모델 − 통념 실현 이득 차이(%p) | 4.293 | 1 | insufficient_blocks | `results/source/integrated-term-project/proposal-run-v1/12_decision/result.json` |
-| 보완 | 매수 손해 패턴 분석 | 2011년 매수: 전세보다 손해인 구·월 비율(%) | 92 | 150 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2012년 매수: 전세보다 손해인 구·월 비율(%) | 66.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2013년 매수: 전세보다 손해인 구·월 비율(%) | 20.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2014년 매수: 전세보다 손해인 구·월 비율(%) | 5.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2015년 매수: 전세보다 손해인 구·월 비율(%) | 1 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2016년 매수: 전세보다 손해인 구·월 비율(%) | 2.67 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2017년 매수: 전세보다 손해인 구·월 비율(%) | 0.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2018년 매수: 전세보다 손해인 구·월 비율(%) | 1.67 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2019년 매수: 전세보다 손해인 구·월 비율(%) | 1.67 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2020년 매수: 전세보다 손해인 구·월 비율(%) | 31.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2021년 매수: 전세보다 손해인 구·월 비율(%) | 79.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2022년 매수: 전세보다 손해인 구·월 비율(%) | 56 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2023년 매수: 전세보다 손해인 구·월 비율(%) | 41.67 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
-| 보완 | 매수 손해 패턴 분석 | 2024년 매수: 전세보다 손해인 구·월 비율(%) | 26.67 | 225 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2011년 매수: 전세보다 손해인 구·월 비율(%) | 92 | 150 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2012년 매수: 전세보다 손해인 구·월 비율(%) | 66.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2013년 매수: 전세보다 손해인 구·월 비율(%) | 20.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2014년 매수: 전세보다 손해인 구·월 비율(%) | 5.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2015년 매수: 전세보다 손해인 구·월 비율(%) | 1 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2016년 매수: 전세보다 손해인 구·월 비율(%) | 2.67 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2017년 매수: 전세보다 손해인 구·월 비율(%) | 0.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2018년 매수: 전세보다 손해인 구·월 비율(%) | 1.67 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2019년 매수: 전세보다 손해인 구·월 비율(%) | 1.67 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2020년 매수: 전세보다 손해인 구·월 비율(%) | 31.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2021년 매수: 전세보다 손해인 구·월 비율(%) | 79.33 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2022년 매수: 전세보다 손해인 구·월 비율(%) | 56 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2023년 매수: 전세보다 손해인 구·월 비율(%) | 41.67 | 300 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 2024년 매수: 전세보다 손해인 구·월 비율(%) | 26.67 | 225 |  | `projects/apt-price-direction/outputs/loss_pattern/loss_by_year.csv` |
+| 고친 계산 | 매수 손해 패턴 분석 | H1 전세가율 높은 쪽 − 낮은 쪽, 24개월 뒤 변동률(%p), 행 단위(README 방식) 재실행 값 | — | — | 13.38 | `results/notebook02_executed/rerun_summary.json` |
+| 고친 계산 | 매수 손해 패턴 분석 | H1 행 단위 95% 구간(재실행) | — | — | [12.1, 14.7] | `results/notebook02_executed/rerun_summary.json` |
+| 고친 계산 | 매수 손해 패턴 분석 | H1 월 단위 블록 부트스트랩(기준 값) | 4.16 [-1.775, 11.25] | 5 | 0.02986 | `results/notebook02_executed/rerun_summary.json` |
 | 고친 계산 | 기획안 재현 분석 | 12c L=2(신호 두 달 앞), all_2014-01_2024-10, C1: 통념 − 항상 매수(%p) | -11.78 [-22.83, -2.254] | 3,028 | computed | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
 | 고친 계산 | 기획안 재현 분석 | 12c L=2(신호 두 달 앞), all_2014-01_2024-10, C1: 경고 신호 − 항상 매수(%p) | -5.781 [-14.64, 0.2724] | 3,028 | computed | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
 | 고친 계산 | 기획안 재현 분석 | 12c L=2(신호 두 달 앞), all_2014-01_2024-10, S1: 통념 − 항상 매수(%p) | -10.1 [-21.14, -0.4279] | 3,028 | computed | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
 | 고친 계산 | 기획안 재현 분석 | 12c L=2(신호 두 달 앞), all_2014-01_2024-10, S1: 경고 신호 − 항상 매수(%p) | -4.893 [-13.67, 1.616] | 3,028 | computed | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
 | 고친 계산 | 기획안 재현 분석 | 12c L=2(신호 두 달 앞), all_2014-01_2024-10, S2: 통념 − 항상 매수(%p) | -12.28 [-23.33, -2.755] | 3,028 | computed | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
 | 고친 계산 | 기획안 재현 분석 | 12c L=2(신호 두 달 앞), all_2014-01_2024-10, S2: 경고 신호 − 항상 매수(%p) | -6.035 [-14.95, -0.04641] | 3,028 | computed | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
-| 고친 계산 | 기획안 재현 분석 | 12c L=1 경고 0개인 구·월의 손해 비율(C1, 전체) | 0.06421 | 1,059 |  | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
-| 고친 계산 | 기획안 재현 분석 | 12c L=1 경고 1개인 구·월의 손해 비율(C1, 전체) | 0.1669 | 863 |  | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12b(신호 = 같은 달 가격), all_2014-01_2024-10, C1: 항상 대기 − 항상 매수(%p) | -18.93 [-33.08, -6.457] | — | computed | `results/source/integrated-term-project/proposal-run-v1/12b_rule_comparison/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12c L=1, all_2014-01_2024-10, C1: 항상 대기 − 항상 매수(%p) | -19.21 [-33.24, -6.368] | — | computed | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 2014-01~2024-10 매수 중 실제로 매수가 유리했던 비율(C1) | 0.8045 | 3,115 |  | `results/source/integrated-term-project/proposal-run-v1/12b_rule_comparison/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12c L=1 경고 0개인 구·월의 손해 비율(C1, all_2014-01_2024-10) | 0.06421 | 1,059 |  | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12b 경고 0개인 구·월의 손해 비율(C1, all_2014-01_2024-10, 같은 달 신호) | 0.03825 | 1,072 |  | `results/source/integrated-term-project/proposal-run-v1/12b_rule_comparison/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12c L=1 경고 1개인 구·월의 손해 비율(C1, all_2014-01_2024-10) | 0.1669 | 863 |  | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12b 경고 1개인 구·월의 손해 비율(C1, all_2014-01_2024-10, 같은 달 신호) | 0.16 | 894 |  | `results/source/integrated-term-project/proposal-run-v1/12b_rule_comparison/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12c L=1 경고 0개인 구·월의 손해 비율(C1, holdout_2022-01_2024-10) | 0.2273 | 198 |  | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12b 경고 0개인 구·월의 손해 비율(C1, holdout_2022-01_2024-10, 같은 달 신호) | 0.1268 | 205 |  | `results/source/integrated-term-project/proposal-run-v1/12b_rule_comparison/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12c L=1 경고 1개인 구·월의 손해 비율(C1, holdout_2022-01_2024-10) | 0.3553 | 197 |  | `results/source/integrated-term-project/select-v1/12c_rules_lagged/result.json` |
+| 고친 계산 | 기획안 재현 분석 | 12b 경고 1개인 구·월의 손해 비율(C1, holdout_2022-01_2024-10, 같은 달 신호) | 0.3073 | 218 |  | `results/source/integrated-term-project/proposal-run-v1/12b_rule_comparison/result.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | 그 분석의 자료, L=0, 그 분석의 원래 비용식: 항상 매수 평균 순이득(%p) | 15.99 | 3,125 |  | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | 그 분석의 자료, L=0, 그 분석의 원래 비용식: 통념(0.69) − 항상 매수(%p) | -7.274 [-16.5, 0.07275] | 3,125 | computed | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | 그 분석의 자료, L=0, 그 분석의 원래 비용식: 경고 신호 − 항상 매수(%p) | -3.724 [-12.29, 2.339] | 3,125 | computed | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
@@ -223,11 +287,25 @@
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 자기자본 30%, 항상전세: 평균 이득(만원) | 0 | 0 |  | `results/source/integrated-term-project/select-m-v1/14_gu24/decision.csv` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 자기자본 30%, 항상매수: 평균 이득(만원) | 5,428 | 821 |  | `results/source/integrated-term-project/select-m-v1/14_gu24/decision.csv` |
 | 고친 계산 | 방향·사건연구 분석 | 14_gu24 자기자본 30%, 정형: 평균 이득(만원) | 5,401 | 819 |  | `results/source/integrated-term-project/select-m-v1/14_gu24/decision.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 전체 2011.07~2024.09, 항상 매수: 전세보다 손해인 구·월 비율(%) | 28.2 | 3,975 |  | `projects/apt-price-direction/outputs/loss_pattern/rule_comparison.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 체크리스트(나무): 매수 권고 중 손해(%) | 53.36 | 1,425 |  | `projects/apt-price-direction/outputs/loss_pattern/rule_comparison.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 항상 매수: 매수 권고 중 손해(%) | 48.07 | 1,425 |  | `projects/apt-price-direction/outputs/loss_pattern/rule_comparison.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 의사결정나무(2011–17 학습)의 '손해' 가지: 기준금리 > x, 전세가율 ≤ y | — | — | 2.62, 0.63 | `projects/apt-price-direction/outputs/loss_pattern/tree_rules.txt` |
+| 공동 대표 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 가산금리 1.0%p, 체크리스트(나무): 매수 권고 중 손해(%) | 55.68 | — |  | `projects/apt-price-direction/outputs/loss_pattern/sensitivity.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 가산금리 1.0%p, 항상 매수: 매수 권고 중 손해(%) | 46.6 | — |  | `projects/apt-price-direction/outputs/loss_pattern/sensitivity.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 가산금리 1.5%p, 체크리스트(나무): 매수 권고 중 손해(%) | 53.36 | — |  | `projects/apt-price-direction/outputs/loss_pattern/sensitivity.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 가산금리 1.5%p, 항상 매수: 매수 권고 중 손해(%) | 48.07 | — |  | `projects/apt-price-direction/outputs/loss_pattern/sensitivity.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 가산금리 2.5%p, 체크리스트(나무): 매수 권고 중 손해(%) | 54.8 | — |  | `projects/apt-price-direction/outputs/loss_pattern/sensitivity.csv` |
+| 공동 대표 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 가산금리 2.5%p, 항상 매수: 매수 권고 중 손해(%) | 50.25 | — |  | `projects/apt-price-direction/outputs/loss_pattern/sensitivity.csv` |
 
 ## RQ 밖
 
 | 역할 | 분석 | 값 | 추정 [구간] | n | 판정·상태 | 출처 |
 |---|---|---|---|---|---|---|
+| 고친 계산 | 매수 손해 패턴 분석 | 노트북 02의 6개월 방향 분류 균형정확도, logistic, 원래 라벨 | 0.526 | 875 |  | `results/notebook02_executed/rerun_summary.json` |
+| 고친 계산 | 매수 손해 패턴 분석 | 노트북 02의 6개월 방향 분류 균형정확도, logistic, 라벨 결함을 고침 | 0.5401 | 725 |  | `results/notebook02_executed/rerun_summary.json` |
+| 고친 계산 | 매수 손해 패턴 분석 | 노트북 02의 6개월 방향 분류 균형정확도, random_forest, 원래 라벨 | 0.5278 | 875 |  | `results/notebook02_executed/rerun_summary.json` |
+| 고친 계산 | 매수 손해 패턴 분석 | 노트북 02의 6개월 방향 분류 균형정확도, random_forest, 라벨 결함을 고침 | 0.5298 | 725 |  | `results/notebook02_executed/rerun_summary.json` |
 | 그 밖의 시도 | 매수 손해 패턴 분석 | 정책 이벤트 강화 거래량Δ-1 (발표 직전달): 평균(%, CAR은 %p) | 58.38 | 8 | 0 | `projects/apt-price-direction/outputs/policy_event/pooled_test.csv` |
 | 그 밖의 시도 | 매수 손해 패턴 분석 | 정책 이벤트 강화 거래량Δ1 (log): 평균(%, CAR은 %p) | -31.91 | 8 | 0.038 | `projects/apt-price-direction/outputs/policy_event/pooled_test.csv` |
 | 그 밖의 시도 | 매수 손해 패턴 분석 | 정책 이벤트 완화 거래량Δ1 (log): 평균(%, CAR은 %p) | 76.61 | 4 | 0.029 | `projects/apt-price-direction/outputs/policy_event/pooled_test.csv` |
@@ -245,10 +323,19 @@
 | 그 밖의 시도 | 방향·사건연구 분석 | 금리 2007-2019, 같은 단지·면적 짝 가격: 인상 뒤 12개월 변동률(%) | 5.044 | 10 |  | `projects/mskim-ongoing/poc/out/policy_rate2007/matched_event_study.csv` |
 | 그 밖의 시도 | 방향·사건연구 분석 | 금리 2007-2019, 같은 단지·면적 짝 가격: 인하 − 인상 12개월(%p) | 5.34 [-6.923, 13.54] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/policy_rate2007/matched_event_study.csv` |
 | 그 밖의 시도 | 방향·사건연구 분석 | 금리 2007-2025, 구 중위가: 인하 − 인상 12개월(%p) | 4.636 [-5.946, 14.17] | — |  | `projects/mskim-ongoing/poc/out/policy_rate2007/event_study_intervals.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 뉴스→가격(주), ax 지수 2007-01~: HAC 홀름 p < .05인 검정 수(12개 중) | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 뉴스→가격(주), ax 지수 2007-01~: 보통 홀름 p < .05인 검정 수(12개 중) | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 가격→뉴스(참고), ax 지수 2007-01~: HAC 홀름 p < .05인 검정 수(12개 중) | 6 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 가격→뉴스(참고), ax 지수 2007-01~: 보통 홀름 p < .05인 검정 수(12개 중) | 2 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 금리 2007-2019, 구 중위가: 인하 − 인상 12개월(%p) | -1.635 [-15.54, 7.517] | — |  | `projects/mskim-ongoing/poc/out/policy_rate2007/event_study_intervals.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 뉴스→가격(주), ax 지수 2007-01~: HAC 홀름 p < .05인 검정 수 | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 뉴스→가격(주), ax 지수 2007-01~: 보통 홀름 p < .05인 검정 수 | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 가격→뉴스(참고), ax 지수 2007-01~: HAC 홀름 p < .05인 검정 수 | 6 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 가격→뉴스(참고), ax 지수 2007-01~: 보통 홀름 p < .05인 검정 수 | 2 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 뉴스→가격(주), rule 지수 2007-01~: HAC 홀름 p < .05인 검정 수 | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 뉴스→가격(주), rule 지수 2007-01~: 보통 홀름 p < .05인 검정 수 | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 가격→뉴스(참고), rule 지수 2007-01~: HAC 홀름 p < .05인 검정 수 | 3 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 가격→뉴스(참고), rule 지수 2007-01~: 보통 홀름 p < .05인 검정 수 | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 뉴스→가격(주), tfidf 지수 2007-01~: HAC 홀름 p < .05인 검정 수 | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 뉴스→가격(주), tfidf 지수 2007-01~: 보통 홀름 p < .05인 검정 수 | 0 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 가격→뉴스(참고), tfidf 지수 2007-01~: HAC 홀름 p < .05인 검정 수 | 1 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
+| 그 밖의 시도 | 방향·사건연구 분석 | 그레인저 가격→뉴스(참고), tfidf 지수 2007-01~: 보통 홀름 p < .05인 검정 수 | 7 | 12 |  | `projects/mskim-ongoing/poc/out/lag2007/granger_tests.csv` |
 | 그 밖의 시도 | 방향·사건연구 분석 | ax 분류기 하락 재현율, 2020-2025 기사(LLM 판정 기준, AI 기준 일치도) | 0.5385 | 300 |  | `projects/mskim-ongoing/poc/out/lag2007/past_validation.csv` |
 | 그 밖의 시도 | 방향·사건연구 분석 | ax 분류기 하락 재현율, 2014-2019 기사(LLM 판정 기준, AI 기준 일치도) | 0.4 | 300 |  | `projects/mskim-ongoing/poc/out/lag2007/past_validation.csv` |
 | 그 밖의 시도 | 방향·사건연구 분석 | ax 분류기 하락 재현율, 2007-2013 기사(LLM 판정 기준, AI 기준 일치도) | 0.25 | 350 |  | `projects/mskim-ongoing/poc/out/lag2007/past_validation.csv` |
@@ -261,36 +348,3 @@
 | 그 밖의 시도 | 기획안 재현 분석 | NSI 충격 뒤 KB 서울 아파트 가격 누적 반응 k=5 | 0.1643 [-0.04647, 0.3751] | 146 | 0.1265 | `results/source/integrated-term-project/nsi-validation-v1/rq5.json` |
 | 그 밖의 시도 | 기획안 재현 분석 | NSI 충격 뒤 KB 서울 아파트 가격 누적 반응 k=6 | 0.1663 [-0.07694, 0.4096] | 145 | 0.1802 | `results/source/integrated-term-project/nsi-validation-v1/rq5.json` |
 | 그 밖의 시도 | 기획안 재현 분석 | §8 이미 공표된 KB 주간 시세를 더한 h=1: MAE 변화(F+ − F, %p) | -0.1287 [-0.1616, -0.09736] | 82 | 0.2585 | `projects/integrated-term-project/public_artifacts/current/study_v2.json` |
-| 그 밖의 시도 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 체크리스트(나무): 매수 권고 중 손해(%) | 53.36 | 1,425 |  | `projects/apt-price-direction/outputs/loss_pattern/rule_comparison.csv` |
-| 그 밖의 시도 | 매수 손해 패턴 분석 | 검증 2020.01~2024.09, 항상 매수: 매수 권고 중 손해(%) | 48.07 | 1,425 |  | `projects/apt-price-direction/outputs/loss_pattern/rule_comparison.csv` |
-| 그 밖의 시도 | 매수 손해 패턴 분석 | 의사결정나무(2011–17 학습)의 '손해' 가지: 기준금리 > x, 전세가율 ≤ y | — | — | 2.62, 0.63 | `projects/apt-price-direction/outputs/loss_pattern/tree_rules.txt` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: 적중률(%) | 88.2 | 51 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 항상 상승(%p) | 19.6 [0, 41.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 1개월: − 직전 추세 부호(%p) | 9.8 [-3.9, 25.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: 적중률(%) | 80 | 50 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 항상 상승(%p) | 14 [-6, 36] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 2개월: − 직전 추세 부호(%p) | 0 [-18, 18] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: 적중률(%) | 77.6 | 49 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 항상 상승(%p) | 8.2 [-10.2, 28.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 부동산원 지수 3개월: − 직전 추세 부호(%p) | -4.1 [-22.4, 12.2] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: 적중률(%) | 73.3 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 항상 상승(%p) | 11.1 [-8.9, 33.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 1개월: − 직전 추세 부호(%p) | -4.4 [-22.2, 13.3] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: 적중률(%) | 75.6 | 45 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 항상 상승(%p) | 11.1 [-8.9, 31.1] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 2개월: − 직전 추세 부호(%p) | 0 [-13.3, 15.6] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: 적중률(%) | 77.3 | 44 |  | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 항상 상승(%p) | 11.4 [-6.8, 29.5] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브+뉴스 앙상블 KB 지수 3개월: − 직전 추세 부호(%p) | 0 [-15.9, 15.9] | — | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/model_scores.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 1개월 | -0.0131 [-0.0287, 0.0008] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 2개월 | -0.0199 [-0.0505, 0.0132] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 부동산원 지수 3개월 | -0.0279 [-0.0741, 0.0145] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 1개월 | 0.0174 [-0.0374, 0.0635] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 2개월 | -0.0183 [-0.0453, 0.0063] | 45 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, KB 지수 3개월 | -0.0099 [-0.0398, 0.0154] | 44 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 1개월 | 0.0115 [-0.0175, 0.0394] | 51 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 2개월 | 0.016 [-0.0302, 0.0622] | 50 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 구 중위가 평균 3개월 | 0.0089 [-0.0426, 0.0618] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 1개월 | -0.0616 [-0.1061, -0.0183] | 51 | 나음 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 2개월 | -0.0691 [-0.1373, -0.0038] | 50 | 나음 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |
-| 그 밖의 시도 | 방향·사건연구 분석 | 유튜브를 더한 효과(추세+뉴스+유튜브 − 추세+뉴스) Brier 차이, 같은 단지·면적 짝 3개월 | -0.0713 [-0.1536, 0.0092] | 49 | 구분 불가 | `projects/mskim-ongoing/poc/out/youtube_news_ensemble/input_ablation.csv` |

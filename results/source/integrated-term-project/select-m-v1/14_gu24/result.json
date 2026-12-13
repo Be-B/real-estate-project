@@ -5,7 +5,7 @@
  "script": "projects/mskim-ongoing/poc/src/14_gu24.py",
  "script_sha256": "e0c36912427bd8501eab309ad13879896422c0633e31834b2a4f62f4d1b2d755",
  "script_copy_sha256": "e0c36912427bd8501eab309ad13879896422c0633e31834b2a4f62f4d1b2d755",
- "script_source": "원격 브랜치 mskim-ongoing(34a5bdf)의 같은 파일과 해시가 같습니다.",
+ "script_source": "이 저장소의 projects/mskim-ongoing/poc/src/14_gu24.py와 해시가 같습니다.",
  "how_run": "복사본을 importlib로 모듈 '14_gu24'로 불러옴(ROOT=복사본 위치, 경로 상수 패치 없음). main()은 부르지 않고, housing_workbench/select_m/gu24.py:run_partial 이 main()(14_gu24.py:282-372)의 문장을 같은 순서로 따라가며 특성 묶음을 '정형'(BASE) 하나로 줄여 실행. 모듈 함수 panel·crossvalidate·clustering·design·metrics·inference·decisions는 그대로 호출.",
  "deviations": [
   "특성 묶음 '논조'·'논조+토픽' 생략(구 뉴스 입력 없음). 그래서 decisions()의 모델 전략은 선택 모델의 '정형' 예측 하나뿐입니다.",

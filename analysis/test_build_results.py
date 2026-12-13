@@ -1,13 +1,13 @@
 """Checks for analysis/build_results.py.
 
-    pytest analysis/test_build_results.py
+    pytest analysis/
 
 1. results/selected.csv is what the script builds now (the committed table is not stale).
 2. Every value in results/selected.csv equals the value in its source file, re-read here with a
-   separate reader (not the script's ``lookup``).
-3. The rows ported from the supplement 9 ``selected`` step equal the owner's output
-   (``results/source/integrated-term-project/select-v1/selected_owner.csv``, a byte copy of
-   ``artifacts/select-v1/selected/selected.csv`` in the owner's checkout).
+   separate reader (not the script's ``lookup``), and every source file is inside this repository.
+3. The 139 rows ported from the question-by-question selection equal its original output
+   (``results/source/integrated-term-project/select-v1/selected_owner.csv``) in values, keys and source
+   files; the only allowed differences are the question/role moves listed in ``RELABEL_RULES``.
 """
 
 from __future__ import annotations
@@ -69,6 +69,8 @@ def _read(path: Path, key: str):
         col, val = cond.split("=", 1)
         rows = rows[rows[col] == val]
     if kind == "count":
+        if column == "*":
+            return len(rows)
         col, limit = column.split("<", 1)
         return int((pd.to_numeric(rows[col]) < float(limit)).sum())
     assert len(rows) == 1, f"{path.name} {key}: {len(rows)} rows"
@@ -89,7 +91,7 @@ def table() -> pd.DataFrame:
 def test_committed_table_is_current(table):
     _, built, _ = _module().build()
     assert len(built) == len(table)
-    for column in ["question", "role", "analysis", "quantity", "root", "source", "path"]:
+    for column in ["question", "role", "analysis", "quantity", "source"]:
         assert built[column].tolist() == table[column].tolist(), column
     for column in VALUE_COLUMNS:
         for i, (a, b) in enumerate(zip(built[column], table[column], strict=True)):
@@ -99,8 +101,8 @@ def test_committed_table_is_current(table):
 def test_every_value_equals_its_source(table):
     checked = 0
     for row in table.itertuples():
-        path = REPO / row.path
-        assert path.exists(), row.path
+        path = (REPO / row.source).resolve()
+        assert path.is_relative_to(REPO) and path.exists(), row.source
         for column in VALUE_COLUMNS:
             key = getattr(row, KEY_OF[column])
             stored = getattr(row, column)
@@ -112,17 +114,25 @@ def test_every_value_equals_its_source(table):
     assert checked > len(table)
 
 
-def test_ported_rows_match_owner_output(table):
+def test_ported_rows_match_original_selection(table):
     owner = pd.read_csv(OWNER)
-    assert len(owner) == 139
+    module = _module()
+    assert len(owner) == module.N_PORTED == 139
     ported = table.iloc[: len(owner)].reset_index(drop=True)
-    for column in ["question", "role", "analysis", "quantity", "root", "source"] + list(KEY_OF.values()):
+    for column in ["analysis", "quantity", "source"] + list(KEY_OF.values()):
         left = ported[column].where(ported[column].notna(), None).tolist()
         right = owner[column].where(owner[column].notna(), None).tolist()
         assert left == right, column
     for column in VALUE_COLUMNS:
         for i, (a, b) in enumerate(zip(ported[column], owner[column], strict=True)):
             assert _same(a, b), (i, column, a, b)
+    moved = 0
+    for i in range(len(owner)):
+        original = owner.iloc[i].to_dict()
+        expected = module._relabel(original) or (original["question"], original["role"])
+        assert (ported.at[i, "question"], ported.at[i, "role"]) == expected, i
+        moved += expected != (original["question"], original["role"])
+    assert moved == 14 + 14  # 12 contrasts + 2 k=4 rows to RQ1; 14 loss-by-year rows to KPI co-headline
 
 
 def test_no_missing_sources():

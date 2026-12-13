@@ -191,16 +191,15 @@ def _same(a, b) -> bool:
     return str(a) == str(b)
 
 
-# Team repo: projects/apt-price-direction and projects/mskim-ongoing next to this project (else skipped).
+# Team repo: projects/apt-price-direction and projects/mskim-ongoing next to this project, else the
+# folders named in SELECT_B_DIR / SELECT_M_DIR; otherwise the source test is skipped.
 def _project(name: str, env: str) -> Path | None:
-    """Sibling projects/<name> (team-repo layout), else $env, else this checkout's final-submission worktree."""
+    """Sibling projects/<name> (team-repo layout), else the folder in $env."""
     import os
 
     found = sibling_project(name)
     if found is None and os.environ.get(env):
         found = Path(os.environ[env])
-    if found is None and (ROOT / ".worktrees/final-submission/projects" / name).is_dir():
-        found = ROOT / ".worktrees/final-submission/projects" / name
     return found
 
 

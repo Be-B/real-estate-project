@@ -14,6 +14,7 @@
 
 - 코드: `projects/integrated-term-project/src/housing_workbench/proposal_run/inference.py`(`stage_rq1`)
 - 결과 파일: `results/source/integrated-term-project/proposal-run-v1/06_rq1/result.json`
+- **저장소 안에서 다시 계산:** [`reproduce.py`](reproduce.py)가 커밋된 패널 `results/data/panel_gu_month.csv`에서 같은 절차(서울 월평균, 기준월 2014-01~2024-10, 낙관 달 tone > 0 대 비관 달 tone < 0, Welch 검정, 24개월 이동 블록 부트스트랩 2,000회, seed 42)로 두 그룹 평균, 차이, Welch p, d, 블록 구간을 다시 냅니다(pandas·numpy만 씀). `uv run --no-project --python 3.12 --with pandas python analysis/rq1/reproduce.py`. [`test_reproduce.py`](test_reproduce.py)가 그 값이 `results/selected.csv`의 RQ1 주 분석 행과 같은지(상대 오차 10⁻⁶ 안) 확인합니다. 패널 값이 유효숫자 10자리로 저장되어 있어 마지막 자리는 조금 다를 수 있습니다.
 - 서울 월 평균 130개월(낙관 102개월, 비관 28개월). 24개월 뒤 변동률은 낙관 달 평균 +20.45%, 비관 달 평균 +26.53%입니다.
 - 차이 −6.07%p, 24개월 블록 부트스트랩 95% 구간 [−20.96, 4.95], Welch p .187(달을 독립으로 본 값), Cohen's d −0.35.
 - 실행 보고서(`results/source/integrated-term-project/proposal-run-v1/report.md` 98행)의 판정 문구 "H0 기각 못 함(Welch p < 0.05 이고 |d| ≥ 0.2)"에서 괄호 안은 기각 조건(기준)입니다. 이 결과는 그 조건을 충족하지 못했습니다(p .187).

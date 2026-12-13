@@ -109,7 +109,7 @@
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, 분류기 대 2번 라벨러: 층 가중 κ | 0.5587 [0.4776, 0.634] | 300 | 0.4749 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, 분류기 대 두 사람 일치 항목: 층 가중 κ | 0.584 [0.5032, 0.659] | 264 | 0.5059 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건, 1번 대 2번 라벨러(사람 간): 층 가중 κ | 0.7671 [0.6857, 0.8485] | 300 | 0.7914 | `results/source/integrated-term-project/llm-kappa/result.json` |
-| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 300건: 기획안 규칙 판정(세 비교 모두 같을 때) | — | 300 | 불허(< 0.6) | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 층화 300건(보조): 기획안 규칙 판정(세 비교 모두 같을 때) | — | 300 | 불허(< 0.6) | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, LLM 라벨 대 1번 라벨러: 층 가중 κ | 0.4865 [0.3788, 0.5962] | 200 | 0.5278 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, LLM 라벨 대 2번 라벨러: 층 가중 κ | 0.4956 [0.3891, 0.6041] | 200 | 0.5419 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, LLM 라벨 대 두 사람 일치 항목: 층 가중 κ | 0.5359 [0.4226, 0.6556] | 168 | 0.5894 | `results/source/integrated-term-project/llm-kappa/result.json` |
@@ -117,10 +117,17 @@
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, 분류기 대 2번 라벨러: 층 가중 κ | 0.5408 [0.4403, 0.6326] | 200 | 0.4594 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, 분류기 대 두 사람 일치 항목: 층 가중 κ | 0.5682 [0.4682, 0.6684] | 168 | 0.4927 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건, 1번 대 2번 라벨러(사람 간): 층 가중 κ | 0.679 [0.5647, 0.7876] | 200 | 0.7203 | `results/source/integrated-term-project/llm-kappa/result.json` |
-| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 처음 200건: 기획안 규칙 판정(세 비교 모두 같을 때) | — | 200 | 불허(< 0.6) | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 층화 처음 200건(보조): 기획안 규칙 판정(세 비교 모두 같을 때) | — | 200 | 불허(< 0.6) | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | LLM 배치: 보낸 제목 수 / 추정 비용(USD) | 300 | — | 0.0218 | `results/source/integrated-term-project/llm-kappa/result.json` |
 | 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 재현성: 원래 학습 라벨과 새 LLM 라벨의 일치율 | 0.8486 | 185 | 0.7695 | `results/source/integrated-term-project/llm-kappa/result.json` |
-| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(확정 판정용) 상태 | — | — | 완료 파일 두 개 또는 LLM 라벨이 아직 없음 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), 1번 대 2번 라벨러(사람 간): Cohen κ | 0.6863 [0.6007, 0.7753] | 300 | 0.87 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), 분류기 대 1번 라벨러: Cohen κ | 0.4475 [0.3628, 0.5368] | 300 | 0.71 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), 분류기 대 2번 라벨러: Cohen κ | 0.3962 [0.3089, 0.4909] | 300 | 0.7067 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), 분류기 대 두 사람 일치 항목: Cohen κ | 0.4773 [0.3826, 0.579] | 261 | 0.751 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), LLM 라벨 대 1번 라벨러: Cohen κ | 0.514 [0.4227, 0.5942] | 300 | 0.7367 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), LLM 라벨 대 2번 라벨러: Cohen κ | 0.3926 [0.3088, 0.4811] | 300 | 0.69 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주), LLM 라벨 대 두 사람 일치 항목: Cohen κ | 0.4932 [0.3931, 0.5937] | 261 | 0.751 | `results/source/integrated-term-project/llm-kappa/result.json` |
+| 사람 대 LLM 라벨(기획안 규칙) | 기획안 재현 분석 | 단순 무작위 300건(주): 기획안 규칙 판정(확정) | — | 300 | 불허(< 0.6) | `results/source/integrated-term-project/llm-kappa/result.json` |
 
 ## RQ1
 

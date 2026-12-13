@@ -26,7 +26,7 @@
 - **두 배정을 비교하면, 군집 번호를 맞춘 뒤에도 25개 구 중 7개의 유형이 달라지고 일치도(ARI)는 0.374입니다**(`results/source/integrated-term-project/select-v1/cluster_match/result.json`, 코드 `projects/integrated-term-project/src/housing_workbench/select/clusters.py`). 번호를 맞추는 데는 헝가리안 대응을 썼습니다. 달라진 구는 용산·동대문·중랑·강북·서대문·금천·관악입니다.
 - 두 배정의 유형 이름(유형1·2·3)은 서로 다른 구 묶음을 가리키므로 한 표나 한 그림에서 섞지 않습니다.
 
-## 세 분석 모두에서 흔들린 유형 구분
+## 세 접근 모두에서 흔들린 유형 구분
 
 - **방향·사건연구 분석:** 구 군집을 초기값만 바꿔 다시 만들었을 때의 일치도(seed ARI 평균)가 k=3~6에서 0.48~0.53으로 그 분석의 기준 0.7에 못 미쳤습니다(`projects/mskim-ongoing/poc/out/ds_supplement/cluster_k_selection.csv`, 코드 `poc/src/43_ds_supplement.py`).
 - **매수 손해 패턴 분석:** 고가권(강남·서초·송파·용산) − 나머지 21구는 월 단위로 모으면 +2.49%p [−2.16, 7.70], p .191입니다(아래 고친 계산).

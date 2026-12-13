@@ -52,6 +52,7 @@ STEPS = (
     "13x_measures_vs_humans",
     "13y_weighted_kappa",
     "13z_nonllm_news",
+    "13r_rq2_rule",
     "09s_shap",
     "03t_stl_seasonality",
     "selected",
@@ -226,6 +227,10 @@ def run(out: Path, steps: list[str], b_dir: Path, m_dir: Path, numbers_json: Pat
         began = time.perf_counter()
         write_step(out, "13z_nonllm_news", *nonllm.run())
         log["13z_nonllm_news"] = round(time.perf_counter() - began, 1)
+    if "13r_rq2_rule" in steps:  # 보충 15 추가 2
+        began = time.perf_counter()
+        write_step(out, "13r_rq2_rule", *nonllm.run_13r(m_dir))
+        log["13r_rq2_rule"] = round(time.perf_counter() - began, 1)
     if "10f_model_error_diagnosis" in steps:
         began = time.perf_counter()
         write_step(out, "10f_model_error_diagnosis", *diagnosis.run(ctx["panel"]))

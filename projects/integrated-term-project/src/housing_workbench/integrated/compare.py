@@ -9,14 +9,30 @@ verdict is reported next to the original; it is not a failed reproduction of the
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
 from housing_workbench.proposal_run import config as frozen
+from housing_workbench.select.common import sibling_project
 
 # Read-only folder of the direction and event-study analysis outputs. Outputs record only the
-# file names under poc/out (REFERENCE_FILES), never this environment-specific path.
-REFERENCE_OUT = frozen.ROOT / ".worktrees/final-submission/projects/mskim-ongoing/poc/out"
+# file names under poc/out (REFERENCE_FILES), never the folder's location. The folder is found
+# through INTEGRATED_REFERENCE_OUT, else the team-repo layout (projects/mskim-ongoing next to this
+# project); when neither exists the reference tables are reported as not found.
+
+
+def _reference_out() -> Path:
+    given = os.environ.get("INTEGRATED_REFERENCE_OUT")
+    if given:
+        return Path(given)
+    sibling = sibling_project("mskim-ongoing")
+    return (sibling if sibling else frozen.ROOT / "projects" / "mskim-ongoing") / "poc" / "out"
+
+
+REFERENCE_OUT = _reference_out()
 REFERENCE_FILES = (
     "matched2020/event_study_by_price.csv",
     "matched2007/event_study_by_price.csv",

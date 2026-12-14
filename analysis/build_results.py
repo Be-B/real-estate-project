@@ -232,7 +232,7 @@ def rq2(b: Builder) -> None:
 def rq3(b: Builder) -> None:
     s = f"{ITP}/public_artifacts/current/plan_tests.json"
     runs = _load(REPO / s)["rq3"]["runs"]
-    q, r = "RQ3", "대표"
+    q, r = "RQ3", "민감도(군집 2014~2021, 결과 기간과 겹침)"  # 2026-12-14: 기획안 3.3에 따라 주 결과는 11단계
     p = "rq3/runs/0"
     b.add(q, r, A, "부록 C 상호작용 결합 Wald χ²(자유도 2)", s, f"json:{p}/joint_wald/statistic", n=f"json:{p}/sample/rows")
     b.add(q, r, A, "부록 C 결합 Wald p", s, f"json:{p}/joint_wald/p_value", n=f"json:{p}/sample/months")
@@ -242,13 +242,14 @@ def rq3(b: Builder) -> None:
               f"json:{p}/news_tone_slopes/{i}/ci_95/0", f"json:{p}/news_tone_slopes/{i}/ci_95/1",
               f"json:{p}/news_tone_slopes/{i}/rows")  # fmt: skip
     for i, run in enumerate(runs[1:], start=1):
-        b.add(q, "대표(민감도)", A, f"결합 Wald p, {run['measure']} {run['horizon_months']}개월", s,
+        b.add(q, "민감도(부록 C 측정·기한)", A, f"결합 Wald p, {run['measure']} {run['horizon_months']}개월", s,
               f"json:rq3/runs/{i}/joint_wald/p_value", n=f"json:rq3/runs/{i}/sample/rows")  # fmt: skip
     s11 = f"{PR}/11_rq3_segments/result.json"
-    r = "강건성"
+    r = "대표(기획안 3.3: 구 유형은 학습 구간으로만)"
     b.add(q, r, A, "군집 기간을 2019-11로 바꾼 결합 Wald p(11단계)", s11, "json:rq3/joint_wald/p_value", n="json:rq3/sample/rows")
     b.add(q, r, A, "11단계 결합 Wald χ²", s11, "json:rq3/joint_wald/statistic")
     sc = f"{SEL}/cluster_match/result.json"
+    r = "강건성"
     b.add(q, r, A, "두 군집 배정에서 번호를 맞춘 뒤 유형이 달라진 구 수", sc, "json:districts_differing_after_matching",
           n="json:districts")  # fmt: skip
     b.add(q, r, A, "두 군집 배정의 ARI", sc, "json:adjusted_rand_index")

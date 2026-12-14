@@ -10,7 +10,13 @@
 
 기획안의 RQ3은 서울 25개 구를 유형으로 나눈 뒤, 유형 × 뉴스 논조 상호작용이 24개월 뒤 변동률을 다르게 설명하는지 결합 Wald 검정(α = .05)으로 봅니다.
 
-## 주 분석: 기획안 재현 분석 부록 C(계산 전에 적어 둔 검정, 자체 기록)
+## 주 분석: 기획안 재현 분석 11단계 (기획안 3.3절: 구 유형은 학습 구간으로만)
+
+- 결과 파일: `results/source/integrated-term-project/proposal-run-v1/11_rq3_segments/result.json`. 군집 학습 종료 2019-11(학습 구간), 유형 1·2·3에 9·12·4개 구(`07_clusters/result.json`). 2,709행.
+- 결합 Wald χ²(2) = 1.55, p .460. 유형마다 다르다는 근거가 없습니다.
+- **주·민감도를 바꾼 경위(2026-12-14, 조원 검토):** 처음에는 아래 부록 C 검정(p .156)을 주 결과로 썼습니다. 기획안 3.3절은 "구 유형은 학습 구간으로만 만든다"고 정했는데, 부록 C 군집은 2021-12까지의 자료로 만들어 결과 기간과 겹칩니다. 기획안 규칙에 맞는 11단계를 주 결과로, 부록 C를 민감도로 바꿨습니다. 두 결과 모두 기준 미달이라 결론은 같습니다.
+
+## 민감도: 부록 C 검정 (군집 2014~2021, 결과 기간과 겹침; 처음의 주 분석, 계산 전에 적어 둔 검정)
 
 - 코드: `projects/integrated-term-project/src/housing_workbench/plan_tests.py`, 결과 파일: `projects/integrated-term-project/public_artifacts/current/plan_tests.json`
 - 군집 학습 종료 2021-12, 유형 1·2·3에 18·4·3개 구. 2,709행·118개월.
@@ -21,7 +27,7 @@
 
 ## 강건성: 유형 구분 자체가 흔들린다
 
-- 기획안 재현 분석 11단계(`results/source/integrated-term-project/proposal-run-v1/11_rq3_segments/result.json`)는 군집 학습 종료를 2019-11로 바꾼 배정(유형 1·2·3에 9·12·4개 구, `07_clusters/result.json`)으로 같은 검정을 했고 χ²(2) = 1.55, p .460입니다.
+- 주 분석(11단계, 군집 2019-11까지)과 민감도(부록 C, 군집 2021-12까지)는 군집을 만든 기간만 다릅니다.
 - 한 배정 안에서 초기값만 바꾼 안정성(10개 seed 평균 ARI)은 0.895입니다(`07_clusters/result.json`).
 - **두 배정을 비교하면, 군집 번호를 맞춘 뒤에도 25개 구 중 7개의 유형이 달라지고 일치도(ARI)는 0.374입니다**(`results/source/integrated-term-project/select-v1/cluster_match/result.json`, 코드 `projects/integrated-term-project/src/housing_workbench/select/clusters.py`). 번호를 맞추는 데는 헝가리안 대응을 썼습니다. 달라진 구는 용산·동대문·중랑·강북·서대문·금천·관악입니다.
 - 두 배정의 유형 이름(유형1·2·3)은 서로 다른 구 묶음을 가리키므로 한 표나 한 그림에서 섞지 않습니다.

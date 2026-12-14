@@ -12,3 +12,6 @@ node_modules/
 .pytest_cache/
 # Local coding-agent state; never committed
 .omc/
+
+# 발표·보고서는 따로 제출합니다(저장소에 두지 않음)
+report/

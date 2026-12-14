@@ -4,7 +4,7 @@
 
 - 질문별 설명: [`analysis/`](analysis/) (RQ1, RQ2, RQ3, 의사결정, 질문 밖의 시도)
 - 숫자의 출처 표: [`results/selected.md`](results/selected.md) (`results/selected.csv`, 모든 값에 출처 파일과 읽은 위치가 붙어 있음)
-- 발표와 보고서: [`report/`](report/README.md)
+- 발표와 보고서: 따로 제출하며 저장소에는 두지 않습니다(`report/`는 git 제외).
 - 팀의 작업 폴더(접근별): [`projects/`](projects/README.md)
 
 ## 1. 문제
@@ -184,7 +184,6 @@ uv run --extra analysis python -m housing_workbench.select_m                    
 README.md            이 문서
 analysis/            질문별 설명(rq1, rq2, rq3, decision, extra)과 결과 표를 만드는 스크립트·테스트
 results/             결과 표(selected.*), 출처 집계 사본(source/), 선정 채점 기록(selection/), 노트북 실행본, 교차 점검, 그림, 집계 패널
-report/              최종 발표·보고서·설명서
 projects/            팀의 작업 폴더(접근별, git subtree, 출처 보존용)
 AGENTS.md, CLAUDE.md 작업 도구(코딩 에이전트) 규칙. 채점 범위 밖
 ```

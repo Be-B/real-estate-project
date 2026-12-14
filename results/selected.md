@@ -453,19 +453,19 @@
 
 | 역할 | 분석 | 값 | 추정 [구간] | n | 판정·상태 | 출처 |
 |---|---|---|---|---|---|---|
-| 대표 | 기획안 재현 분석 | 부록 C 상호작용 결합 Wald χ²(자유도 2) | 3.715 | 2,709 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표 | 기획안 재현 분석 | 부록 C 결합 Wald p | 0.156 | 118 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표 | 기획안 재현 분석 | 서울 전체 논조로 대체한 구·월 비율 | 0.9804 | — |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표 | 기획안 재현 분석 | 뉴스 논조 기울기, 유형1 | -12.24 [-27.43, 2.938] | 2,036 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표 | 기획안 재현 분석 | 뉴스 논조 기울기, 유형2 | -21.87 [-37.65, -6.078] | 343 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표 | 기획안 재현 분석 | 뉴스 논조 기울기, 유형3 | -5.698 [-13.33, 1.933] | 330 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표(민감도) | 기획안 재현 분석 | 결합 Wald p, lexicon 6개월 | 0.02765 | 3,158 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표(민감도) | 기획안 재현 분석 | 결합 Wald p, classifier 24개월 | 0.05601 | 2,757 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표(민감도) | 기획안 재현 분석 | 결합 Wald p, classifier 6개월 | 0.01948 | 3,215 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표(민감도) | 기획안 재현 분석 | 결합 Wald p, classifier_location 24개월 | 0.2053 | 2,757 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 대표(민감도) | 기획안 재현 분석 | 결합 Wald p, classifier_location 6개월 | 0.1591 | 3,215 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
-| 강건성 | 기획안 재현 분석 | 군집 기간을 2019-11로 바꾼 결합 Wald p(11단계) | 0.4597 | 2,709 |  | `results/source/integrated-term-project/proposal-run-v1/11_rq3_segments/result.json` |
-| 강건성 | 기획안 재현 분석 | 11단계 결합 Wald χ² | 1.555 | — |  | `results/source/integrated-term-project/proposal-run-v1/11_rq3_segments/result.json` |
+| 민감도(군집 2014~2021, 결과 기간과 겹침) | 기획안 재현 분석 | 부록 C 상호작용 결합 Wald χ²(자유도 2) | 3.715 | 2,709 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(군집 2014~2021, 결과 기간과 겹침) | 기획안 재현 분석 | 부록 C 결합 Wald p | 0.156 | 118 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(군집 2014~2021, 결과 기간과 겹침) | 기획안 재현 분석 | 서울 전체 논조로 대체한 구·월 비율 | 0.9804 | — |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(군집 2014~2021, 결과 기간과 겹침) | 기획안 재현 분석 | 뉴스 논조 기울기, 유형1 | -12.24 [-27.43, 2.938] | 2,036 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(군집 2014~2021, 결과 기간과 겹침) | 기획안 재현 분석 | 뉴스 논조 기울기, 유형2 | -21.87 [-37.65, -6.078] | 343 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(군집 2014~2021, 결과 기간과 겹침) | 기획안 재현 분석 | 뉴스 논조 기울기, 유형3 | -5.698 [-13.33, 1.933] | 330 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(부록 C 측정·기한) | 기획안 재현 분석 | 결합 Wald p, lexicon 6개월 | 0.02765 | 3,158 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(부록 C 측정·기한) | 기획안 재현 분석 | 결합 Wald p, classifier 24개월 | 0.05601 | 2,757 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(부록 C 측정·기한) | 기획안 재현 분석 | 결합 Wald p, classifier 6개월 | 0.01948 | 3,215 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(부록 C 측정·기한) | 기획안 재현 분석 | 결합 Wald p, classifier_location 24개월 | 0.2053 | 2,757 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 민감도(부록 C 측정·기한) | 기획안 재현 분석 | 결합 Wald p, classifier_location 6개월 | 0.1591 | 3,215 |  | `projects/integrated-term-project/public_artifacts/current/plan_tests.json` |
+| 대표(기획안 3.3: 구 유형은 학습 구간으로만) | 기획안 재현 분석 | 군집 기간을 2019-11로 바꾼 결합 Wald p(11단계) | 0.4597 | 2,709 |  | `results/source/integrated-term-project/proposal-run-v1/11_rq3_segments/result.json` |
+| 대표(기획안 3.3: 구 유형은 학습 구간으로만) | 기획안 재현 분석 | 11단계 결합 Wald χ² | 1.555 | — |  | `results/source/integrated-term-project/proposal-run-v1/11_rq3_segments/result.json` |
 | 강건성 | 기획안 재현 분석 | 두 군집 배정에서 번호를 맞춘 뒤 유형이 달라진 구 수 | 7 | 25 |  | `results/source/integrated-term-project/select-v1/cluster_match/result.json` |
 | 강건성 | 기획안 재현 분석 | 두 군집 배정의 ARI | 0.374 | — |  | `results/source/integrated-term-project/select-v1/cluster_match/result.json` |
 | 고친 계산 | 매수 손해 패턴 분석 | H3 고가권(강남·서초·송파·용산) − 나머지 21구, 24개월 뒤 변동률(%p), 행 단위(구·월을 독립으로 셈, README 방식) | 2.494 [0.6971, 4.291] | — | 0.006667 | `results/source/integrated-term-project/select-v1/b_own_data/result.json` |
